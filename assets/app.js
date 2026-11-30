@@ -190,7 +190,7 @@
     if (!fig || !fig.src) return "";
     var pageStr = fig.page != null && fig.page !== "" ? String(fig.page) : "";
     var pageBadge = pageStr
-      ? '<span class="fig-page">' + esc(/^(P\.|Fig|B2A|Map|GIF|第|\d+\/)/i.test(pageStr) ? pageStr : "P." + pageStr) + "</span>"
+      ? '<span class="fig-page">' + esc(/^\d+$/.test(pageStr) ? "P." + pageStr : pageStr) + "</span>"
       : "";
     var srcLink = fig.sourceUrl
       ? '<a class="fig-src-link" href="' + esc(fig.sourceUrl) + '" target="_blank" rel="noopener noreferrer">原图出处 ↗</a>'
@@ -604,11 +604,35 @@
     // Never replace original figures with redrawn SVG. Fall back to chartType SVG only for legacy items without figures[].
     var visualHtml = "";
     if (figCount > 0) {
-      var previewFigs = item.figures.slice(0, 2);
-      visualHtml =
-        '<div class="chart-card reveal d2">' +
-          '<div class="orig-fig-grid ' + (previewFigs.length === 1 ? "single" : "") + '">' + previewFigs.map(renderFigureCard).join("") + "</div>" +
-        "</div>";
+      if (item.previewLayout === "b4-combo" && figCount >= 5) {
+        var f0 = renderFigureCard(item.figures[0], 0, false);
+        var f1 = renderFigureCard(item.figures[1], 1, false);
+        var f2 = renderFigureCard(item.figures[2], 2, false);
+        var f3 = renderFigureCard(item.figures[3], 3, false);
+        var f4 = renderFigureCard(item.figures[4], 4, false);
+        visualHtml =
+          '<div class="chart-card reveal d2">' +
+            '<div class="b4-trio">' +
+              '<div class="b4-trio-left">' + f0 + "</div>" +
+              '<div class="b4-trio-right">' + f1 + f2 + "</div>" +
+            "</div>" +
+            '<div class="b4-seq-divider"><span>Sequoia Capital · Services: The New Software</span></div>' +
+            '<div class="orig-fig-grid b4-seq-row">' + f3 + f4 + "</div>" +
+          "</div>";
+      } else {
+        var previewIndices = item.previewFigureIndices && item.previewFigureIndices.length
+          ? item.previewFigureIndices
+          : [0, 1].filter(function (i) { return i < figCount; });
+        var previewFigs = previewIndices
+          .map(function (i) { return item.figures[i] ? { fig: item.figures[i], idx: i } : null; })
+          .filter(Boolean);
+        visualHtml =
+          '<div class="chart-card reveal d2">' +
+            '<div class="orig-fig-grid ' + (previewFigs.length === 1 ? "single" : "") + '">' +
+              previewFigs.map(function (w) { return renderFigureCard(w.fig, w.idx, false); }).join("") +
+            "</div>" +
+          "</div>";
+      }
     } else if (item.contentType === "podcast-index" && item.episodes && item.episodes.length) {
       visualHtml = '<div class="reveal d2">' + renderPodcastIndex(item.episodes.slice(0, 4)) + "</div>";
     } else if (item.contentType === "memo") {
@@ -1736,36 +1760,80 @@
 
     var sectionsHtml = (item.sections || [])
       .map(function (sec, sIdx) {
-        var paras = (sec.paragraphs || []).map(renderReaderPara).join("");
-        var bullets = sec.bullets && sec.bullets.length
-          ? '<ul class="clean-list">' + sec.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>"
-          : "";
-        var callout = sec.callout ? '<div class="rr-callout">' + esc(sec.callout) + "</div>" : "";
-        var inlineFigs = [];
-        if (sec.figureRefs && sec.figureRefs.length) {
-          sec.figureRefs.forEach(function (fIdx) {
-            if (allFigs[fIdx]) {
-              usedFigIndices[fIdx] = true;
-              inlineFigs.push(renderFigureCard(allFigs[fIdx], fIdx, false));
+        var bodyHtml = "";
+        if (sec.blocks && sec.blocks.length) {
+          var i = 0;
+          while (i < sec.blocks.length) {
+            var b = sec.blocks[i];
+            if (b.type === "bullet") {
+              var lis = [];
+              while (i < sec.blocks.length && sec.blocks[i].type === "bullet") {
+                lis.push("<li>" + esc(sec.blocks[i].text) + "</li>");
+                i++;
+              }
+              bodyHtml += '<ul class="clean-list">' + lis.join("") + "</ul>";
+              continue;
             }
-          });
+            if (b.type === "figure") {
+              var figCards = [];
+              while (i < sec.blocks.length && sec.blocks[i].type === "figure") {
+                var fIdx = sec.blocks[i].figIndex;
+                if (allFigs[fIdx]) {
+                  usedFigIndices[fIdx] = true;
+                  figCards.push(renderFigureCard(allFigs[fIdx], fIdx, false));
+                }
+                i++;
+              }
+              if (figCards.length) {
+                bodyHtml += '<div class="orig-fig-grid rr-inline-figs ' + (figCards.length === 1 ? "single" : "") + '">' + figCards.join("") + "</div>";
+              }
+              continue;
+            }
+            if (b.type === "subhead") {
+              bodyHtml += '<h4 class="rr-subhead">' + esc(b.text) + "</h4>";
+            } else if (b.type === "quote") {
+              bodyHtml += '<blockquote class="rr-quote">' + esc(b.text) + "</blockquote>";
+            } else if (b.type === "table") {
+              var ths = (b.headers || []).map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("");
+              var trs = (b.rows || []).map(function (row) {
+                return "<tr>" + row.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>";
+              }).join("");
+              bodyHtml += '<div class="rr-table-wrap"><table class="rr-table"><thead><tr>' + ths + "</tr></thead><tbody>" + trs + "</tbody></table></div>";
+            } else if (b.type === "p") {
+              bodyHtml += renderReaderPara(b.text);
+            }
+            i++;
+          }
+        } else {
+          var paras = (sec.paragraphs || []).map(renderReaderPara).join("");
+          var bullets = sec.bullets && sec.bullets.length
+            ? '<ul class="clean-list">' + sec.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>"
+            : "";
+          var callout = sec.callout ? '<div class="rr-callout">' + esc(sec.callout) + "</div>" : "";
+          var inlineFigs = [];
+          if (sec.figureRefs && sec.figureRefs.length) {
+            sec.figureRefs.forEach(function (fIdx) {
+              if (allFigs[fIdx]) {
+                usedFigIndices[fIdx] = true;
+                inlineFigs.push(renderFigureCard(allFigs[fIdx], fIdx, false));
+              }
+            });
+          }
+          if (sec.figures && sec.figures.length) {
+            sec.figures.forEach(function (f, fi) {
+              inlineFigs.push(renderFigureCard(f, fi, false));
+            });
+          }
+          var figBlock = inlineFigs.length
+            ? '<div class="orig-fig-grid ' + (inlineFigs.length === 1 ? "single" : "") + '">' + inlineFigs.join("") + "</div>"
+            : "";
+          bodyHtml = paras + bullets + callout + figBlock;
         }
-        if (sec.figures && sec.figures.length) {
-          sec.figures.forEach(function (f, fi) {
-            inlineFigs.push(renderFigureCard(f, fi, false));
-          });
-        }
-        var figBlock = inlineFigs.length
-          ? '<div class="orig-fig-grid ' + (inlineFigs.length === 1 ? "single" : "") + '">' + inlineFigs.join("") + "</div>"
-          : "";
 
         return (
           '<section class="rr-section">' +
             '<h3><span class="rr-sec-idx">' + (sIdx < 9 ? "0" : "") + (sIdx + 1) + "</span>" + esc(sec.heading) + "</h3>" +
-            paras +
-            bullets +
-            callout +
-            figBlock +
+            bodyHtml +
           "</section>"
         );
       })

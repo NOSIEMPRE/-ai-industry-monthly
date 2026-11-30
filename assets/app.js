@@ -190,7 +190,7 @@
     if (!fig || !fig.src) return "";
     var pageStr = fig.page != null && fig.page !== "" ? String(fig.page) : "";
     var pageBadge = pageStr
-      ? '<span class="fig-page">' + esc(/^(P\.|Fig|B2A|Map|GIF|\d+\/)/i.test(pageStr) ? pageStr : "P." + pageStr) + "</span>"
+      ? '<span class="fig-page">' + esc(/^(P\.|Fig|B2A|Map|GIF|第|\d+\/)/i.test(pageStr) ? pageStr : "P." + pageStr) + "</span>"
       : "";
     var srcLink = fig.sourceUrl
       ? '<a class="fig-src-link" href="' + esc(fig.sourceUrl) + '" target="_blank" rel="noopener noreferrer">原图出处 ↗</a>'
@@ -1708,9 +1708,35 @@
     var allFigs = item.figures || [];
     var usedFigIndices = {};
 
+    function renderReaderPara(p) {
+      var trimmed = String(p || "").trim();
+      if (trimmed.indexOf("| ---") !== -1 || trimmed.indexOf("|---") !== -1) {
+        // Parse compact single-line or multi-line Markdown pipe table into a clean HTML table
+        var rows = trimmed
+          .replace(/\|\s*\|/g, "|\n|")
+          .split(/\n+/)
+          .map(function (r) { return r.trim(); })
+          .filter(function (r) { return r.indexOf("|") !== -1; });
+        var dataRows = rows.filter(function (r) {
+          return !/^\|[\s\-:|]+\|$/.test(r);
+        });
+        if (dataRows.length >= 2) {
+          var parseCells = function (rowStr) {
+            return rowStr.replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); });
+          };
+          var headCells = parseCells(dataRows[0]).map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("");
+          var bodyRows = dataRows.slice(1).map(function (r) {
+            return "<tr>" + parseCells(r).map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>";
+          }).join("");
+          return '<div class="rr-table-wrap"><table class="rr-table"><thead><tr>' + headCells + "</tr></thead><tbody>" + bodyRows + "</tbody></table></div>";
+        }
+      }
+      return "<p>" + esc(p) + "</p>";
+    }
+
     var sectionsHtml = (item.sections || [])
       .map(function (sec, sIdx) {
-        var paras = (sec.paragraphs || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+        var paras = (sec.paragraphs || []).map(renderReaderPara).join("");
         var bullets = sec.bullets && sec.bullets.length
           ? '<ul class="clean-list">' + sec.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>"
           : "";

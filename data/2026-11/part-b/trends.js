@@ -401,7 +401,7 @@ window.MONTHLY_DATA.trends = [
     "figures": [
       {
         "src": "assets/2026-11/reports/menlo-healthcare/01-vertical-ai-spend-by-category.jpg",
-        "caption": "原题 Healthcare Leads Vertical AI（医疗健康领跑垂直人工智能），图标题 Vertical AI Spend by Category（按品类划分的垂直人工智能支出）。浅柱为 2025 年，橙/灰色柱为 2026 年，单位十亿美元。医疗健康：$1.5B → $3.7B（+2.5x），法律：$0.7B → $1.8B（+2.8x），创作者：$0.4B → $1.5B（+5.0x），政府：$0.4B → $0.9B（+2.6x），金融服务：$0.1B → $0.8B（+8.0x），其他垂直：$0.6B → $1.4B（+2.5x）。来源：Menlo Ventures 报告第 2 页，https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/",
+        "caption": "原题 Healthcare Leads Vertical AI（医疗健康领跑垂直人工智能），图标题 Vertical AI Spend by Category（按品类划分的垂直人工智能支出）。浅柱为 2025 年，橙/灰色柱为 2026 年，单位十亿美元。医疗健康：$1.5B → $3.7B（+2.5x），法律：$0.7B → $1.8B（+2.8x），创作者：$0.4B → $1.5B（+5.0x），政府：$0.4B → $0.9B（+2.6x），金融服务：$0.1B → $0.8B（+8.0x），其他垂直：$0.6B → $1.4B（+2.5x）。来源：Menlo Ventures 报告第 2 页",
         "page": "第 2 页",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/"
       },
@@ -501,7 +501,7 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/menlo-healthcare/17-page19-chart.jpg",
-        "caption": "与上一张为同一张图（事先授权是支付方首要人工智能用例，82%，同比 +23 个百分点，利用管理同比 +31 个百分点）。这是主题库从 PDF 第 19 页另存的更高清原图，便于阅读图内各用例的同比变化。来源：Menlo Ventures 报告第 19 页，https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/",
+        "caption": "与上一张为同一张图（事先授权是支付方首要人工智能用例，82%，同比 +23 个百分点，利用管理同比 +31 个百分点）。这是主题库从 PDF 第 19 页另存的更高清原图，便于阅读图内各用例的同比变化。来源：Menlo Ventures 报告第 19 页",
         "page": "第 19 页",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/"
       }
@@ -1444,12 +1444,6 @@ window.MONTHLY_DATA.trends = [
     ],
     "sections": [
       {
-        "heading": "检索说明（为何认定是这一篇）",
-        "paragraphs": [
-          "检索范围：2026 年、尤其 11 月前后，DeepMind 官方或核心人物的 AGI 长文/报告。命中包括：Institute 随笔（11-19）、6 月 12 日同主题技术报告、arXiv 预印本。未发现 11 月另有一份不同篇目的“DeepMind AGI 官方白皮书”。因此以 11 月随笔为月报主文本，并以 6 月报告为底层来源，而不是另编一篇。"
-        ]
-      },
-      {
         "heading": "完整编译（一）：Institute 随笔",
         "paragraphs": [
           "作者的起点：数十年来 AI 研究的里程碑是建造在几乎所有认知任务上匹配人类的 AGI。原则上智能可以越过人类水平，但过去 AGI 本身还够远、不确定性够大，往后看显得为时过早。现在 AGI 进入可及范围，不能再推迟认真考虑下一步。虽然远非确定，AI 可能以当前速度继续前进，甚至加速，走向人工通用超智能（ASI）。其对科学、经济和社会的影响，在规模和速度上可能远大于 AGI 本身。为此需要绘制从 AGI 到 ASI 的可能道路，并建立严格、可靠的进度追踪方式。"
@@ -1692,355 +1686,343 @@ window.MONTHLY_DATA.trends = [
     "cluster": "前沿技术路径",
     "publishDate": "2026-11-24",
     "org": "Situational Awareness LP · 2026.11",
-    "reportTitle": "Q3 2026 致 LP 信 · AI 科研与产业演进摘编",
+    "reportTitle": "Q3 2026 Letter to Limited Partners",
     "title": "Situational Awareness LP Letter 5",
     "quote": "前沿实验室内部正进入由 AI 加速自身研发的迭代阶段。AI 代理正从单个辅助助手演进为持续协作的多智能体研发团队，算力负载随之从预训练转向强化学习与长程推理，使显存带宽与芯片互联成为新的核心瓶颈。",
     "editorNote": "",
     "figures": [
       {
         "src": "assets/2026-11/reports/salp-letter5/01-figure1-p11.png",
-        "caption": "Figure 1（约第 11 页）。后文分析的预览：按 AI 研发加速与串行时间、研究品味、实验算力等瓶颈校准后的内部情形。原题注：Figure 1: A preview of later analysis. Calibrated to datapoints on the acceleration AI R&D and modeling bottlenecks such as serial time, research taste, and experiment compute, SALP’s internal d l f A d。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 1（约第 11 页）。后文分析的预览：按 AI 研发加速与串行时间、研究品味、实验算力等瓶颈校准后的内部情形。原题注：Figure 1: A preview of later analysis. Calibrated to datapoints on the acceleration AI R&D and modeling bottlenecks such as serial time, research taste, and experiment compute, SALP’s internal d l f A d来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 1"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/02-figure2-p12.png",
-        "caption": "Figure 2（约第 12 页）。过去几年的（历史）AI 扩展循环。原题注：Figure 2: The (historical) AI scaling loop of the past few years.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 2（约第 12 页）。过去几年的（历史）AI 扩展循环。原题注：Figure 2: The (historical) AI scaling loop of the past few years来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 2"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/03-figure3-p14.png",
-        "caption": "Figure 3（约第 14 页）。资本开支轨迹与 Situational Awareness 原先预测相当接近，而华尔街共识一再预期即将放缓。原题注：Figure 3: The trajectory of capex has followed the Situational Awareness forecast remarkably closely, while Wall Street consensus forecasts kept expecting a coming slow-down in capex h l h。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 3（约第 14 页）。资本开支轨迹与 Situational Awareness 原先预测相当接近，而华尔街共识一再预期即将放缓。原题注：Figure 3: The trajectory of capex has followed the Situational Awareness forecast remarkably closely, while Wall Street consensus forecasts kept expecting a coming slow-down in capex h l h来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 3"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/04-figure4-p15.png",
-        "caption": "Figure 4（约第 15 页）。原随笔中的核心图，以及对算力建设的预测。原题注：Figure 4: Some of the core plots from the original essay, and the forecast on the compute buildout.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 4（约第 15 页）。原随笔中的核心图，以及对算力建设的预测。原题注：Figure 4: Some of the core plots from the original essay, and the forecast on the compute buildout来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 4"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/05-figure5-p17.png",
-        "caption": "Figure 5（约第 17 页）。按 Anthropic 自己的口径，Claude 很可能已主导其大部分研究（“AL4”），若每隔约七个月上一个自主性台阶，后续台阶可据此外推。原题注：Figure 5: Claude likely leads most research at Anthropic now, in Anthropic’s terms, “AL4”. At the current pace of seven months between each regime of Claude autonomy, Claude will have f ll d (“A ”) h lf f。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 5（约第 17 页）。按 Anthropic 自己的口径，Claude 很可能已主导其大部分研究（“AL4”），若每隔约七个月上一个自主性台阶，后续台阶可据此外推。原题注：Figure 5: Claude likely leads most research at Anthropic now, in Anthropic’s terms, “AL4”. At the current pace of seven months between each regime of Claude autonomy, Claude will have f ll d (“A ”) h lf f来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 5"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/06-figure6-p19.png",
-        "caption": "Figure 6（约第 19 页）。按标价估计的 Anthropic 与 OpenAI 每位研究者的 agent 支出。原题注：Figure 6: Estimated agent spend per researcher at list prices at both Anthropic and OpenAI. The two Anthropic estimates source from a different set of disclosures, one per researcher and one h l d f ll Cl d。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 6（约第 19 页）。按标价估计的 Anthropic 与 OpenAI 每位研究者的 agent 支出。原题注：Figure 6: Estimated agent spend per researcher at list prices at both Anthropic and OpenAI. The two Anthropic estimates source from a different set of disclosures, one per researcher and one h l d f ll Cl d来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 6"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/07-figure7-p20.png",
-        "caption": "Figure 7（约第 20 页）。估计 Anthropic 算力中用于内部使用 Claude 的比例。原题注：Figure 7: Estimated fraction of Anthropic’s compute dedicated to internal use of Claude.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 7（约第 20 页）。估计 Anthropic 算力中用于内部使用 Claude 的比例。原题注：Figure 7: Estimated fraction of Anthropic’s compute dedicated to internal use of Claude来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 7"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/08-figure8-p20.png",
-        "caption": "Figure 8（约第 20 页）。Anthropic 与 OpenAI 的 agent 工时相对人类工时。原题注：Figure 8: Agent-hours vs. human hours at Anthropic and OpenAI.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 8（约第 20 页）。Anthropic 与 OpenAI 的 agent 工时相对人类工时。原题注：Figure 8: Agent-hours vs. human hours at Anthropic and OpenAI来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 8"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/09-figure9-p21.png",
-        "caption": "Figure 9（约第 21 页）。两家实验室的代码产出大幅增加，作者称这使得 Anthropic 数千名工程师能够交出超过以往规模的代码。原题注：Figure 9: Code output at Anthropic and OpenAI has multiplied. This is enabling a few thousand engineers at Anthropic to ship more code than an organization of ~100,000 engineers.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 9（约第 21 页）。两家实验室的代码产出大幅增加，作者称这使得 Anthropic 数千名工程师能够交出超过以往规模的代码。原题注：Figure 9: Code output at Anthropic and OpenAI has multiplied. This is enabling a few thousand engineers at Anthropic to ship more code than an organization of ~100,000 engineers来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 9"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/10-figure10-p22.png",
-        "caption": "Figure 10（约第 22 页）。METR 对实验室员工的非正式调查：模型带来的提升。原题注：Figure 10: Informal surveys by METR of lab staff on the uplift they are getting from models.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 10（约第 22 页）。METR 对实验室员工的非正式调查：模型带来的提升。原题注：Figure 10: Informal surveys by METR of lab staff on the uplift they are getting from models来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 10"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/11-figure11-p23.png",
-        "caption": "Figure 11（约第 23 页）。Anthropic 数据表明，Claude 正在内部推动并完成开放式工作。原题注：Figure 11: Anthropic data suggests that Claude is driving and succeeding at open-ended work internally.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 11（约第 23 页）。Anthropic 数据表明，Claude 正在内部推动并完成开放式工作。原题注：Figure 11: Anthropic data suggests that Claude is driving and succeeding at open-ended work internally来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 11"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/12-figure12-p24.png",
-        "caption": "Figure 12（约第 24 页）。一篇论文对“研究品味”（模型在开源机器学习中提出正确实验的能力）的度量。原题注：Figure 12: A paper measures “research taste”, i.e. models’ ability to propose the right experiments in open-source ML, by measuring how much experi- ment compute is needed to get a result. W h d l dl。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 12（约第 24 页）。一篇论文对“研究品味”（模型在开源机器学习中提出正确实验的能力）的度量。原题注：Figure 12: A paper measures “research taste”, i.e. models’ ability to propose the right experiments in open-source ML, by measuring how much experi- ment compute is needed to get a result. W h d l dl来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 12"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/13-figure13-p25.png",
-        "caption": "Figure 13（约第 25 页）。若算法进步按稳定速率推进，预训练算力乘数在对数图上应接近直线，作者用来对照是否出现上弯。原题注：Figure 13: If algorithmic progress were progressing at a steady rate, the pretraining compute multiplier would be a straight line on a log plot. Instead, Anthropic shows this straight line b d d。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 13（约第 25 页）。若算法进步按稳定速率推进，预训练算力乘数在对数图上应接近直线，作者用来对照是否出现上弯。原题注：Figure 13: If algorithmic progress were progressing at a steady rate, the pretraining compute multiplier would be a straight line on a log plot. Instead, Anthropic shows this straight line b d d来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 13"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/14-figure14-p26.png",
-        "caption": "Figure 14（约第 26 页）。SALP 对因 AI 自动化研究与工程而带来的总体 AI 进步加速的最佳猜测三角测量。原题注：Figure 14: SALP best-guess triangu- lation of the overall acceleration of AI progress due to AI automation of the research and engineering inside the labs.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 14（约第 26 页）。SALP 对因 AI 自动化研究与工程而带来的总体 AI 进步加速的最佳猜测三角测量。原题注：Figure 14: SALP best-guess triangu- lation of the overall acceleration of AI progress due to AI automation of the research and engineering inside the labs来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 14"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/15-figure15-p29.png",
-        "caption": "Figure 15（约第 29 页）。按已有数据点与串行时间、研究品味、实验算力等瓶颈校准后的内部情形。原题注：Figure 15: Calibrated to datapoints available and modeling bottlenecks such as serial time, research taste, and experiment compute, SALP’s internal model of AI progress predicts 2-6 years ( d ) l f ’。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 15（约第 29 页）。按已有数据点与串行时间、研究品味、实验算力等瓶颈校准后的内部情形。原题注：Figure 15: Calibrated to datapoints available and modeling bottlenecks such as serial time, research taste, and experiment compute, SALP’s internal model of AI progress predicts 2-6 years ( d ) l f ’来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 15"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/16-figure16-p30.png",
-        "caption": "Figure 16（约第 30 页）。SALP 对 AI 进步瞬时速率的建模。原题注：Figure 16: SALP modeling of the instantaneous rate of AI progress.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 16（约第 30 页）。SALP 对 AI 进步瞬时速率的建模。原题注：Figure 16: SALP modeling of the instantaneous rate of AI progress来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 16"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/17-figure17-p31.png",
-        "caption": "Figure 17（约第 31 页）。2027 年起的 AI 扩展循环：作者认为算法进步（约 2026/2027 起）与算力的直线将上弯。原题注：Figure 17: The AI scaling loop, 2027 onward. The straight lines—both on algorithmic progress (starting 2026/2027) and compute (starting in 2028/29)—will bend upward.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 17（约第 31 页）。2027 年起的 AI 扩展循环：作者认为算法进步（约 2026/2027 起）与算力的直线将上弯。原题注：Figure 17: The AI scaling loop, 2027 onward. The straight lines—both on algorithmic progress (starting 2026/2027) and compute (starting in 2028/29)—will bend upward来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 17"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/18-figure18-p33.png",
-        "caption": "Figure 18（约第 33 页）。类似于聊天机器人到 agent 的转换，作者认为接下来是 agent 到高持久多 agent（HPMA）的范式转换。原题注：Figure 18: Much like the chatbot → agent transition, we think there is an agent →HPMA paradigm shift coming.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 18（约第 33 页）。类似于聊天机器人到 agent 的转换，作者认为接下来是 agent 到高持久多 agent（HPMA）的范式转换。原题注：Figure 18: Much like the chatbot → agent transition, we think there is an agent →HPMA paradigm shift coming来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 18"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/19-figure19-p37.png",
-        "caption": "Figure 19（约第 37 页）。近期 AI 进步在局部不均衡，但跨时间看是连贯的：数学能力领先，随后是编程等。原题注：Figure 19: The pattern of recent AI progress is uneven locally, but con- sistent inter-temporally: mathematics ability leads, then coding ability 6-9 months later, then broader knowledge k h h l。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 19（约第 37 页）。近期 AI 进步在局部不均衡，但跨时间看是连贯的：数学能力领先，随后是编程等。原题注：Figure 19: The pattern of recent AI progress is uneven locally, but con- sistent inter-temporally: mathematics ability leads, then coding ability 6-9 months later, then broader knowledge k h h l来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 19"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/20-figure20-p38.png",
-        "caption": "Figure 20（约第 38 页）。直到不久前，模型在更广泛的白领工作上才刚刚显现迹象，作者认为这一情况正在改变。原题注：Figure 20: Until recently, models only showed signs of life on actually being able to do broader white collar work, but we think we are starting to hit an inﬂection point.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 20（约第 38 页）。直到不久前，模型在更广泛的白领工作上才刚刚显现迹象，作者认为这一情况正在改变。原题注：Figure 20: Until recently, models only showed signs of life on actually being able to do broader white collar work, but we think we are starting to hit an inﬂection point来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 20"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/21-figure21-p39.png",
-        "caption": "Figure 21（约第 39 页）。Anthropic 在非编程职能上也看到生产率提升，落后于编程，但增长很快。原题注：Figure 21: Anthropic is seeing increas- ing productivity uplifts in non-coding functions as well, lagging behind cod- ing but on a fast-growing growth curve as well.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 21（约第 39 页）。Anthropic 在非编程职能上也看到生产率提升，落后于编程，但增长很快。原题注：Figure 21: Anthropic is seeing increas- ing productivity uplifts in non-coding functions as well, lagging behind cod- ing but on a fast-growing growth curve as well来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 21"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/22-figure22-p41.png",
-        "caption": "Figure 22（约第 41 页）。AI 能力指数（Epoch Capabilities Index, ECI）与 OpenAI+Anthropic 收入的关系。原题注：Figure 22: The relationship be- tween an index of AI capabilities (Epoch Capabilities Index, ECI) and OpenAI+Anthropic revenue.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 22（约第 41 页）。AI 能力指数（Epoch Capabilities Index, ECI）与 OpenAI+Anthropic 收入的关系。原题注：Figure 22: The relationship be- tween an index of AI capabilities (Epoch Capabilities Index, ECI) and OpenAI+Anthropic revenue来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 22"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/23-figure23-p42.png",
-        "caption": "Figure 23（约第 42 页）。买方收入预测所隐含的，是次年约 0.3–0.6 倍的 AI 进步年，即便只是“正常一年”的进步，也可能对应约 $5000 亿量级的实验室收入（以原图为准）。原题注：Figure 23: Buyside revenue forecasts map to an implied 0.3-0.6x AI progress next year—even a normal year of AI progress would imply $500B of combined revenue run rate EOY27, and d ll l d A。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 23（约第 42 页）。买方收入预测所隐含的，是次年约 0.3–0.6 倍的 AI 进步年，即便只是“正常一年”的进步，也可能对应约 $5000 亿量级的实验室收入（以原图为准）。原题注：Figure 23: Buyside revenue forecasts map to an implied 0.3-0.6x AI progress next year—even a normal year of AI progress would imply $500B of combined revenue run rate EOY27, and d ll l d A来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 23"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/24-figure24-p43.png",
-        "caption": "Figure 24（约第 43 页）。用历史能力与收入拟合模型，在该拟合中，实际收入向“天花板收入”收敛，并给出半衰期。原题注：Figure 24: Fitting historical capabilities and revenue to a model; in this fit, actual revenue converges to “ceiling revenue” with a half-life of approx. half a year.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 24（约第 43 页）。用历史能力与收入拟合模型，在该拟合中，实际收入向“天花板收入”收敛，并给出半衰期。原题注：Figure 24: Fitting historical capabilities and revenue to a model; in this fit, actual revenue converges to “ceiling revenue” with a half-life of approx. half a year来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 24"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/25-figure25-p45.png",
-        "caption": "Figure 25（约第 45 页）。次年实验室收入到 $1T 的两条路径：更广泛的白领采用“可即插即用的远程工作者”，强度约为实验室内部使用的五分之一，或其他作者给出的对照路径（以原图为准）。原题注：Figure 25: Two routes to $1T of lab revenue next year: broader white collar labor adopts “drop-in remote workers” at ~one-ﬁfth the intensity that coding has, or 50,000 people in frontier R&D d h h l d A。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 25（约第 45 页）。次年实验室收入到 $1T 的两条路径：更广泛的白领采用“可即插即用的远程工作者”，强度约为实验室内部使用的五分之一，或其他作者给出的对照路径（以原图为准）。原题注：Figure 25: Two routes to $1T of lab revenue next year: broader white collar labor adopts “drop-in remote workers” at ~one-ﬁfth the intensity that coding has, or 50,000 people in frontier R&D d h h l d A来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 25"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/26-figure26-p46.png",
-        "caption": "Figure 26（约第 46 页）。原题注文本层有缺字。大意与“若有足够多的组织按实验室研究者的强度使用模型，收入可到 $1T”有关，以图像为准。原题注：6: It would take just 50,000 sing models the same way age Anthropic researcher uses or $1T of revenue.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 26（约第 46 页）。原题注文本层有缺字。大意与“若有足够多的组织按实验室研究者的强度使用模型，收入可到 $1T”有关，以图像为准。原题注：6: It would take just 50,000 sing models the same way age Anthropic researcher uses or $1T of revenue来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 26"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/27-figure27-p47.png",
-        "caption": "Figure 27（约第 47 页）。AI 支出占运营费用的比例。原题注：Figure 27: AI spend as a % of opex.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 27（约第 47 页）。AI 支出占运营费用的比例。原题注：Figure 27: AI spend as a % of opex来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 27"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/28-figure28-p48.png",
-        "caption": "Figure 28（约第 48 页）。每月 Claude 支出相差几个数量级。作者称 Anthropic 研究者的用量，比即使是前 1% 的企业客户还高出两个数量级以上。原题注：Figure 28: Monthly Claude spend varies by orders of magnitude. Anthropic researchers use >100x more Claude than even the top 1% business tracked on Ramp, and even non-technical A h l。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 28（约第 48 页）。每月 Claude 支出相差几个数量级。作者称 Anthropic 研究者的用量，比即使是前 1% 的企业客户还高出两个数量级以上。原题注：Figure 28: Monthly Claude spend varies by orders of magnitude. Anthropic researchers use >100x more Claude than even the top 1% business tracked on Ramp, and even non-technical A h l来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 28"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/29-figure29-p49.png",
-        "caption": "Figure 29（约第 49 页）。作者估计，Anthropic 内部使用 Claude 所消耗的算力，几乎相当于对外服务所需算力的一半。原题注：Figure 29: We estimate the total compute used for Anthropic’s internal use of Claude is almost half the total compute needed for serving all of Anthropic’s external revenue, i.e. / d f ld d Cl d。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 29（约第 49 页）。作者估计，Anthropic 内部使用 Claude 所消耗的算力，几乎相当于对外服务所需算力的一半。原题注：Figure 29: We estimate the total compute used for Anthropic’s internal use of Claude is almost half the total compute needed for serving all of Anthropic’s external revenue, i.e. / d f ld d Cl d来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 29"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/30-figure30-p50.png",
-        "caption": "Figure 30（约第 50 页）。SALP 2026 年按年化计的 Claude 支出增长（约 30 人的组织），并注明所有 AI 支出一直记在管理公司费用中。原题注：Figure 30: Growth of SALP’s annual- ized Claude spend in 2026. (An organization of ~30 people.) All AI spend has been a management company expense as we create tools and understand how h l ff l。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 30（约第 50 页）。SALP 2026 年按年化计的 Claude 支出增长（约 30 人的组织），并注明所有 AI 支出一直记在管理公司费用中。原题注：Figure 30: Growth of SALP’s annual- ized Claude spend in 2026. (An organization of ~30 people.) All AI spend has been a management company expense as we create tools and understand how h l ff l来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 30"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/31-figure31-p52.png",
-        "caption": "Figure 31（约第 52 页）。实验室（Anthropic+OpenAI）每季新增的年化经常性收入（即 ARR 的一阶导）。拉远看呈指数，拉近看另有局部形态，以原图为准。原题注：Figure 31: Dollars of lab (Anthropic+OpenAI) ARR added each quarter (i.e., the first derivative of ARR). Zoomed out, it is exponential. Zoomed in, it is lumpy, as overlapping S-curves f d d d。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 31（约第 52 页）。实验室（Anthropic+OpenAI）每季新增的年化经常性收入（即 ARR 的一阶导）。拉远看呈指数，拉近看另有局部形态，以原图为准。原题注：Figure 31: Dollars of lab (Anthropic+OpenAI) ARR added each quarter (i.e., the first derivative of ARR). Zoomed out, it is exponential. Zoomed in, it is lumpy, as overlapping S-curves f d d d来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 31"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/32-figure32-p53.png",
-        "caption": "Figure 32（约第 53 页）。拉远看，AI 能力与由此产生的收入都像平滑指数，拉近看，能力向收入的转换并不均匀。原题注：Figure 32: Zoomed out, both AI capabilities and resulting revenue look like a smooth exponential. Zoomed in, the translation of AI capabilities to revenue is lumpy, as new paradigms O l S f。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 32（约第 53 页）。拉远看，AI 能力与由此产生的收入都像平滑指数，拉近看，能力向收入的转换并不均匀。原题注：Figure 32: Zoomed out, both AI capabilities and resulting revenue look like a smooth exponential. Zoomed in, the translation of AI capabilities to revenue is lumpy, as new paradigms O l S f来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 32"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/33-figure33-p55.png",
-        "caption": "Figure 33（约第 55 页）。网络与安全事件在上升，正值第一批开源模型达到早期 Mythos 模型的水平。原题注：Figure 33: Cyber incidents are spiking, as the first open-source models reach the level of early Mythos models.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 33（约第 55 页）。网络与安全事件在上升，正值第一批开源模型达到早期 Mythos 模型的水平。原题注：Figure 33: Cyber incidents are spiking, as the first open-source models reach the level of early Mythos models来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 33"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/34-figure34-p58.png",
-        "caption": "Figure 34（约第 58 页）。按 SALP 的 AI 能力模型给出的 Anthropic 收入：无节奏约束、有一定节奏约束、很重的节奏约束，以及买方预测。原题注：Figure 34: Anthropic revenue (SALP AI capabilities model), without pacing, with some pacing, with very heavy pacing, and buyside forecast.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 34（约第 58 页）。按 SALP 的 AI 能力模型给出的 Anthropic 收入：无节奏约束、有一定节奏约束、很重的节奏约束，以及买方预测。原题注：Figure 34: Anthropic revenue (SALP AI capabilities model), without pacing, with some pacing, with very heavy pacing, and buyside forecast来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 34"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/35-figure35-p64.png",
-        "caption": "Figure 35（约第 64 页）。做多 AI 受益方、做空 AI 受损方的篮子（高盛口径等）年内下跌，并从高点大幅回撤，以及科技动量等表现。以原图为准。原题注：Figure 35: a) Long AI beneficiaries / short AI losers (GS baskets: down YTD, and a 60% drawdown from peak. b) Performance of tech momentum (long recent tech winners, short recent losers, S b k ) % d d。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 35（约第 64 页）。做多 AI 受益方、做空 AI 受损方的篮子（高盛口径等）年内下跌，并从高点大幅回撤，以及科技动量等表现。以原图为准。原题注：Figure 35: a) Long AI beneficiaries / short AI losers (GS baskets: down YTD, and a 60% drawdown from peak. b) Performance of tech momentum (long recent tech winners, short recent losers, S b k ) % d d来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 35"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/36-figure36-p66.png",
-        "caption": "Figure 36（约第 66 页）。AI 受益方的估值倍数明显收紧。原题注：Figure 36: Multiples on AI beneficiaries have compressed sharply.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 36（约第 66 页）。AI 受益方的估值倍数明显收紧。原题注：Figure 36: Multiples on AI beneficiaries have compressed sharply来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 36"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/37-figure37-p67.png",
-        "caption": "Figure 37（约第 67 页）。对冲基金对 AI 相关资产的配置，自 ChatGPT 以来首次转为偏低。原题注：Figure 37: Hedge fund positioning is now underweight AI for the first time since ChatGPT.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 37（约第 67 页）。对冲基金对 AI 相关资产的配置，自 ChatGPT 以来首次转为偏低。原题注：Figure 37: Hedge fund positioning is now underweight AI for the first time since ChatGPT来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 37"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/38-figure38-p76.png",
-        "caption": "Figure 38（约第 76 页）。当 Anthropic 落后于 OpenAI 时，其每吉瓦收入（从而利润率）更低，2025 年领先后，这一关系发生变化。原题注：Figure 38: When Anthropic was behind OpenAI, its revenue per GW (and thus margins) were lower than OpenAI’s. As it pulled ahead in 2025, revenue per GW and margins followed, and overall f ll d l。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 38（约第 76 页）。当 Anthropic 落后于 OpenAI 时，其每吉瓦收入（从而利润率）更低，2025 年领先后，这一关系发生变化。原题注：Figure 38: When Anthropic was behind OpenAI, its revenue per GW (and thus margins) were lower than OpenAI’s. As it pulled ahead in 2025, revenue per GW and margins followed, and overall f ll d l来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 38"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/39-figure39-p76.png",
-        "caption": "Figure 39（约第 76 页）。随着 Anthropic 领先、模型提供更多智能，训练支出的回报改善。原题注：Figure 39: Returns on training expendi- ture improved as Anthropic pulled into the lead, and models delivered more intelligence.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 39（约第 76 页）。随着 Anthropic 领先、模型提供更多智能，训练支出的回报改善。原题注：Figure 39: Returns on training expendi- ture improved as Anthropic pulled into the lead, and models delivered more intelligence来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 39"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/40-figure40-p77.png",
-        "caption": "Figure 40（约第 77 页）。每吉瓦收入（从而利润率）随 Anthropic 领先于 OpenAI、以及 agent 带来经济贡献的台阶而上移。原题注：Figure 40: The growth of revenue per GW, and thus margins, as Anthropic pulled ahead of OpenAI and agents delivered a step-function in economic value to the end-user.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 40（约第 77 页）。每吉瓦收入（从而利润率）随 Anthropic 领先于 OpenAI、以及 agent 带来经济贡献的台阶而上移。原题注：Figure 40: The growth of revenue per GW, and thus margins, as Anthropic pulled ahead of OpenAI and agents delivered a step-function in economic value to the end-user来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 40"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/41-figure41-p78.png",
-        "caption": "Figure 41（约第 78 页）。作者所描述的 Anthropic 在算力上的利润结构，即便计入下一模型的训练与研究算力（以原图为准）。原题注：Figure 41: Anthropic’s highly favorable margin proﬁle on compute—even con- sidering training and research compute for the next model, once thought to al- ways dwarf current revenue and result ﬁ b l。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 41（约第 78 页）。作者所描述的 Anthropic 在算力上的利润结构，即便计入下一模型的训练与研究算力（以原图为准）。原题注：Figure 41: Anthropic’s highly favorable margin proﬁle on compute—even con- sidering training and research compute for the next model, once thought to al- ways dwarf current revenue and result ﬁ b l来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 41"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/42-figure42-p80.png",
-        "caption": "Figure 42（约第 80 页）。随着 AI 进步，旧市场被商品化，而领先实验室对新近进步所打开的新市场形成寡头格局，这是作者的判断。原题注：Figure 42: As AI progresses, old mar- kets are commoditized, while the leading labs have an oligopoly on new markets enabled by recent AI progress—but because AI progress is so f h k。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 42（约第 80 页）。随着 AI 进步，旧市场被商品化，而领先实验室对新近进步所打开的新市场形成寡头格局，这是作者的判断。原题注：Figure 42: As AI progresses, old mar- kets are commoditized, while the leading labs have an oligopoly on new markets enabled by recent AI progress—but because AI progress is so f h k来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 42"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/43-figure43-p81.png",
-        "caption": "Figure 43（约第 81 页）。除了对前沿用例的独占，领先实验室更快的算法进步还带来成本优势（作者判断）。原题注：Figure 43: In addition to its monopoly on frontier use cases, leading labs’ su- perior algorithmic progress gives them a cost advantage, and thus healthy margins, on lagging use cases.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 43（约第 81 页）。除了对前沿用例的独占，领先实验室更快的算法进步还带来成本优势（作者判断）。原题注：Figure 43: In addition to its monopoly on frontier use cases, leading labs’ su- perior algorithmic progress gives them a cost advantage, and thus healthy margins, on lagging use cases来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 43"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/44-figure44-p83.png",
-        "caption": "Figure 44（约第 83 页）。作者称，Anthropic 的算力承诺只需很低的收入增长即可覆盖。原题注：Figure 44: Anthropic’s compute com- mitments require minimal revenue growth to cover.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 44（约第 83 页）。作者称，Anthropic 的算力承诺只需很低的收入增长即可覆盖。原题注：Figure 44: Anthropic’s compute com- mitments require minimal revenue growth to cover来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 44"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/45-figure45-p84.png",
-        "caption": "Figure 45（约第 84 页）。作者称，市场给 Anthropic 的定价，仿佛它只是一个增速在 20% 出头的公司，其倍数只相当于高增长软件公司的一个零头。原题注：Figure 45: Anthropic is valued as though it is a low-20s% grower. It trades at a fraction of the multiples of hot, fast-growing software companies.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 45（约第 84 页）。作者称，市场给 Anthropic 的定价，仿佛它只是一个增速在 20% 出头的公司，其倍数只相当于高增长软件公司的一个零头。原题注：Figure 45: Anthropic is valued as though it is a low-20s% grower. It trades at a fraction of the multiples of hot, fast-growing software companies来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 45"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/46-figure46-p87.png",
-        "caption": "Figure 46（约第 87 页）。海力士股价，以及海力士在基金多头组合中的占比。作者称，在基金历史的很长时间里，海力士都是最大仓位。原题注：Figure 46: Hynix share price and Hynix as a fraction of our long book. Hynix was our largest position for much of the fund’s history, given our contrarian views, asymmetric setup, and deep W d ll d h。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 46（约第 87 页）。海力士股价，以及海力士在基金多头组合中的占比。作者称，在基金历史的很长时间里，海力士都是最大仓位。原题注：Figure 46: Hynix share price and Hynix as a fraction of our long book. Hynix was our largest position for much of the fund’s history, given our contrarian views, asymmetric setup, and deep W d ll d h来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 46"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/47-figure47-p89.png",
-        "caption": "Figure 47（约第 89 页）。起步时预训练占工作负载的大部分，但作者预见到它会变成较小份额，并据此看待存储器需求的变化。原题注：Figure 47: Pretraining was a large majority of workloads when we started, but we foresaw it becoming a small fraction of workloads. This changed the requirements and tradeoffs for chips.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 47（约第 89 页）。起步时预训练占工作负载的大部分，但作者预见到它会变成较小份额，并据此看待存储器需求的变化。原题注：Figure 47: Pretraining was a large majority of workloads when we started, but we foresaw it becoming a small fraction of workloads. This changed the requirements and tradeoffs for chips来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 47"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/48-figure48-p91.png",
-        "caption": "Figure 48（约第 91 页）。随着转向强化学习和 agent，作者看到存储器强度上升，并认为这会导致存储器供给紧张。原题注：Figure 48: With the shift to RL and agents, we saw rising memory intensity that would lead to a memory supply crunch.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 48（约第 91 页）。随着转向强化学习和 agent，作者看到存储器强度上升，并认为这会导致存储器供给紧张。原题注：Figure 48: With the shift to RL and agents, we saw rising memory intensity that would lead to a memory supply crunch来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 48"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/49-figure49-p92.png",
-        "caption": "Figure 49（约第 92 页）。存储器起初只占下游边际吉瓦所创造毛利的很小一部分，若存储器成为瓶颈，利润会向其转移（以原图为准）。原题注：Figure 49: Memory started out as a tiny fraction of the gross profits created by marginal GW downstream (see 2024/25), and so if memory became the bottleneck as we foresaw, there was a l f。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 49（约第 92 页）。存储器起初只占下游边际吉瓦所创造毛利的很小一部分，若存储器成为瓶颈，利润会向其转移（以原图为准）。原题注：Figure 49: Memory started out as a tiny fraction of the gross profits created by marginal GW downstream (see 2024/25), and so if memory became the bottleneck as we foresaw, there was a l f来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 49"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/50-figure50-p99.png",
-        "caption": "Figure 50（约第 99 页）。在“旧”时期，每千瓦时收入大致持平，收入随算力吉瓦近似线性增长，在最近九个月，这一关系开始变化（以原图为准）。原题注：Figure 50: In the “old” days, revenue per kWh was roughly ﬂat, with revenue scaling linearly as GW of compute grew. In the last nine months, as model progress accelerated, revenue per kWh h d。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 50（约第 99 页）。在“旧”时期，每千瓦时收入大致持平，收入随算力吉瓦近似线性增长，在最近九个月，这一关系开始变化（以原图为准）。原题注：Figure 50: In the “old” days, revenue per kWh was roughly ﬂat, with revenue scaling linearly as GW of compute grew. In the last nine months, as model progress accelerated, revenue per kWh h d来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 50"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/51-figure51-p100.png",
-        "caption": "Figure 51（约第 100 页）。原题注文本层严重缺字。与每千瓦时所对应的人类价值或小时价值有关，必须直接读原图，不要根据残缺文字编数。原题注：o generate . More $10/kWh human Wh of value。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 51（约第 100 页）。原题注文本层严重缺字。与每千瓦时所对应的人类价值或小时价值有关，必须直接读原图，不要根据残缺文字编数。原题注：o generate . More $10/kWh human Wh of value来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 51"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/52-figure52-p102.png",
-        "caption": "Figure 52（约第 102 页）。作者认为，市场假定存在一块“固定的任务总量”，因而每千瓦时收入会崩塌，而 RSI 会导向相反方向。原题注：Figure 52: The market assumes a “ﬁxed blob of tasks” that will lead $/kWh to collapse. We think RSI leads to the opposite.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 52（约第 102 页）。作者认为，市场假定存在一块“固定的任务总量”，因而每千瓦时收入会崩塌，而 RSI 会导向相反方向。原题注：Figure 52: The market assumes a “ﬁxed blob of tasks” that will lead $/kWh to collapse. We think RSI leads to the opposite来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 52"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/53-figure53-p103.png",
-        "caption": "Figure 53（约第 103 页）。由 SALP 一般均衡模型给出的现货价格预测，模型纳入相互竞争的实验室、不同细分市场的定价动态等（以原图为准）。原题注：Figure 53: Spot price forecasts built from SALP’s general equilibrium model incorporating competing labs, pricing dynamics in different segments of the AI market, compute-supply curves of d d h。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 53（约第 103 页）。由 SALP 一般均衡模型给出的现货价格预测，模型纳入相互竞争的实验室、不同细分市场的定价动态等（以原图为准）。原题注：Figure 53: Spot price forecasts built from SALP’s general equilibrium model incorporating competing labs, pricing dynamics in different segments of the AI market, compute-supply curves of d d h来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 53"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/54-figure54-p107.png",
-        "caption": "Figure 54（约第 107 页）。在没有专门机器人训练的情况下，通用前沿模型已开始在机器人任务上超过公开的专用模型（作者陈述）。原题注：Figure 54: Without specialized robotics training, general frontier models have started to outperform public specialized models on robotics tasks.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 54（约第 107 页）。在没有专门机器人训练的情况下，通用前沿模型已开始在机器人任务上超过公开的专用模型（作者陈述）。原题注：Figure 54: Without specialized robotics training, general frontier models have started to outperform public specialized models on robotics tasks来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 54"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/55-figure55-p109.png",
-        "caption": "Figure 55（约第 109 页）。一旦机器人模型具备一般的物理智能，现有硬件将使规模扩张到数十亿机器人、以替代人类劳动变得可行，这是作者的外推，以原图为准。原题注：Figure 55: Once robotics models be- come generally physically intelligent, existing hardware will make scaling to billions of robots to replace and aug- ment human labor highly economically。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 55（约第 109 页）。一旦机器人模型具备一般的物理智能，现有硬件将使规模扩张到数十亿机器人、以替代人类劳动变得可行，这是作者的外推，以原图为准。原题注：Figure 55: Once robotics models be- come generally physically intelligent, existing hardware will make scaling to billions of robots to replace and aug- ment human labor highly economically来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 55"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/56-figure56-p115.png",
-        "caption": "Figure 56（约第 115 页）。在美国非金融公司约 $77 万亿市值中，土地、建筑、设备与存货约 $28 万亿，另有约 $5 万亿账面无形资产等（以原图口径为准）。原题注：Figure 56: Of the $77T market value of US nonﬁnancial corporations, $28T is land, buildings, equipment, and inventories and $5T is recorded IP. The other $44T is on no balance sheet.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 56（约第 115 页）。在美国非金融公司约 $77 万亿市值中，土地、建筑、设备与存货约 $28 万亿，另有约 $5 万亿账面无形资产等（以原图口径为准）。原题注：Figure 56: Of the $77T market value of US nonﬁnancial corporations, $28T is land, buildings, equipment, and inventories and $5T is recorded IP. The other $44T is on no balance sheet来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 56"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/57-figure57-p116.png",
-        "caption": "Figure 57（约第 116 页）。一个世纪以来美国股票的市净率。作者给出道指约 5.8 倍、标普 500 约 5.5 倍等对照（以原图为准）。原题注：Figure 57: Price to book value of US equities over a century. The Dow trades at 5.8 times book value and the S&P 500 at about 5.5; from the 1930s to the 1980s it was mostly between one and two. US l ﬂ b k l。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 57（约第 116 页）。一个世纪以来美国股票的市净率。作者给出道指约 5.8 倍、标普 500 约 5.5 倍等对照（以原图为准）。原题注：Figure 57: Price to book value of US equities over a century. The Dow trades at 5.8 times book value and the S&P 500 at about 5.5; from the 1930s to the 1980s it was mostly between one and two. US l ﬂ b k l来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 57"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/58-figure58-p117.png",
-        "caption": "Figure 58（约第 117 页）。把内部与外部使用加总后，作者估计 Anthropic 的内部使用约占全球 Claude 使用的三分之一。原题注：Figure 58: Summing both internal and external use, we estimate Anthropic’s internal use represents 1/3rd of all worldwide use of Claude.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 58（约第 117 页）。把内部与外部使用加总后，作者估计 Anthropic 的内部使用约占全球 Claude 使用的三分之一。原题注：Figure 58: Summing both internal and external use, we estimate Anthropic’s internal use represents 1/3rd of all worldwide use of Claude来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 58"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/59-figure59-p121.png",
-        "caption": "Figure 59（约第 121 页）。按 AI 下一阶段依次识别突出赢家的示意（自 ChatGPT 以来，仅为示意）。买入并持有单一赢家并不是作者所描述的做法。原题注：Figure 59: Identifying the standout winners of each next phase of AI in a sequence of bets. (Illustrative, since ChatGPT.) Buying and holding standout winners provided signiﬁcant l h A b h l h h。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 59（约第 121 页）。按 AI 下一阶段依次识别突出赢家的示意（自 ChatGPT 以来，仅为示意）。买入并持有单一赢家并不是作者所描述的做法。原题注：Figure 59: Identifying the standout winners of each next phase of AI in a sequence of bets. (Illustrative, since ChatGPT.) Buying and holding standout winners provided signiﬁcant l h A b h l h h来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 59"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/60-figure60-p134.png",
-        "caption": "Figure 60（约第 134 页）。SALP 下一阶段的风险流程示意。原题注：Figure 60: Risk process for our next chapter of SALP.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 60（约第 134 页）。SALP 下一阶段的风险流程示意。原题注：Figure 60: Risk process for our next chapter of SALP来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 60"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/61-figure61-p136.png",
-        "caption": "Figure 61（约第 136 页）。团队合影/团队构成（原题注有缺字，以图像为准）。原题注：Figure 61: (Much of) the team. Fi 6 W h f d i。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 61（约第 136 页）。团队合影/团队构成（原题注有缺字，以图像为准）。原题注：Figure 61: (Much of) the team. Fi 6 W h f d i来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 61"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/62-figure62-p136.png",
-        "caption": "Figure 62（约第 136 页）。作者称，组织扩张的重点放在非投资职能。原题注：Figure 62: We have focused on growing the non-investment functions of the organization.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 62（约第 136 页）。作者称，组织扩张的重点放在非投资职能。原题注：Figure 62: We have focused on growing the non-investment functions of the organization来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 62"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/63-figure63-p144.png",
-        "caption": "Figure 63（约第 144 页）。SALP 2026 年按年化计的 Claude 支出增长，所有 AI 支出一直记在管理公司费用中，用于内部工具。原题注：Figure 63: Growth of SALP’s annu- alized Claude spend in 2026. All AI spend has been a management com- pany expense as we create tools and understand how we can use these tools ff l。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 63（约第 144 页）。SALP 2026 年按年化计的 Claude 支出增长，所有 AI 支出一直记在管理公司费用中，用于内部工具。原题注：Figure 63: Growth of SALP’s annu- alized Claude spend in 2026. All AI spend has been a management com- pany expense as we create tools and understand how we can use these tools ff l来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 63"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/64-figure64-p145.png",
-        "caption": "Figure 64（约第 145 页）。SALP 代码库新增代码行的增长。原题注：Figure 64: Growth of lines of code added to SALP’s codebase.。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 64（约第 145 页）。SALP 代码库新增代码行的增长。原题注：Figure 64: Growth of lines of code added to SALP’s codebase来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 64"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/65-figure65-p151.png",
-        "caption": "Figure 65（约第 151 页）。Fluidstack 在亚利桑那州凤凰城的制造设施（附录案例）。原题注：Figure 65: Fluidstack Manufacturing Facility in Phoenix, AZ。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 65（约第 151 页）。Fluidstack 在亚利桑那州凤凰城的制造设施（附录案例）。原题注：Figure 65: Fluidstack Manufacturing Facility in Phoenix, AZ来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 65"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/66-figure66-p152.png",
-        "caption": "Figure 66（约第 152 页）。存储器与互联墙：FLOPS 的扩展远快于存储器带宽和互联带宽，使存储器成为约束（附录）。原题注：Figure 66: The memory and intercon- nect wall: FLOPS has scaled much more quickly than memory bandwidth and interconnect bandwidth, making memory and interconnect the bottle- k。题注文本层如有缺字，以图像为准。来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24），仅内部使用，不对外分发",
+        "caption": "Figure 66（约第 152 页）。存储器与互联墙：FLOPS 的扩展远快于存储器带宽和互联带宽，使存储器成为约束（附录）。原题注：Figure 66: The memory and intercon- nect wall: FLOPS has scaled much more quickly than memory bandwidth and interconnect bandwidth, making memory and interconnect the bottle- k来源：SALP《Letter 5》（Q3 2026，信面 2026-11-24）",
         "page": "Figure 66"
       }
     ],
     "sections": [
-      {
-        "heading": "检索说明",
-        "paragraphs": [
-          "11.30 待办写的是「Situational Awareness 发的 LP Letter」。检索 2026 年 11 月前后，命中即为 Leopold Aschenbrenner 管理的 Situational Awareness LP《Letter 5》（Q3 2026，11 月 24 日）。未发现同月另有一份不同篇目的 SALP 公开信。"
-        ]
-      },
-      {
-        "heading": "完整编译（按原信目录，仅内部）",
-        "paragraphs": [
-          "以下为对 LP 信的内部编译。数字、预测和仓位都是作者/基金自己的口径。金融市场信号在编译中尽量改写成产业与资本配置语言，这封信本身是写给出资人的，不是给交易台的操作手册。"
-        ]
-      },
       {
         "heading": "开场与业绩表（作者陈述）",
         "paragraphs": [

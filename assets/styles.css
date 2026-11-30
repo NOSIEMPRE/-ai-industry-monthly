@@ -3894,10 +3894,39 @@ body.deck-ready .cover .agenda-card:hover {
     opacity: 0.48;
   }
   .cover .wrap { min-height: auto; }
-  .agenda-grid { grid-template-columns: 1fr 1fr; }
-  .agenda-grid.cols-5 { grid-template-columns: 1fr 1fr; }
+  .agenda-grid,
+  .agenda-grid.cols-5 {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
   .agenda-grid.cols-5 .agenda-card,
-  .agenda-grid.cols-5 .agenda-card.wide { grid-column: auto; }
+  .agenda-grid.cols-5 .agenda-card.wide {
+    grid-column: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    gap: 12px;
+  }
+  .agenda-grid.cols-5 .agenda-card .agenda-top {
+    flex: none;
+    gap: 10px;
+    width: auto;
+  }
+  .agenda-grid.cols-5 .agenda-card .agenda-count {
+    display: none;
+  }
+  .agenda-grid.cols-5 .agenda-card .agenda-title {
+    flex: 1;
+    font-size: 15.5px;
+    text-align: left;
+  }
+  .agenda-grid.cols-5 .agenda-card::after {
+    content: "↗";
+    flex: none;
+    font: 700 13px/1 var(--font-mono);
+    color: var(--blue);
+  }
   .orig-fig-grid,
   .cmt-grid,
   .cmt-grid.cnt-2,

@@ -4,7 +4,7 @@ window.MONTHLY_DATA.meta = {
   issueCode: "2026.11",
   issueLabel: "NOVEMBER 2026",
   title: "AI 产业月度研讨",
-  subtitle: "重点新闻 · 机构研究 · 投融资与宏观 · 产业图谱",
+  subtitle: "重点新闻 · 机构观点 · 投融资与宏观 · 产业图谱",
   org: "战略中心",
   tagline: "",
   executiveSummary: {

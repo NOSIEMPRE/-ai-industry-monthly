@@ -1913,6 +1913,10 @@
         renderSources(item.sources, "事实来源", "fact") +
       "</div>";
 
+    if (typeof enhanceGlossaryTerms === "function") {
+      enhanceGlossaryTerms(rrBody, ".rr-section, .rr-thesis");
+    }
+
     reportModal.classList.add("open");
     reportModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -2297,4 +2301,331 @@
       window.requestAnimationFrame(loop);
     }
   }
+
+  /* ==================== Commercial Glossary: Inline Hover (PC) + Bottom Sheet (Mobile) ==================== */
+  var glossaryList = Array.isArray(window.MONTHLY_GLOSSARY) ? window.MONTHLY_GLOSSARY : [];
+  var glossaryById = {};
+  var glossaryAliasMap = {};
+  var glossaryRegex = null;
+
+  if (glossaryList.length) {
+    var allAliases = [];
+    glossaryList.forEach(function (entry) {
+      if (!entry || !entry.id) return;
+      glossaryById[entry.id] = entry;
+      (entry.aliases || [entry.term]).forEach(function (al) {
+        if (!al) return;
+        var key = al.toLowerCase();
+        if (!glossaryAliasMap[key]) {
+          glossaryAliasMap[key] = entry;
+          allAliases.push(al);
+        }
+      });
+    });
+    allAliases.sort(function (a, b) { return b.length - a.length; });
+    if (allAliases.length) {
+      var escaped = allAliases.map(function (s) {
+        return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      });
+      glossaryRegex = new RegExp("(" + escaped.join("|") + ")", "gi");
+    }
+  }
+
+  function isAsciiWordChar(ch) {
+    return Boolean(ch && /[A-Za-z0-9_]/.test(ch));
+  }
+
+  function isAsciiAlias(str) {
+    return /^[A-Za-z0-9\s\-]+$/.test(str);
+  }
+
+  var GLOSS_PROSE_SELECTOR = [
+    ".verdict-body",
+    ".news-bg-strip p",
+    ".timeline > div",
+    ".debate-dim p",
+    ".debate-camp li",
+    ".cmt-points li",
+    ".china-bullets li",
+    ".china-item p",
+    ".syn-list li",
+    ".macro-card p",
+    ".macro-card li",
+    ".topic-card p",
+    ".topic-card li",
+    ".rr-thesis",
+    ".rr-section p",
+    ".rr-section li",
+    ".rr-section td",
+    ".rr-quote"
+  ].join(", ");
+
+  var GLOSS_SKIP_SELECTOR = "a, button, svg, script, style, code, pre, time, h1, h2, h3, .gloss-term, .cmt-badges, .src-badge, .eyebrow, .fig-cap-text, .chart-zoom-hint";
+
+  function enhanceGlossaryTerms(rootEl, scopeSelector) {
+    if (!glossaryRegex || !rootEl) return;
+    var scopes = scopeSelector ? Array.prototype.slice.call(rootEl.querySelectorAll(scopeSelector)) : [rootEl];
+    if (!scopes.length) scopes = [rootEl];
+
+    scopes.forEach(function (scope) {
+      var seenIds = {};
+      var proseNodes = Array.prototype.slice.call(scope.querySelectorAll(GLOSS_PROSE_SELECTOR));
+      if (scope.matches && scope.matches(GLOSS_PROSE_SELECTOR)) proseNodes.unshift(scope);
+
+      proseNodes.forEach(function (container) {
+        var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+        var textNodes = [];
+        var node;
+        while ((node = walker.nextNode())) {
+          if (!node.nodeValue || !node.nodeValue.trim()) continue;
+          var parentEl = node.parentElement;
+          if (!parentEl || parentEl.closest(GLOSS_SKIP_SELECTOR)) continue;
+          textNodes.push(node);
+        }
+
+        textNodes.forEach(function (tNode) {
+          var txt = tNode.nodeValue;
+          glossaryRegex.lastIndex = 0;
+          var matches = [];
+          var m;
+          while ((m = glossaryRegex.exec(txt)) !== null) {
+            var matchedStr = m[0];
+            var entry = glossaryAliasMap[matchedStr.toLowerCase()];
+            if (!entry || seenIds[entry.id]) continue;
+            if (isAsciiAlias(matchedStr)) {
+              var prevCh = m.index > 0 ? txt.charAt(m.index - 1) : "";
+              var nextCh = m.index + matchedStr.length < txt.length ? txt.charAt(m.index + matchedStr.length) : "";
+              if (isAsciiWordChar(prevCh) || isAsciiWordChar(nextCh)) continue;
+            }
+            seenIds[entry.id] = true;
+            matches.push({ start: m.index, end: m.index + matchedStr.length, text: matchedStr, entry: entry });
+          }
+
+          if (!matches.length) return;
+          var frag = document.createDocumentFragment();
+          var cursor = 0;
+          matches.forEach(function (hit) {
+            if (hit.start > cursor) {
+              frag.appendChild(document.createTextNode(txt.slice(cursor, hit.start)));
+            }
+            var span = document.createElement("span");
+            span.className = "gloss-term";
+            span.setAttribute("data-gloss-id", hit.entry.id);
+            span.setAttribute("tabindex", "0");
+            span.setAttribute("role", "button");
+            span.setAttribute("aria-label", hit.entry.term + "：" + hit.entry.def);
+            span.textContent = hit.text;
+            frag.appendChild(span);
+            cursor = hit.end;
+          });
+          if (cursor < txt.length) {
+            frag.appendChild(document.createTextNode(txt.slice(cursor)));
+          }
+          if (tNode.parentNode) {
+            tNode.parentNode.replaceChild(frag, tNode);
+          }
+        });
+      });
+    });
+  }
+
+  function initGlossaryPopover() {
+    if (!glossaryList.length) return;
+
+    var backdrop = document.createElement("div");
+    backdrop.id = "glossBackdrop";
+    backdrop.className = "gloss-backdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+
+    var pop = document.createElement("div");
+    pop.id = "glossPopover";
+    pop.className = "gloss-popover";
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-hidden", "true");
+    pop.innerHTML =
+      '<div class="gloss-sheet-handle" aria-hidden="true"></div>' +
+      '<div class="gloss-pop-head">' +
+        '<span class="gloss-pop-cat"></span>' +
+        '<button type="button" class="gloss-pop-close" aria-label="关闭术语解释">×</button>' +
+      "</div>" +
+      '<div class="gloss-pop-term"></div>' +
+      '<p class="gloss-pop-def"></p>';
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(pop);
+
+    var catEl = pop.querySelector(".gloss-pop-cat");
+    var termEl = pop.querySelector(".gloss-pop-term");
+    var defEl = pop.querySelector(".gloss-pop-def");
+    var closeBtn = pop.querySelector(".gloss-pop-close");
+
+    var activeTrigger = null;
+    var isPinned = false;
+    var hideTimer = null;
+
+    function isSheetMode() {
+      return window.innerWidth <= 768 || (window.matchMedia && window.matchMedia("(hover: none)").matches);
+    }
+
+    function cancelHide() {
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+    }
+
+    function hidePopover() {
+      cancelHide();
+      if (activeTrigger) {
+        activeTrigger.classList.remove("active");
+        activeTrigger = null;
+      }
+      isPinned = false;
+      pop.classList.remove("open", "is-sheet", "above", "below");
+      pop.setAttribute("aria-hidden", "true");
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function positionPopover(trigger) {
+      var sheet = isSheetMode();
+      pop.classList.toggle("is-sheet", sheet);
+      if (sheet) {
+        pop.style.left = "";
+        pop.style.top = "";
+        pop.classList.remove("above", "below");
+        backdrop.classList.add("open");
+        backdrop.setAttribute("aria-hidden", "false");
+        return;
+      }
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+
+      var rect = trigger.getBoundingClientRect();
+      var vw = window.innerWidth;
+      var vh = window.innerHeight;
+      var popW = Math.min(320, vw - 28);
+      pop.style.width = popW + "px";
+      pop.style.left = "0px";
+      pop.style.top = "0px";
+      var popH = pop.offsetHeight || 120;
+
+      var left = rect.left + rect.width / 2 - popW / 2;
+      left = Math.max(14, Math.min(left, vw - popW - 14));
+
+      var placeAbove = rect.top > popH + 18;
+      var top = placeAbove ? (rect.top - popH - 10) : (rect.bottom + 10);
+      if (!placeAbove && top + popH > vh - 12) {
+        top = Math.max(12, vh - popH - 12);
+      }
+
+      pop.classList.toggle("above", placeAbove);
+      pop.classList.toggle("below", !placeAbove);
+      pop.style.left = Math.round(left) + "px";
+      pop.style.top = Math.round(top) + "px";
+    }
+
+    function showPopover(trigger, pin) {
+      cancelHide();
+      var id = trigger.getAttribute("data-gloss-id");
+      var entry = glossaryById[id];
+      if (!entry) return;
+
+      if (activeTrigger && activeTrigger !== trigger) {
+        activeTrigger.classList.remove("active");
+      }
+      activeTrigger = trigger;
+      activeTrigger.classList.add("active");
+      isPinned = Boolean(pin);
+
+      catEl.textContent = entry.category || "商业化术语";
+      termEl.textContent = entry.term;
+      defEl.textContent = entry.def;
+
+      pop.classList.add("open");
+      pop.setAttribute("aria-hidden", "false");
+      positionPopover(trigger);
+    }
+
+    // Desktop hover
+    document.addEventListener("mouseover", function (e) {
+      if (isSheetMode()) return;
+      var t = e.target && e.target.closest ? e.target.closest(".gloss-term") : null;
+      if (t) {
+        showPopover(t, false);
+      }
+    });
+
+    document.addEventListener("mouseout", function (e) {
+      if (isSheetMode() || isPinned) return;
+      var t = e.target && e.target.closest ? e.target.closest(".gloss-term") : null;
+      if (!t) return;
+      var to = e.relatedTarget;
+      if (to && (pop.contains(to) || t.contains(to))) return;
+      cancelHide();
+      hideTimer = setTimeout(hidePopover, 160);
+    });
+
+    pop.addEventListener("mouseenter", cancelHide);
+    pop.addEventListener("mouseleave", function () {
+      if (isSheetMode() || isPinned) return;
+      cancelHide();
+      hideTimer = setTimeout(hidePopover, 140);
+    });
+
+    // Click / Tap (works for both mobile bottom sheet & desktop pin-toggle)
+    document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest(".gloss-term") : null;
+      if (t) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (activeTrigger === t && (isPinned || isSheetMode()) && pop.classList.contains("open")) {
+          hidePopover();
+        } else {
+          showPopover(t, true);
+        }
+        return;
+      }
+      if (pop.classList.contains("open") && !pop.contains(e.target)) {
+        hidePopover();
+      }
+    });
+
+    // Keyboard focus support
+    document.addEventListener("focusin", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest(".gloss-term") : null;
+      if (t && !isSheetMode()) {
+        showPopover(t, false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && pop.classList.contains("open")) {
+        hidePopover();
+      }
+    });
+
+    closeBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      hidePopover();
+    });
+    backdrop.addEventListener("click", hidePopover);
+
+    window.addEventListener("scroll", function () {
+      if (pop.classList.contains("open") && !isSheetMode()) {
+        hidePopover();
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", function () {
+      if (pop.classList.contains("open") && activeTrigger) {
+        positionPopover(activeTrigger);
+      }
+    });
+
+    // Annotate initial deck slides (1st occurrence per term per slide)
+    enhanceGlossaryTerms(document.body, "section.screen");
+  }
+
+  initGlossaryPopover();
 })();

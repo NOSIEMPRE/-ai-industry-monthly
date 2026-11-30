@@ -184,19 +184,20 @@
     );
   }
 
-  function renderFigureCard(fig, idx) {
+  function renderFigureCard(fig, idx, eager) {
     if (!fig || !fig.src) return "";
     var pageStr = fig.page != null && fig.page !== "" ? String(fig.page) : "";
     var pageBadge = pageStr
-      ? '<span class="fig-page">' + esc(/^(P\.|Fig)/i.test(pageStr) ? pageStr : "P." + pageStr) + "</span>"
+      ? '<span class="fig-page">' + esc(/^(P\.|Fig|B2A|Map|GIF|\d+\/)/i.test(pageStr) ? pageStr : "P." + pageStr) + "</span>"
       : "";
     var srcLink = fig.sourceUrl
       ? '<a class="fig-src-link" href="' + esc(fig.sourceUrl) + '" target="_blank" rel="noopener noreferrer">原图出处 ↗</a>'
       : "";
+    var loadAttr = eager ? "eager" : "lazy";
     return (
       '<figure class="orig-figure">' +
         '<div class="orig-fig-frame zoomable-img" data-img-src="' + esc(fig.src) + '" data-img-caption="' + esc(fig.caption || ("图 " + (idx + 1))) + '" data-img-source="' + esc(fig.sourceUrl || "") + '">' +
-          '<img src="' + esc(fig.src) + '" alt="' + esc(fig.caption || ("原图 " + (idx + 1))) + '" loading="lazy" decoding="async">' +
+          '<img src="' + esc(fig.src) + '" alt="' + esc(fig.caption || ("原图 " + (idx + 1))) + '" loading="' + loadAttr + '" decoding="async">' +
           '<span class="chart-zoom-hint">⤢ 放大原图</span>' +
         "</div>" +
         '<figcaption class="orig-fig-cap">' +
@@ -1706,13 +1707,13 @@
           sec.figureRefs.forEach(function (fIdx) {
             if (allFigs[fIdx]) {
               usedFigIndices[fIdx] = true;
-              inlineFigs.push(renderFigureCard(allFigs[fIdx], fIdx));
+              inlineFigs.push(renderFigureCard(allFigs[fIdx], fIdx, true));
             }
           });
         }
         if (sec.figures && sec.figures.length) {
           sec.figures.forEach(function (f, fi) {
-            inlineFigs.push(renderFigureCard(f, fi));
+            inlineFigs.push(renderFigureCard(f, fi, true));
           });
         }
         var figBlock = inlineFigs.length
@@ -1734,7 +1735,7 @@
     // Render any remaining original figures not placed inline inside sections[]
     var remainingFigs = [];
     allFigs.forEach(function (f, idx) {
-      if (!usedFigIndices[idx]) remainingFigs.push(renderFigureCard(f, idx));
+      if (!usedFigIndices[idx]) remainingFigs.push(renderFigureCard(f, idx, true));
     });
     var galleryHtml = remainingFigs.length
       ? '<section class="rr-section"><h3><span class="rr-sec-idx">FIG</span>原报告完整图表（共 ' + allFigs.length + ' 张）</h3><div class="orig-fig-grid">' + remainingFigs.join("") + "</div></section>"

@@ -2986,8 +2986,29 @@ body.deck-ready .cover .agenda-card:hover {
 }
 .cmt-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 14px;
+}
+.cmt-grid.cnt-1 {
+  grid-template-columns: 1fr;
+}
+.cmt-grid.cnt-2,
+.cmt-grid.cnt-4 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.cmt-grid.cnt-3,
+.cmt-grid.cnt-6 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.cmt-grid.cnt-5 {
+  grid-template-columns: repeat(6, 1fr);
+}
+.cmt-grid.cnt-5 .cmt-card {
+  grid-column: span 2;
+}
+.cmt-grid.cnt-5 .cmt-card:nth-child(4),
+.cmt-grid.cnt-5 .cmt-card:nth-child(5) {
+  grid-column: span 3;
 }
 .cmt-card {
   padding: 16px 18px;
@@ -2997,6 +3018,23 @@ body.deck-ready .cover .agenda-card:hover {
   display: flex;
   flex-direction: column;
   gap: 9px;
+}
+.cmt-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cmt-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cmt-author-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
 }
 .cmt-head {
   display: flex;
@@ -3066,11 +3104,29 @@ body.deck-ready .cover .agenda-card:hover {
 }
 
 /* Debate Reasoning Chain */
+.debate-box {
+  display: flex;
+  flex-direction: column;
+}
 .debate-dims {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
   margin-bottom: 14px;
+}
+.debate-dims:last-child {
+  margin-bottom: 0;
+}
+.news-body-grid .debate-box .debate-dims {
+  grid-template-columns: 1fr;
+  flex: 1;
+  align-content: start;
+}
+.news-body-grid .debate-box .two-col {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  flex: 1;
+  align-content: start;
 }
 .debate-dim {
   padding: 12px 14px;
@@ -3579,7 +3635,15 @@ body.deck-ready .cover .agenda-card:hover {
   .agenda-grid.cols-5 .agenda-card.wide { grid-column: auto; }
   .orig-fig-grid,
   .cmt-grid,
+  .cmt-grid.cnt-2,
+  .cmt-grid.cnt-3,
+  .cmt-grid.cnt-4,
+  .cmt-grid.cnt-5,
+  .cmt-grid.cnt-6,
   .podcast-grid { grid-template-columns: 1fr; }
+  .cmt-grid.cnt-5 .cmt-card,
+  .cmt-grid.cnt-5 .cmt-card:nth-child(4),
+  .cmt-grid.cnt-5 .cmt-card:nth-child(5) { grid-column: auto; }
   .orig-fig-frame {
     flex-direction: column;
     align-items: stretch;

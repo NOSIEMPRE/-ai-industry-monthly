@@ -130,12 +130,13 @@
 
         return (
           '<article class="cmt-card" data-cmt-type="' + esc(t) + '" data-cmt-stance="' + esc(sk) + '">' +
-            '<div class="cmt-head">' +
-              stanceHtml +
-              '<span class="cmt-type">' + esc(typeLbl) + "</span>" +
+            '<div class="cmt-meta-row">' +
+              '<div class="cmt-badges">' + stanceHtml + '<span class="cmt-type">' + esc(typeLbl) + "</span></div>" +
+              (c.date ? '<time class="cmt-date">' + esc(c.date) + "</time>" : "") +
+            "</div>" +
+            '<div class="cmt-author-row">' +
               '<strong class="cmt-author">' + esc(c.author || "行业观察") + "</strong>" +
               (c.handle ? '<span class="cmt-handle">' + esc(c.handle) + "</span>" : "") +
-              (c.date ? '<time class="cmt-date">' + esc(c.date) + "</time>" : "") +
             "</div>" +
             titleHtml +
             pointsHtml +
@@ -146,10 +147,11 @@
       .join("");
 
     var barTitle = headingTitle || "乐观与谨慎观点";
+    var cntClass = "cnt-" + Math.min(items.length, 6);
     return (
       '<div class="cmt-section" data-cmt-group="' + esc(groupId) + '">' +
         '<div class="cmt-bar"><span class="src-badge comment">各方观点</span><h4>' + esc(barTitle) + "（" + items.length + "）</h4>" + filterHtml + "</div>" +
-        '<div class="cmt-grid">' + cardsHtml + "</div>" +
+        '<div class="cmt-grid ' + cntClass + '">' + cardsHtml + "</div>" +
       "</div>"
     );
   }
@@ -1892,6 +1894,7 @@
       var sec = cmtBtn.closest(".cmt-section");
       if (sec) {
         sec.querySelectorAll(".cmt-filter-btn").forEach(function (b) { b.classList.toggle("active", b === cmtBtn); });
+        var visibleCount = 0;
         sec.querySelectorAll(".cmt-card").forEach(function (card) {
           var match = false;
           if (flt === "all") match = true;
@@ -1899,7 +1902,12 @@
           else if (flt.indexOf("type:") === 0) match = card.getAttribute("data-cmt-type") === flt.slice(5);
           else match = card.getAttribute("data-cmt-type") === flt;
           card.style.display = match ? "" : "none";
+          if (match) visibleCount++;
         });
+        var grid = sec.querySelector(".cmt-grid");
+        if (grid) {
+          grid.className = "cmt-grid cnt-" + Math.max(1, Math.min(visibleCount, 6));
+        }
       }
       return;
     }

@@ -9,8 +9,8 @@ window.MONTHLY_DATA.trends = [
     org: "Menlo Ventures · 2026.11",
     reportTitle: "2026: The State of Enterprise AI",
     reportUrl: "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
-    title: "企业 AI 支出与 Agent 主导",
-    quote: "企业 AI 已从试点预算跃迁为独立的新增投入池，自主 Agent 正在取代单次对话，成为驱动企业持续算力消耗与工具重构的主导形态。",
+    title: "2026 年企业 AI 现状",
+    quote: "企业 AI 已从部门试点变成独立的新增投入池，自主 Agent 正在取代单次聊天，成为企业消耗算力和重构软件工具的主要驱动力。",
     editorNote: "这份报告最值得关注的是三组产业结构信号：企业支出超预期主要由重度用户拉动；55% 为净新增预算而非单纯替代传统软件；开源模型调用量已占 19% 但支出仅占 4%，其中中国开源模型占据海外开源支出的 89%。",
     bullets: [
       "截至 2026 年 9 月，全球企业 AI 年化部署支出达 $176.8B（同比 5.4×），每 $1 模型研发投入已对应 $1.70 部署侧收入。",
@@ -94,8 +94,8 @@ window.MONTHLY_DATA.trends = [
     org: "Menlo Ventures · 2026.11",
     reportTitle: "2026: The State of AI in Healthcare",
     reportUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/",
-    title: "医疗与 AI 制药规模化爆发",
-    quote: "医疗已跃升为 AI 最大垂直行业，制药与生命科学进入规模化部署；传统软件巨头正在收割浅层文书工具，增量机会转向临床决策、新药研发与支付方风控。",
+    title: "2026 年医疗健康 AI 现状",
+    quote: "医疗已成为 AI 最大的垂直行业，制药与生命科学进入规模化落地阶段；传统医疗软件巨头正在反攻病历记写，新机会转向临床辅助、新药研发与医保风控。",
     editorNote: "对技术与产业研究而言，核心增量在两条机制：一是电子病历巨头反击使病历记写迅速商品化、医院采购周期拉长回 10–11 个月；二是医院用 AI 编码推高了理赔账单，正倒逼支付方用 AI 对抗 AI。药企预期缩短一年研发周期在临床验证前仍具争议。",
     bullets: [
       "医疗健康垂直支出增长 2.5× 至 $3.7B，超法律（$1.8B）两倍；行业专用应用占医疗 AI 支出的 50%（全行业平均仅 24%）。",
@@ -181,8 +181,8 @@ window.MONTHLY_DATA.trends = [
     org: "a16z · 2026.11",
     reportTitle: "Welcome to the B2A Economy · How to Win Bots and Influence Purchases",
     reportUrl: "https://a16z.news/p/welcome-to-the-b2a-economy-how-agents",
-    title: "B2A 代理商业经济与赢得 Agent 客户",
-    quote: "互联网的一线用户正从人类转向 AI 代理：当代理替人走完搜索、比价、选工具到下单全流程，机器可读的产品接口、透明总账与免登录结账正成为新的分发入口。",
+    title: "Welcome to the B2A Economy（如何赢得 Agent 客户）",
+    quote: "互联网的一线用户正在从人类变成 AI 代理：当代理替用户完成搜索、比价、选工具和下单全流程，让机器看得懂的产品页、透明总价和免登录结账，就成了新的流量入口。",
     editorNote: "相比首篇概念判断，11 月 23 日实证续篇的可验证命题更具增量：默认推荐 73% 重叠、单个 Agent 平均仅浏览 3 个商品页、折扣超 50% 反遭规避、强制登录 100% 中断购买。注意消费样本不含亚马逊。",
     bullets: [
       "代理推荐高度趋同：商品被单个 AI 代理推荐后，被其他代理同步推荐的概率达 73%，近四分之一场景四大代理首选完全一致。",
@@ -289,10 +289,10 @@ window.MONTHLY_DATA.trends = [
     cluster: "医疗与生命科学",
     publishDate: "2026-02-26",
     org: "a16z 医疗 & 红杉 Sequoia",
-    reportTitle: "Infinite Healthcare · Services: The New Software",
+    reportTitle: "Infinite Healthcare: What’s It Worth? · Services: The New Software",
     reportUrl: "https://a16z.com/infinite-healthcare-whats-it-worth/",
-    title: "信息层趋零与按结果交付",
-    quote: "AI 正把医疗与专业服务中的信息处理成本压向零；下一代产品将从出售工具软件转向直接交付诊疗、法务与工程结果，重塑专业服务的定价单位。",
+    title: "Infinite Healthcare 与 Services: The New Software",
+    quote: "AI 把医疗咨询和专业服务里的信息处理成本压到接近零；下一代公司不再只卖提效工具软件，而是直接交付诊疗、法务和工程结果，改变整个专业服务的定价方式。",
     editorNote: "a16z 长文与 11 月 Menlo 医疗报告正好互补：Menlo 回答今天谁在花钱，a16z 回答当临床信息供给不再稀缺时，系统应如何从按次收费转向持续接入与按结果付费。",
     bullets: [
       "a16z（医疗）：信息咨询趋于低价无限接入，按项目收费仅留给稀缺线下操作，商业模式沿按任务、按工作流、按病程、按患者四档演进并叠加按结果挂钩。",
@@ -351,8 +351,8 @@ window.MONTHLY_DATA.trends = [
     org: "Google DeepMind Institute · 2026.11",
     reportTitle: "What comes after AGI? From AGI to Superintelligence",
     reportUrl: "https://institute.deepmind.com/essays/what-comes-after-agi/",
-    title: "Google DeepMind 论 AGI 之后的四条路径",
-    quote: "通用智能是一条连续谱而非终点线；即便前沿能力放缓，硬件、算法与投入复利也会驱动认知工业化，而通往超智能存在四条并行路径，单一算力管制难以阻断总体演进。",
+    title: "What comes after AGI?（AGI 之后：从 AGI 到超智能）",
+    quote: "通用智能是一条连续光谱而不是终点线；就算前沿模型进步放慢，硬件、算法和投入叠加仍会大幅压低认知工作成本，而通往超智能有四条并行路径，只卡住单一算力环节很难挡住整体演进。",
     editorNote: "文章基于 DeepMind 6 月 61 页技术报告《From AGI to ASI》，对科研团队的核心价值在于系统梳理了数字智能相对生物智能的物理优势、四条并行跃迁路径、递归自我改进（RSI）的评测瓶颈，以及单点管制引发的“能力积压（overhang）”效应。",
     bullets: [
       "认知工业化：硬件（1.5×/年）× 算法效率（3–6×/年）× 算力投入（2.5×/年）使有效算力年增 10× 以上，固定基准推理成本自 2023 年起年降超 13×。",
@@ -431,9 +431,9 @@ window.MONTHLY_DATA.trends = [
     cluster: "前沿技术路径",
     publishDate: "2026-11-24",
     org: "Situational Awareness LP · 2026.11",
-    reportTitle: "SALP Letter 5 (Q3 2026) · AI 研究加速与产业演进摘编",
-    title: "SALP 论研发自我加速、多智能体部门与显存墙",
-    quote: "前沿实验室内部正从“算力线性扩展”迈向“AI 加速 AI 研发”的自我迭代拐点：模型正从虚拟实习生演进为持续协同的虚拟部门，工作负载由预训练转向强化学习与 Agent 推理，正把显存带宽与互联推向核心瓶颈。",
+    reportTitle: "Q3 2026 致 LP 信 · AI 科研与产业演进摘编",
+    title: "Situational Awareness LP Letter 5",
+    quote: "前沿实验室内部正进入“AI 加速 AI 研发”的自我迭代阶段：模型正从单个虚拟实习生变成持续协作的虚拟团队，算力负载从预训练转向强化学习与 Agent 推理，正把显存带宽与互联变成新的核心瓶颈。",
     editorNote: "本篇摘编自 Leopold Aschenbrenner 团队 11 月 24 日发布的 167 页《Letter 5》，刻意剥离基金绩效与二级市场仓位叙事，聚焦其中最具 AI 科研与产业参考价值的五大技术判断与 16 张核心研究原图；需注意作者立场高度激进，可与 Google DeepMind 随笔对照阅读。",
     bullets: [
       "研发自我加速（RSI）：Anthropic 内部 AI 代理每对应 1 个人类研究员小时即记录 19 小时工作，人均代码产出较 2024 年升超 45 倍；SALP 估算总体 AI 进步速度已达旧节奏的 1.5–2 倍，并预测 2027 年可能压缩完成相当于 2–6 年的进步。",
@@ -494,6 +494,20 @@ window.MONTHLY_DATA.trends = [
     ],
     postCommentaries: [
       {
+        type: "x",
+        author: "Elon Musk (SpaceX / xAI / Tesla)",
+        handle: "@elonmusk",
+        date: "2026-11-26",
+        title: "认可超级智能与机器人超越人类的大方向，但提醒投入节奏与时间点至关重要",
+        url: "https://www.businessinsider.com/leopold-aschenbrenner-investor-letter-reaction-tech-investors-elon-musk-2026-11",
+        stance: "neutral",
+        points: [
+          "马斯克在 X 平台直接回应 SALP Letter 5，认同 Leopold Aschenbrenner 关于“超级智能和机器人终将远超一切人类活动”的长期判断。",
+          "但马斯克同时泼了一盆冷水，强调在指数级变化与剧烈波动的周期里，准确把握节奏和投入时点极其关键，不能只看终局方向。"
+        ],
+        quote: "Leopold is right that all human activity will be vastly exceeded by super intelligence and robots, but the exact timing of investment decisions matters immensely."
+      },
+      {
         type: "blog",
         author: "Tae Kim (Substack)",
         date: "2026-11-27",
@@ -509,7 +523,7 @@ window.MONTHLY_DATA.trends = [
         type: "blog",
         author: "Ray Myers (Global Equity Briefing)",
         date: "2026-11-28",
-        title: "硅谷前沿实验室与华尔街对 2027 年的预期鸿沟达到 ChatGPT 以来最大",
+        title: "硅谷前沿实验室与外部市场对 2027 年的预期鸿沟达到 ChatGPT 以来最大",
         url: "https://www.globalequitybriefing.com/p/leopold-q3-2026-letter-ai-labs-vs",
         stance: "neutral",
         points: [
@@ -533,9 +547,9 @@ window.MONTHLY_DATA.trends = [
     cluster: "中国大模型格局",
     publishDate: "2026-11-03",
     org: "Startup Research · 2026.11",
-    reportTitle: "中国 LLM 讨论纪要（附原帖截图与 Winter Research 逐条核验）",
+    reportTitle: "Startup Research · 附原帖截图与 Winter Research 逐条核验",
     reportUrl: "https://x.com/indigox/status/2118196026959863882",
-    title: "中国 LLM 讨论纪要与反蒸馏争议",
+    title: "中国 LLM 讨论纪要",
     quote: "海外反蒸馏抬高追赶门槛、闭源旗舰价格下探冲击国产“提参提价”逻辑、高端算力稀缺使国内价值更向算力层倾斜——这份业内纪要构成了一份尖锐的风险清单，需与逐条核验并读。",
     editorNote: "本篇为业内无记名讨论纪要（经 @indigox 转发四张原帖截图引发热议），并非经审计的行业普查。完整阅读器嵌入原帖 4 张截图，并将纪要六大板块观点与 Winter Research 逐条核验、社区实名反驳并列呈现。",
     bullets: [

@@ -43,8 +43,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.forbes.com/sites/maryroeloffs/2026/10/12/moonshot-ai-could-break-records-in-hong-kong-ipo-if-it-can-settle-shareholder-dispute/",
         stance: "bear",
         points: [
-          "《福布斯》指出，Kimi 系列产品的商业表现推高了市场对月之暗面赴港上市的预期，但早期股东股权纠纷仍是上市前必须扫清的治理隐患。",
-          "在完成境外架构注销并迁回境内主体后，公司还需在港股招股阶段直面海外算力受限后的技术迭代说明。"
+          "《福布斯》指出，Kimi 的商业表现推高了市场对月之暗面**赴港上市**的预期，但**早期股东股权纠纷**仍是上市前必须扫清的治理隐患。",
+          "在完成境外架构注销并迁回境内主体后，公司还需在港股招股阶段直面**海外算力受限后的技术迭代路径**。"
         ]
       },
       {
@@ -56,8 +56,8 @@ window.MONTHLY_DATA.news = [
         url: "https://ai-daily.ihainan.me/2026-10-23.html#s23",
         stance: "bull",
         points: [
-          "Teortaxes 估算 DeepSeek 累计融资金额已居中国独立 AI 实验室首位，为持续攻坚前沿预训练与开源生态提供了充足弹药。",
-          "股东结构以硬件制造、存储芯片与互联网产业龙头为主，有助于在国产算力与存储环节形成更紧密的联合工程优化。"
+          "Teortaxes 估算 DeepSeek 累计融资金额已居**中国独立 AI 实验室首位**，为持续攻坚前沿预训练与开源生态提供了充足弹药。",
+          "股东结构以**硬件制造、存储芯片与互联网产业龙头**为主，有助于在国产算力与存储环节形成更紧密的联合工程优化。"
         ]
       },
       {
@@ -68,8 +68,8 @@ window.MONTHLY_DATA.news = [
         url: "https://ai-daily.ihainan.me/2026-10-23.html#s23",
         stance: "neutral",
         points: [
-          "前 OpenAI 政策研究负责人 Miles Brundage 指出，DeepSeek 本轮规模虽仍小于美国两强，但结合其高工程效率已足以参与前沿模型竞争。",
-          "他同时强调，资金转化为模型突破的前提是芯片与算力获取条件，随着美国远程算力新规落地，这一外部前提已明显收紧。"
+          "前 OpenAI 政策研究负责人 Miles Brundage 指出，DeepSeek 本轮规模虽小于美国两强，但结合**高工程效率**已足以参与前沿模型竞争。",
+          "他同时强调，资金转化为模型突破的前提是**芯片与算力获取条件**，随着美国远程算力新规落地，这一外部前提已明显收紧。"
         ]
       },
       {
@@ -80,8 +80,8 @@ window.MONTHLY_DATA.news = [
         url: "https://news.crunchbase.com/venture/october-2026-global-startup-funding-strong-china-deepseek/",
         stance: "neutral",
         points: [
-          "Crunchbase 指出，DeepSeek 单笔 159 亿美元融资直接拉升了全球单月创投规模，使其估值跃居全球未上市 AI 实验室第三位。",
-          "在美元基金收缩的背景下，中国头部模型的资金来源已彻底切换为本土产业巨头与国资背景机构。"
+          "Crunchbase 指出，DeepSeek 单笔 **159 亿美元**融资拉升了全球单月创投规模，使其估值跃居**全球未上市 AI 实验室第三位**。",
+          "在美元基金收缩的背景下，中国头部模型的资金来源已切换为**本土产业巨头与国资背景机构**。"
         ]
       },
       {
@@ -92,8 +92,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.cnbc.com/2026/11/05/moonshot-ai-nvidia-chips-europe-china.html",
         stance: "bear",
         points: [
-          "媒体指出，11 月初月之暗面还曾愿意加付预付款经海外租用 Blackwell 算力，但远程新规生效后印尼 B300 租约即传出取消。",
-          "亚洲半导体行业观察认为，DeepSeek 与月之暗面虽解决了资金问题，但在国产芯片大规模集群稳定性与先进制程供给上仍面临长期硬约束。"
+          "媒体指出，11 月初月之暗面还曾愿加付预付款经海外租用 Blackwell 算力，但远程新规生效后**印尼 B300 租约即传出取消**。",
+          "亚洲半导体行业观察认为，两家实验室虽解决了资金问题，但在**国产芯片集群稳定性**与**先进制程供给**上仍面临长期硬约束。"
         ]
       },
       {
@@ -104,8 +104,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.info.gov.hk/gia/general/202611/24/P2026112400715.htm",
         stance: "bull",
         points: [
-          "陈茂波在公开致辞中点出，一批中国基础模型企业正快速缩小与美国前沿实验室的代差，显示本土工程创新与产业融合已进入收获期。",
-          "随着智谱、MiniMax 先行挂牌以及月之暗面筹备赴港，香港公开市场正在形成服务内地前沿 AI 企业的长期融资通道。"
+          "陈茂波在公开致辞中点出，一批中国基础模型企业正**快速缩小与美国前沿实验室的代差**，显示本土工程创新与产业融合已进入收获期。",
+          "随着智谱、MiniMax 先行挂牌以及月之暗面筹备赴港，**香港公开市场**正成为服务内地前沿 AI 企业的长期融资通道。"
         ]
       }
     ]
@@ -154,8 +154,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.cnbc.com/2026/11/19/anthropic-ipo-ant-live-updates.html",
         stance: "bull",
         points: [
-          "Gavin Baker 指出，Anthropic 模型降价后企业调用量陡峭拉升，10 月年化收入单月激增约 100 亿美元，展现出极强的价格弹性与真实生产力需求。",
-          "Ben Schaechter 梳理招股书发现，Anthropic 44%–48% 的收入经由 AWS Bedrock、Vertex 与 Azure 云市场流转，企业采购通道已经大规模跑通。"
+          "Gavin Baker 指出，Anthropic 降价后企业调用量陡峭拉升，**10 月年化收入单月激增约 100 亿美元**，展现出极强的价格弹性与真实生产力需求。",
+          "Ben Schaechter 梳理招股书发现，Anthropic **44%–48% 的收入经由三大云市场流转**，企业采购通道已经大规模跑通。"
         ]
       },
       {
@@ -166,8 +166,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002130357&type=S-1&dateb=&owner=include&count=40",
         stance: "neutral",
         points: [
-          "Ornn 拆解招股书发现，Anthropic 算力支出占收入比重已从 2025 年一季度的 251% 降至 2026 年二季度的 48%（三季度因临时租卡回升至 58%），规模效应初步显现。",
-          "但 Ornn 也测算，若未来服务毛利下滑，Anthropic 可能被迫把更多算力从前沿研究切往客户推理，从而影响下一代模型领先节奏。"
+          "Ornn 拆解招股书发现，Anthropic 算力支出占收入比重从 2025Q1 的 **251% 降至 2026Q2 的 48%**（三季度因临时租卡回升至 58%），规模效应初步显现。",
+          "但 Ornn 也测算，若未来服务毛利下滑，Anthropic 可能被迫把算力**从前沿研究切往客户推理**，从而影响下一代模型领先节奏。"
         ]
       },
       {
@@ -179,8 +179,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.cnbc.com/2026/11/24/anthropic-stock-ipo-price.html",
         stance: "bull",
         points: [
-          "Jon Ma 尽管因算力供给假设调整下调了 2030 年远期测算，仍预计 Anthropic 2027 年年化收入有望跨过 2,000 亿美元量级。",
-          "他指出企业级 Agent 在全球大企业的渗透率仍极低，Anthropic 通过多芯片架构与更低单位任务成本（Opus 5.5 较前代降约 40%）正建立持续护城河。"
+          "Jon Ma 尽管下调了 2030 年远期测算，仍预计 Anthropic **2027 年年化收入有望跨过 2,000 亿美元**量级。",
+          "他指出企业级 Agent 在全球大企业渗透率仍极低，Anthropic 正通过**多芯片架构**与**单位任务成本降约 40%** 建立持续护城河。"
         ]
       },
       {
@@ -192,8 +192,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.wsj.com/finance/investing/anthropic-committed-to-spend-900-billion-wall-street-expects-its-debt-to-be-junk-5514d55d",
         stance: "bear",
         points: [
-          "Haircut 将 Anthropic 算力合约区分为对博通、谷歌、亚马逊、微软的 4,374 亿美元不可取消硬合同，以及对中小算力云的可取消软合同。",
-          "他指出 Anthropic 供应商承诺约为客户已锁订单的 65 倍，一旦新模型发布延期或长协机房迟到，现金流与利润都会立刻承压。"
+          "Haircut 将 Anthropic 算力合约区分为对四大巨头的 **4,374 亿美元不可取消硬合同**，以及对中小算力云的可取消软合同。",
+          "他指出 Anthropic **供应商承诺约为客户已锁订单的 65 倍**，一旦新模型延期或长协机房迟到，现金流与利润都会立刻承压。"
         ],
         quote: "买多了算力承诺会挤压现金流，买少了又会在模型竞赛中掉队。核心变量在于下一个模型能否按时交付并继续压低单位任务成本。"
       },
@@ -205,8 +205,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.forbes.com/sites/zacharyfolk/2026/11/24/anthropic-stock-falls-below-83-per-share-ipo-price/",
         stance: "bear",
         points: [
-          "Carnegie 投资研究负责人 Greg Halter 指出，高度受追捧的大型科技股在挂牌后普遍需要数月消化预期，很难一路单边上涨。",
-          "《福布斯》同时提醒，低价开源模型（含中国开源阵营）的快速追赶，加上联合创始人上市同期售股，使外界更加审慎地评估闭源模型的长期定价权。"
+          "Carnegie 投资研究负责人 Greg Halter 指出，热门大型科技股在挂牌后普遍需要**数月消化预期**，很难一路单边上涨。",
+          "《福布斯》同时提醒，**低价开源模型快速追赶**叠加**联合创始人上市同期售股**，使外界更加审慎地评估闭源模型的长期定价权。"
         ]
       },
       {
@@ -217,8 +217,8 @@ window.MONTHLY_DATA.news = [
         url: "https://fortune.com/2026/11/25/wall-street-anthropic-steal-generational-opportunity-stock-below-ipo-price/",
         stance: "bull",
         points: [
-          "Needham 分析师 Scott Berg 指出，Claude Code 等企业级开发与代理产品的落地速度远超传统软件周期，短期回调反而放大了长期需求与市场情绪的背离。",
-          "Wedbush 与 Oppenheimer 等机构也认为，企业客户对高可靠前沿模型的付费意愿仍在攀升，短期波动主要来自芯片与 AI 板块整体降温。"
+          "Needham 分析师 Scott Berg 指出，**Claude Code 等企业级产品落地速度远超传统软件周期**，短期回调反而放大了基本面与市场情绪的背离。",
+          "Wedbush 与 Oppenheimer 等机构也认为，企业对高可靠前沿模型的**付费意愿仍在攀升**，短期波动主要来自芯片与 AI 板块整体降温。"
         ]
       }
     ]
@@ -265,8 +265,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.cnbc.com/2026/10/31/openai-fundraising-20-billion-valuation.html",
         stance: "bear",
         points: [
-          "两家媒体援引知情人士指出，面对动辄数千亿美元的数据中心建设计划，部分原本有意参投的机构下调了出资额度。",
-          "募资目标与试探估值双双回落，说明一级市场不再无条件为前沿实验室的远期扩张愿景买单。"
+          "两家媒体援引知情人士指出，面对**数千亿美元的数据中心建设计划**，部分原本有意参投的机构下调了出资额度。",
+          "**募资目标与试探估值双双回落**，说明一级市场不再无条件为前沿实验室的远期扩张愿景买单。"
         ]
       },
       {
@@ -277,8 +277,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.bloomberg.com/news/articles/2026-11-06/openai-completes-11-billion-portion-of-funding-at-1-25-trillion-value",
         stance: "neutral",
         points: [
-          "彭博明确区分了 OpenAI 已到账的首笔 110 亿美元与尚未敲定的余下额度，避免外界误读整轮已顺利超募。",
-          "随着 Anthropic 通过招股书公开完整的算力承诺与毛利结构，OpenAI 明年筹备上市时将直接面对同等级别的效率比对。"
+          "彭博明确区分了**已到账的首笔 110 亿美元**与**尚未敲定的余下额度**，避免外界误读整轮已顺利超募。",
+          "随着 Anthropic 公开完整的算力承诺与毛利结构，OpenAI 明年筹备上市时将直接面对**同等级别的效率比对**。"
         ]
       },
       {
@@ -289,8 +289,8 @@ window.MONTHLY_DATA.news = [
         url: "https://techcrunch.com/2026/11/06/openai-reportedly-raises-an-additional-11-billion-at-a-1-25-trillion-valuation/",
         stance: "bear",
         points: [
-          "TechCrunch 综合多方消息指出，美国地方对数据中心用电审批的反弹与公开市场 AI 板块回调，使 OpenAI 放弃了 2026 年底前冲刺上市的设想。",
-          "同期对手 Anthropic 路演定价趋谨并出现首周破发，也促使 OpenAI 选择预留更长时间验证商业效率。"
+          "TechCrunch 指出，**地方数据中心用电审批反弹**与 **AI 板块回调**，使 OpenAI 放弃了 2026 年底前冲刺上市的设想。",
+          "同期对手 Anthropic 定价趋谨并出现**首周破发**，也促使 OpenAI 选择预留更长时间验证商业效率。"
         ]
       },
       {
@@ -301,8 +301,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.channelnewsasia.com/business/openai-gets-11-billion-funding-125-trillion-valuation-source-says-6532301",
         stance: "bull",
         points: [
-          "路透援引知情人士指出，SoftBank 与阿联酋 MGX 等核心战略股东依然领衔首笔交割，说明长期产业资金对 OpenAI 技术路线的信心没有动摇。",
-          "叠加 OpenAI 年化收入正逼近 500 亿美元，本轮更像是通往 2027 年上市前的一笔过渡性集群建设资金。"
+          "路透援引知情人士指出，**SoftBank 与阿联酋 MGX 依然领衔首笔交割**，说明长期产业资金对 OpenAI 技术路线的信心没有动摇。",
+          "叠加 OpenAI **年化收入正逼近 500 亿美元**，本轮更像是通往 2027 年上市前的**过渡性集群建设资金**。"
         ]
       },
       {
@@ -313,8 +313,8 @@ window.MONTHLY_DATA.news = [
         url: "https://podcasters.spotify.com/pod/show/sourcery/episodes/Anthropics-2T-IPO-Altimeters-Apoorv-Agrawal-on-OpenAI--SpaceX--Google-e3sfj1o",
         stance: "bull",
         points: [
-          "Apoorv Agrawal 将本轮 AI 投入放进先芯片、后基建、再应用的历史技术周期，认为当前仍处于基础设施铺设的前半程。",
-          "在他看来，OpenAI 与 Anthropic 的巨额算力与数据投入正在抬高行业准入门槛，而非简单的资金过热。"
+          "Apoorv Agrawal 沿“先芯片、后基建、再应用”的技术周期判断，当前仍处于**基础设施铺设的前半程**。",
+          "在他看来，两家头部实验室的巨额算力与数据投入正在**抬高行业准入门槛**，而非简单的资金过热。"
         ]
       },
       {
@@ -325,8 +325,8 @@ window.MONTHLY_DATA.news = [
         url: "https://dealroom.co/news/168544-openai-cuts-its-funding-round-target-by-10b-to-about-20b-as-the-ai-sell-/",
         stance: "neutral",
         points: [
-          "Dealroom 指出，即便目标缩水三分之一，OpenAI 单笔 110 亿美元到账依然位列全球科技史上最大私募交易之一。",
-          "但这一轮的真正信号在于节奏变化：私募机构正要求头部实验室给出更清晰的算力投入回报路径和上市时间表。"
+          "Dealroom 指出，即便目标缩水三分之一，OpenAI **单笔 110 亿美元到账**依然位列全球科技史上最大私募交易之一。",
+          "但本轮的真正信号在于节奏变化：私募机构正要求头部实验室给出更清晰的**算力回报路径与上市时间表**。"
         ]
       }
     ]
@@ -373,8 +373,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.reuters.com/3fec1b0a85a0/technology/nvidia-reinstates-jensen-huang-ceo-2026-11-23/",
         stance: "bear",
         points: [
-          "SemiAnalysis 指出，黄仁勋短时间内辞任不仅源于个人行为审查，还叠加了美方对受限 GPU 经第三国流向中国的持续追查。",
-          "该机构估算超过 1.5GW 受限英伟达芯片仍流入中国（属独立模型测算，非监管定论），预示东南亚等中转渠道将面临更严厉的发货核查。"
+          "SemiAnalysis 指出，黄仁勋辞任不仅源于个人行为审查，还叠加了美方对**受限 GPU 经第三国流向中国**的持续追查。",
+          "该机构估算**超过 1.5GW 受限芯片仍流入中国**（属独立测算，非监管定论），预示东南亚等中转渠道将面临更严厉的发货核查。"
         ]
       },
       {
@@ -385,8 +385,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.theguardian.com/technology/2026/nov/12/jensen-huang-affair-timeline",
         stance: "bull",
         points: [
-          "黄仁勋辞任后，员工与产业界迅速发起请愿并征集超 17 万签名，马斯克亲自签署声援，Jason Calacanis 等硅谷人士也公开力挺其回归。",
-          "支持者普遍认为，在中美 AI 算力竞赛的关键窗口期，黄仁勋对芯片研发与供应链调度的不可替代性远高于短期风波。但也有多位科技界女性高管批评这种英雄崇拜存在治理双重标准。"
+          "黄仁勋辞任后，员工与产业界迅速发起请愿并征集**超 17 万签名**，马斯克等硅谷人士公开力挺其回归。",
+          "支持者认为黄仁勋在**芯片研发与供应链调度**上难以替代；但多位科技界女性高管也批评这种做法存在**治理双重标准**。"
         ]
       },
       {
@@ -397,8 +397,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.cnbc.com/2026/11/08/nvidia-jensen-huang-email-board-of-directors-statement.html",
         stance: "bear",
         points: [
-          "Ornn 梳理发现，英伟达通过租约担保、直接承租、残值支持与生态投资深度绑定下游算力基建，最大名义敞口约 1,180 亿美元。",
-          "即便黄仁勋复职，这一系统性关联并未消失：一旦英伟达收紧对中小算力云的担保支持，下游集群的扩建速度就会先于需求放缓而受限。"
+          "Ornn 梳理发现，英伟达通过租约担保、直接承租、残值支持与生态投资深度绑定下游基建，**最大名义敞口约 1,180 亿美元**。",
+          "即便黄仁勋复职，这一系统性关联并未消失：一旦英伟达**收紧对中小算力云的担保支持**，下游集群扩建速度就会先于需求受限。"
         ]
       },
       {
@@ -409,8 +409,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.reuters.com/3fec1b0a85a0/technology/nvidia-reinstates-jensen-huang-ceo-2026-11-23/",
         stance: "bear",
         points: [
-          "路透指出，尽管临时 CEO Colette Kress 期间公司运营平稳，董事会在内部调查尚未完结时便迅速让创始人复职，凸显公司在技术与商业决策上缺乏可替代的继任梯队。",
-          "多位公司治理学者质疑，在市场剧烈波动与外部压力下，董事会已难以对超级创始人形成有效约束。"
+          "路透指出，董事会在**内部调查尚未完结**时便迅速让创始人复职，凸显英伟达**缺乏可替代的继任梯队**。",
+          "多位公司治理学者质疑，在市场剧烈波动与外部压力下，**董事会已难以对超级创始人形成有效约束**。"
         ]
       },
       {
@@ -421,8 +421,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.channelnewsasia.com/business/moodys-says-nvidias-huang-reinstatement-eases-uncertainty-ratings-unchanged-6582956",
         stance: "bull",
         points: [
-          "穆迪与多家核心机构认为，黄仁勋回归第一时间稳住了英伟达从台积电代工、封装到云大厂交付的全链条协同，消除了短期领导层真空。",
-          "叠加英伟达单季营收突破 1,158 亿美元（同比翻倍）的强劲交付表现，下一代 Rubin 芯片路线图与算力需求基本面未受实质破坏。"
+          "穆迪等机构认为，黄仁勋复职第一时间稳住了**台积电代工、封装到云大厂交付的全链条协同**，消除了短期领导层真空。",
+          "叠加单季营收突破 **1,158 亿美元（同比翻倍）**，下一代 **Rubin 芯片路线图**与算力需求基本面未受实质破坏。"
         ]
       },
       {
@@ -433,8 +433,8 @@ window.MONTHLY_DATA.news = [
         url: "https://fortune.com/2026/11/28/trump-jensen-huang-nvidia-intervention/",
         stance: "neutral",
         points: [
-          "《财富》指出，白宫与特朗普公开支持黄仁勋回归并释放缓和信号，为英伟达复职扫除了部分行政阻力。",
-          "但美国国会两党议员依然态度强硬，已正式传召黄仁勋及高管出席听证会核查芯片出口流向，说明合规博弈远未画上句号。"
+          "《财富》指出，**白宫与特朗普公开表态支持**并释放缓和信号，为英伟达复职扫除了部分行政阻力。",
+          "但**美国国会两党议员态度依然强硬**，已正式传召黄仁勋出席听证会核查芯片流向，说明合规博弈远未结束。"
         ]
       }
     ]
@@ -470,15 +470,15 @@ window.MONTHLY_DATA.news = [
         {
           name: "上游筹资变难与供给分化",
           points: [
-            "一座 AI 园区约三分之二投入在快速迭代的 GPU 上，加上电力与环评审批屡屡延期（如 Oracle 园区与内华达项目），外部资金对缺乏现金流垫子的新兴算力云越来越谨慎。",
-            "英伟达表态不会为新云融资兜底，Silicon Data 也监测到高度依赖新融资投放的 B200 现货租金涨得比长约快，印证部分新机房扩建正因融资变难而放缓。"
+            "一座 AI 园区约**三分之二投入在快速迭代的 GPU** 上，加上电力与环评审批延期，外部资金对**缺乏现金流垫子的新兴算力云**越来越谨慎。",
+            "**英伟达表态不为新云融资兜底**，**B200 现货租金涨得比长约快**，印证部分新机房扩建正因融资变难而放缓。"
           ]
         },
         {
           name: "刚性需求仍在，资金向巨头长约集中",
           points: [
-            "CoreWeave 手握头部模型与云厂商的长期算力合约，2027 年产能超订 10 倍，已签集群具备明确交付需求。",
-            "从约 90 亿美元客户预付款到绑定 Meta 合同的 45 亿美元低息项目贷可见，外部资金并未撤离 AI 数据中心，只是不再给纯信用扩张放水，未来上游扩产将高度向大云厂与绑定巨头长约的头部玩家集中。"
+            "CoreWeave 手握头部模型与云厂商长期合约，**2027 年产能超订 10 倍**，已签集群具备明确交付需求。",
+            "从 **90 亿美元客户预付款**到绑定 Meta 的 **45 亿美元低息项目贷**可见，资金并未撤离数据中心，而是**向大云厂与绑定巨头长约的头部玩家集中**。"
           ]
         }
       ]
@@ -493,8 +493,8 @@ window.MONTHLY_DATA.news = [
         url: "https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Third-Quarter-2026-Webcast-Transcript.pdf",
         stance: "bear",
         points: [
-          "马斯克直言对纯靠借债建 AI 数据中心的公司而言，常规融资大门几乎已经关闭，200 多家中小算力云将面临残酷洗牌与整合。",
-          "但他同时在 SpaceX 投资人会议上强调，AI 算力短缺会持续很久，连老一代 H100 的每瓦租金都在上涨而非下跌。"
+          "马斯克直言对纯靠借债建机房的公司而言，**常规融资大门几乎已关闭**，**200 多家中小算力云**将面临洗牌与整合。",
+          "但他同时强调 **AI 算力短缺会持续很久**，连老一代 **H100 的每瓦租金仍在上涨**而非下跌。"
         ]
       },
       {
@@ -505,8 +505,8 @@ window.MONTHLY_DATA.news = [
         url: "https://ai-daily.ihainan.me/2026-11-05.html#s34",
         stance: "bear",
         points: [
-          "Martin Casado 指出大型云厂商已吸纳巨量低成本基础设施资金，缺乏自身现金流托底的新兴算力云越来越难独立筹到建群资金。",
-          "未来中小算力云若想扩建新一代 GPU 集群，必须绑定头部模型实验室的预付款或大型云厂商的信用背书。"
+          "Martin Casado 指出大云厂商已吸纳巨量低成本资金，**缺乏自身现金流的新兴算力云**越来越难独立筹到建群资金。",
+          "未来中小算力云若想扩建新一代集群，必须绑定**头部实验室预付款**或**大型云厂商的信用背书**。"
         ]
       },
       {
@@ -517,8 +517,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.morningstar.com/news/dow-jones/202611115039/neocloud-stocks-gain-after-coreweaves-results-ease-investor-concerns-over-financing-costs",
         stance: "bull",
         points: [
-          "花旗指出 CoreWeave 明确表态 2027 年前不再依赖高息无担保借款，转而依靠大客户预付和现金流推进交付，对 Nebius 等同业均属正面信号。",
-          "Morningstar 分析师 Luke Yang 也认为 CoreWeave 短期已签合约交付无虞，但未来五年持续扩产依然考验筹资结构。"
+          "花旗指出 CoreWeave 明确表态 **2027 年前不再依赖高息无担保借款**，转而靠**大客户预付与现金流**推进交付，对同业均属正面信号。",
+          "Morningstar 分析师认为 CoreWeave **短期已签合约交付无虞**，但未来五年持续扩产仍考验筹资结构。"
         ]
       },
       {
@@ -529,8 +529,8 @@ window.MONTHLY_DATA.news = [
         url: "https://restructuringnewsletter.com/p/data-center-financing-primer",
         stance: "neutral",
         points: [
-          "Pari Passu 拆解指出，云巨头资本支出增速高达 70% 而现金流仅增 23%，于是把重资产移出表外，而新兴算力云既租机房又借钱买芯片，同时背负两层约束。",
-          "更重要的是，整个上游链条最终买单的需求高度集中在 OpenAI 与 Anthropic 等极少数实验室，若未来再融资不畅，建设节奏将被迫放慢或成本回流至云巨头身上。"
+          "Pari Passu 指出，云巨头资本支出增速 **70%** 远超现金流增速 **23%**，便将重资产移出表外，导致新兴算力云同时背负**机房租约与购卡负债两层约束**。",
+          "整个上游链条最终买单的需求高度集中在 **OpenAI 与 Anthropic 等极少数实验室**，若再融资不畅，建设节奏将被迫放慢或成本回流云巨头。"
         ]
       },
       {
@@ -541,8 +541,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.cnbc.com/2026/11/09/coreweave-debt-credit-risk-neoclouds.html",
         stance: "bear",
         points: [
-          "Steve Hou 追踪今年 1 至 11 月 GPU 租金发现，依赖新融资投放的 B200 现货租金跑赢 24 个月长约，长约折扣从 7.9% 扩至 18.1%，符合新供给受阻特征。",
-          "他同时指出 CoreWeave 对老一代芯片约 30%–50% 的续约涨价更像一次性重置，而下一代 B300 即将铺货也在压低 B200 远期预期。"
+          "Steve Hou 追踪发现，**B200 现货租金跑赢 24 个月长约**，长约折扣从 **7.9% 扩至 18.1%**，印证新供给受阻特征。",
+          "他指出老一代芯片 **30%–50% 的续约涨价**更像一次性重置，而下一代 **B300 即将铺货**也在压低 B200 远期预期。"
         ]
       },
       {
@@ -553,8 +553,8 @@ window.MONTHLY_DATA.news = [
         url: "https://thedefiant.io/frontier/markets/coreweave-banks-plan-4-5-billion-meta-tied-loan-sale",
         stance: "bull",
         points: [
-          "报道指出，摩根士丹利与三菱日联筹备的 45 亿美元贷款定向用于 CoreWeave 佐治亚州 Meta 园区，初步定价仅 7% 至 7.5%，远低于母公司纯信用成本。",
-          "基础设施顾问机构认为，这证明机构资金并非全面看空 AI 数据中心，只要项目与科技巨头长约和物理资产清晰隔离，上游扩建依然能拿到低成本长钱。"
+          "大摩与三菱日联筹备的 **45 亿美元项目贷**定向用于 Meta 园区，**利率仅 7%–7.5%**，远低于母公司纯信用成本。",
+          "基础设施顾问机构认为，只要项目与**科技巨头长约及物理资产清晰隔离**，上游扩建依然能拿到低成本长钱。"
         ]
       }
     ]
@@ -590,15 +590,15 @@ window.MONTHLY_DATA.news = [
         {
           name: "短期训练与海外机房承压",
           points: [
-            "美国智库 Institute for Progress 估算海外远程机房约占中国可用 AI 算力的 24%（属智库测算）。叠加海外反蒸馏限制，中国前沿大模型短期很难再靠海外租卡灵活扩容。",
-            "东南亚服务中资租户的数据中心贷款和上市计划已经率先叫停，在海外建机房、远程调用先进卡的模式面临许可、清单与资金三重限制。"
+            "美国智库 IFP 估算**海外远程机房约占中国可用 AI 算力的 24%**（智库测算）。叠加海外反蒸馏限制，中国前沿模型短期很难再靠海外租卡灵活扩容。",
+            "东南亚服务中资租户的**数据中心贷款与上市计划率先叫停**，海外租卡模式正面临**许可、清单与资金三重限制**。"
           ]
         },
         {
           name: "中长期国产算力生态加速",
           points: [
-            "海外租卡不确定性陡增后，中国大模型与云厂商将更坚定地把研发与采购预算转向本土算力集群，华为昇腾、寒武纪、平头哥等国产芯片从备选变为刚需。",
-            "国内超节点互联、高带宽内存替代与异构推理软件栈的工程适配，有望在真实大规模训练需求倒逼下明显提速。"
+            "海外租卡受阻后，中国模型与云厂商将把预算转向**本土算力集群**，**华为昇腾、寒武纪、平头哥**等国产芯片从备选变为刚需。",
+            "国内**超节点互联、高带宽内存替代与异构推理软件栈**的工程适配，有望在大规模真实训练需求倒逼下明显提速。"
           ]
         }
       ]
@@ -612,8 +612,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.ashurstperkinscoie.com/en/insights/bis-issues-interim-final-rule-restricting-remote-access-to-advanced-us-ai-chips/",
         stance: "neutral",
         points: [
-          "律所解读指出，BIS 新规并非只针对印尼、马来、新加坡、泰国和巴西，而是对全球任何向受限实体提供超 1,200 万 TPP 远程算力的机房设置许可门槛。",
-          "存量服务虽获得 90 天合规缓冲期，但跨国云商必须建立严格的客户尽调机制，合规成本与法律责任大幅上移。"
+          "律所解读指出，BIS 新规不仅针对五国，而是对全球任何提供超 **1,200 万 TPP 远程算力**的机房**全面设置许可门槛**。",
+          "存量服务虽有 **90 天缓冲期**，但跨国云商必须建立严格**客户尽调机制**，合规成本与法律责任大幅上移。"
         ]
       },
       {
@@ -624,8 +624,8 @@ window.MONTHLY_DATA.news = [
         url: "https://omny.fm/shows/odd-lots/how-ai-is-forcing-china-to-reshape-industrial-policy",
         stance: "neutral",
         points: [
-          "Kyle Chan 分析指出，在外部管制持续收紧下，国内实验室向华为昇腾等国产芯片迁移的决心增强，软件适配与系统级超节点成为追赶抓手。",
-          "同时客观指出，本土算力在先进晶圆产能、光刻设备与高带宽内存（HBM）上仍面临物理瓶颈，国产替代是一场需要数年的系统工程。"
+          "Kyle Chan 指出，在外部管制收紧下，国内向国产芯片迁移的决心增强，**软件适配与系统级超节点**成为关键追赶抓手。",
+          "同时指出本土算力在**先进晶圆产能、光刻设备与 HBM** 上仍面临物理瓶颈，国产替代是一场需要数年的系统工程。"
         ]
       },
       {
@@ -636,8 +636,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.chinadailyasia.com/hk/article/643272",
         stance: "bull",
         points: [
-          "银河国际（CGS International）认为，马来西亚与泰国的数据中心外商投资与资本开支短期内会因等待许可细则而明显放慢。",
-          "但从中期看，东南亚本土企业上云、区域数字化转型以及各国主权 AI 建设计划依然稳健，不会彻底扭转当地算力基建的长期趋势。"
+          "银河国际认为，**马来西亚与泰国的数据中心外商投资**短期内会因等待许可细则而明显放慢。",
+          "但中期看，东南亚**本土企业上云与各国主权 AI 建设**依然稳健，不会彻底扭转当地基建的长期趋势。"
         ]
       },
       {
@@ -648,8 +648,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.spglobal.com/ratings/en/regulatory/article/asia-pacific-data-centers-face-higher-risks-after-us-chips-ruling-s101719680",
         stance: "bear",
         points: [
-          "标普全球报告警示，高度依赖中资租户与美制高端 GPU 的亚太新兴算力云，正同时面临机柜空置率上升与项目再融资收紧的双重冲击。",
-          "即便未来美方在执行层面出现局部豁免，政策不确定性已经永久改变了亚太数据中心开发商与银行的风险评估方式。"
+          "标普全球警示，依赖中资租户与美制 GPU 的亚太算力云，正面临**机柜空置率上升**与**再融资收紧**的双重冲击。",
+          "即便未来出现局部豁免，**政策不确定性**已永久改变亚太数据中心开发商与银行的风险评估方式。"
         ]
       },
       {
@@ -661,8 +661,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.bloomberg.com/news/articles/2026-11-25/billions-in-data-center-deals-grind-to-halt-after-ai-chip-curbs",
         stance: "bear",
         points: [
-          "sleepy 指出实体清单覆盖所有受美国出口管理条例管辖的物项，美方只要认定存在转运风险就可以直接拒绝许可。",
-          "东南亚机房虽然具备土地和电力，但银行与投资方担心触碰美国合规红线，已提前停贷撤资。这导致海外机房的融资在芯片正式断供前就已受阻。"
+          "sleepy 指出实体清单覆盖所有受 EAR 管辖物项，美方只要认定存在**转运风险即可直接拒批许可**。",
+          "东南亚机房虽有土地和电力，但银行与投资方担心触碰合规红线已**提前停贷撤资**，导致**融资先于芯片断供受阻**。"
         ]
       },
       {
@@ -673,8 +673,8 @@ window.MONTHLY_DATA.news = [
         url: "https://www.forbes.com/sites/siladityaray/2026/11/26/nvidia-reportedly-halts-ai-chip-shipments-to-southeast-asia-as-us-tightens-china-curbs/",
         stance: "bear",
         points: [
-          "综合外媒与招股文件，Nscale、DayOne、Megaspeed、GMI Cloud 及印尼 1.5 亿美元 B300 租约等 8 条离岸算力链路在两周内同步受压，已难靠简单更换中转国绕开。",
-          "《福布斯》等进一步提到，英伟达暂停向东南亚发运先进服务器后，部分中国模型实验室的下一代旗舰版本可能面临算力调度与发布节奏延后风险。"
+          "综合外媒与招股文件，Nscale、DayOne、Megaspeed 等 **8 条离岸算力链路两周内同步受压**，已难靠更换中转国绕开。",
+          "《福布斯》提到，英伟达**暂停向东南亚发运先进服务器**后，部分中国实验室下一代旗舰版本可能面临**发布节奏延后风险**。"
         ]
       }
     ]

@@ -13,24 +13,26 @@
 ├── index.html                      # 主入口（与 AI产业月度研讨-2026.11.html 同步，直接双击即可浏览）
 ├── AI产业月度研讨-2026.11.html      # 当期归档入口文件
 ├── assets/
-│   ├── styles.css                  # 蓝白灰极简 Portfolio 设计系统（含侧边隐藏抽屉导航、响应式布局）
+│   ├── styles.css                  # 蓝白灰极简 Portfolio 设计系统（含侧边隐藏抽屉导航、阅读器弹层、响应式布局）
 │   ├── logos.js                    # 内联 SVG 品牌 Logo 库（算力行业全图谱 40+ 代表公司矢量标识，离线可用）
-│   ├── charts.js                   # 纯 SVG 静态/交互图表组件（离线可用，无外部 CDN 依赖）
-│   └── app.js                      # 数据驱动渲染引擎（自动生成目录/页码/顶部滚动条/筛选器/图谱交互）
+│   ├── charts.js                   # 纯 SVG 自有统计图表组件（离线可用，无外部 CDN 依赖）
+│   ├── app.js                      # Schema v2 数据驱动渲染引擎（兼容 v1，支持完整阅读器、原图灯箱、实名评述）
+│   └── 2026-11/reports/<slug>/     # Part B 机构报告原图、地图、GIF 动图资源目录（原图直插，不重绘 SVG）
 ├── data/
 │   └── 2026-11/                    # 按月份独立维护，每月更新只需复制该目录并精准修改
-│       ├── meta.js                 # 封面期号、副标题、本月核心研判与章节导语
-│       ├── macro.js                # M 部分：宏观环境（通胀与美联储利率、美国中期选举对 AI 传导）
-│       ├── news.js                 # A 部分：本月重点新闻（背景 → 事实时间线 → 市场多空看法）
-│       ├── trends.js               # B 部分：机构趋势与价值链洞察（核心观点 + 图表 + 国内对照）
-│       ├── funding.js              # C 部分：投融资趋势总览 + 美国/中国明细（自动同步顶部滚动条）
-│       ├── maps.js                 # D 部分：具身智能图谱与案例 + 算力行业全图谱交互数据
+│       ├── meta.js                 # 封面期号、副标题、本月核心研判与可选跨报告 Fund Thesis
+│       ├── news.js                 # A 部分：本月重点新闻（按 firstDate 排序，支持交锋链与实名多渠道评述）
+│       ├── trends.js               # B 部分：机构趋势与价值链洞察（支持原图画廊、主题聚类、全屏完整阅读器）
+│       ├── funding.js              # C 部分：投融资水温总览 + 美国/中国明细（支持公司深度背景卡片）
+│       ├── macro.js                # C 部分（后段）：宏观环境（通胀与美联储利率、美国中期选举对 AI 传导）
+│       ├── maps.js                 # D 部分：具身智能图谱与案例 + 算力行业全图谱 + 可选 extraMaps
 │       └── topics.js               # E 部分：重点研讨议题（聚焦商业模式、产品形态与产业路径）
 ├── sources/                        # 本地归档的参考资料副本
 │   ├── 算力行业全图谱.md
 │   ├── 单页图谱版式_v1.md
 │   ├── 算力产业图谱维护方案_v1.md
 │   └── AI行业全景图-原始.html
+├── SCHEMA.md                       # Schema v2 完整数据契约（供内容端回填结构化字段与原图资源）
 ├── README.md                       # 项目说明、滚动更新 SOP、入选规则（原 E3）与日报对接规范（原 C3）
 └── 更新日志.md                      # 每月版本演进记录与内部待核查清单
 ```
@@ -117,5 +119,7 @@ git remote add origin <你的 GitHub 仓库地址>
 git push -u origin main
 ```
 
+- **数据结构契约**：完整字段与原图路径规范详见 [`SCHEMA.md`](./SCHEMA.md)（支持 Schema v1 向后兼容与 Schema v2 完整阅读器、原图画廊、实名评述、保密隔离）
 - **远程仓库地址**：`https://github.com/NOSIEMPRE/-ai-industry-monthly.git`
+- **协作分支规范**：`main` 仅保留对外定稿；前端引擎更新走 `feat/*` 分支 PR，内容与原图回填走 `data/*` 分支 PR
 - **GitHub Pages 在线访问**：`https://nosiempre.github.io/-ai-industry-monthly/`（在仓库 `Settings → Pages` 开启 `main / (root)` 后生效）

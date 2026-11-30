@@ -11,10 +11,10 @@ window.MONTHLY_DATA.trends = [
     reportUrl: "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
     title: "2026 年企业 AI 现状",
     quote: "企业 AI 已从部门试点变成独立的新增投入池，自主 Agent 正在取代单次聊天，成为企业消耗算力和重构软件工具的主要驱动力。",
-    editorNote: "这份报告最值得关注的是三组产业结构信号：企业支出超预期主要由重度用户拉动；55% 为净新增预算而非单纯替代传统软件；开源模型调用量已占 19% 但支出仅占 4%，其中中国开源模型占据海外开源支出的 89%。",
+    editorNote: "这份报告最值得关注的是三组产业结构信号：企业支出超预期主要由重度用户拉动，55% 为净新增预算而非单纯替代传统软件，开源模型调用量已占 19% 但支出仅占 4%，其中中国开源模型占据海外开源支出的 89%。",
     bullets: [
       "截至 2026 年 9 月，全球企业 AI 年化部署支出达 $176.8B（同比 5.4×），每 $1 模型研发投入已对应 $1.70 部署侧收入。",
-      "Anthropic、OpenAI、Google 占约 69% 企业部署支出；编程（$34.0B）与企业助手（$25.0B）合计占应用支出 76%，但传统核心业务系统尚未出现大规模替换。"
+      "Anthropic、OpenAI、Google 占约 69% 企业部署支出。编程（$34.0B）与企业助手（$25.0B）合计占应用支出 76%，但传统核心业务系统尚未出现大规模替换。"
     ],
     figures: [
       { src: "assets/2026-11/reports/menlo-enterprise-ai/01-enterprise-ai-spend.jpg", caption: "图 1：2023–2026 年全球企业 AI 部署支出规模（三年跃升约百倍至 $176.8B）", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/", page: "P.2" },
@@ -26,8 +26,8 @@ window.MONTHLY_DATA.trends = [
       { src: "assets/2026-11/reports/menlo-enterprise-ai/07-frontier-models-gaining-share.jpg", caption: "图 7：前沿模型持续扩大企业支出与调用量份额", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/", page: "P.8" },
       { src: "assets/2026-11/reports/menlo-enterprise-ai/08-open-source-tokens-vs-spend.jpg", caption: "图 8：开源模型调用量升至 19% 但支出降至 4%，中国模型占开源支出 89%", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/", page: "P.9" },
       { src: "assets/2026-11/reports/menlo-enterprise-ai/09-post-training-adoption.jpg", caption: "图 9：企业后训练采用率升至 10%，其中 91% 依赖外部推理与数据伙伴", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/", page: "P.11" },
-      { src: "assets/2026-11/reports/menlo-enterprise-ai/10-coding-leads-application-spend.jpg", caption: "图 10：企业 AI 应用支出分布——编程（$34.0B）与聊天助手（$25.0B）占 76%", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/", page: "P.12" },
-      { src: "assets/2026-11/reports/menlo-enterprise-ai/11-ai-coding-spend.jpg", caption: "图 11：AI 编程支出拆解——实验室自有工具与独立编程平台同步高增", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/", page: "P.13" },
+      { src: "assets/2026-11/reports/menlo-enterprise-ai/10-coding-leads-application-spend.jpg", caption: "图 10：企业 AI 应用支出分布（编程 $34.0B 与聊天助手 $25.0B 占 76%）", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/", page: "P.12" },
+      { src: "assets/2026-11/reports/menlo-enterprise-ai/11-ai-coding-spend.jpg", caption: "图 11：AI 编程支出拆解（实验室自有工具与独立编程平台同步高增）", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/", page: "P.13" },
       { src: "assets/2026-11/reports/menlo-enterprise-ai/12-horizontal-ai-market-map.jpg", caption: "图 12：企业水平 AI 应用市场地图", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/", page: "P.14" },
       { src: "assets/2026-11/reports/menlo-enterprise-ai/13-vertical-ai-market-map.jpg", caption: "图 13：企业垂直 AI 应用市场地图（医疗与法律领跑）", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/", page: "P.15" },
       { src: "assets/2026-11/reports/menlo-enterprise-ai/14-startups-vs-incumbents.jpg", caption: "图 14：AI 原生公司 vs 传统软件厂商各品类份额对照", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/", page: "P.16" },
@@ -38,8 +38,8 @@ window.MONTHLY_DATA.trends = [
       {
         heading: "企业 AI 步入经济体量，新增预算主导而非零和替代",
         paragraphs: [
-          "Menlo 报告测算，全球企业 AI 部署支出一年内从 $33B 跃升至 $176.8B（三年约百倍），已相当于公有云总收入的 30% 以上；同期模型开发侧支出为 $102.5B，企业部署收入已达到研发投入的 1.7 倍。",
-          "针对传统软件会被迅速取代的担忧，Menlo 调研显示 55% 的增量 AI 支出为净新增预算；来自既有软件预算的占 22%，且其中多数仍留在原有软件厂商的 AI 升级套件中，仅 9% 流向 AI 原生厂商，Salesforce、Workday、Oracle 等核心记录系统尚未出现大规模替换。"
+          "Menlo 报告测算，全球企业 AI 部署支出一年内从 $33B 跃升至 $176.8B（三年约百倍），已相当于公有云总收入的 30% 以上。同期模型开发侧支出为 $102.5B，企业部署收入已达到研发投入的 1.7 倍。",
+          "针对传统软件会被迅速取代的担忧，Menlo 调研显示 55% 的增量 AI 支出为净新增预算，来自既有软件预算的占 22%，且其中多数仍留在原有软件厂商的 AI 升级套件中，仅 9% 流向 AI 原生厂商，Salesforce、Workday、Oracle 等核心记录系统尚未出现大规模替换。"
         ],
         figureRefs: [0, 5]
       },
@@ -54,7 +54,7 @@ window.MONTHLY_DATA.trends = [
       {
         heading: "模型格局：能力溢价向两强集中，开源靠低价跑量且中国模型领跑",
         paragraphs: [
-          "企业选型依然将模型能力置于价格之前：Anthropic、OpenAI、Google 三家拿下 69% 的企业部署支出；在企业 LLM API 支出中，Anthropic 份额升至 55%、OpenAI 升至 31%，Google 降至 9%。",
+          "企业选型依然将模型能力置于价格之前：Anthropic、OpenAI、Google 三家拿下 69% 的企业部署支出。在企业 LLM API 支出中，Anthropic 份额升至 55%、OpenAI 升至 31%，Google 降至 9%。",
           "价格竞争主要发生在小模型与开源层：开源模型 token 份额从 11% 翻升至 19%（吞吐量增 22.5×），但因均价下降 3.3 倍至 $0.13 / 百万 token，支出占比反从 6% 降至 4%。在开源支出中，中国模型占据 89%（Kimi 61%、DeepSeek 15%、GLM 11%、Qwen 3%）。此外，企业后训练采用率已从 6% 升至 10%，其中 91% 借助 Fireworks、Modal、Mercor 等外部推理与数据平台。"
         ],
         figureRefs: [3, 6, 7, 8]
@@ -62,7 +62,7 @@ window.MONTHLY_DATA.trends = [
       {
         heading: "应用落地规律：可行动、有上下文、可验证的三要素",
         paragraphs: [
-          "企业 AI 应用支出高度集中在同时具备三项条件的场景——Agent 可直接接入工作系统、能获取过程上下文、且任务结果可自动验证。编程（$34.0B，同比 7.7×）与企业聊天助手（$25.0B，3.0×）合计占应用支出的 76%。",
+          "企业 AI 应用支出高度集中在同时具备三项条件的场景：Agent 可直接接入工作系统、能获取过程上下文，且任务结果可自动验证。编程（$34.0B，同比 7.7×）与企业聊天助手（$25.0B，3.0×）合计占应用支出的 76%。",
           "在编程领域，实验室自有产品（Claude Code、Codex）以 $24.0B 占 70%，但独立平台（Cursor、Cognition、Factory、Lovable 等）仍增长 2.9× 至 $10.1B，并催生代码审阅、构建部署与运维自动化生态。垂直行业中医疗（$3.7B）与法律（$1.8B）位居前二。"
         ],
         figureRefs: [9, 10, 11, 12]
@@ -70,7 +70,7 @@ window.MONTHLY_DATA.trends = [
       {
         heading: "AI 原生 vs 传统软件，以及面向机器速度的新基础设施",
         paragraphs: [
-          "竞争分界线愈发清晰：在 AI 必须嵌入既有核心记录系统的领域，传统厂商凭借分发与数据位置守住并扩大份额（IT 91%、数据科学 88%、HR 68%）；而在 Agent 重写工作流本身的品类，AI 原生公司凭借产品速度占据主导（编程占 96%）。",
+          "竞争分界线愈发清晰：在 AI 必须嵌入既有核心记录系统的领域，传统厂商凭借分发与数据位置守住并扩大份额（IT 91%、数据科学 88%、HR 68%），而在 Agent 重写工作流本身的品类，AI 原生公司凭借产品速度占据主导（编程占 96%）。",
           "74% 的构建团队已采用 Agent 编排工作流（32% 使用多 Agent 协同），直接推动软件基础设施面向机器速度重构：按任务瞬时启停的数据库、代码沙箱（采用率 11% → 40%）、专用搜索（5% → 30%）与浏览器基础设施（4% → 14%）成为核心增量。"
         ],
         figureRefs: [13, 14, 15]
@@ -95,25 +95,25 @@ window.MONTHLY_DATA.trends = [
     reportTitle: "2026: The State of AI in Healthcare",
     reportUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/",
     title: "2026 年医疗健康 AI 现状",
-    quote: "医疗已成为 AI 最大的垂直行业，制药与生命科学进入规模化落地阶段；传统医疗软件巨头正在反攻病历记写，新机会转向临床辅助、新药研发与医保风控。",
-    editorNote: "对技术与产业研究而言，核心增量在两条机制：一是电子病历巨头反击使病历记写迅速商品化、医院采购周期拉长回 10–11 个月；二是医院用 AI 编码推高了理赔账单，正倒逼支付方用 AI 对抗 AI。药企预期缩短一年研发周期在临床验证前仍具争议。",
+    quote: "医疗已成为 AI 最大的垂直行业，制药与生命科学进入规模化落地阶段。传统医疗软件巨头正在反攻病历记写，新机会转向临床辅助、新药研发与医保风控。",
+    editorNote: "对技术与产业研究而言，核心增量在两条机制：一是电子病历巨头反击使病历记写迅速商品化、医院采购周期拉长回 10–11 个月，二是医院用 AI 编码推高了理赔账单，正倒逼支付方用 AI 对抗 AI。药企预期缩短一年研发周期在临床验证前仍具争议。",
     bullets: [
-      "医疗健康垂直支出增长 2.5× 至 $3.7B，超法律（$1.8B）两倍；行业专用应用占医疗 AI 支出的 50%（全行业平均仅 24%）。",
-      "制药与生命科学支出跃升 23× 至 $700M；病历记写新增支出的 68% 已被 Microsoft 与 Epic 收割，高增长转向临床副驾驶（5.5×）与患者互动（4.5×）。"
+      "医疗健康垂直支出增长 2.5× 至 $3.7B，超法律（$1.8B）两倍，其中行业专用应用占 50%（全行业平均仅 24%）。",
+      "制药与生命科学支出跃升 23× 至 $700M。病历记写新增支出的 68% 已被 Microsoft 与 Epic 收割，高增长转向临床副驾驶（5.5×）与患者互动（4.5×）。"
     ],
     figures: [
       { src: "assets/2026-11/reports/menlo-healthcare/01-vertical-ai-spend-by-category.jpg", caption: "图 1：按行业划分的垂直 AI 支出（医疗 $3.7B 居首位，2025 vs 2026）", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.2" },
       { src: "assets/2026-11/reports/menlo-healthcare/02-healthcare-ai-spend-by-category.jpg", caption: "图 2：2025–2026 年医疗健康 AI 支出细分（医疗机构 77% / 制药 19% / 支付方 4%）", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.3" },
       { src: "assets/2026-11/reports/menlo-healthcare/03-share-of-ai-spend-by-vendor-type.jpg", caption: "图 3：按厂商类型划分的医疗 AI 支出份额（行业专用厂商占 50%）", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.4" },
       { src: "assets/2026-11/reports/menlo-healthcare/04-life-sciences-scaled-production.jpg", caption: "图 4：生命科学企业规模化生产部署比例一年内从 12% 升至 43%", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.5" },
-      { src: "assets/2026-11/reports/menlo-healthcare/05-market-map-life-sciences.jpg", caption: "图 5：医疗健康 AI 市场地图——生命科学（生物基础模型 / 科学发现 / 临床 / 商业化）", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.6" },
+      { src: "assets/2026-11/reports/menlo-healthcare/05-market-map-life-sciences.jpg", caption: "图 5：医疗健康 AI 市场地图：生命科学（生物基础模型 / 科学发现 / 临床 / 商业化）", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.6" },
       { src: "assets/2026-11/reports/menlo-healthcare/05b-tweet-life-sciences-map.jpg", caption: "图 5b：生命科学市场地图（Menlo 官方发布帖版本）", sourceUrl: "https://x.com/MenloVentures/status/2124947770268340566", page: "Map" },
       { src: "assets/2026-11/reports/menlo-healthcare/06-ai-role-in-drug-rd.jpg", caption: "图 6：AI 在药物研发中的贡献度预期、耗时缩短预期与研发预算占比变化", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.7" },
       { src: "assets/2026-11/reports/menlo-healthcare/07-incumbents-scribe-share.jpg", caption: "图 7：现任厂商（Microsoft、Epic）拿下 2026 年新增病历记写支出的 68%", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.9" },
-      { src: "assets/2026-11/reports/menlo-healthcare/08-copilots-and-patient-engagement.jpg", caption: "图 8：增长最快用例——临床副驾驶（5.5×，OpenEvidence 占 64%）与患者互动（4.5×）", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.10" },
-      { src: "assets/2026-11/reports/menlo-healthcare/09-providers-buying-preferences.jpg", caption: "图 9：医疗机构按工作流的采购偏好——越靠近患者，越倾向第三方 AI", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.10" },
+      { src: "assets/2026-11/reports/menlo-healthcare/08-copilots-and-patient-engagement.jpg", caption: "图 8：增长最快用例：临床副驾驶（5.5×，OpenEvidence 占 64%）与患者互动（4.5×）", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.10" },
+      { src: "assets/2026-11/reports/menlo-healthcare/09-providers-buying-preferences.jpg", caption: "图 9：医疗机构按工作流的采购偏好（越靠近患者，越倾向第三方 AI）", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.10" },
       { src: "assets/2026-11/reports/menlo-healthcare/10-outpatient-vs-health-systems-ehr.jpg", caption: "图 10：大型医疗系统 vs 门诊独立机构对电子病历厂商的采购偏好差异", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.11" },
-      { src: "assets/2026-11/reports/menlo-healthcare/11-market-map-providers-payers.jpg", caption: "图 11：医疗健康 AI 市场地图——医疗机构与支付方全景", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.12" },
+      { src: "assets/2026-11/reports/menlo-healthcare/11-market-map-providers-payers.jpg", caption: "图 11：医疗健康 AI 市场地图：医疗机构与支付方全景", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.12" },
       { src: "assets/2026-11/reports/menlo-healthcare/12-procurement-cycles.jpg", caption: "图 12：医疗 AI 采购周期回升至 10–11 个月（健康系统 +52%，门诊 +128%）", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.14" },
       { src: "assets/2026-11/reports/menlo-healthcare/13-domain-specific-ai-adoption.jpg", caption: "图 13：实施领域专用 AI 的医疗机构比例一年内翻倍（22% → 42%）", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.15" },
       { src: "assets/2026-11/reports/menlo-healthcare/14-payers-attention-vs-spend.jpg", caption: "图 14：支付方在治理组织上高度关注 AI，但外部支出仅为医疗机构的 1/19", sourceUrl: "https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/", page: "P.16" },
@@ -134,7 +134,7 @@ window.MONTHLY_DATA.trends = [
         heading: "生物突破：制药从试点进入规模化生产",
         paragraphs: [
           "生命科学成为增速最快板块：43% 的生命科学企业已规模化运行 AI（去年仅 12%），其中药企达 51%、生物技术公司 35%。外部药物发现支出（模型、科研框架与实验数据）跃升至 $600M，生态由专用生物模型（Chai Discovery、Isomorphic Labs）、科研工作框架（Benchling、Edison）与实验室闭环数据公司共同构成。",
-          "通用前沿实验室同步大举切入：Anthropic 推出 Claude Science 并覆盖全球前十药企中的九家；OpenAI 发布 GPT-Rosalind 并收购 Orchestra Bio。84% 的研发负责人预期未来 3–5 年新项目可缩短至少一年，但在首批 AI 发现药物走完临床获批前，这类预期仍将持续存在争议。"
+          "通用前沿实验室同步大举切入：Anthropic 推出 Claude Science 并覆盖全球前十药企中的九家，OpenAI 也发布 GPT-Rosalind 并收购 Orchestra Bio。84% 的研发负责人预期未来 3–5 年新项目可缩短至少一年，但在首批 AI 发现药物走完临床获批前，这类预期仍将持续存在争议。"
         ],
         figureRefs: [3, 4, 5, 6]
       },
@@ -186,11 +186,11 @@ window.MONTHLY_DATA.trends = [
     editorNote: "相比首篇概念判断，11 月 23 日实证续篇的可验证命题更具增量：默认推荐 73% 重叠、单个 Agent 平均仅浏览 3 个商品页、折扣超 50% 反遭规避、强制登录 100% 中断购买。注意消费样本不含亚马逊。",
     bullets: [
       "代理推荐高度趋同：商品被单个 AI 代理推荐后，被其他代理同步推荐的概率达 73%，近四分之一场景四大代理首选完全一致。",
-      "接口与支付摩擦决定转化：支持访客结账的商户 81% 可走到支付末尾，强制登录失败率 100%；综合平台与多品牌零售拿走 55% 份额。"
+      "接口与支付摩擦决定转化：支持访客结账的商户 81% 可走到支付末尾，强制登录失败率 100%。综合平台与多品牌零售拿走 55% 份额。"
     ],
     figures: [
       { src: "assets/2026-11/reports/a16z-b2a/b2a1-01.jpg", caption: "图 1：Bot 与人类网络流量、AI 生成文章及 Agent token 占比对比", sourceUrl: "https://a16z.com/welcome-to-the-b2a-economy/", page: "B2A-1" },
-      { src: "assets/2026-11/reports/a16z-b2a/b2a1-02.jpg", caption: "图 2：历史平台迁移演进——电话黄页 → Web 聚合 → 移动应用商店 → AI Agent 交付结果", sourceUrl: "https://a16z.com/welcome-to-the-b2a-economy/", page: "B2A-1" },
+      { src: "assets/2026-11/reports/a16z-b2a/b2a1-02.jpg", caption: "图 2：历史平台迁移演进（电话黄页 → Web 聚合 → 移动应用商店 → AI Agent 交付结果）", sourceUrl: "https://a16z.com/welcome-to-the-b2a-economy/", page: "B2A-1" },
       { src: "assets/2026-11/reports/a16z-b2a/b2a1-03.jpg", caption: "图 3：Agent 浏览器流量两个月暴涨 8 倍，Meta 与 OpenAI 占约 90%", sourceUrl: "https://a16z.com/welcome-to-the-b2a-economy/", page: "B2A-1" },
       { src: "assets/2026-11/reports/a16z-b2a/b2a1-04.jpg", caption: "图 4：AI 引荐消费流量转化率更高，美国 11% 购物旅程先咨询 AI", sourceUrl: "https://a16z.com/welcome-to-the-b2a-economy/", page: "B2A-1" },
       { src: "assets/2026-11/reports/a16z-b2a/b2a1-05.jpg", caption: "图 5：ChatGPT 跨插件协同调用 Descript、Krea、ElevenLabs 实景演示", sourceUrl: "https://a16z.com/welcome-to-the-b2a-economy/", page: "B2A-1" },
@@ -205,18 +205,18 @@ window.MONTHLY_DATA.trends = [
       { src: "assets/2026-11/reports/a16z-b2a/b2a2-10.jpg", caption: "图 14：不同商品品类下 Agent 的具体检索路径分布", sourceUrl: "https://a16z.news/p/welcome-to-the-b2a-economy-how-agents", page: "B2A-2" },
       { src: "assets/2026-11/reports/a16z-b2a/b2a2-13.jpg", caption: "图 15：面向 Agent 优化的产品页范本（Quince 透明呈现价格、运费、退货与竞品对比）", sourceUrl: "https://a16z.news/p/welcome-to-the-b2a-economy-how-agents", page: "B2A-2" },
       { src: "assets/2026-11/reports/a16z-b2a/b2a2-15.jpg", caption: "图 16：什么信号会触发 Agent 对卖家的不信任警报（未核实卖家 / 缺保修 / 异常低价）", sourceUrl: "https://a16z.news/p/welcome-to-the-b2a-economy-how-agents", page: "B2A-2" },
-      { src: "assets/2026-11/reports/a16z-b2a/b2a2-16.jpg", caption: "图 17：折扣幅度对 Agent 选择的影响——低于 10% 无感，超过 50% 反而避开", sourceUrl: "https://a16z.news/p/welcome-to-the-b2a-economy-how-agents", page: "B2A-2" },
+      { src: "assets/2026-11/reports/a16z-b2a/b2a2-16.jpg", caption: "图 17：折扣幅度对 Agent 选择的影响（低于 10% 无感，超过 50% 反而避开）", sourceUrl: "https://a16z.news/p/welcome-to-the-b2a-economy-how-agents", page: "B2A-2" },
       { src: "assets/2026-11/reports/a16z-b2a/b2a2-17.jpg", caption: "图 18：四大 Agent 推荐购买渠道的显著差异（零售大盘 vs 品牌官网）", sourceUrl: "https://a16z.news/p/welcome-to-the-b2a-economy-how-agents", page: "B2A-2" },
-      { src: "assets/2026-11/reports/a16z-b2a/b2a2-19.jpg", caption: "图 19：把每个 Agent 当作不同客户——Grok Bot / Muse / Instinct / Dots 行为画像", sourceUrl: "https://a16z.news/p/welcome-to-the-b2a-economy-how-agents", page: "B2A-2" },
+      { src: "assets/2026-11/reports/a16z-b2a/b2a2-19.jpg", caption: "图 19：把每个 Agent 当作不同客户（Grok Bot / Muse / Instinct / Dots 行为画像）", sourceUrl: "https://a16z.news/p/welcome-to-the-b2a-economy-how-agents", page: "B2A-2" },
       { src: "assets/2026-11/reports/a16z-b2a/b2a2-20.jpg", caption: "图 20：Agent 消费支出 56% 流向聚合器、市场平台与多品牌零售商", sourceUrl: "https://a16z.news/p/welcome-to-the-b2a-economy-how-agents", page: "B2A-2" },
-      { src: "assets/2026-11/reports/a16z-b2a/b2a2-22.gif", caption: "图 21：原文演示动图——Agent 触发 Shop Pay 一键授权结账（Allow / Deny）", sourceUrl: "https://a16z.news/p/welcome-to-the-b2a-economy-how-agents", page: "GIF" },
+      { src: "assets/2026-11/reports/a16z-b2a/b2a2-22.gif", caption: "图 21：原文演示动图：Agent 触发 Shop Pay 一键授权结账（Allow / Deny）", sourceUrl: "https://a16z.news/p/welcome-to-the-b2a-economy-how-agents", page: "GIF" },
       { src: "assets/2026-11/reports/a16z-b2a/b2a2-23.jpg", caption: "图 22：访客结账到达率 81% vs 强制登录失败率 100%", sourceUrl: "https://a16z.news/p/welcome-to-the-b2a-economy-how-agents", page: "B2A-2" }
     ],
     sections: [
       {
         heading: "平台迁移信号：互联网的一线客户正在从人变成 Agent",
         paragraphs: [
-          "a16z 在 11 月 10 日首篇中提出，AI 在能力上已经超预期，但真正的平台迁移需要“新能力 + 新分发”。早期分发迁移已经可观测：Shopify 2026 年一季度来自 AI 的到店流量同比增 8 倍、订单增近 13 倍；8 月至 10 月代理浏览器流量激增 8 倍。",
+          "a16z 在 11 月 10 日首篇中提出，AI 在能力上已经超预期，但真正的平台迁移需要“新能力 + 新分发”。早期分发迁移已经可观测：Shopify 2026 年一季度来自 AI 的到店流量同比增 8 倍、订单增近 13 倍，8 月至 10 月代理浏览器流量也激增 8 倍。",
           "编程领域已提前演练了 B2A 生态逻辑：超 40% 的 GitHub PR 由 Agent 起草，Supabase 逾 60% 与 Neon 80% 的新数据库由 AI 自动启动，Stripe 约 70% 的 CLI 请求来自 Agent，Vercel 代理触发部署一年增长 28 倍。"
         ],
         figureRefs: [0, 1, 2, 3, 4, 5, 6]
@@ -224,7 +224,7 @@ window.MONTHLY_DATA.trends = [
       {
         heading: "法则一与二：赢在细分场景，并让产品页与接口“机器可读”",
         paragraphs: [
-          "在 11 月 23 日实证续篇中，a16z 联合 The Prompting Company 对四大代理进行了超 1.1 万次实测。宽泛请求下 Agent 检索集合极窄（Muse 浏览外部网页时平均只看 3 个商品页），导致推荐高度重叠（73% 重合率）。要打破默认，必须在具体细分场景建立优势——如通用吹风机推荐中 Shark 胜率 91%，但用户一旦提到细软发质或高频日常使用，Dyson 胜率立刻翻升至 51%–88%；软件设计中提到专业级输出时 Adobe 胜率从 0% 跃升至 100%。",
+          "在 11 月 23 日实证续篇中，a16z 联合 The Prompting Company 对四大代理进行了超 1.1 万次实测。宽泛请求下 Agent 检索集合极窄（Muse 浏览外部网页时平均只看 3 个商品页），导致推荐高度重叠（73% 重合率）。要打破默认，必须在具体细分场景建立优势。例如通用吹风机推荐中 Shark 胜率 91%，但用户一旦提到细软发质或高频日常使用，Dyson 胜率就会升至 51%–88%。软件设计中提到专业级输出时，Adobe 胜率也会从 0% 跃升至 100%。",
           "与依赖评测文章的传统大模型不同，Agent 会直接访问产品页与开发者文档核对参数、价格和接口。测试中 Dots 选图像工具时，因 Midjourney 缺少通用 API 且禁止自动化而直接放弃，转选提供完整 API 与官方 MCP 的 Ideogram。"
         ],
         figureRefs: [7, 8, 9, 10, 11, 12, 13]
@@ -232,15 +232,15 @@ window.MONTHLY_DATA.trends = [
       {
         heading: "法则三：Agent 会算透明总账，同时存在低价信任红线",
         paragraphs: [
-          "Agent 会将运费、退货窗口、保修与长期订阅规则全部纳入计算：价格相同时，86% 的测试选退货政策更优的卖家；域名商 Porkbun 凭借透明无首年涨价陷阱的定价，在 Agent 交易笔数中排科技类第一，超过体量大数倍的 GoDaddy。",
-          "但低价并非万能：在 275 次真实店铺对照中，72% 的时候 Agent 宁愿多付溢价选择授权可信卖家；低于 10% 的折扣几乎无效，而超过 50% 的异常折扣反而触发风险警报被直接避开。"
+          "Agent 会将运费、退货窗口、保修与长期订阅规则全部纳入计算：价格相同时，86% 的测试选退货政策更优的卖家。域名商 Porkbun 凭借透明无首年涨价陷阱的定价，在 Agent 交易笔数中排科技类第一，超过体量大数倍的 GoDaddy。",
+          "但低价并非万能：在 275 次真实店铺对照中，72% 的时候 Agent 宁愿多付溢价选择授权可信卖家。同时，低于 10% 的折扣几乎无效，而超过 50% 的异常折扣反而触发风险警报被直接避开。"
         ],
         figureRefs: [14, 15, 16]
       },
       {
         heading: "法则四与五：各代理偏好迥异，聚合器与免登录结账成胜负手",
         paragraphs: [
-          "不同代理因防爬机制、自有目录与生态绑定呈现不同行为画像：亚马逊结账测试中仅 Grok Bot 每次可达购物车；Muse 优先检索自有商品目录并高频指向沃尔玛与百思买；Instinct 极看重退换货条款并常质疑表面评分。",
+          "不同代理因防爬机制、自有目录与生态绑定呈现不同行为画像：亚马逊结账测试中只有 Grok Bot 每次可达购物车，Muse 优先检索自有商品目录并高频指向沃尔玛与百思买，Instinct 则极看重退换货条款并常质疑表面评分。",
           "按消费金额统计的 Top 50 商户中，超半数支出流向综合平台、聚合器与多品牌零售商。结账是最后一道卡点：支持访客结账时 81% 的任务能走到支付尾声，而强制登录账号会导致 100% 提前中断，正推动 Stripe Link、Shop Pay 与 ChatGPT Wallet 等代理支付协议加速落地。"
         ],
         figureRefs: [17, 18, 19, 20, 21]
@@ -273,7 +273,7 @@ window.MONTHLY_DATA.trends = [
     ],
     chinaContextTitle: "超级 App 生态对照",
     chinaContext: [
-      { label: "围墙花园由平台主导入口", text: "欧美独立站靠免登录接口承接 B2A；国内强登录超级 App 生态下，代理交易入口大概率由平台自建或官方协议开放。" },
+      { label: "围墙花园由平台主导入口", text: "欧美独立站靠免登录接口承接 B2A，而在国内强登录超级 App 生态下，代理交易入口大概率由平台自建或官方协议开放。" },
       { label: "C 端转向导购与原生广告", text: "美消费者仅 ~4.5% 为 AI 订阅付费（前 1% 年支出超 $900），倒逼消费级 AI 向导购抽佣与广告延伸。" }
     ],
     sources: [
@@ -292,7 +292,7 @@ window.MONTHLY_DATA.trends = [
     reportTitle: "Infinite Healthcare: What’s It Worth? · Services: The New Software",
     reportUrl: "https://a16z.com/infinite-healthcare-whats-it-worth/",
     title: "Infinite Healthcare 与 Services: The New Software",
-    quote: "AI 把医疗咨询和专业服务里的信息处理成本压到接近零；下一代公司不再只卖提效工具软件，而是直接交付诊疗、法务和工程结果，改变整个专业服务的定价方式。",
+    quote: "AI 把医疗咨询和专业服务里的信息处理成本压到接近零。下一代公司不再只卖提效工具软件，而是直接交付诊疗、法务和工程结果，改变整个专业服务的定价方式。",
     editorNote: "a16z 长文与 11 月 Menlo 医疗报告正好互补：Menlo 回答今天谁在花钱，a16z 回答当临床信息供给不再稀缺时，系统应如何从按次收费转向持续接入与按结果付费。",
     bullets: [
       "a16z（医疗）：信息咨询趋于低价无限接入，按项目收费仅留给稀缺线下操作，商业模式沿按任务、按工作流、按病程、按患者四档演进并叠加按结果挂钩。",
@@ -301,7 +301,7 @@ window.MONTHLY_DATA.trends = [
     figures: [
       { src: "assets/2026-11/reports/a16z-infinite-healthcare/inf-01.jpg", caption: "图 1：AI 推理单价持续下行与免费/付费 token 总用量爆发（杰文斯悖论在 AI 中的体现）", sourceUrl: "https://a16z.com/infinite-healthcare-whats-it-worth/", page: "Fig 1" },
       { src: "assets/2026-11/reports/a16z-infinite-healthcare/inf-02.jpg", caption: "图 2：面向丰裕供给的医疗 AI 四档定价谱系（按任务 / 按工作流 / 按病程 / 按患者 + 按结果）", sourceUrl: "https://a16z.com/infinite-healthcare-whats-it-worth/", page: "Fig 2" },
-      { src: "assets/2026-11/reports/a16z-infinite-healthcare/inf-03.jpg", caption: "图 3：医疗支出结构重塑——从昂贵的事后反应性救治转向低成本的主动持续健康管理", sourceUrl: "https://a16z.com/infinite-healthcare-whats-it-worth/", page: "Fig 3" }
+      { src: "assets/2026-11/reports/a16z-infinite-healthcare/inf-03.jpg", caption: "图 3：医疗支出结构重塑（从昂贵的事后反应性救治转向低成本的主动持续健康管理）", sourceUrl: "https://a16z.com/infinite-healthcare-whats-it-worth/", page: "Fig 3" }
     ],
     sections: [
       {
@@ -329,7 +329,7 @@ window.MONTHLY_DATA.trends = [
         heading: "从工具软件到“服务即软件”的跨行业共鸣",
         paragraphs: [
           "这一定价转型在红杉《Services: The New Software》中得到跨行业呼应：传统软件只卖提效工具，而 AI 代理让企业能够以接近软件的边际成本，直接交付法律审查、财务审计、IT 运维与慢病管理等完整专业服务结果。",
-          "真正的落地阻力在于支付体制惯性——当用量因 AI 大幅放大时，传统支付方短期内往往先收紧审核配给，而非立刻改签按人头或按结果合约，这将决定商业模式的演进速度。"
+          "真正的落地阻力在于支付体制惯性：当用量因 AI 大幅放大时，传统支付方短期内往往先收紧审核配给，而非立刻改签按人头或按结果合约，这将决定商业模式的演进速度。"
         ]
       }
     ],
@@ -352,11 +352,11 @@ window.MONTHLY_DATA.trends = [
     reportTitle: "What comes after AGI? From AGI to Superintelligence",
     reportUrl: "https://institute.deepmind.com/essays/what-comes-after-agi/",
     title: "What comes after AGI?（AGI 之后：从 AGI 到超智能）",
-    quote: "通用智能是一条连续光谱而不是终点线；就算前沿模型进步放慢，硬件、算法和投入叠加仍会大幅压低认知工作成本，而通往超智能有四条并行路径，只卡住单一算力环节很难挡住整体演进。",
+    quote: "通用智能是一条连续光谱而不是终点线。就算前沿模型进步放慢，硬件、算法和投入叠加仍会大幅压低认知工作成本，而通往超智能有四条并行路径，仅靠限制单一算力环节很难挡住整体演进。",
     editorNote: "文章基于 DeepMind 6 月 61 页技术报告《From AGI to ASI》，对科研团队的核心价值在于系统梳理了数字智能相对生物智能的物理优势、四条并行跃迁路径、递归自我改进（RSI）的评测瓶颈，以及单点管制引发的“能力积压（overhang）”效应。",
     bullets: [
       "认知工业化：硬件（1.5×/年）× 算法效率（3–6×/年）× 算力投入（2.5×/年）使有效算力年增 10× 以上，固定基准推理成本自 2023 年起年降超 13×。",
-      "四条并行技术路径：扩展模型与数据、技术范式转移、多 Agent 群体协同、递归自我改进（RSI）；其中 RSI 将率先在数学证明等可自动验证领域跑通。"
+      "四条并行技术路径包括扩展模型与数据、技术范式转移、多 Agent 群体协同和递归自我改进（RSI），其中 RSI 将率先在数学证明等可自动验证领域跑通。"
     ],
     figures: [
       { src: "assets/2026-11/reports/deepmind-agi-to-asi/01-table1-digital-vs-biological.jpg", caption: "表 1：数字智能相对生物智能的五大基本物理优势（速度 / 记忆 / 基底独立 / 无损复制 / 高带宽共享）", sourceUrl: "https://arxiv.org/abs/2606.12683", page: "P.10" },
@@ -389,14 +389,14 @@ window.MONTHLY_DATA.trends = [
           "1. 扩展模型与数据：面临高质量人类数据耗尽（转向仿真与 RL 交互合成）、超大模型延迟制约测试时思维链扩展，以及电力芯片物理约束三重瓶颈。",
           "2. 技术范式转移：当前模型在持续学习、世界模型、样本效率与原创抽象概念上仍落后于人类，学界对现有范式延伸是否足够仍存在深刻分歧。",
           "3. 改进多 Agent 协同：将百万级智能体组织成群体智能，需要探索“多 Agent 扩展定律”，并建立防范群体作弊、串谋与错误信息放大的机制。",
-          "4. 递归自我改进（RSI）：通过代码与芯片架构优化、部署期自产高质量训练数据、以及群体角色特化三种方式推进；但瓶颈在于超人类区间的自动验证反馈，缺乏可靠评测就会停滞退化。"
+          "4. 递归自我改进（RSI）：通过代码与芯片架构优化、部署期自产高质量训练数据以及群体角色特化三种方式推进，但瓶颈在于超人类区间的自动验证反馈，缺乏可靠评测就会停滞退化。"
         ],
         figureRefs: [2, 3]
       },
       {
         heading: "多路径叠加与单点管制的“能力积压”风险",
         paragraphs: [
-          "由于四条路径相互叠加，压制单一维度（例如限制单次训练算力上限）并不能阻断总体技术进步，反而可能造成“能力积压（overhang）”——其他维度持续积累后，一旦受压瓶颈松动或被绕开，就会触发突然、陡峭的能力跳跃。"
+          "由于四条路径相互叠加，压制单一维度（例如限制单次训练算力上限）并不能阻断总体技术进步，反而可能造成“能力积压（overhang）”：其他维度持续积累后，一旦受压瓶颈松动或被绕开，就会触发突然、陡峭的能力跳跃。"
         ],
         callout: "作者明确强调：通往 ASI 所需规模无法靠现有标度律自信外推，多 Agent 扩展定律与 RSI 是否会加速失控仍是开放的经验科学问题。"
       }
@@ -434,10 +434,10 @@ window.MONTHLY_DATA.trends = [
     reportTitle: "Q3 2026 致 LP 信 · AI 科研与产业演进摘编",
     title: "Situational Awareness LP Letter 5",
     quote: "前沿实验室内部正进入“AI 加速 AI 研发”的自我迭代阶段：模型正从单个虚拟实习生变成持续协作的虚拟团队，算力负载从预训练转向强化学习与 Agent 推理，正把显存带宽与互联变成新的核心瓶颈。",
-    editorNote: "本篇摘编自 Leopold Aschenbrenner 团队 11 月 24 日发布的 167 页《Letter 5》，刻意剥离基金绩效与二级市场仓位叙事，聚焦其中最具 AI 科研与产业参考价值的五大技术判断与 16 张核心研究原图；需注意作者立场高度激进，可与 Google DeepMind 随笔对照阅读。",
+    editorNote: "本篇摘编自 Leopold Aschenbrenner 团队 11 月 24 日发布的 167 页《Letter 5》，刻意剥离基金绩效与二级市场仓位叙事，聚焦其中最具 AI 科研与产业参考价值的五大技术判断与 16 张核心研究原图。需注意作者立场高度激进，可与 Google DeepMind 随笔对照阅读。",
     bullets: [
-      "研发自我加速（RSI）：Anthropic 内部 AI 代理每对应 1 个人类研究员小时即记录 19 小时工作，人均代码产出较 2024 年升超 45 倍；SALP 估算总体 AI 进步速度已达旧节奏的 1.5–2 倍，并预测 2027 年可能压缩完成相当于 2–6 年的进步。",
-      "硬件与具身拐点：工作负载从预训练转向强化学习（RL）与长程 Agent 推理，使显存带宽与互联成为核心瓶颈；同时通用前沿模型无需专用机器人训练已开始在机器人任务上反超公开专用模型。"
+      "研发自我加速（RSI）：Anthropic 内部 AI 代理每对应 1 个人类研究员小时即记录 19 小时工作，人均代码产出较 2024 年升超 45 倍。SALP 估算总体 AI 进步速度已达旧节奏的 1.5–2 倍，并预测 2027 年可能压缩完成相当于 2–6 年的进步。",
+      "硬件与具身拐点：工作负载从预训练转向强化学习（RL）与长程 Agent 推理，使显存带宽与互联成为核心瓶颈。同时通用前沿模型无需专用机器人训练，已开始在机器人任务上反超公开专用模型。"
     ],
     figures: [
       { src: "assets/2026-11/reports/salp-letter5/01-fig01-ai-progress-2027-scenarios.jpg", caption: "Figure 1：SALP 内部模型测算的 2027 年 AI 能力进步三种情景（中位数：1 年完成约 3 年进步）", page: "P.11" },
@@ -445,24 +445,24 @@ window.MONTHLY_DATA.trends = [
       { src: "assets/2026-11/reports/salp-letter5/03-fig05-claude-autonomy-al4.jpg", caption: "Figure 5：Anthropic 内部模型自主研发级别演进（Claude 约每 7 个月跨升一个自主层级）", page: "P.17" },
       { src: "assets/2026-11/reports/salp-letter5/04-fig08-agent-vs-human-hours.jpg", caption: "Figure 8：Anthropic 与 OpenAI 内部 Agent 工时相对人类研究员测试工时的爆发对比", page: "P.20" },
       { src: "assets/2026-11/reports/salp-letter5/05-fig09-code-output-multiplied.jpg", caption: "Figure 9：前沿实验室内部代码产出倍增（数千名工程师依托 Agent 产出堪比十万人组织）", page: "P.21" },
-      { src: "assets/2026-11/reports/salp-letter5/06-fig12-research-taste-compute.jpg", caption: "Figure 12：衡量模型“科研品味（Research Taste）”——模型提出有效机器学习实验所需的实验算力下降", page: "P.24" },
+      { src: "assets/2026-11/reports/salp-letter5/06-fig12-research-taste-compute.jpg", caption: "Figure 12：衡量模型“科研品味（Research Taste）”（提出有效实验所需的实验算力下降）", page: "P.24" },
       { src: "assets/2026-11/reports/salp-letter5/07-fig13-algorithmic-progress-bending.jpg", caption: "Figure 13：预训练算力乘数（算法进步曲线）开始打破对数直线、呈现向上弯曲", page: "P.25" },
       { src: "assets/2026-11/reports/salp-letter5/08-fig14-overall-rd-acceleration.jpg", caption: "Figure 14：SALP 对 AI 自动化研发带来的整体技术进步倍速估算（2025 秋 1.05× → 2026 下半年 1.5–2×）", page: "P.26" },
-      { src: "assets/2026-11/reports/salp-letter5/09-fig17-scaling-loop-2027-onward.jpg", caption: "Figure 17：2027 年以后的新扩展闭环——算法进步与算力基建两条对数曲线同步上弯", page: "P.31" },
-      { src: "assets/2026-11/reports/salp-letter5/10-fig18-agent-to-hpma-shift.jpg", caption: "Figure 18：下一代产品范式跃迁——从单智能体（虚拟实习生）迈向高持久多智能体（HPMA 虚拟部门）", page: "P.33" },
-      { src: "assets/2026-11/reports/salp-letter5/11-fig19-math-coding-knowledge-lag.jpg", caption: "Figure 19：AI 能力跨领域传导规律——数学能力率先突破，6–9 个月后传导至编程，再扩散至广义知识工作", page: "P.37" },
+      { src: "assets/2026-11/reports/salp-letter5/09-fig17-scaling-loop-2027-onward.jpg", caption: "Figure 17：2027 年以后的新扩展闭环（算法进步与算力基建两条曲线同步上弯）", page: "P.31" },
+      { src: "assets/2026-11/reports/salp-letter5/10-fig18-agent-to-hpma-shift.jpg", caption: "Figure 18：下一代产品形态演进（从单个虚拟实习生迈向高持久多智能体 HPMA 虚拟部门）", page: "P.33" },
+      { src: "assets/2026-11/reports/salp-letter5/11-fig19-math-coding-knowledge-lag.jpg", caption: "Figure 19：AI 能力跨领域传导规律（数学率先突破，6–9 个月后传导至编程与广义知识工作）", page: "P.37" },
       { src: "assets/2026-11/reports/salp-letter5/12-fig22-eci-vs-lab-revenue.jpg", caption: "Figure 22：Epoch 能力指数（ECI）与头部实验室总收入跨越多个数量级的强相关性", page: "P.41" },
-      { src: "assets/2026-11/reports/salp-letter5/13-fig47-pretraining-to-rl-workloads.jpg", caption: "Figure 47：算力负载结构剧变——预训练占比收缩，强化学习与 Agent 推理成为绝对主力", page: "P.89" },
+      { src: "assets/2026-11/reports/salp-letter5/13-fig47-pretraining-to-rl-workloads.jpg", caption: "Figure 47：算力负载结构变化（预训练占比收缩，强化学习与 Agent 推理成为绝对主力）", page: "P.89" },
       { src: "assets/2026-11/reports/salp-letter5/14-fig48-rl-agent-memory-crunch.jpg", caption: "Figure 48：强化学习与多智能体推理推高内存强度，引发系统级显存与存储紧缺", page: "P.91" },
-      { src: "assets/2026-11/reports/salp-letter5/15-fig54-frontier-models-on-robotics.jpg", caption: "Figure 54：机器人的 ChatGPT 时刻前夜——未做专项训练的通用前沿模型在机器人任务上反超公开专用模型", page: "P.107" },
-      { src: "assets/2026-11/reports/salp-letter5/16-fig66-memory-and-interconnect-wall.jpg", caption: "Figure 66：显存墙与互联墙——算力（FLOPS）扩张远快于显存带宽与互联带宽，决定下一代芯片瓶颈", page: "P.152" }
+      { src: "assets/2026-11/reports/salp-letter5/15-fig54-frontier-models-on-robotics.jpg", caption: "Figure 54：未做专项训练的通用前沿模型在机器人任务上反超公开专用模型", page: "P.107" },
+      { src: "assets/2026-11/reports/salp-letter5/16-fig66-memory-and-interconnect-wall.jpg", caption: "Figure 66：显存墙与互联墙（算力扩张远快于显存与互联带宽，决定下一代芯片瓶颈）", page: "P.152" }
     ],
     sections: [
       {
         heading: "一、RSI 的山麓：AI 开始实质性加速 AI 自身研发",
         paragraphs: [
-          "SALP 团队认为，过去五年 AI 沿着对数直线稳定推进（物理算力约年增 3×、算法效率约年增 3×，合计有效算力年增约 10×），但 2026 年最关键的拐点在于算法进步曲线开始向上弯曲——前沿模型已深入参与实验室自身的科研与工程。",
-          "报告汇总实验室内部数据指出：Anthropic 内部 AI 代理每对应 1 个人类研究员小时即记录约 19 小时工作，工程师人均代码产出较 2024 年提升超 45 倍；模型“科研品味（提出有效实验假设的能力）”亦大幅跃升。SALP 估算当前 AI 研发整体加速已达旧速度的 1.5–2 倍，并建模推演 2027 年有望在一年内实现相当于 2–6 年（中位数 3 年）的技术进步。"
+          "SALP 团队认为，过去五年 AI 沿着对数直线稳定推进（物理算力约年增 3×、算法效率约年增 3×，合计有效算力年增约 10×），但 2026 年最关键的拐点在于算法进步曲线开始向上弯曲，前沿模型已深入参与实验室自身的科研与工程。",
+          "报告汇总实验室内部数据指出：Anthropic 内部 AI 代理每对应 1 个人类研究员小时即记录约 19 小时工作，工程师人均代码产出较 2024 年提升超 45 倍，模型提出有效实验假设的能力也明显提升。SALP 估算当前 AI 研发整体加速已达旧速度的 1.5–2 倍，并建模推演 2027 年有望在一年内实现相当于 2–6 年（中位数 3 年）的技术进步。"
         ],
         figureRefs: [0, 1, 2, 3, 4, 5, 6, 7, 8]
       },
@@ -470,7 +470,7 @@ window.MONTHLY_DATA.trends = [
         heading: "二、从“虚拟实习生”到“虚拟部门”（HPMA 范式转移）",
         paragraphs: [
           "继聊天机器人转向单步 Agent 之后，SALP 预测未来一年的核心形态跃迁是高持久多智能体系统（Highly Persistent Multi-Agent，HPMA）：不再是单次交互的“虚拟实习生”，而是数百个 Agent 在分级管理架构下持续协同数周的“虚拟部门”。",
-          "在能力外溢节奏上，历史数据显示清晰的跨领域传导链：数学能力率先突破，约 6–9 个月后传导至软件工程，随后向更广泛的白领知识工作扩散。报告强调，业界普遍低估了头部重度用户的“使用强度（intensification）”——前沿实验室内部 AI 消耗已占其运营支出的大头，远高于普通财富 500 强不足 0.1% 的早期水平。"
+          "在能力外溢节奏上，历史数据显示清晰的跨领域传导链：数学能力率先突破，约 6–9 个月后传导至软件工程，随后向更广泛的白领知识工作扩散。报告强调，业界普遍低估了头部重度用户的使用强度：前沿实验室内部 AI 消耗已占其运营支出的大头，远高于普通财富 500 强不足 0.1% 的早期水平。"
         ],
         figureRefs: [9, 10, 11]
       },
@@ -489,7 +489,7 @@ window.MONTHLY_DATA.trends = [
           "与此同时，SALP 坦言自身激进技术判断的另一面是安全与政治风险：随着开源模型能力追近前沿、网络攻防事件激增，若出现重大安全事故可能引发强力监管介入与研发节奏人为放缓（pacing）。"
         ],
         figureRefs: [14],
-        callout: "对照阅读：相比 Google DeepMind 随笔强调多路径不确定性与评测难题，SALP 将 RSI 明确押注为 2027 年即兑现的陡峭曲线；两者共同指向的真命题是“算法自动化研发 + 显存/互联瓶颈 + 多 Agent 组织形态”。"
+        callout: "对照阅读：相比 Google DeepMind 随笔强调多路径不确定性与评测难题，SALP 将 RSI 押注为 2027 年即兑现的陡峭曲线。两者共同指向的核心命题是“算法自动化研发 + 显存/互联瓶颈 + 多 Agent 组织形态”。"
       }
     ],
     postCommentaries: [
@@ -550,24 +550,24 @@ window.MONTHLY_DATA.trends = [
     reportTitle: "Startup Research · 附原帖截图与 Winter Research 逐条核验",
     reportUrl: "https://x.com/indigox/status/2118196026959863882",
     title: "中国 LLM 讨论纪要",
-    quote: "海外反蒸馏抬高追赶门槛、闭源旗舰价格下探冲击国产“提参提价”逻辑、高端算力稀缺使国内价值更向算力层倾斜——这份业内纪要构成了一份尖锐的风险清单，需与逐条核验并读。",
+    quote: "海外反蒸馏抬高追赶门槛，闭源旗舰降价冲击国产“提参提价”逻辑，高端算力稀缺也让国内价值更向算力层倾斜。这份业内纪要构成了一份尖锐的风险清单，需与逐条核验并读。",
     editorNote: "本篇为业内无记名讨论纪要（经 @indigox 转发四张原帖截图引发热议），并非经审计的行业普查。完整阅读器嵌入原帖 4 张截图，并将纪要六大板块观点与 Winter Research 逐条核验、社区实名反驳并列呈现。",
     bullets: [
-      "纪要核心担忧：海外反蒸馏趋严叠加前沿模型参数跨向 5–10T，使单纯跟蒸变贵变难；同时海外闭源模型向平价下探，挤压国产模型提价空间。",
+      "纪要核心担忧：海外反蒸馏趋严叠加前沿模型参数跨向 5–10T，使单纯跟蒸变贵变难。同时海外闭源模型向平价下探，挤压国产模型提价空间。",
       "核验与反驳（Winter Research）：确认海外反蒸馏趋严属实，但「蒸馏成本暴涨 5–20 倍」「国产模型无长期价值」缺乏公开底稿与严密推演，应作为风险假设跟踪而非定论。"
     ],
     figures: [
-      { src: "assets/2026-11/reports/china-llm-memo/01-indigox-memo-1.jpg", caption: "图 1：@indigox 传播原帖纪要截图（1/4）——反蒸馏、师生容量差与追赶难度", sourceUrl: "https://x.com/indigox/status/2118196026959863882", page: "1/4" },
-      { src: "assets/2026-11/reports/china-llm-memo/02-indigox-memo-2.jpg", caption: "图 2：@indigox 传播原帖纪要截图（2/4）——RSI 验证瓶颈与中美算力代差", sourceUrl: "https://x.com/indigox/status/2118196026959863882", page: "2/4" },
-      { src: "assets/2026-11/reports/china-llm-memo/03-indigox-memo-3.jpg", caption: "图 3：@indigox 传播原帖纪要截图（3/4）——国内三类模型格局与闭源降价冲击", sourceUrl: "https://x.com/indigox/status/2118196026959863882", page: "3/4" },
-      { src: "assets/2026-11/reports/china-llm-memo/04-indigox-memo-4.jpg", caption: "图 4：@indigox 传播原帖纪要截图（4/4）——AI 制药争议与云市场分成现实", sourceUrl: "https://x.com/indigox/status/2118196026959863882", page: "4/4" }
+      { src: "assets/2026-11/reports/china-llm-memo/01-indigox-memo-1.jpg", caption: "图 1：@indigox 原帖纪要截图（1/4）：反蒸馏、师生容量差与追赶难度", sourceUrl: "https://x.com/indigox/status/2118196026959863882", page: "1/4" },
+      { src: "assets/2026-11/reports/china-llm-memo/02-indigox-memo-2.jpg", caption: "图 2：@indigox 原帖纪要截图（2/4）：RSI 验证瓶颈与中美算力代差", sourceUrl: "https://x.com/indigox/status/2118196026959863882", page: "2/4" },
+      { src: "assets/2026-11/reports/china-llm-memo/03-indigox-memo-3.jpg", caption: "图 3：@indigox 原帖纪要截图（3/4）：国内三类模型格局与闭源降价冲击", sourceUrl: "https://x.com/indigox/status/2118196026959863882", page: "3/4" },
+      { src: "assets/2026-11/reports/china-llm-memo/04-indigox-memo-4.jpg", caption: "图 4：@indigox 原帖纪要截图（4/4）：AI 制药争议与云市场分成现实", sourceUrl: "https://x.com/indigox/status/2118196026959863882", page: "4/4" }
     ],
     sections: [
       {
         heading: "一、反蒸馏趋严与国产模型追赶路径受阻",
         paragraphs: [
           "纪要指出，海外头部实验室近期大幅加强反蒸馏（订阅与非定向 API 普遍限流或降级，第三方云平台亦出现封号潮），使直接蒸馏成本显著抬升，而拆题拼接、合成数据等替代方法效果均弱于直接蒸馏。",
-          "更深层的瓶颈在算力与研发方向：海外前沿模型参数跨向 5–10T，小参数学生模型难以吸收大容量老师模型能力；同时前沿竞争正从易验证的编程转向空间理解、桌面操作、视频与封闭式 AI 制药，反向提取完整数据的难度陡增。"
+          "更深层的瓶颈在算力与研发方向：海外前沿模型参数跨向 5–10T，小参数学生模型难以吸收大容量老师模型能力。同时前沿竞争正从易验证的编程转向空间理解、桌面操作、视频与封闭式 AI 制药，反向提取完整数据的难度陡增。"
         ],
         figureRefs: [0]
       },
@@ -644,7 +644,7 @@ window.MONTHLY_DATA.trends = [
         url: "https://x.com/lujunnanm/status/2119607748841386055",
         stance: "neutral",
         points: [
-          "认同算力受限直接压缩了团队并行探索的实验线数，会在反蒸馏后放大预训练功底差异；同时提醒匿名访谈往往集中放大悲观情绪，需与开源真实调用份额（中国模型占海外开源支出 89%）交叉验证。"
+          "认同算力受限直接压缩了团队并行探索的实验线数，会在反蒸馏后放大预训练功底差异。同时提醒匿名访谈往往容易放大悲观情绪，需与开源真实调用份额（中国模型占海外开源支出 89%）交叉验证。"
         ]
       }
     ],
@@ -675,7 +675,7 @@ window.MONTHLY_DATA.trends = [
         show: "Tape Out (SemiAnalysis)",
         date: "2026-11-24",
         title: "Naveen Rao 谈一台试图超越生物能效的下一代芯片",
-        guests: "Naveen Rao (Unconventional AI 创始人；原 Nervana、MosaicML)",
+        guests: "Naveen Rao (Unconventional AI 创始人，原 Nervana、MosaicML)",
         url: "https://www.youtube.com/watch?v=FBtUWwlaBoY",
         takeaways: [
           "Naveen Rao 认为全球计算已首次撞上能源硬约束，未来 AI 芯片核心指标不再是峰值算力而是“每 token 焦耳”，存算分离的传统通用架构越来越不划算。",

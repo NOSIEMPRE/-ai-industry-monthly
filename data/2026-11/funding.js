@@ -30,15 +30,15 @@ window.MONTHLY_DATA.funding = {
       {
         title: "巨头全栈并购",
         bullets: [
-          { lead: "光互连与智能体安全成焦点", text: "Marvell $115B 收购 Lumentum 补齐光互连；CrowdStrike $43.9B 收购 Zscaler 抢占智能体安全控制层。" },
-          { lead: "芯片与云巨头收编核心团队", text: "AMD 交割 World Labs（$8.2B）与 Taalas（$2.9B）；亚马逊被曝 $7.5B 买下 Decart 优化栈。" }
+          { lead: "光互连与智能体安全成焦点", text: "Marvell $115B 收购 Lumentum 补齐光互连，CrowdStrike $43.9B 收购 Zscaler 抢占智能体安全控制层。" },
+          { lead: "芯片与云巨头收编核心团队", text: "AMD 交割 World Labs（$8.2B）与 Taalas（$2.9B），亚马逊被曝 $7.5B 买下 Decart 优化栈。" }
         ]
       },
       {
         title: "借贷与供给风险",
         bullets: [
-          { lead: "算力借贷扩容触发央行警示", text: "前 10 月算力借贷超 $680B（≈2023 年 5×），本月 SpaceX $44B 算力债落地；英格兰银行警示循环注资风险。" },
-          { lead: "管制与审批收紧有效供给", text: "美远程算力新规落地后英伟达收紧东南亚发运与对华租卡；得州许可冻结牵动 2028 年近三成新增容量。" }
+          { lead: "算力借贷扩容触发央行警示", text: "前 10 月算力借贷超 $680B（≈2023 年 5×），本月 SpaceX $44B 算力债落地，英格兰银行也警示循环注资风险。" },
+          { lead: "管制与审批收紧有效供给", text: "美远程算力新规落地后英伟达收紧东南亚发运与对华租卡，得州许可冻结也牵动 2028 年近三成新增容量。" }
         ]
       }
     ],
@@ -81,7 +81,7 @@ window.MONTHLY_DATA.funding = {
         round: "E+F 轮",
         amount: "$1.65B",
         valuation: "未披露（媒报 $16B）",
-        investors: "红杉领投 E 轮、Bessemer 领投 F 轮；英伟达跟投（生成式媒体推理）",
+        investors: "红杉领投 E 轮、Bessemer 领投 F 轮，英伟达跟投（生成式媒体推理）",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "fal 官方公告",
@@ -107,7 +107,7 @@ window.MONTHLY_DATA.funding = {
         round: "SPAC 上市",
         amount: "$465M",
         valuation: "纳斯达克 AGLT",
-        investors: "与 Churchill XI 合并上市；富士康领投 PIPE（Digit 5 订单逾 $300M）",
+        investors: "与 Churchill XI 合并上市，富士康领投 PIPE（Digit 5 订单逾 $300M）",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "Agility 公告",
@@ -120,7 +120,7 @@ window.MONTHLY_DATA.funding = {
         round: "成长轮",
         amount: "$1.5B",
         valuation: "$21.5B",
-        investors: "Paradigm、WCM、Layer Global 领投；Uber、摩根大通参投（与沃尔玛增 300 站）",
+        investors: "Paradigm、WCM、Layer Global 领投，Uber、摩根大通参投（与沃尔玛增 300 站）",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "Zipline 公告",
@@ -198,7 +198,7 @@ window.MONTHLY_DATA.funding = {
         round: "E 轮",
         amount: "$300M",
         valuation: "$2.45B",
-        investors: "Georgian 领投；Tiger Global、Yamaha Motor Ventures、D. E. Shaw 等参投",
+        investors: "Georgian 领投，Tiger Global、Yamaha Motor Ventures、D. E. Shaw 等参投",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "Path Robotics 公告",
@@ -211,7 +211,7 @@ window.MONTHLY_DATA.funding = {
         round: "C 轮",
         amount: "$720M",
         valuation: "$7B",
-        investors: "Thrive、Founders Fund、Lightspeed、Redpoint 领投；CapitalG、贝莱德等跟投",
+        investors: "Thrive、Founders Fund、Lightspeed、Redpoint 领投，CapitalG、贝莱德等跟投",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "Balderton 公告",
@@ -224,7 +224,7 @@ window.MONTHLY_DATA.funding = {
         round: "A 轮",
         amount: "$1B",
         valuation: "未披露",
-        investors: "Kleiner Perkins、Clearlake 领投；谷歌、Battery 等参投（自动化 AI 研发）",
+        investors: "Kleiner Perkins、Clearlake 领投，谷歌、Battery 等参投（自动化 AI 研发）",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "Mirendil 公告",
@@ -237,7 +237,7 @@ window.MONTHLY_DATA.funding = {
         round: "C 轮",
         amount: "$300M",
         valuation: "$3B",
-        investors: "Alphabet 旗下 CapitalG 领投；GIC、DFJ Growth、红杉、Benchmark 等参投",
+        investors: "Alphabet 旗下 CapitalG 领投，GIC、DFJ Growth、红杉、Benchmark 等参投",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "LangChain 博客",
@@ -250,7 +250,7 @@ window.MONTHLY_DATA.funding = {
         round: "A 轮",
         amount: "$125M",
         valuation: "$1B",
-        investors: "NEA 领投；红杉、Khosla、Coatue 跟投（防御型网络安全基础模型）",
+        investors: "NEA 领投，红杉、Khosla、Coatue 跟投（防御型网络安全基础模型）",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "Corma 博客",
@@ -263,7 +263,7 @@ window.MONTHLY_DATA.funding = {
         round: "C 轮",
         amount: "$5B",
         valuation: "未披露",
-        investors: "Greenoaks、红杉联合领投；Alphabet、a16z、Thrive、MGX、淡马锡等参投",
+        investors: "Greenoaks、红杉联合领投，Alphabet、a16z、Thrive、MGX、淡马锡等参投",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "Isomorphic 公告",
@@ -276,7 +276,7 @@ window.MONTHLY_DATA.funding = {
         round: "A 轮",
         amount: "$500M",
         valuation: "$3.5B",
-        investors: "Premji Invest、Khosla、Eclipse 联合领投；Durable Capital 参投",
+        investors: "Premji Invest、Khosla、Eclipse 联合领投，Durable Capital 参投",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "PR Newswire",
@@ -289,7 +289,7 @@ window.MONTHLY_DATA.funding = {
         round: "首轮披露",
         amount: "$110M",
         valuation: "未披露",
-        investors: "Menlo Ventures 领投；英伟达、NEA、思科、Snowflake 等（崔艺珍联合创办）",
+        investors: "Menlo Ventures 领投，英伟达、NEA、思科、Snowflake 等（崔艺珍联合创办）",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "Noeri 官网",
@@ -328,7 +328,7 @@ window.MONTHLY_DATA.funding = {
         round: "F 轮",
         amount: "$1.75B",
         valuation: "$30B",
-        investors: "Greenoaks、Lightspeed 领投；Benchmark、红杉、GV、Tiger 全员加码（ARR >$400M）",
+        investors: "Greenoaks、Lightspeed 领投，Benchmark、红杉、GV、Tiger 全员加码（ARR >$400M）",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "Sierra 博客",
@@ -341,7 +341,7 @@ window.MONTHLY_DATA.funding = {
         round: "种子轮",
         amount: "$277M",
         valuation: "未披露",
-        investors: "Accel 领投；Bessemer、Altimeter、Atreides、Valor、Eclipse 参投（多芯片推理工厂）",
+        investors: "Accel 领投，Bessemer、Altimeter、Atreides、Valor、Eclipse 参投（多芯片推理工厂）",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "Marlowe 官网",
@@ -354,14 +354,14 @@ window.MONTHLY_DATA.funding = {
         round: "种子轮",
         amount: "$110M",
         valuation: "未披露",
-        investors: "a16z 领投；Khosla、DST Global、英伟达参投（Dreamer 作者创办机器人世界模型）",
+        investors: "a16z 领投，Khosla、DST Global、英伟达参投（Dreamer 作者创办机器人世界模型）",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "Embo 官网",
         sourceUrl: "https://embo.com/introducing-embo"
       }
     ],
-    footnote: "同期推进中的高估值融资与大额并购：Databricks 洽谈 $225B 估值、Cognition 洽谈 $75B 估值融资 $2B+、ElevenLabs 洽谈 $33B 估值；Marvell 拟 $115B 全股票收购 Lumentum，CrowdStrike 拟 $43.9B 收购 Zscaler。"
+    footnote: "同期推进中的高估值融资与大额并购：Databricks 洽谈 $225B 估值、Cognition 洽谈 $75B 估值融资 $2B+、ElevenLabs 洽谈 $33B 估值，Marvell 拟 $115B 全股票收购 Lumentum，CrowdStrike 拟 $43.9B 收购 Zscaler。"
   },
   china: {
     id: "c3",
@@ -448,7 +448,7 @@ window.MONTHLY_DATA.funding = {
         sector: "AI4S 实验室",
         round: "新一轮",
         amount: "近 $200M",
-        investors: "阿曼主权财富基金（OIA）参投；亚投资本、Granite Asia、创新工场跟投，招银国际新进",
+        investors: "阿曼主权财富基金（OIA）参投，亚投资本、Granite Asia、创新工场跟投，招银国际新进",
         tier: "公司公告",
         tierCode: "t1",
         sourceLabel: "PR Newswire",
@@ -472,13 +472,13 @@ window.MONTHLY_DATA.funding = {
         sector: "前沿计算",
         round: "A 轮",
         amount: "数亿元",
-        investors: "北京市人工智能产业投资基金等领衔；阿里参投",
+        investors: "北京市人工智能产业投资基金等领衔，阿里参投",
         tier: "首发报道",
         tierCode: "t1",
         sourceLabel: "投资界",
         sourceUrl: "https://news.pedaily.cn/202611/572475.shtml"
       }
     ],
-    footnote: "上市筹备动态：据《华尔街日报》11-13 报道，月之暗面正注销开曼群岛控股公司并将投资人持股迁入境内运营主体；国内硬科技与 AI4S 赛道呈现国资基金、互联网与产业巨头及中东主权基金联合领投的格局。"
+    footnote: "上市筹备动态：据《华尔街日报》11-13 报道，月之暗面正注销开曼群岛控股公司并将投资人持股迁入境内运营主体，国内硬科技与 AI4S 赛道呈现国资基金、互联网与产业巨头及中东主权基金联合领投的格局。"
   }
 };

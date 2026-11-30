@@ -32,7 +32,7 @@ window.MONTHLY_DATA.maps = {
           },
           {
             heading: "数据路线成为核心壁垒",
-            text: "Skild AI 1 月完成 $14 亿融资（估值超 $140 亿）；PI 传以约 $200 亿估值洽谈新轮次；Genesis AI 押注穿戴手套采集人手操作数据。",
+            text: "Skild AI 1 月完成 $14 亿融资（估值超 $140 亿），PI 传以约 $200 亿估值洽谈新轮次，Genesis AI 押注穿戴手套采集人手操作数据。",
             companies: [
               { name: "Genesis AI", hot: true },
               { name: "Skild AI", hot: false },
@@ -61,7 +61,7 @@ window.MONTHLY_DATA.maps = {
           },
           {
             heading: "定价下探与零部件分化",
-            text: "星尘智能 T1 起售价下探至 8.99 万元并完成 10 亿元融资；10 月后单笔大额减少，资金向灵巧手、模组与细分场景扩散。",
+            text: "星尘智能 T1 起售价下探至 8.99 万元并完成 10 亿元融资。10 月后单笔大额减少，资金向灵巧手、模组与细分场景扩散。",
             companies: [
               { name: "星尘智能", hot: true },
               { name: "章鱼动力", hot: true },
@@ -90,7 +90,7 @@ window.MONTHLY_DATA.maps = {
         highlight: "$500M A 轮 · 估值 $3.5B",
         rows: [
           ["最新事件", "11-17 宣布 5 亿美元 A 轮融资，投后估值 35 亿美元"],
-          ["核心投资方", "Premji、Khosla、Eclipse 领投；英伟达、AMD、三星参投"],
+          ["核心投资方", "Premji、Khosla、Eclipse 领投，英伟达、AMD、三星参投"],
           ["技术路线", "穿戴数据手套采集人手精细操作，训练通用模型，旗舰整机 Eno"],
           ["商业起点", "先切入先进制造与物流场景，中长期走向服务业与家庭"],
           ["组织模式", "垂直一体化，自建数据采集、基础模型与整机制造闭环"],
@@ -107,9 +107,9 @@ window.MONTHLY_DATA.maps = {
         highlight: "约 10 亿元融资 · 估值 150 亿元",
         rows: [
           ["近期事件", "10-13 完成约 10 亿元融资，投后估值 150 亿元（半年内第四轮）"],
-          ["核心投资方", "投控东海（深投控）领投；洪泰基金等机构参投"],
+          ["核心投资方", "投控东海（深投控）领投，洪泰基金等机构参投"],
           ["技术路线", "绳驱 AI 机器人构型，主打高自由度与高精细灵巧操作"],
-          ["商业起点", "2025-09 获 S 系列千台级订单；2026-06 人形机器人 T1 交付"],
+          ["商业起点", "2025-09 获 S 系列千台级订单，2026-06 人形机器人 T1 交付"],
           ["定价策略", "T1 起售价 8.99 万元，以高性价比率先撬动商业部署"],
           ["资金投向", "具身模型迭代、核心研发团队扩充、产能建设与规模化交付"]
         ],
@@ -124,7 +124,7 @@ window.MONTHLY_DATA.maps = {
     id: "d3",
     code: "D3",
     title: "AI 算力全产业链图谱",
-    thesis: "核心利润仍集中于上游芯片、HBM 与先进封装；电力并网、算力云融资成本与下游应用真实付费已成为决定行业扩张节奏的三大约束。",
+    thesis: "核心利润仍集中于上游芯片、HBM 与先进封装，而电力并网、算力云融资成本与下游应用真实付费已成为决定行业扩张节奏的三大约束。",
     stages: [
       {
         code: "上游 · L1",
@@ -138,7 +138,7 @@ window.MONTHLY_DATA.maps = {
             tag: "核心利润池",
             lenses: ["profit", "china"],
             logos: ["NVIDIA", "AMD", "Broadcom", "Huawei", "Cambricon"],
-            detail: "NVIDIA Q2 FY27 数据中心收入 $890.2 亿（GAAP 毛利率 75.0%），Rubin 全面量产；Broadcom Q3 FY26 AI 半导体 $167 亿（同比 +221%），FY27 订单锁定约 $1,150 亿；国内华为昇腾推出 Atlas 950 超节点，寒武纪 Q3 营收 35.3 亿元（同比 +104%），阿里平头哥真武芯片累计出货 56 万颗并分拆赴港上市。"
+            detail: "NVIDIA Q2 FY27 数据中心收入 $890.2 亿（GAAP 毛利率 75.0%），Rubin 全面量产。Broadcom Q3 FY26 AI 半导体 $167 亿（同比 +221%），FY27 订单锁定约 $1,150 亿。国内华为昇腾推出 Atlas 950 超节点，寒武纪 Q3 营收 35.3 亿元（同比 +104%），阿里平头哥真武芯片累计出货 56 万颗并分拆赴港上市。"
           },
           {
             title: "晶圆代工与先进封装",
@@ -146,7 +146,7 @@ window.MONTHLY_DATA.maps = {
             tag: "产能紧缺",
             lenses: ["profit", "bottleneck", "china"],
             logos: ["TSMC", "ASML", "AMAT", "SMIC"],
-            detail: "TSMC Q3 2026 HPC 占比达 68%、营业利润率 58.7%，全年 CapEx $600–640 亿；ASML 称 2027–28 年产能仍无法完全满足需求；国内中芯国际 Q3 产能利用率升至 97.3%，国产先进封装与光刻设备加速推进。"
+            detail: "TSMC Q3 2026 HPC 占比达 68%、营业利润率 58.7%，全年 CapEx $600–640 亿。ASML 称 2027–28 年产能仍无法完全满足需求。国内中芯国际 Q3 产能利用率升至 97.3%，国产先进封装与光刻设备加速推进。"
           },
           {
             title: "高带宽存储（HBM）",
@@ -154,7 +154,7 @@ window.MONTHLY_DATA.maps = {
             tag: "长约锁定",
             lenses: ["profit", "bottleneck"],
             logos: ["SKHynix", "Samsung", "Micron", "CXMT"],
-            detail: "解码阶段受显存带宽硬约束，NVIDIA 单季供应与产能承诺跃升至 $2,790 亿用于锁定 HBM 产能；SK 海力士正持续扩产 HBM4，国内长鑫存储（CXMT）加速 DRAM 与高带宽存储追赶，仍是国产链条核心攻坚环节。"
+            detail: "解码阶段受显存带宽硬约束，NVIDIA 单季供应与产能承诺跃升至 $2,790 亿用于锁定 HBM 产能。SK 海力士正持续扩产 HBM4，国内长鑫存储（CXMT）加速 DRAM 与高带宽存储追赶，仍是国产链条核心攻坚环节。"
           },
           {
             title: "高速互连与光通信",
@@ -162,7 +162,7 @@ window.MONTHLY_DATA.maps = {
             tag: "带宽瓶颈",
             lenses: ["profit", "bottleneck", "china"],
             logos: ["NVIDIA", "Broadcom", "Arista", "Innolight"],
-            detail: "十万卡集群 MFU 高度依赖柜内 NVLink/铜缆与柜间 InfiniBand/高速以太网及 800G/1.6T 光模块；Marvell 11 月宣布 $115B 收购 Lumentum 补齐光互连，中国光模块龙头（中际旭创等）稳居全球核心供给地位。"
+            detail: "十万卡集群 MFU 高度依赖柜内 NVLink/铜缆与柜间 InfiniBand/高速以太网及 800G/1.6T 光模块。Marvell 11 月宣布 $115B 收购 Lumentum 补齐光互连，中国光模块龙头（中际旭创等）稳居全球核心供给地位。"
           },
           {
             title: "AI 服务器与整机柜",
@@ -170,7 +170,7 @@ window.MONTHLY_DATA.maps = {
             tag: "整柜交付",
             lenses: ["china"],
             logos: ["Supermicro", "Foxconn", "Dell", "Inspur"],
-            detail: "GB200/GB300 NVL72 将 72 颗 GPU 集成进单台 100–140 kW 液冷机柜，交付单位全面升级为整机柜系统；Dell Q3 AI 服务器在手订单达 $1,323 亿，中国供应链（工业富联、浪潮信息等）具备全球领先的整柜制造与交付能力。"
+            detail: "GB200/GB300 NVL72 将 72 颗 GPU 集成进单台 100–140 kW 液冷机柜，交付单位全面升级为整机柜系统。Dell Q3 AI 服务器在手订单达 $1,323 亿，中国供应链（工业富联、浪潮信息等）具备全球领先的整柜制造与交付能力。"
           }
         ]
       },
@@ -186,7 +186,7 @@ window.MONTHLY_DATA.maps = {
             tag: "GW 级约束",
             lenses: ["bottleneck", "china"],
             logos: ["Bloom", "GEVernova", "Constellation", "StateGrid", "CGN"],
-            detail: "美国核心电网并网排队超 4 年且得州许可冻结牵动近三成 2028 年新增容量，大厂密集转向核电 PPA 与表后发电；中国依托特高压电网、核电/新能源基地及“东数西算”算电协同（国家电网、中国广核等），电力供给成为显著结构性优势。"
+            detail: "美国核心电网并网排队超 4 年且得州许可冻结牵动近三成 2028 年新增容量，大厂密集转向核电 PPA 与表后发电。中国依托特高压电网、核电/新能源基地及“东数西算”算电协同（国家电网、中国广核等），电力供给成为显著结构性优势。"
           },
           {
             title: "供配电与液冷散热",
@@ -194,7 +194,7 @@ window.MONTHLY_DATA.maps = {
             tag: "交期瓶颈",
             lenses: ["bottleneck", "china"],
             logos: ["Vertiv", "Eaton", "Envicool", "Megmeet"],
-            detail: "单柜功率密度突破 100 kW 后冷板液冷、CDU 与高压直流（HVDC）成为刚需，大型变压器与机电交期排至数年后；中国厂商在液冷散热（英维克等）与服务器电源/配电设备（麦格米特等）已深度切入国内外头部智算供应链。"
+            detail: "单柜功率密度突破 100 kW 后冷板液冷、CDU 与高压直流（HVDC）成为刚需，大型变压器与机电交期排至数年后。中国厂商在液冷散热（英维克等）与服务器电源/配电设备（麦格米特等）已深度切入国内外头部智算供应链。"
           },
           {
             title: "智算中心开发与运营",
@@ -202,7 +202,7 @@ window.MONTHLY_DATA.maps = {
             tag: "园区交付",
             lenses: ["china"],
             logos: ["Equinix", "DigitalRealty", "TelecomOps", "GDS"],
-            detail: "新增装机不等于可售算力，选址审批、并网通电与上架调试决定交付节奏；海外以 Equinix、Digital Realty 等商业 REITs 为主，中国则由三大运营商（移动/电信/联通）国有智算集群与万国数据等头部 IDC 共同承建。"
+            detail: "新增装机不等于可售算力，选址审批、并网通电与上架调试决定交付节奏。海外以 Equinix、Digital Realty 等商业 REITs 为主，中国则由三大运营商（移动/电信/联通）国有智算集群与万国数据等头部 IDC 共同承建。"
           }
         ]
       },
@@ -218,7 +218,7 @@ window.MONTHLY_DATA.maps = {
             tag: "重 CapEx",
             lenses: ["china"],
             logos: ["AWS", "Google", "Microsoft", "Oracle", "AlibabaCloud", "Volcengine"],
-            detail: "依靠自身经营现金流承接重资产 CapEx 并加码自研 ASIC（TPU、Trainium、含光/真武）以降低单一芯片依赖；国内阿里云、火山引擎、腾讯云构成公有智算云与企业 AI 平台主力。"
+            detail: "依靠自身经营现金流承接重资产 CapEx 并加码自研 ASIC（TPU、Trainium、含光/真武）以降低单一芯片依赖。国内阿里云、火山引擎、腾讯云构成公有智算云与企业 AI 平台主力。"
           },
           {
             title: "专业智算云与推理云（Neocloud）",
@@ -226,7 +226,7 @@ window.MONTHLY_DATA.maps = {
             tag: "杠杆 / 折旧",
             lenses: ["bottleneck", "china"],
             logos: ["CoreWeave", "Nebius", "Lambda", "fal", "Approaching"],
-            detail: "中游信用与折旧风险最集中：CoreWeave 总债 $516 亿、债券收益率升破 16%，回报高度敏感于利用率与 GPU 经济寿命；专注高吞吐推理的 Token 工厂（海外 fal、国内趋境科技）成为高增速分支。"
+            detail: "中游信用与折旧风险最集中：CoreWeave 总债 $516 亿、债券收益率升破 16%，回报高度敏感于利用率与 GPU 经济寿命。专注高吞吐推理的 Token 工厂（海外 fal、国内趋境科技）成为高增速分支。"
           }
         ]
       },
@@ -242,7 +242,7 @@ window.MONTHLY_DATA.maps = {
             tag: "研发前置",
             lenses: ["profit", "china"],
             logos: ["OpenAI", "Anthropic", "Meta", "DeepSeek"],
-            detail: "前沿实验室签下千亿美元级长期算力承诺，训练投入属研发型资本前置；海外 Anthropic 上市、OpenAI 私募迈向万亿估值，国内 DeepSeek、通义、智谱、Kimi 持续迭代开源与闭源旗舰模型。"
+            detail: "前沿实验室签下千亿美元级长期算力承诺，训练投入属研发型资本前置。海外 Anthropic 上市、OpenAI 私募迈向万亿估值，国内 DeepSeek、通义、智谱、Kimi 持续迭代开源与闭源旗舰模型。"
           },
           {
             title: "模型推理与 Agent 运行",
@@ -250,7 +250,7 @@ window.MONTHLY_DATA.maps = {
             tag: "Token 消耗",
             lenses: ["china"],
             logos: ["OpenAI", "Anthropic", "Cursor", "Volcengine", "Kimi"],
-            detail: "推理思考模型与自主 Agent 贡献约 80% 企业 Token 消耗，推理成本直接计入 COGS；海内外头部模型 API 与火山引擎、Kimi、腾讯混元等在编程与长上下文场景持续拉动推理调用量。"
+            detail: "推理思考模型与自主 Agent 贡献约 80% 企业 Token 消耗，推理成本直接计入 COGS。海内外头部模型 API 与火山引擎、Kimi、腾讯混元等在编程与长上下文场景持续拉动推理调用量。"
           },
           {
             title: "企业软件与垂直应用",

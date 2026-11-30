@@ -4,7 +4,7 @@ window.MONTHLY_DATA.meta = {
   issueCode: "2026.11",
   issueLabel: "NOVEMBER 2026",
   title: "AI 产业月度研讨",
-  subtitle: "宏观环境 · 产业动态 · 商业落地 · 产业链图谱",
+  subtitle: "重点新闻 · 机构研究 · 投融资与宏观 · 产业图谱",
   org: "战略中心",
   tagline: "",
   executiveSummary: {
@@ -16,7 +16,7 @@ window.MONTHLY_DATA.meta = {
       {
         num: "01",
         tag: "资金与盈利压力",
-        verdict: "海外高利率与算力借贷压力持续抬升，行业更加关注 AI 投入能否真正转化为可持续的商业收入。"
+        verdict: "海外高利率与上游算力融资约束持续抬升，行业更加关注 AI 投入能否真正转化为可持续的商业收入。"
       },
       {
         num: "02",
@@ -36,10 +36,9 @@ window.MONTHLY_DATA.meta = {
     ]
   },
   parts: [
-    { id: "pm", code: "M", title: "宏观环境" },
     { id: "pa", code: "A", title: "本月重点新闻" },
     { id: "pb", code: "B", title: "机构观点与核心趋势" },
-    { id: "pc-sec", code: "C", title: "投融资跟踪" },
+    { id: "pc-sec", code: "C", title: "投融资水温与宏观环境" },
     { id: "pd", code: "D", title: "产业图谱" },
     { id: "pe", code: "E", title: "重点议题" }
   ]

@@ -5,7 +5,87 @@
    ========================================================================== */
 
 window.MONTHLY_CHARTS = {
-  /* ==================== PART M: MACRO ECONOMY & POLICY CHARTS ==================== */
+  /* ==================== PART C: MACRO ECONOMY & POLICY CHARTS ==================== */
+
+  c2MacroUnified: function () {
+    return `
+      <svg viewBox="0 0 960 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="11月宏观环境总览：美国利率资金面与中期选举算力政策约束">
+        <rect width="960" height="248" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+
+        <!-- Row 1: Rates & Compute Financing -->
+        <rect x="18" y="16" width="4" height="96" rx="2" fill="#1D4ED8"/>
+        <text x="32" y="33" font-size="11.5" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#0F172A">宏观利率与算力资金面（高利率周期拉长 · 央行密集警示）</text>
+
+        <g transform="translate(32, 44)">
+          <rect width="212" height="68" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="14" y="21" font-size="10.5" fill="#64748B" font-weight="700">美国 10 月核心通胀同比</text>
+          <text x="14" y="47" font-size="21" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#1D4ED8">3.3%</text>
+          <text x="86" y="46" font-size="10.5" fill="#475569">高于 2% 目标</text>
+          <text x="14" y="61" font-size="9.5" fill="#64748B">核心 CPI 连续三个月环比 +0.3%</text>
+        </g>
+
+        <g transform="translate(258, 44)">
+          <rect width="218" height="68" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+          <text x="14" y="21" font-size="10.5" fill="#1D4ED8" font-weight="700">美联储 12 月利率预期</text>
+          <text x="14" y="47" font-size="18.5" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#0F296B">4.00–4.25%</text>
+          <text x="14" y="61" font-size="9.5" fill="#334155">10 月维持 3.75–4.00% · 市场担忧重启加息</text>
+        </g>
+
+        <g transform="translate(490, 44)">
+          <rect width="216" height="68" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="14" y="21" font-size="10.5" fill="#64748B" font-weight="700">2026 前 10 月算力发债规模</text>
+          <text x="14" y="47" font-size="21" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#0F296B">&gt;$680B</text>
+          <text x="116" y="46" font-size="10.5" font-weight="700" fill="#1D4ED8">≈2023 年 5×</text>
+          <text x="14" y="61" font-size="9.5" fill="#64748B">占非金融投资级债发行比重升至 31%</text>
+        </g>
+
+        <g transform="translate(720, 44)">
+          <rect width="220" height="68" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="14" y="21" font-size="10.5" fill="#64748B" font-weight="700">美联储调研：AI 列为首要风险</text>
+          <text x="14" y="47" font-size="21" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#1D4ED8">87%</text>
+          <text x="72" y="46" font-size="10.5" font-weight="700" fill="#1D4ED8">较春季 +37pp</text>
+          <text x="14" y="61" font-size="9.5" fill="#64748B">英格兰银行同步警示循环注资买卡</text>
+        </g>
+
+        <!-- Horizontal divider -->
+        <line x1="20" y1="126" x2="940" y2="126" stroke="#E2E8F0"/>
+
+        <!-- Row 2: Politics, Power & Data Center Permitting -->
+        <rect x="18" y="138" width="4" height="94" rx="2" fill="#0F296B"/>
+        <text x="32" y="155" font-size="11.5" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#0F172A">美国政治与算力政策面（中期选举两院翻蓝 · 地方审批全面收紧）</text>
+
+        <g transform="translate(32, 166)">
+          <rect width="212" height="66" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+          <text x="14" y="20" font-size="10.5" fill="#1D4ED8" font-weight="700">中期选举国会格局</text>
+          <text x="14" y="44" font-size="14.5" font-weight="800" fill="#0F172A">民主党重掌参众两院</text>
+          <text x="14" y="59" font-size="9.5" fill="#334155">瞄准居民电价上涨与电网成本分摊</text>
+        </g>
+
+        <g transform="translate(258, 166)">
+          <rect width="218" height="66" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="14" y="20" font-size="10.5" fill="#64748B" font-weight="700">地方数据中心限制投票结果</text>
+          <text x="14" y="45" font-size="20" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#1D4ED8">43 : 1</text>
+          <text x="98" y="44" font-size="10.5" fill="#475569">限制方压倒胜出</text>
+          <text x="14" y="59" font-size="9.5" fill="#64748B">56% 选民将 AI/机房列为投票因素</text>
+        </g>
+
+        <g transform="translate(490, 166)">
+          <rect width="216" height="66" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="14" y="20" font-size="10.5" fill="#64748B" font-weight="700">全美地方新建禁令数量</text>
+          <text x="14" y="45" font-size="19" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#0F296B">40 → 500+</text>
+          <text x="14" y="59" font-size="9.5" fill="#64748B">年内激增逾 12 倍 · 多州酝酿暂缓令</text>
+        </g>
+
+        <g transform="translate(720, 166)">
+          <rect width="220" height="66" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="14" y="20" font-size="10.5" fill="#64748B" font-weight="700">得州许可冻结牵动产能</text>
+          <text x="14" y="45" font-size="20" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#0F296B">~30%</text>
+          <text x="86" y="44" font-size="10.5" fill="#475569">2028 年计划新增</text>
+          <text x="14" y="59" font-size="9.5" fill="#64748B">大厂被迫转向自建电源与海外富电区</text>
+        </g>
+      </svg>
+    `;
+  },
 
   m1MacroFed: function () {
     return `

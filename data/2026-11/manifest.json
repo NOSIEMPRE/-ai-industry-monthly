@@ -1,0 +1,103 @@
+{
+  "issue": "2026-11",
+  "issueCode": "2026.11",
+  "title": "AI 产业月度研讨",
+  "cadence": "半月度滚动更新（上半月增补 + 月末定稿）",
+  "repository": "https://github.com/NOSIEMPRE/-ai-industry-monthly",
+  "liveUrl": "https://nosiempre.github.io/-ai-industry-monthly/",
+  "wordingSkill": ".agents/skills/monthly-report-wording/SKILL.md",
+  "schemaDoc": "SCHEMA.md",
+  "modules": [
+    {
+      "part": "00",
+      "id": "meta",
+      "name": "封面、核心研判与板块目录",
+      "file": "data/2026-11/meta.js",
+      "cadence": "月度定稿（随重大变化微调）",
+      "status": "ready",
+      "notes": "维护期号、本月四条核心研判与 Part A–E 导航结构"
+    },
+    {
+      "part": "A",
+      "id": "part-a-news",
+      "name": "本月重点新闻（A1–A6）",
+      "file": "data/2026-11/part-a/news.js",
+      "cadence": "半月度滚动更新",
+      "status": "ready",
+      "notes": "按首次发生时间排序；含 YTD 全量时间线与每条 6 张多方观点卡片"
+    },
+    {
+      "part": "B",
+      "id": "part-b-trends",
+      "name": "机构观点与核心趋势（B1–B8）",
+      "file": "data/2026-11/part-b/trends.js",
+      "assetsDir": "assets/2026-11/reports/",
+      "cadence": "半月度滚动更新",
+      "status": "in-progress",
+      "notes": "已完成 83 张原文图表嵌入与框架搭建，待合入机构报告逐字稿编译"
+    },
+    {
+      "part": "C",
+      "id": "part-c-overview",
+      "name": "C1 · 全球 AI 投融资总览",
+      "file": "data/2026-11/part-c/overview.js",
+      "cadence": "半月度滚动更新",
+      "status": "ready",
+      "notes": "总览 KPI、海内外赛道分布图与四维趋势拆解"
+    },
+    {
+      "part": "C",
+      "id": "part-c-macro",
+      "name": "C2 · 宏观环境与算力政策约束（单页整合）",
+      "file": "data/2026-11/part-c/macro.js",
+      "cadence": "月度更新（遇重大宏观事件半月加更）",
+      "status": "ready",
+      "notes": "合并利率资金面与北美政治电力审批为单页单栏纵深结构"
+    },
+    {
+      "part": "C",
+      "id": "part-c-deals-us",
+      "name": "C3 · 美国与海外重点交易明细",
+      "file": "data/2026-11/part-c/deals-us.js",
+      "cadence": "半月度滚动更新",
+      "status": "ready",
+      "notes": "单笔 >=$100M 股权融资与 IPO，支持按赛道筛选与一手信源溯源"
+    },
+    {
+      "part": "C",
+      "id": "part-c-deals-china",
+      "name": "C4 · 中国重点交易明细",
+      "file": "data/2026-11/part-c/deals-china.js",
+      "cadence": "半月度滚动更新",
+      "status": "ready",
+      "notes": "亿元级以上重点融资与上市进展，独立文件便于快速增补"
+    },
+    {
+      "part": "D",
+      "id": "part-d-embodied",
+      "name": "D1–D2 · 具身智能图谱与标杆案例",
+      "file": "data/2026-11/part-d/embodied.js",
+      "cadence": "月度 / 季度滚动更新",
+      "status": "pending-redesign",
+      "notes": "独立维护具身智能中美演进矩阵与标杆案例，后续可按需单独重塑"
+    },
+    {
+      "part": "D",
+      "id": "part-d-compute",
+      "name": "D3 · AI 算力全产业链图谱",
+      "file": "data/2026-11/part-d/compute.js",
+      "cadence": "月度 / 季度滚动更新",
+      "status": "pending-redesign",
+      "notes": "独立维护四层算力产业链图谱与可选 extraMaps，后续可单独重塑"
+    },
+    {
+      "part": "E",
+      "id": "part-e-topics",
+      "name": "E1 · 本月重点研讨议题",
+      "file": "data/2026-11/part-e/topics.js",
+      "cadence": "月末定稿",
+      "status": "pending-redesign",
+      "notes": "收口全期核心分歧与研讨问题，后续随全期重塑同步升级"
+    }
+  ]
+}

@@ -432,12 +432,35 @@
       );
     };
 
+    var blocks = [];
+    if (item.sections && item.sections.length) {
+      blocks = item.sections;
+    } else {
+      if (item.facts && item.facts.length) {
+        blocks.push({ title: item.factsTitle || "增量宏观信号", tone: "default", bullets: item.facts });
+      }
+      if (item.impacts && item.impacts.length) {
+        blocks.push({ title: item.impactTitle || "对 AI 产业的影响", tone: "accent", bullets: item.impacts });
+      }
+    }
+
+    var stackHtml = blocks
+      .map(function (sec) {
+        var cls = sec.tone === "accent" ? "macro-block accent" : "macro-block";
+        return (
+          '<div class="' + cls + '">' +
+            "<h4>" + esc(sec.title) + "</h4>" +
+            renderBulletList(sec.bullets) +
+          "</div>"
+        );
+      })
+      .join("");
+
     var detailHtml =
-      '<div class="two-col">' +
-        '<div class="card"><div class="card-head"><h3>' + esc(item.factsTitle) + "</h3></div>" + renderBulletList(item.facts) + "</div>" +
-        '<div class="card blue-wash"><div class="card-head"><h3>' + esc(item.impactTitle) + "</h3></div>" + renderBulletList(item.impacts) + "</div>" +
-      "</div>" +
-      renderSources(item.sources, "事实来源", "fact");
+      '<div class="card macro-stack">' +
+        stackHtml +
+        renderSources(item.sources, "事实来源", "fact") +
+      "</div>";
 
     var visualHtml = origFigsHtml
       ? '<div class="chart-card reveal d2">' + origFigsHtml + "</div>"
@@ -445,14 +468,16 @@
           ? '<div class="chart-card reveal d2"><div class="chart-box">' + chartSvg + '</div><p class="chart-caption">' + esc(item.chartCaption) + "</p></div>"
           : "");
 
+    var eyebrowTags = item.tags && item.tags.length ? item.tags : ["宏观环境"];
+
     return (
       '<section class="screen" id="' + esc(item.id) + '" data-nav-group="C 投融资水温与宏观环境" data-nav-code="' + esc(item.code) + '" data-nav-title="' + esc(item.title) + '">' +
         '<div class="wrap">' +
-          renderEyebrow(item.code, ["宏观背景"].concat(item.tags || []), "") +
+          renderEyebrow(item.code, eyebrowTags, "") +
           '<h2 class="slide-title reveal"><span>' + esc(item.title) + "</span></h2>" +
           renderVerdict(item.verdict, "核心判断") +
           visualHtml +
-          renderCollapsible("深度拆解", detailHtml) +
+          renderCollapsible("宏观与政策脉络展开", detailHtml) +
         "</div>" +
       "</section>"
     );
@@ -1082,9 +1107,9 @@
     visibleTrends.map(renderTrendSlide).join(""),
     renderPartDivider(partCDef),
     renderFundingOverview(),
+    (data.macro || []).map(renderMacroSlide).join(""),
     renderDealsTableSlide("us", "美国 / 海外", true),
     renderDealsTableSlide("china", "中国", false),
-    (data.macro || []).map(renderMacroSlide).join(""),
     renderPartDivider(partsMap.D),
     renderEmbodiedMap(),
     renderEmbodiedCases(),

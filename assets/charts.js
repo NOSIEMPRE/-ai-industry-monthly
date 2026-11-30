@@ -339,13 +339,13 @@ window.MONTHLY_CHARTS = {
         <text x="308" y="22" font-size="10.5" font-family="IBM Plex Mono,monospace" font-weight="700" fill="#64748B">基本面 vs 治理与信用担保风险</text>
 
         <rect x="308" y="32" width="236" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
-        <text x="318" y="48" font-size="10.5" fill="#0F172A"><tspan font-weight="800" fill="#1D4ED8">Q3 营收 $115.8B</tspan> · 同比 +103%（基本面强）</text>
+        <text x="318" y="48" font-size="10.2" fill="#0F172A"><tspan font-weight="800" fill="#1D4ED8">Q3 营收 $115.8B</tspan> · 同比 +103%（基本面强劲）</text>
 
         <rect x="308" y="62" width="236" height="24" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-        <text x="318" y="78" font-size="10.5" fill="#334155"><tspan font-weight="800" fill="#0F296B">单点依赖暴露</tspan> · 复职后仍面临合规审查</text>
+        <text x="318" y="78" font-size="10.2" fill="#334155"><tspan font-weight="800" fill="#0F296B">治理风险</tspan> · 公司高度依赖单个核心管理者</text>
 
         <rect x="308" y="92" width="236" height="24" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
-        <text x="318" y="108" font-size="10" fill="#475569">涉 <tspan font-weight="800" fill="#0F172A">$1,180 亿</tspan>下游集群托底 · 12-03 参院作证</text>
+        <text x="318" y="108" font-size="9.6" fill="#475569"><tspan font-weight="800" fill="#0F172A">担保风险</tspan> · 为下游算力云提供 $1,180 亿担保</text>
       </svg>
     `;
   },

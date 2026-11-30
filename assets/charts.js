@@ -301,8 +301,8 @@ window.MONTHLY_CHARTS = {
         <rect class="svg-bar-grow" style="transition-delay:0.1s" x="554" y="76" width="236" height="14" rx="3" fill="#0F296B"/>
         <text x="798" y="88" font-size="11.5" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#0F296B">$8.46 亿</text>
 
-        <rect x="472" y="106" width="384" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
-        <text x="484" y="126" font-size="10.5" fill="#334155">纯信用借款 <tspan font-weight="800" fill="#0F296B">&gt;16%</tspan> 收缩，转向大客户预付（$90 亿）与 Meta 合同贷（7%–7.5%）</text>
+        <rect x="472" y="106" width="386" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="484" y="126" font-size="10.2" fill="#334155">纯信用借款 <tspan font-weight="800" fill="#0F296B">&gt;16%</tspan> 收缩，转向客户预付 $90 亿与 Meta 项目贷 7%–7.5%</text>
       </svg>
     `;
   },

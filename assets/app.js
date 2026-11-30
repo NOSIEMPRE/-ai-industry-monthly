@@ -44,22 +44,13 @@
 
   function renderCover() {
     var m = data.meta;
-    var counts = {
-      M: (data.macro || []).length,
-      A: data.news.length,
-      B: data.trends.length,
-      C: 3,
-      D: 3,
-      E: 1
-    };
     var targets = { M: "#m1", A: "#a1", B: "#b1", C: "#c1", D: "#d1", E: "#e1" };
     var agendaHtml = m.parts
       .map(function (p) {
         return (
           '<a class="agenda-card" href="' + targets[p.code] + '">' +
-            '<div class="agenda-top"><span>PART ' + esc(p.code) + '</span><span class="agenda-count">' + counts[p.code] + 'P <i>↗</i></span></div>' +
+            '<div class="agenda-top"><span>PART ' + esc(p.code) + '</span><span class="agenda-count"><i>↗</i></span></div>' +
             '<div class="agenda-title">' + esc(p.title) + "</div>" +
-            '<div class="agenda-desc">' + esc(p.desc) + "</div>" +
           "</a>"
         );
       })
@@ -75,7 +66,7 @@
             '<div class="cover-issue">' + esc(monthNum) + "<span>.</span></div>" +
             "<h1>" + esc(m.title) + "</h1>" +
             '<p class="cover-sub">' + esc(m.subtitle) + "</p>" +
-            '<p class="cover-meta">' + esc(m.org) + " · " + esc(m.tagline) + "</p>" +
+            '<p class="cover-meta">' + esc(m.org) + "</p>" +
           "</div>" +
           '<nav class="agenda-grid reveal d1" aria-label="本期议程">' + agendaHtml + "</nav>" +
         "</div>" +
@@ -100,20 +91,13 @@
     if (!ex) return "";
     var cardsHtml = ex.items
       .map(function (it) {
-        var refsHtml = (it.refs || [])
-          .map(function (r) {
-            return '<a href="#' + esc(r) + '">' + esc(r.toUpperCase()) + "</a>";
-          })
-          .join("");
         return (
           '<div class="exec-card">' +
             '<div class="exec-card-top">' +
               '<span class="exec-num">' + esc(it.num) + "</span>" +
               '<span class="exec-tag">' + esc(it.tag) + "</span>" +
-              '<div class="topic-refs" style="margin:0 0 0 auto;padding:0">' + refsHtml + "</div>" +
             "</div>" +
             '<h3 class="exec-verdict">' + esc(it.verdict) + "</h3>" +
-            '<p class="exec-evidence">' + esc(it.evidence) + "</p>" +
           "</div>"
         );
       })

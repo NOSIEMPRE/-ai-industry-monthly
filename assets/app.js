@@ -26,6 +26,10 @@
       .replace(/"/g, "&quot;");
   }
 
+  function renderInline(str) {
+    return esc(str).replace(/\*\*([^*]+?)\*\*/g, '<mark class="kw-hl">$1</mark>');
+  }
+
   function renderSources(list, prefix, kind) {
     if (!list || !list.length) return "";
     var links = list
@@ -119,10 +123,7 @@
           ? '<span class="cmt-stance ' + esc(sk) + '">' + esc(stanceText) + "</span>"
           : "";
         var pointsHtml = c.points && c.points.length
-          ? '<ul class="clean-list cmt-points">' + c.points.map(function (pt) { return "<li>" + esc(pt) + "</li>"; }).join("") + "</ul>"
-          : "";
-        var quoteHtml = c.quote
-          ? '<blockquote class="cmt-quote">“' + esc(c.quote) + "”</blockquote>"
+          ? '<ul class="clean-list cmt-points">' + c.points.map(function (pt) { return "<li>" + renderInline(pt) + "</li>"; }).join("") + "</ul>"
           : "";
         var titleHtml = c.url
           ? '<a class="cmt-title" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.title || "查看原文") + " ↗</a>"
@@ -140,17 +141,16 @@
             "</div>" +
             titleHtml +
             pointsHtml +
-            quoteHtml +
           "</article>"
         );
       })
       .join("");
 
-    var barTitle = headingTitle || "乐观与谨慎观点";
+    var barTitle = headingTitle || "外部观点与讨论";
     var cntClass = "cnt-" + Math.min(items.length, 6);
     return (
       '<div class="cmt-section" data-cmt-group="' + esc(groupId) + '">' +
-        '<div class="cmt-bar"><span class="src-badge comment">各方观点</span><h4>' + esc(barTitle) + "（" + items.length + "）</h4>" + filterHtml + "</div>" +
+        '<div class="cmt-bar"><h4>' + esc(barTitle) + "</h4>" + filterHtml + "</div>" +
         '<div class="cmt-grid ' + cntClass + '">' + cardsHtml + "</div>" +
       "</div>"
     );
@@ -172,7 +172,7 @@
       .join("");
     var campsHtml = (chain.camps || [])
       .map(function (cp) {
-        var pts = (cp.points || []).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
+        var pts = (cp.points || []).map(function (p) { return "<li>" + renderInline(p) + "</li>"; }).join("");
         return '<div class="debate-camp"><h5>' + esc(cp.name) + '</h5><ul class="clean-list">' + pts + "</ul></div>";
       })
       .join("");
@@ -188,20 +188,24 @@
 
   function renderFigureCard(fig, idx, eager) {
     if (!fig || !fig.src) return "";
-    var srcLink = fig.sourceUrl
+    var hideCap = fig.hideCaption === true || (!fig.caption && !fig.sourceUrl);
+    var srcLink = !hideCap && fig.sourceUrl
       ? '<a class="fig-src-link" href="' + esc(fig.sourceUrl) + '" target="_blank" rel="noopener noreferrer">原图出处 ↗</a>'
       : "";
     var loadAttr = eager ? "eager" : "lazy";
+    var capHtml = hideCap
+      ? ""
+      : '<figcaption class="orig-fig-cap">' +
+          '<span class="fig-cap-text">' + esc(fig.caption || "") + "</span>" +
+          srcLink +
+        "</figcaption>";
     return (
-      '<figure class="orig-figure">' +
-        '<div class="orig-fig-frame zoomable-img" data-img-src="' + esc(fig.src) + '" data-img-caption="' + esc(fig.caption || ("图 " + (idx + 1))) + '" data-img-source="' + esc(fig.sourceUrl || "") + '">' +
+      '<figure class="orig-figure' + (hideCap ? " no-cap" : "") + '">' +
+        '<div class="orig-fig-frame zoomable-img" data-img-src="' + esc(fig.src) + '" data-img-caption="' + esc(hideCap ? "" : (fig.caption || ("图 " + (idx + 1)))) + '" data-img-source="' + esc(hideCap ? "" : (fig.sourceUrl || "")) + '">' +
           '<img src="' + esc(fig.src) + '" alt="' + esc(fig.caption || ("原图 " + (idx + 1))) + '" loading="' + loadAttr + '" decoding="async">' +
           '<span class="chart-zoom-hint">⤢ 放大原图</span>' +
         "</div>" +
-        '<figcaption class="orig-fig-cap">' +
-          '<span class="fig-cap-text">' + esc(fig.caption || "") + "</span>" +
-          srcLink +
-        "</figcaption>" +
+        capHtml +
       "</figure>"
     );
   }
@@ -212,7 +216,7 @@
       '<div class="podcast-grid">' +
         episodes
           .map(function (ep) {
-            var takes = (ep.takeaways || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+            var takes = (ep.takeaways || []).map(function (t) { return "<li>" + renderInline(t) + "</li>"; }).join("");
             return (
               '<article class="podcast-card">' +
                 '<div class="podcast-meta"><span class="cmt-type">' + esc(ep.show || "播客") + "</span>" +
@@ -502,7 +506,7 @@
     var visibleCmts = (item.commentaries || []).filter(isAllowedItem);
     var hasDeepCmts = visibleCmts.length > 0;
     var hasLegacyViews = Boolean(item.views && (item.views.bull || item.views.bear));
-    var cmtBoardHtml = hasDeepCmts ? renderCommentaries(visibleCmts, "news-" + item.id, "乐观与谨慎观点") : "";
+    var cmtBoardHtml = hasDeepCmts ? renderCommentaries(visibleCmts, "news-" + item.id, "外部观点与讨论") : "";
     var debateHtml = item.debateChain ? renderDebateChain(item.debateChain) : "";
 
     var timelineCardHtml =
@@ -646,9 +650,9 @@
       .map(function (c) {
         var bodyHtml = c.points && c.points.length
           ? '<ul class="china-bullets">' +
-              c.points.map(function (pt) { return "<li>" + esc(pt) + "</li>"; }).join("") +
+              c.points.map(function (pt) { return "<li>" + renderInline(pt) + "</li>"; }).join("") +
             "</ul>"
-          : (c.text ? "<p>" + esc(c.text) + "</p>" : "");
+          : (c.text ? "<p>" + renderInline(c.text) + "</p>" : "");
         return '<div class="china-item"><b>' + esc(c.label) + "</b>" + bodyHtml + "</div>";
       })
       .join("");

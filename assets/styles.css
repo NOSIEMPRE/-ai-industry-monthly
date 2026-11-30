@@ -3223,6 +3223,17 @@ body.deck-ready .cover .agenda-card:hover {
   font-size: 15px;
   font-weight: 800;
   color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cmt-bar h4::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 0;
+  background: var(--blue-bright);
 }
 .cmt-filters {
   margin-left: auto;
@@ -3358,14 +3369,15 @@ body.deck-ready .cover .agenda-card:hover {
   font-size: 13.5px;
   line-height: 1.58;
 }
-.cmt-quote {
-  margin: 2px 0 0;
-  padding: 8px 12px;
-  border-left: 2.5px solid var(--blue-bright);
-  background: #FFFFFF;
-  font-size: 13px;
-  line-height: 1.58;
-  color: var(--ink-secondary);
+/* Editorial restrained keyword highlight for bullet notes */
+.kw-hl {
+  background: linear-gradient(180deg, transparent 58%, rgba(37, 99, 235, 0.13) 58%, rgba(37, 99, 235, 0.13) 94%, transparent 94%);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 0 2px;
+  border-radius: 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* Debate Reasoning Chain */
@@ -3454,6 +3466,14 @@ body.deck-ready .cover .agenda-card:hover {
   background: #FFFFFF;
   border: 1px solid var(--line);
   padding: 12px;
+}
+.orig-figure.no-cap {
+  gap: 0;
+  padding: 10px;
+}
+.orig-figure.no-cap .orig-fig-frame {
+  border: none;
+  padding: 0;
 }
 .orig-fig-frame {
   position: relative;

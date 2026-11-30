@@ -53,39 +53,70 @@
   };
 
   var STANCE_LABELS = {
-    bull: "偏乐观",
-    bear: "偏谨慎",
-    neutral: "中性",
-    mixed: "多维"
+    bull: "乐观观点",
+    bear: "谨慎观点",
+    neutral: "中性观察",
+    mixed: "多维观察"
   };
 
-  function renderCommentaries(list, groupId) {
+  function normalizeStanceKey(st) {
+    if (!st) return "neutral";
+    var s = String(st).toLowerCase();
+    if (s === "bull" || s.indexOf("乐观") !== -1 || s.indexOf("看多") !== -1 || s.indexOf("正面") !== -1) return "bull";
+    if (s === "bear" || s.indexOf("谨慎") !== -1 || s.indexOf("悲观") !== -1 || s.indexOf("看空") !== -1 || s.indexOf("风险") !== -1 || s.indexOf("质疑") !== -1) return "bear";
+    return "neutral";
+  }
+
+  function renderCommentaries(list, groupId, headingTitle) {
     var items = (list || []).filter(isAllowedItem);
     if (!items.length) return "";
 
-    var types = ["all"];
+    var stanceKeys = [];
     items.forEach(function (c) {
-      var t = c.type || "media";
-      if (types.indexOf(t) === -1) types.push(t);
+      var sk = normalizeStanceKey(c.stance);
+      if (stanceKeys.indexOf(sk) === -1) stanceKeys.push(sk);
     });
+    var useStanceFilter = stanceKeys.length >= 2;
 
-    var filterHtml = types.length > 2
-      ? '<div class="cmt-filters" role="group" aria-label="按渠道筛选评论">' +
-          types
-            .map(function (t, idx) {
-              var lbl = t === "all" ? "全部 (" + items.length + ")" : (CMT_TYPE_LABELS[t] || t);
-              return '<button type="button" class="cmt-filter-btn ' + (idx === 0 ? "active" : "") + '" data-cmt-group="' + esc(groupId) + '" data-cmt-type="' + esc(t) + '">' + esc(lbl) + "</button>";
+    var filterHtml = "";
+    if (useStanceFilter) {
+      var order = ["bull", "bear", "neutral"].filter(function (k) { return stanceKeys.indexOf(k) !== -1; });
+      filterHtml =
+        '<div class="cmt-filters" role="group" aria-label="按观点方向筛选">' +
+          '<button type="button" class="cmt-filter-btn active" data-cmt-group="' + esc(groupId) + '" data-cmt-filter="all">全部 (' + items.length + ")</button>" +
+          order
+            .map(function (sk) {
+              return '<button type="button" class="cmt-filter-btn" data-cmt-group="' + esc(groupId) + '" data-cmt-filter="stance:' + esc(sk) + '">' + esc(STANCE_LABELS[sk]) + "</button>";
             })
             .join("") +
-        "</div>"
-      : "";
+        "</div>";
+    } else {
+      var types = ["all"];
+      items.forEach(function (c) {
+        var t = c.type || "media";
+        if (types.indexOf(t) === -1) types.push(t);
+      });
+      if (types.length > 2) {
+        filterHtml =
+          '<div class="cmt-filters" role="group" aria-label="按来源类型筛选">' +
+            types
+              .map(function (t, idx) {
+                var lbl = t === "all" ? "全部 (" + items.length + ")" : (CMT_TYPE_LABELS[t] || t);
+                return '<button type="button" class="cmt-filter-btn ' + (idx === 0 ? "active" : "") + '" data-cmt-group="' + esc(groupId) + '" data-cmt-filter="' + (t === "all" ? "all" : "type:" + esc(t)) + '">' + esc(lbl) + "</button>";
+              })
+              .join("") +
+          "</div>";
+      }
+    }
 
     var cardsHtml = items
       .map(function (c) {
         var t = c.type || "media";
         var typeLbl = CMT_TYPE_LABELS[t] || t;
-        var stanceHtml = c.stance && STANCE_LABELS[c.stance]
-          ? '<span class="cmt-stance ' + esc(c.stance) + '">' + esc(STANCE_LABELS[c.stance]) + "</span>"
+        var sk = normalizeStanceKey(c.stance);
+        var stanceText = c.stance ? (STANCE_LABELS[c.stance] || c.stance) : "";
+        var stanceHtml = stanceText
+          ? '<span class="cmt-stance ' + esc(sk) + '">' + esc(stanceText) + "</span>"
           : "";
         var pointsHtml = c.points && c.points.length
           ? '<ul class="clean-list cmt-points">' + c.points.map(function (pt) { return "<li>" + esc(pt) + "</li>"; }).join("") + "</ul>"
@@ -98,12 +129,12 @@
           : (c.title ? '<div class="cmt-title-plain">' + esc(c.title) + "</div>" : "");
 
         return (
-          '<article class="cmt-card" data-cmt-type="' + esc(t) + '">' +
+          '<article class="cmt-card" data-cmt-type="' + esc(t) + '" data-cmt-stance="' + esc(sk) + '">' +
             '<div class="cmt-head">' +
-              '<span class="cmt-type">' + esc(typeLbl) + "</span>" +
-              '<strong class="cmt-author">' + esc(c.author || "匿名") + "</strong>" +
-              (c.handle ? '<span class="cmt-handle">' + esc(c.handle) + "</span>" : "") +
               stanceHtml +
+              '<span class="cmt-type">' + esc(typeLbl) + "</span>" +
+              '<strong class="cmt-author">' + esc(c.author || "行业观察") + "</strong>" +
+              (c.handle ? '<span class="cmt-handle">' + esc(c.handle) + "</span>" : "") +
               (c.date ? '<time class="cmt-date">' + esc(c.date) + "</time>" : "") +
             "</div>" +
             titleHtml +
@@ -114,9 +145,10 @@
       })
       .join("");
 
+    var barTitle = headingTitle || "乐观与谨慎观点";
     return (
       '<div class="cmt-section" data-cmt-group="' + esc(groupId) + '">' +
-        '<div class="cmt-bar"><span class="src-badge comment">评论来源</span><h4>有名有姓三方观点与争论（' + items.length + "）</h4>" + filterHtml + "</div>" +
+        '<div class="cmt-bar"><span class="src-badge comment">各方观点</span><h4>' + esc(barTitle) + "（" + items.length + "）</h4>" + filterHtml + "</div>" +
         '<div class="cmt-grid">' + cardsHtml + "</div>" +
       "</div>"
     );
@@ -446,37 +478,47 @@
 
     var visibleCmts = (item.commentaries || []).filter(isAllowedItem);
     var hasDeepCmts = visibleCmts.length > 0;
-    var cmtBoardHtml = hasDeepCmts ? renderCommentaries(visibleCmts, "news-" + item.id) : "";
+    var hasLegacyViews = Boolean(item.views && (item.views.bull || item.views.bear));
+    var cmtBoardHtml = hasDeepCmts ? renderCommentaries(visibleCmts, "news-" + item.id, "乐观与谨慎观点") : "";
     var debateHtml = item.debateChain ? renderDebateChain(item.debateChain) : "";
 
-    var viewsCardHtml =
+    var timelineCardHtml =
       '<div class="card" style="display:flex;flex-direction:column">' +
-        '<div class="card-head"><h3>' + (hasDeepCmts ? "多空综述" : "各方观点") + "</h3></div>" +
-        '<div class="view-stack">' +
-          (item.views && item.views.bull ? '<div class="view-card bull"><span class="view-badge">偏乐观视角</span><div>' + esc(item.views.bull) + "</div></div>" : "") +
-          (item.views && item.views.bear ? '<div class="view-card bear"><span class="view-badge">偏谨慎视角</span><div>' + esc(item.views.bear) + "</div></div>" : "") +
-        "</div>" +
-        renderSources(item.viewSources, "评论来源", "comment") +
+        '<div class="card-head"><h3>事实与时间线</h3></div>' +
+        '<div class="timeline">' + tlHtml + "</div>" +
+        renderSources(item.factSources, "事实来源", "fact") +
       "</div>";
+
+    var rightColHtml = "";
+    var extraDebateHtml = "";
+    if (hasLegacyViews && !hasDeepCmts) {
+      rightColHtml =
+        '<div class="card" style="display:flex;flex-direction:column">' +
+          '<div class="card-head"><h3>乐观与谨慎观点</h3></div>' +
+          '<div class="view-stack">' +
+            (item.views.bull ? '<div class="view-card bull"><span class="view-badge">乐观观点</span><div>' + esc(item.views.bull) + "</div></div>" : "") +
+            (item.views.bear ? '<div class="view-card bear"><span class="view-badge">谨慎观点</span><div>' + esc(item.views.bear) + "</div></div>" : "") +
+          "</div>" +
+          renderSources(item.viewSources, "观点来源", "comment") +
+        "</div>";
+      extraDebateHtml = debateHtml;
+    } else if (debateHtml) {
+      rightColHtml = debateHtml;
+    }
+
+    var bodyGridHtml = rightColHtml
+      ? '<div class="news-body-grid">' + timelineCardHtml + rightColHtml + "</div>"
+      : timelineCardHtml;
 
     var detailHtml =
       (item.background
         ? '<div class="news-bg-strip"><span class="news-bg-label">背景</span><p>' + esc(item.background) + "</p></div>"
         : "") +
-      '<div class="news-body-grid">' +
-        '<div class="card" style="display:flex;flex-direction:column">' +
-          '<div class="card-head"><h3>事实与时间线</h3></div>' +
-          '<div class="timeline">' + tlHtml + "</div>" +
-          renderSources(item.factSources, "事实来源", "fact") +
-        "</div>" +
-        viewsCardHtml +
-      "</div>" +
-      debateHtml +
+      bodyGridHtml +
+      extraDebateHtml +
       cmtBoardHtml;
 
-    var foldLabel = hasDeepCmts
-      ? "事件脉络与三方评论（" + visibleCmts.length + " 条）"
-      : "事件脉络与各方观点";
+    var foldLabel = "事件脉络与各方观点";
 
     return (
       '<section class="screen" id="' + esc(item.id) + '" data-nav-group="A 本月重点新闻" data-nav-code="' + esc(item.code) + '" data-nav-title="' + esc(item.title) + '">' +
@@ -604,7 +646,7 @@
       detailParts.push(renderSources(item.sources, "事实来源", "fact"));
     }
     if (postCmts.length) {
-      detailParts.push(renderCommentaries(postCmts, "trend-" + item.id));
+      detailParts.push(renderCommentaries(postCmts, "trend-" + item.id, "外部观点与讨论"));
     }
 
     var tags = [item.org].concat(cluster ? [cluster] : []);
@@ -1706,7 +1748,7 @@
       ? '<div class="rr-editor-note"><b>极短点评</b><p>' + esc(item.editorNote) + "</p></div>"
       : "";
 
-    var postCmtsHtml = renderCommentaries(item.postCommentaries, "reader-" + item.id);
+    var postCmtsHtml = renderCommentaries(item.postCommentaries, "reader-" + item.id, "外部观点与讨论");
 
     var emptyNotice = !sectionsHtml && !galleryHtml && !episodesHtml && isPreviewMode
       ? '<div class="rr-empty">正文待补 · 等待月报写入完整编译与原图资源</div>'
@@ -1842,16 +1884,19 @@
 
   /* ==================== Delegated Interactive Clicks (Commentaries, Reports, Deals, Original Images) ==================== */
   document.addEventListener("click", function (e) {
-    // 1. Commentary channel filter pills
+    // 1. Commentary stance/channel filter pills
     var cmtBtn = e.target.closest(".cmt-filter-btn");
     if (cmtBtn) {
-      var grp = cmtBtn.getAttribute("data-cmt-group");
-      var tp = cmtBtn.getAttribute("data-cmt-type");
+      var flt = cmtBtn.getAttribute("data-cmt-filter") || cmtBtn.getAttribute("data-cmt-type") || "all";
       var sec = cmtBtn.closest(".cmt-section");
       if (sec) {
         sec.querySelectorAll(".cmt-filter-btn").forEach(function (b) { b.classList.toggle("active", b === cmtBtn); });
         sec.querySelectorAll(".cmt-card").forEach(function (card) {
-          var match = tp === "all" || card.getAttribute("data-cmt-type") === tp;
+          var match = false;
+          if (flt === "all") match = true;
+          else if (flt.indexOf("stance:") === 0) match = card.getAttribute("data-cmt-stance") === flt.slice(7);
+          else if (flt.indexOf("type:") === 0) match = card.getAttribute("data-cmt-type") === flt.slice(5);
+          else match = card.getAttribute("data-cmt-type") === flt;
           card.style.display = match ? "" : "none";
         });
       }

@@ -210,13 +210,41 @@
     );
   }
 
+  function renderReaderInline(str) {
+    return esc(str)
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a class="rr-inline-link" href="$2" target="_blank" rel="noopener noreferrer">$1 ↗</a>')
+      .replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
+  }
+
   function renderPodcastIndex(episodes) {
     if (!episodes || !episodes.length) return "";
     return (
       '<div class="podcast-grid">' +
         episodes
-          .map(function (ep) {
+          .map(function (ep, idx) {
+            var epId = ep.id || ("podcast-ep-" + idx);
+            var hasEpFull = ep.sections && ep.sections.length > 0;
+            if (hasEpFull) {
+              reportsById[epId] = {
+                id: epId,
+                code: "B11." + (idx + 1),
+                org: ep.show + (ep.guests ? " · " + ep.guests : ""),
+                title: ep.title,
+                reportTitle: ep.show + " · " + (ep.date || ""),
+                reportUrl: ep.url || "",
+                publishDate: ep.date || "",
+                quote: ep.quote || "",
+                figures: ep.figures || [],
+                sections: ep.sections || [],
+                postCommentaries: []
+              };
+            }
             var takes = (ep.takeaways || []).map(function (t) { return "<li>" + renderInline(t) + "</li>"; }).join("");
+            var footHtml = hasEpFull
+              ? '<div class="podcast-card-foot">' +
+                  '<button type="button" class="reader-open-btn compact" data-open-report="' + esc(epId) + '">⤢ 阅读完整编译</button>' +
+                "</div>"
+              : "";
             return (
               '<article class="podcast-card">' +
                 '<div class="podcast-meta"><span class="cmt-type">' + esc(ep.show || "播客") + "</span>" +
@@ -227,6 +255,7 @@
                   ? '<a class="cmt-title" href="' + esc(ep.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ep.title) + " ↗</a>"
                   : '<div class="cmt-title-plain">' + esc(ep.title) + "</div>") +
                 (takes ? '<ul class="clean-list cmt-points">' + takes + "</ul>" : "") +
+                footHtml +
               "</article>"
             );
           })
@@ -633,7 +662,7 @@
           "</div>";
       }
     } else if (item.contentType === "podcast-index" && item.episodes && item.episodes.length) {
-      visualHtml = '<div class="reveal d2">' + renderPodcastIndex(item.episodes.slice(0, 4)) + "</div>";
+      visualHtml = '<div class="reveal d2">' + renderPodcastIndex(item.episodes) + "</div>";
     } else if (item.contentType === "memo") {
       // No-image longform memo (e.g., Startup Research 中国LLM讨论纪要) — clean typography, never fake a chart
       visualHtml = "";
@@ -659,7 +688,7 @@
     var chinaGridCls = "china-strip" + (chinaList.length ? " cnt-" + Math.min(chinaList.length, 4) : "");
 
     var readerBtnHtml = "";
-    if (hasFull) {
+    if (hasFull && item.contentType !== "podcast-index") {
       readerBtnHtml =
         '<div class="reader-cta-bar reveal d2">' +
           '<button type="button" class="reader-open-btn primary" data-open-report="' + esc(item.id) + '">' +
@@ -1754,7 +1783,7 @@
           return '<div class="rr-table-wrap"><table class="rr-table"><thead><tr>' + headCells + "</tr></thead><tbody>" + bodyRows + "</tbody></table></div>";
         }
       }
-      return "<p>" + esc(p) + "</p>";
+      return "<p>" + renderReaderInline(p) + "</p>";
     }
 
     var sectionsHtml = (item.sections || [])
@@ -1767,7 +1796,7 @@
             if (b.type === "bullet") {
               var lis = [];
               while (i < sec.blocks.length && sec.blocks[i].type === "bullet") {
-                lis.push("<li>" + esc(sec.blocks[i].text) + "</li>");
+                lis.push("<li>" + renderReaderInline(sec.blocks[i].text) + "</li>");
                 i++;
               }
               bodyHtml += '<ul class="clean-list">' + lis.join("") + "</ul>";
@@ -1788,14 +1817,23 @@
               }
               continue;
             }
-            if (b.type === "subhead") {
+            if (b.type === "link-fig") {
+              bodyHtml +=
+                '<div class="rr-link-fig">' +
+                  '<div class="rr-link-fig-meta">' +
+                    '<span class="rr-link-fig-tag">原文交互图</span>' +
+                    '<span class="rr-link-fig-title">' + esc(b.title || "查看原文图表") + "</span>" +
+                  "</div>" +
+                  (b.url ? '<a class="rr-link-fig-btn" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">查看官网交互图 ↗</a>' : "") +
+                "</div>";
+            } else if (b.type === "subhead") {
               bodyHtml += '<h4 class="rr-subhead">' + esc(b.text) + "</h4>";
             } else if (b.type === "quote") {
-              bodyHtml += '<blockquote class="rr-quote">' + esc(b.text) + "</blockquote>";
+              bodyHtml += '<blockquote class="rr-quote">' + renderReaderInline(b.text) + "</blockquote>";
             } else if (b.type === "table") {
-              var ths = (b.headers || []).map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("");
+              var ths = (b.headers || []).map(function (c) { return "<th>" + renderReaderInline(c) + "</th>"; }).join("");
               var trs = (b.rows || []).map(function (row) {
-                return "<tr>" + row.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>";
+                return "<tr>" + row.map(function (c) { return "<td>" + renderReaderInline(c) + "</td>"; }).join("") + "</tr>";
               }).join("");
               bodyHtml += '<div class="rr-table-wrap"><table class="rr-table"><thead><tr>' + ths + "</tr></thead><tbody>" + trs + "</tbody></table></div>";
             } else if (b.type === "p") {

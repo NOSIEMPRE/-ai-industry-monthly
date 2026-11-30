@@ -7,6 +7,12 @@
       "sourceType": "github",
       "skillPath": "skills/ai-daily-search/SKILL.md",
       "computedHash": "fa4caa87318f442b9144d07414b0087b965824eb9f4d3dfa041d2b713e1be879"
+    },
+    "monthly-report-wording": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": ".agents/skills/monthly-report-wording/SKILL.md",
+      "computedHash": "9ecd11e79500e14a4ef478569f540332ce138725570ca5aee56a36a259499e4a"
     }
   }
 }

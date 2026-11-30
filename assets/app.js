@@ -605,13 +605,9 @@
     var visualHtml = "";
     if (figCount > 0) {
       var previewFigs = item.figures.slice(0, 2);
-      var moreNote = figCount > 2
-        ? '<div class="fig-more-bar"><span>已嵌入原图 <b>' + figCount + '</b> 张（含地图与原表，点击进入完整阅读查看全部）</span><button type="button" class="reader-open-btn compact" data-open-report="' + esc(item.id) + '">⤢ 完整阅读（全部 ' + figCount + " 张原图）</button></div>"
-        : "";
       visualHtml =
         '<div class="chart-card reveal d2">' +
           '<div class="orig-fig-grid ' + (previewFigs.length === 1 ? "single" : "") + '">' + previewFigs.map(renderFigureCard).join("") + "</div>" +
-          moreNote +
         "</div>";
     } else if (item.contentType === "podcast-index" && item.episodes && item.episodes.length) {
       visualHtml = '<div class="reveal d2">' + renderPodcastIndex(item.episodes.slice(0, 4)) + "</div>";
@@ -629,30 +625,24 @@
     var chinaList = item.chinaContext || [];
     var chinaHtml = chinaList
       .map(function (c) {
-        return '<div class="china-item"><b>' + esc(c.label) + "</b><p>" + esc(c.text) + "</p></div>";
+        var bodyHtml = c.points && c.points.length
+          ? '<ul class="china-bullets">' +
+              c.points.map(function (pt) { return "<li>" + esc(pt) + "</li>"; }).join("") +
+            "</ul>"
+          : (c.text ? "<p>" + esc(c.text) + "</p>" : "");
+        return '<div class="china-item"><b>' + esc(c.label) + "</b>" + bodyHtml + "</div>";
       })
       .join("");
     var chinaGridCls = "china-strip" + (chinaList.length ? " cnt-" + Math.min(chinaList.length, 4) : "");
 
     var readerBtnHtml = "";
     if (hasFull) {
-      var metaPieces = [];
-      if (item.sections && item.sections.length) metaPieces.push(item.sections.length + " 章完整编译");
-      if (figCount) metaPieces.push(figCount + " 张原图");
-      if (postCmts.length) metaPieces.push(postCmts.length + " 条外部解读");
-      if (item.episodes && item.episodes.length) metaPieces.push(item.episodes.length + " 期索引");
       readerBtnHtml =
         '<div class="reader-cta-bar reveal d2">' +
-          '<button type="button" class="reader-open-btn" data-open-report="' + esc(item.id) + '">' +
-            '<span>⤢ 进入完整阅读</span>' +
-            (metaPieces.length ? '<small>' + esc(metaPieces.join(" · ")) + "</small>" : "") +
+          '<button type="button" class="reader-open-btn primary" data-open-report="' + esc(item.id) + '">' +
+            '<span>⤢ 阅读完整编译</span>' +
           "</button>" +
-          (item.publishDate ? '<span class="reader-pub-date">发布日期：' + esc(item.publishDate) + "</span>" : "") +
-        "</div>";
-    } else if (isPreviewMode) {
-      readerBtnHtml =
-        '<div class="reader-cta-bar reveal d2">' +
-          '<span class="preview-slot-badge">正文待补 · 完整编译与原图待月报回填</span>' +
+          (item.publishDate ? '<span class="reader-pub-date">' + esc(item.publishDate) + "</span>" : "") +
         "</div>";
     }
 
@@ -674,9 +664,7 @@
 
     var tags = [item.org].concat(cluster ? [cluster] : []);
     var confBadgeHtml = isConfidential ? ' <span class="conf-badge">内部研讨 · 请勿外传</span>' : "";
-    var foldLabel = chinaHtml && postCmts.length
-      ? "对国内相关领域的启示与外部讨论"
-      : (chinaHtml ? "对国内相关领域的启示" : "外部观点与讨论");
+    var foldLabel = chinaHtml ? "对国内相关领域的启示" : "外部观点与讨论";
 
     return (
       '<section class="screen trend-screen" id="' + esc(item.id) + '" data-trend-cluster="' + esc(cluster) + '" data-nav-group="B 机构观点" data-nav-code="' + esc(item.code) + '" data-nav-title="' + esc(item.title) + '">' +
@@ -1732,13 +1720,13 @@
           sec.figureRefs.forEach(function (fIdx) {
             if (allFigs[fIdx]) {
               usedFigIndices[fIdx] = true;
-              inlineFigs.push(renderFigureCard(allFigs[fIdx], fIdx, true));
+              inlineFigs.push(renderFigureCard(allFigs[fIdx], fIdx, false));
             }
           });
         }
         if (sec.figures && sec.figures.length) {
           sec.figures.forEach(function (f, fi) {
-            inlineFigs.push(renderFigureCard(f, fi, true));
+            inlineFigs.push(renderFigureCard(f, fi, false));
           });
         }
         var figBlock = inlineFigs.length
@@ -1760,10 +1748,10 @@
     // Render any remaining original figures not placed inline inside sections[]
     var remainingFigs = [];
     allFigs.forEach(function (f, idx) {
-      if (!usedFigIndices[idx]) remainingFigs.push(renderFigureCard(f, idx, true));
+      if (!usedFigIndices[idx]) remainingFigs.push(renderFigureCard(f, idx, false));
     });
     var galleryHtml = remainingFigs.length
-      ? '<section class="rr-section"><h3><span class="rr-sec-idx">FIG</span>原报告完整图表（共 ' + allFigs.length + ' 张）</h3><div class="orig-fig-grid">' + remainingFigs.join("") + "</div></section>"
+      ? '<section class="rr-section"><h3><span class="rr-sec-idx">FIG</span>原报告完整图表</h3><div class="orig-fig-grid">' + remainingFigs.join("") + "</div></section>"
       : "";
 
     var episodesHtml = item.episodes && item.episodes.length

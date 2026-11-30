@@ -33,8 +33,8 @@
       "file": "data/2026-11/part-b/trends.js",
       "assetsDir": "assets/2026-11/reports/",
       "cadence": "半月度滚动更新",
-      "status": "in-progress",
-      "notes": "已完成 83 张原文图表嵌入与框架搭建，待合入机构报告逐字稿编译"
+      "status": "ready",
+      "notes": "已合入 B1–B7 完整中文编译与 144 张原文图表/动图，并完成 B1–B8 要点式国内启示升级"
     },
     {
       "part": "C",

@@ -262,43 +262,47 @@ window.MONTHLY_CHARTS = {
         <text x="318" y="48" font-size="10.5" fill="#0F172A"><tspan font-weight="800" fill="#1D4ED8">Q3 营收 $115.8B</tspan> · 同比 +103%（基本面强）</text>
 
         <rect x="308" y="62" width="236" height="24" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-        <text x="318" y="78" font-size="10.5" fill="#334155"><tspan font-weight="800" fill="#0F296B">评级机构提示风险</tspan> · 担忧创始人依赖</text>
+        <text x="318" y="78" font-size="10.5" fill="#334155"><tspan font-weight="800" fill="#0F296B">单点依赖暴露</tspan> · 复职后仍面临合规审查</text>
 
         <rect x="308" y="92" width="236" height="24" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
-        <text x="318" y="108" font-size="10" fill="#475569">涉 <tspan font-weight="800" fill="#0F172A">$500B</tspan> 算力融资 25% 担保 · 12-03 参院作证</text>
+        <text x="318" y="108" font-size="10" fill="#475569">涉 <tspan font-weight="800" fill="#0F172A">$1,180 亿</tspan>下游集群托底 · 12-03 参院作证</text>
       </svg>
     `;
   },
 
   a3Cds: function () {
     return `
-      <svg viewBox="0 0 880 148" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CoreWeave 经营利润与利息支出倒挂及借贷成本飙升">
-        <rect width="880" height="148" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
-        <!-- Left: Profit vs Interest -->
-        <text x="24" y="28" font-size="11.5" font-family="IBM Plex Mono,monospace" font-weight="700" fill="#0F172A">CoreWeave 单季经营利润 vs 利息支出（4× 倒挂）</text>
-        <text x="24" y="64" font-size="12" fill="#475569">经营利润</text>
-        <rect class="svg-bar-grow" x="98" y="51" width="66" height="16" rx="3" fill="#60A5FA"/>
-        <text x="174" y="64" font-size="12" font-family="IBM Plex Mono,monospace" font-weight="700" fill="#1D4ED8">$2.07 亿</text>
+      <svg viewBox="0 0 880 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 上游数据中心资金缺口与 CoreWeave 融资分化">
+        <rect width="880" height="156" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+        <!-- Left: Upstream Data Center Buildout Structure (Data Center Primer) -->
+        <text x="24" y="28" font-size="11.5" font-family="IBM Plex Mono,monospace" font-weight="700" fill="#0F172A">AI 上游数据中心扩建的资金与成本结构</text>
 
-        <text x="24" y="98" font-size="12" font-weight="700" fill="#0F172A">利息支出</text>
-        <rect class="svg-bar-grow" style="transition-delay:0.1s" x="98" y="85" width="268" height="16" rx="3" fill="#0F296B"/>
-        <text x="376" y="98" font-size="12.5" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#0F296B">$8.46 亿</text>
+        <rect x="24" y="42" width="194" height="72" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
+        <text x="38" y="62" font-size="11" fill="#1D4ED8" font-weight="700">到 2028 年外部资金缺口</text>
+        <text x="38" y="92" font-size="24" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#0F296B">$1.5T</text>
+        <text x="38" y="107" font-size="10" fill="#334155">五大云巨头现金流难以独自覆盖</text>
 
-        <text x="24" y="130" font-size="11" fill="#64748B">利息支出约为经营利润的 4.1 倍，借钱买卡的盈利模型明显承压</text>
+        <rect x="230" y="42" width="198" height="72" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="244" y="62" font-size="11" fill="#475569" font-weight="700">1GW 园区全成本（含芯片）</text>
+        <text x="244" y="92" font-size="22" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#1D4ED8">$40–60B</text>
+        <text x="244" y="107" font-size="10" fill="#475569">约 2/3 落在 4–5 年换代的 GPU 上</text>
 
-        <line x1="452" y1="20" x2="452" y2="128" stroke="#E2E8F0"/>
+        <text x="24" y="138" font-size="10.8" fill="#64748B">云巨头把重资产和借债移出表外，新兴算力云成为上游扩产的关键承压环节</text>
 
-        <!-- Right: Cost Pressure -->
-        <text x="478" y="28" font-size="11.5" font-family="IBM Plex Mono,monospace" font-weight="700" fill="#0F172A">中游算力借贷成本与产业传导</text>
-        <rect x="478" y="44" width="180" height="82" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
-        <text x="494" y="66" font-size="11" fill="#64748B">长期借贷融资成本</text>
-        <text x="494" y="98" font-size="24" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#1D4ED8">&gt; 16%</text>
-        <text x="494" y="116" font-size="10.5" fill="#475569">显著高于科技巨头</text>
+        <line x1="448" y1="20" x2="448" y2="138" stroke="#E2E8F0"/>
 
-        <rect x="674" y="44" width="182" height="82" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
-        <text x="690" y="66" font-size="11" fill="#1D4ED8" font-weight="700">2027 全球算力借贷预测</text>
-        <text x="690" y="98" font-size="24" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#0F296B">$685B</text>
-        <text x="690" y="116" font-size="10.5" fill="#334155">同比 +31% · 成本倒逼涨价</text>
+        <!-- Right: CoreWeave Stress & Financing Bifurcation -->
+        <text x="472" y="28" font-size="11.5" font-family="IBM Plex Mono,monospace" font-weight="700" fill="#0F172A">CoreWeave 承压映射上游融资分化</text>
+        <text x="472" y="60" font-size="11.5" fill="#475569">单季经营利润</text>
+        <rect class="svg-bar-grow" x="554" y="48" width="58" height="14" rx="3" fill="#60A5FA"/>
+        <text x="620" y="60" font-size="11.5" font-family="IBM Plex Mono,monospace" font-weight="700" fill="#1D4ED8">$2.07 亿</text>
+
+        <text x="472" y="88" font-size="11.5" font-weight="700" fill="#0F172A">单季利息支出</text>
+        <rect class="svg-bar-grow" style="transition-delay:0.1s" x="554" y="76" width="236" height="14" rx="3" fill="#0F296B"/>
+        <text x="798" y="88" font-size="11.5" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#0F296B">$8.46 亿</text>
+
+        <rect x="472" y="106" width="384" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="484" y="126" font-size="10.5" fill="#334155">纯信用借款 <tspan font-weight="800" fill="#0F296B">&gt;16%</tspan> 收缩，转向大客户预付（$90 亿）与 Meta 合同贷（7%–7.5%）</text>
       </svg>
     `;
   },

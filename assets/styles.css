@@ -1226,7 +1226,7 @@ h1, h2, h3, h4 {
 
 .news-body-grid {
   display: grid;
-  grid-template-columns: 1.32fr 0.98fr;
+  grid-template-columns: 1.38fr 0.92fr;
   gap: 16px;
   align-items: stretch;
 }
@@ -1265,32 +1265,48 @@ h1, h2, h3, h4 {
 .timeline {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 0;
   border-left: 1.5px solid var(--line-strong);
-  margin-left: 6px;
-  padding-left: 16px;
+  margin-left: 4px;
+  padding-left: 14px;
+  flex: 1;
 }
 
 .tl-item {
   position: relative;
   display: grid;
-  grid-template-columns: 84px 1fr;
-  gap: 10px;
-  font-size: 14.8px;
-  line-height: 1.65;
+  grid-template-columns: 64px 1fr;
+  gap: 8px;
+  padding: 7px 0 8px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13.8px;
+  line-height: 1.58;
   color: var(--ink-secondary);
+}
+
+.tl-item:first-child {
+  padding-top: 1px;
+}
+
+.tl-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
 }
 
 .tl-item::before {
   content: "";
   position: absolute;
-  left: -21px;
-  top: 8px;
-  width: 9px;
-  height: 9px;
+  left: -19px;
+  top: 13px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--surface);
   border: 2px solid var(--line-strong);
+}
+
+.tl-item:first-child::before {
+  top: 7px;
 }
 
 .tl-item.hot::before {
@@ -1300,7 +1316,7 @@ h1, h2, h3, h4 {
 }
 
 .tl-item time {
-  font: 600 12.5px/1.65 var(--font-mono);
+  font: 600 12px/1.58 var(--font-mono);
   color: var(--muted);
   white-space: nowrap;
 }

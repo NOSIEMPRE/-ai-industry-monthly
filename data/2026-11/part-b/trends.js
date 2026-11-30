@@ -1,5 +1,4 @@
 window.MONTHLY_DATA = window.MONTHLY_DATA || {};
-
 window.MONTHLY_DATA.trends = [
   {
     "id": "b1",
@@ -14,85 +13,84 @@ window.MONTHLY_DATA.trends = [
     "editorNote": "",
     "figures": [
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/01-enterprise-ai-spend.jpg",
-        "caption": "企业生成式 AI 部署支出年度规模",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/01-enterprise-ai-spend.png",
+        "caption": "企业生成式 AI 部署支出年度规模。数据点：$1.7B（2023）、$8.5B（2024，5.0x）、$33B（2025，3.9x）、$176.8B（2026 年 9 月，5.4x）",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/02-agents-vs-human-tokens.jpg",
-        "caption": "Agent 与人类 token 用量对比",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/02-agents-vs-human-tokens.png",
+        "caption": "OpenRouter 上人类 vs agent 周 token。要点：agent 占 80%、130.9T/周，约 7 倍于人类用量。原文提醒 OpenRouter 用户更偏个人开发者与创业公司，不等同于企业买家样本",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/03-spend-on-frontier-labs.jpg",
-        "caption": "企业 AI 支出流向前沿实验室的份额（约 69%）",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/03-spend-on-frontier-labs.png",
+        "caption": "前沿实验室份额。2026 年三家占 69%（$122.7B），支出同比增长 7.5x，其余市场 3.3x",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/04-llm-api-market-share.jpg",
-        "caption": "LLM API 市场份额（Anthropic / OpenAI / Google 等）",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/04-llm-api-market-share.png",
+        "caption": "企业 LLM API 支出份额，Anthropic + OpenAI = 86%",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/05-enterprise-ai-spend-vs-budgets.jpg",
-        "caption": "企业 AI 支出对比预算",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/05-enterprise-ai-spend-vs-budgets.png",
+        "caption": "计划 vs 实际。平均：计划 1.9x / 实际 4.7x；中位数：计划 1.8x / 实际 2.2x",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/06-build-vs-deploy-spend.jpg",
-        "caption": "建模型（Build）与部署（Deploy）支出",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/06-build-vs-deploy-spend.png",
+        "caption": "建模型支出增 5.3x 至 $102.5B，用 AI 支出增 5.4x 至 $176.8B，为前者的 1.7 倍",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/07-frontier-models-gaining-share.jpg",
-        "caption": "前沿模型正在扩大份额",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/07-frontier-models-gaining-share.png",
+        "caption": "2025 Q3 至 2026 Q3，前沿模型占企业 AI 支出份额从 35% 升至 63%，token 份额从 18% 升至 42%。开源 token 份额从 11% 升至 19%；较小闭源模型从 29% 降至 13%",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/08-open-source-tokens-vs-spend.jpg",
-        "caption": "开源：用量 vs 支出",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/08-open-source-tokens-vs-spend.png",
+        "caption": "2025 年 9 月至 2026 年 9 月，开源 token 份额 11% → 19%，支出份额 6% → 4%，平均 token 价格下降 3.3x",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/09-post-training-adoption.jpg",
-        "caption": "后训练采用情况",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/09-post-training-adoption.png",
+        "caption": "后训练采用率 6% → 10%；其中 91% 依赖外部伙伴",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/10-coding-leads-application-spend.jpg",
-        "caption": "应用支出：编程领先",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/10-coding-leads-application-spend.png",
+        "caption": "2026 年应用支出集中：编程 $34.0B（+7.7x）、企业 AI 聊天 $25.0B（+3.0x），占 $77.3B 的 76%；医疗 $3.7B 第三",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/11-ai-coding-spend.jpg",
-        "caption": "AI 编程支出",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/11-ai-coding-spend.png",
+        "caption": "AI 编程支出。Claude Code 与 Codex 合计 $24.0B，占 $34.0B 编程市场的 70%；其余市场增 2.9x 至 $10.1B",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/12-horizontal-ai-market-map.jpg",
-        "caption": "水平应用市场地图",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/12-horizontal-ai-market-map.png",
+        "caption": "水平应用市场地图。公司名单以原图为准，未逐一转录",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/13-vertical-ai-market-map.jpg",
-        "caption": "垂直应用市场地图",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/13-vertical-ai-market-map.png",
+        "caption": "垂直应用市场地图。公司名单以原图为准，未逐一转录",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/14-startups-vs-incumbents.jpg",
-        "caption": "AI 原生公司 vs 现任厂商",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/14-startups-vs-incumbents.png",
+        "caption": "AI 原生提供商拿下最大品类编程（$34B）的 96%。现任厂商在另外五个合计 $6.5B 的品类领先：IT、数据科学、HR、客户成功、营销",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/15-agent-infrastructure-adoption.jpg",
-        "caption": "Agent 基础设施采用",
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/15-agent-infrastructure-adoption.png",
+        "caption": "2025 至 2026，代码沙箱采用率 11% → 40%，搜索 5% → 30%，浏览器基础设施 4% → 14%",
         "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       },
       {
-        "src": "assets/2026-11/reports/menlo-enterprise-ai/16-ai-infrastructure-market-map.jpg",
-        "caption": "AI 基础设施市场地图（原 PDF 第 19 页）",
-        "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
-        "page": "第 19 页"
+        "src": "assets/2026-11/reports/menlo-enterprise-ai/16-ai-infrastructure-market-map.png",
+        "caption": "AI 基础设施市场地图（原 PDF 第 19 页）。公司名单以原图为准，未逐一转录",
+        "sourceUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
       }
     ],
     "sections": [
@@ -2199,164 +2197,43 @@ window.MONTHLY_DATA.trends = [
   {
     "id": "b4",
     "code": "B4",
-    "cluster": "医疗与生命科学",
-    "publishDate": "2026-02-26",
-    "org": "a16z 医疗 & 红杉 Sequoia",
-    "reportTitle": "Infinite Healthcare: What’s It Worth? · Services: The New Software",
-    "reportUrl": "https://a16z.com/infinite-healthcare-whats-it-worth/",
-    "title": "Infinite Healthcare 与 Services: The New Software",
-    "quote": "AI 大幅压低了医疗咨询与专业服务中的信息处理成本。新一代软件公司不再只向企业出售提效工具，而是直接交付诊疗、法务与工程等业务结果，正推动专业服务市场重塑定价模式。",
+    "cluster": "企业级与商业化",
+    "org": "a16z · 2026.11",
+    "publishDate": "2026-11-02",
+    "reportTitle": "How AI Applications Earn Their Premium · Tugce Erten",
+    "reportUrl": "https://a16z.com/how-ai-applications-earn-their-premium/",
+    "title": "AI 应用如何赚取溢价",
+    "quote": "模型能力变强与推理降价虽然拉高了应用毛利，但也让浅层封装软件更容易被企业自建方案替代。AI 应用能否守住定价权，取决于能否在完整业务工作流质量、持续沉淀的专有上下文以及可量化的业务回报上显著胜过客户内部自建。",
     "editorNote": "",
     "figures": [
       {
-        "src": "assets/2026-11/reports/a16z-infinite-healthcare/inf-01.jpg",
-        "caption": "医疗信息消费量：免费 vs 付费 Token 结构",
-        "sourceUrl": "https://a16z.com/infinite-healthcare-whats-it-worth/",
-        "page": "a16z"
-      },
-      {
-        "src": "assets/2026-11/reports/a16z-infinite-healthcare/inf-02.jpg",
-        "caption": "医疗 AI 四档定价模型演进（按任务到按患者）",
-        "sourceUrl": "https://a16z.com/infinite-healthcare-whats-it-worth/",
-        "page": "a16z"
-      },
-      {
-        "src": "assets/2026-11/reports/a16z-infinite-healthcare/inf-03.jpg",
-        "caption": "医疗供给扩张与医疗支出结构",
-        "sourceUrl": "https://a16z.com/infinite-healthcare-whats-it-worth/",
-        "page": "a16z"
-      },
-      {
-        "src": "assets/2026-11/reports/a16z-infinite-healthcare/seq-01-agent-domains.png",
-        "caption": "各行业 AI Agent 工具调用占比（软件工程占 49.7%）",
-        "page": "Sequoia",
-        "sourceUrl": "https://sequoiacap.com/article/services-the-new-software/"
-      },
-      {
-        "src": "assets/2026-11/reports/a16z-infinite-healthcare/seq-02-opportunity-map.png",
-        "caption": "红杉专业服务 Copilot vs Autopilot 机会矩阵",
-        "page": "Sequoia",
-        "sourceUrl": "https://sequoiacap.com/article/services-the-new-software/"
+        "src": "assets/2026-11/reports/a16z-application-premium/01-why-customers-buy-the-application.png",
+        "caption": "企业为何选择购买专业 AI 应用而非自建",
+        "sourceUrl": "https://a16z.com/how-ai-applications-earn-their-premium/"
       }
+    ],
+    "previewFigureIndices": [
+      0
     ],
     "sections": [
       {
-        "heading": "第一篇（a16z《Infinite Healthcare》）：引言",
+        "heading": "全文编译",
         "blocks": [
           {
             "type": "p",
-            "text": "医疗是少数把“用量上升”当成失败的行业。作者认为，这个框架是错的。"
+            "text": "推理成本下降可以改善应用公司的利润率，但更强的模型和更容易使用的开发工具，也会让应用的某些部分更容易被替代。商业上的问题是：当客户的替代方案不断变好时，他们还会为哪些东西付钱。"
           },
           {
             "type": "p",
-            "text": "人们想保持健康。对能方便地获得并维持健康的服务，需求几乎没有上限。但医疗服务的供给，一直受限于临床医生的成本和可得性，即便财务激励完全对齐，也解决不了这个瓶颈。"
+            "text": "这种暴露因产品而异。当客户只用通用模型、并且几乎不需要持续投入，就能复现应用的核心产出时，这个应用就容易受到冲击。这正是 AI 应用公司眼下要面对的问题。定价一向重要，但此刻格外重要；高速增长的 AI 公司却常常把它推迟或忽略。"
           },
           {
             "type": "p",
-            "text": "AI 放松了这一约束：大幅扩张护理产能，并把边际成本压下去。以往被推迟、回避或中途放弃的活动，会因为系统终于能吸收它过去在结构上消化不了的工作，而进入系统。"
+            "text": "所有 AI 应用公司都需要花时间，严谨地开发和定价这些看起来显而易见、却必不可少的能力：领域专长、深度集成、可靠执行，以及难以获取的上下文。这些都是定价杠杆，可以让「买」明显比「自己做」更有吸引力。创始人需要弄清客户真正看重哪些优势，再去加强它们、并为它们定价。"
           },
           {
             "type": "p",
-            "text": "延伸含义是：我们可以消费远远更多的东西，具体是 token，更广义是以 agent 方式提供的护理服务，而这正是推动整个庞大系统转向新运行方式所需的开口。Agent 是一种可以几乎无限量、以极低成本、极高体量消费的新型服务提供者，这才是真正改造系统所需的入口。"
-          },
-          {
-            "type": "p",
-            "text": "作者认为，真正出人意料的障碍是文化：社会姿态倾向于认为“消费更多医疗是坏事”。这种态度来自可以理解的历史，但会阻碍人们真正想要的变化，如果目标是让每个人更健康。其他行业把杰文斯悖论（Jevons Paradox）视为价格下降后弹性消费上升、从而倒逼生态重构的机遇，医疗也需要这一过程发生。"
-          },
-          {
-            "type": "p",
-            "text": "关键问题因此很简单：如何为丰裕消费给基于 AI 的护理定价？做对了，医疗会得到对所有人都有利的技术和经济顺风。作者的态度是：把这件事做对。"
-          }
-        ]
-      },
-      {
-        "heading": "价格从来不只是价格",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "在 AI 里，有人把“惨痛教训”（bitter lesson）概括为：算力是一切的约束，要解决更多问题，就要更多算力。医疗一直如此，只不过约束物不是算力，而是医生。医生和临床人员昂贵，又受可得性限制，于是医疗的价格被简化成“更多护理 = 更贵”，让“消费更多”这件事显得可怕。在医疗支出已经超过其他任何品类（约 $5.3 万亿，接近美国经济的 20%）的时候，如何给即将涌入的护理产能定价，才能既激励朝向更好健康结果的创新，又不把财政撑破？"
-          },
-          {
-            "type": "p",
-            "text": "问题先从这里说起：为什么 AI 可能冲破现有的医疗支付制度。今天，支付方为一项医疗服务设定报销水平时，隐含地假定了一定的数量，才能评估该项服务的总预算："
-          },
-          {
-            "type": "p",
-            "text": "价格 × 数量 = 医疗总费用"
-          },
-          {
-            "type": "p",
-            "text": "设想 AI 使某项服务的数量大幅增长，而价格保持不变：医疗总费用就会以不可持续的方式上升。支付方的担心很直接：用量爆发，费用冲顶。"
-          },
-          {
-            "type": "p",
-            "text": "但正确的问题不是如何阻止这种扩张，而是：我们为此得到了什么？要回答这一点，就应该先看一个更健康的人群值多少。"
-          }
-        ]
-      },
-      {
-        "heading": "健康的价值",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "今天的医疗系统，主要由出了问题之后才提供的反应式护理主导，再加上为了配给准入而运转的行政机器。这会带来严重后果。"
-          },
-          {
-            "type": "p",
-            "text": "作者用 Jack 和 Jill 两条叙事对照。Jack 起初大体健康。二三十岁坐办公室、吃方便食品，没有人从旁提醒。到 40 岁出现高血压，美国近一半成年人在成年后会如此。五十多岁心脏病发作，随后是一连串并发症、昂贵手术和共病。他比计划更早退休。作者写：他当然有权按自己的方式生活，但系统从未真正给过他另一条路。"
-          },
-          {
-            "type": "p",
-            "text": "Jill 起点相同，但得到丰裕、主动的医疗，有 AI 支持的指导、持续监测和早期干预。她与医生的对话是按她个人情况展开的，护理建议来自全球医学界的集体知识，而不只是附近那位医生所知。她吃得更好、动得更多、睡得更好，不是因为比 Jack 更有毅力，而是因为系统被写成了帮助她保持健康。她大体避开了今天困扰 75% 美国成年人的慢性病链条（高血压、糖尿病、肥胖等）。这些年里她做了几次较小的手术，但护理团队，人类临床医生，由 AI agent 辅助并延伸，在每次手术后频繁跟进、引导恢复，帮助她避免再次住院和下游并发症。晚年她使用几种成本不高的药物（例如用于体重的 GLP-1 受体激动剂、用于胆固醇的他汀），坚持护理计划，享受工作，并按自己的意愿退休。"
-          },
-          {
-            "type": "p",
-            "text": "Jill 的健康对她本人是无价的。对社会的价值则很大，而且可以沿三个维度量化。以下数字是原文给出的作者推演，不是已经实现的政策效果。"
-          },
-          {
-            "type": "p",
-            "text": "1. 减少可避免的医疗支出。 美国一年的医疗支出中，大约一半集中在约 5% 的人口上，总支出的五分之一花在仅 1% 的人身上，正是 Jack 最终落入的慢性病流行人群。帮助患者坚持用药、避免住院，或在筛查中更早发现癌症从而避开昂贵治疗，这类 AI 能从少数人身上产生不成比例的节省。原文举例：仅慢性心衰、高血压和糖尿病的用药依从，每人每年可净节省 $1,300–$7,800，并减少 1–6 个住院日。"
-          },
-          {
-            "type": "p",
-            "text": "2. 提高经济产出。 人生病时，生产率下降，或者干脆退出劳动力。美国大约有 1.6 亿劳动者。如果只是其中 1%，约 160 万人，大约相当于一个典型年度退休队列的一半，因为足够健康而多工作一年，他们大约能带来 $2,600 亿的增量 GDP。如果多工作五年、退休年龄更接近 66 岁，则大约能创造 $1.3 万亿的额外经济产出。"
-          },
-          {
-            "type": "p",
-            "text": "3. 增加税收、推迟公共支出。 更健康、工作更久的人口向系统缴纳更多，领取更少。在上述情景中，该队列每多工作一年，大约能带来 $300 亿的联邦、州和工资税，同时推迟约 $670 亿的社会保障和联邦医疗保险支出。五年合计，综合财政影响超过 $4,850 亿。而且这一效果会随着每一个到达退休年龄的新队列逐年重复。原文注明推演来自 IRS、SSA 和 CMS 数据。"
-          },
-          {
-            "type": "p",
-            "text": "让人保持健康的价值，会在这三个维度上累积。问题不再是我们是否负担得起扩大护理可及，而是我们是否负担得起不这样做。"
-          }
-        ]
-      },
-      {
-        "heading": "面向丰裕消费的医疗商业模式",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "如果更健康人群的价值如此清楚，怎样建立一个能把这部分价值体现出来的定价模式？"
-          },
-          {
-            "type": "p",
-            "text": "随着护理产能扩张、获得护理的摩擦被消除，护理消费会自然上升，经济核算的单位也会改变。一次一次的就诊，不再那么突出地作为护理的主要单位。其他行业已经走过这种转换。"
-          },
-          {
-            "type": "p",
-            "text": "电信曾按分钟给语音和数据定价，因为网络容量稀缺。基础设施改善后，不限量套餐起初显得有风险，但用量上升并没有把系统压垮。定价从完全按计量，转向主要出售接入，市场总价值随消费一起增长。"
-          },
-          {
-            "type": "p",
-            "text": "音乐走了同一条弧线。iTunes 一首一首地卖歌。Spotify 改为出售接入。收听量爆发，消费行为重置，按曲定价逐渐退场，消费者剩余大幅扩大。"
-          },
-          {
-            "type": "p",
-            "text": "总括起来，这就是杰文斯悖论：一项服务变得更便宜时，我们往往会大大增加消费，商业模式也不可避免地从计量单位转向出售接入。这种转向之所以可能，是因为有某种东西被消费得远远更多，这才给系统里的参与者留下相机行事的空间，也给系统本身留下调整的空间。"
-          },
-          {
-            "type": "p",
-            "text": "作者写道，他们乐于看到杰文斯悖论，而它在 AI 消费里随处可见。下图给出免费与付费 token 用量上升、同时每百万 token 价格下降的示意。"
+            "text": "由此形成的「自建还是外购」检验，可以用下面这张图来看。"
           },
           {
             "type": "figure",
@@ -2364,253 +2241,179 @@ window.MONTHLY_DATA.trends = [
           },
           {
             "type": "p",
-            "text": "医疗已经具备转向的条件。今天被计量的很大一部分，其实是信息工作，临床评估、读片、心理治疗、分诊。AI 把这类工作的边际成本推向接近零。仍然昂贵的是物理部分：操作、手术、需要上手的治疗。正是这种分离，使具有改造意义的定价成为可能：对信息层提供扰动性的低价或不限量接入，把按次收费留给真正消耗稀缺资源的干预。"
+            "text": "Repsol 的法务团队把「自建还是外购」直接付诸了一次对照。在盲测中，它把 Harvey 与 Microsoft Copilot 以及自己的内部 AI 原型 Lexia 做了比较。Harvey 给出了最高质量的产出，随后在为期八周、覆盖 12 个法域、50 名律师的试点中，又在准确性和节省时间上超过替代方案。Repsol 随后全面推广。Harvey 称，律师现在每周节省四到六个小时，法务部门采用率达到 96%。好处还延伸到后续工作：该团队用 Harvey 识别既往协议中反复出现的异议，并用后备条款改进合同模板。这个案例说明，应用可以通过比可信替代方案更好的执行、可测量的节省，以及把积累下来的知识变成可复用指引，来赚到溢价。¹"
           },
           {
             "type": "p",
-            "text": "已经有越来越多的公司沿这条谱系运作。基于 AI 的护理，至少按四种不同模式定价，从按任务付费延伸到不限量接入："
-          },
-          {
-            "type": "figure",
-            "figIndex": 1
-          },
-          {
-            "type": "bullet",
-            "text": "按任务（Per Task）： 单项 AI 服务按谈妥的费率支付。例如，Valar Labs 训练了分析癌症组织病理、预测对特定患者哪一种治疗最有效的模型，这是传统分子诊断从未做到的。他们正在申请美国 CPT 诊疗编码，以便每次由主治肿瘤科医生开出这项新诊断检验时，获得一笔固定支付。作者设想，这可以演变成一套对多种 AI 诊断任务公开透明的费率表（即：更多 AI 检验、覆盖更多患者和更多病种），前提是每一项检验都有严格的临床验证数据，并保留人在回路中的监督。每一档费率，既可以参照同一任务由人类临床医生完成时的现有报销，也可以参照该项服务的增量价值，尤其当这项服务在 AI 出现之前根本不可能存在。作者认为，即便 AI 诊断检验的消费会大幅增加，系统仍可能节省原本浪费在无效治疗上的数十亿美元。"
-          },
-          {
-            "type": "bullet",
-            "text": "按工作流（Per Workflow）： 一组多步骤任务，按每个工作流支付固定费用。例如，Hippocratic AI 提供基于语音的 AI agent，作为护理团队的延伸，给患者打电话处理亚临床任务，预约健康随访、回答接诊问题、识别护理缺口等，并按工作流收取固定费用。产能可以根据真实需求随时增减，这种弹性是人类劳动力难以做到的。原图还补充：收费可按工作流的时长和临床复杂度，但只相当于现行费率的一部分，以便支撑丰裕的临床产能。作者设想，可以为 AI 工作流建立更宽的、按固定费率报销的目录，并要求持证临床医生在适当之处保留最终决定权，类似今天医师助理在医师监督下完成的服务如何报销。"
-          },
-          {
-            "type": "bullet",
-            "text": "按病程（Per Episode）： 在一段确定的治疗期内，按设定费率管理患者的某种病况。例如，Thyme Care 为癌症患者提供护理导航和临床支持。为了全天候提供高关注度护理并保持可承受的成本结构，Thyme 的护理团队由 AI 工具增强，帮助他们主动预测问题、管理复杂的线下护理网络，并在数分钟而非数天内分诊患者关切。他们在患者癌症治疗期间按月向每位患者收费，同时与患者的健康计划一起，对确定人群的总护理成本承担财务责任。作者设想，可以把这一模式扩大，明确指定 AI 厂商为合格的“病程护理管理者”，在有充分临床验证和安全监督的前提下，授权为管理某种病况签订多年、共担风险的合同。"
-          },
-          {
-            "type": "bullet",
-            "text": "按患者（Per Patient）： 对一组确定的医疗服务提供不限量接入，用“放开用”的定价鼓励患者自由使用。例如，Counsel Health 是一项由医师监督的医疗 AI 服务，给患者不限量的分诊、医学建议和临床护理接入。患者的大部分需求由个性化医疗 AI 处理，Counsel 的医师可以批准受限制的医疗任务，例如开处方、开检查单和转诊专科。Counsel 按每位患者收取固定年费。此外，支付方也可以为订阅一系列医疗 AI 服务设立报销编码，允许对该服务不限量使用，并配上安全保障和临床验证要求，以保护患者安全。"
+            "text": "作者从这一案例和其他例子中归纳出三条持续成立的规则："
           },
           {
             "type": "p",
-            "text": "所有这些定价模式里，还隐含着另一股顺风：用于自动化行政任务（如临床文书、排程和接诊）的 AI 工具，原文举 Ambience 和 Tennr 为例，正在帮助临床医生更快、更聪明地工作，扩大他们能照顾的患者数量，并创造出使新定价结构变得可行的效率。此外，上述任何模式都可以叠一层“按结果（Per Outcome）”：把一部分费用与具体临床指标挂钩、做成有风险的支付。一种已有的实现，是美国 Medicare 和 Medicaid 创新中心（CMMI）的 Advancing Chronic Care with Effective, Scalable Solutions（ACCESS）模式，它混合了按病程和按结果支付。"
+            "text": "1. 把工作流做得比客户自己能做的更好"
+          },
+          {
+            "type": "p",
+            "text": "2. 让租用上下文比重建上下文更便宜"
+          },
+          {
+            "type": "p",
+            "text": "3. 先证明价值，再按价值定价"
           }
         ]
       },
       {
-        "heading": "真正要紧的结构转换",
+        "heading": "1. 把工作流做得比客户自己能做的更好",
         "blocks": [
           {
             "type": "p",
-            "text": "对上述全部想法，最自然的反对是：我们在医疗上已经花得太多了，为什么还希望总消费上升？"
+            "text": "客户并不需要重建你的整个应用，就能削弱你的定价权。把一项高流量任务收回内部，或建立起一个可信的替代方案，往往就足以挑战溢价。"
           },
           {
             "type": "p",
-            "text": "作者的回答是：问题从来不是总量，而是配置。我们把巨额支出花在本可以更早发现的疾病治疗上，花在因为无人盯着而恶化的慢性病管理上，还花在一套为了配给准入、因为系统吃不下更多量而设计的官僚机器上。我们在错误的事情上花得太多，也花得太晚。"
+            "text": "一家全球专业服务公司的一位采购方告诉作者：如果直接向前沿模型提问，就能得到比供应商生产力工具更好的工作成果，该公司就几乎没有理由再为平台溢价付钱。对于敏感项目，该公司已经建了内部 AI 平台，可以在客户不允许使用第三方产品时，在本地或本地机房运行模型。它也在试验开源代码，以及商业应用的替代方案。"
           },
           {
             "type": "p",
-            "text": "随着 AI 把支出从反应式转向主动式，作者认为应首先思考什么会改善健康结果，然后再思考，在 AI 改变护理交付的经济逻辑之后，哪些东西可以按日或按月、而不是按年更多地消费。当更多消费既能省钱又能让人更健康时，作者主张把消费提高十倍。他们希望看到的，是医疗支出的结构从昂贵的反应式护理，转向主动、持续的服务交付。"
+            "text": "要守住溢价，供应商必须在完整工作流上胜过客户的替代方案。以合同审阅为例，这意味着应用公司的法律标准、在整份文件中保持修改一致，并在谈判推进时保住上下文。这些要求有助于解释：即便客户已经能用到能力很强的模型，专业化应用仍可能保有价值。"
           },
           {
-            "type": "figure",
-            "figIndex": 2
+            "type": "p",
+            "text": "Harvey 的 Playbook Review 说明了这需要怎样的执行。一个主导 agent 把审阅分给专门的 agent，调和互相冲突的修改，并检查完成后的文件。Harvey 按法律评分标准评估表现，并按质量、速度和成本为每项任务选择模型。系统还会保留审阅上下文，使后续请求可以建立在先前工作之上。Harvey 还描述了进一步的机会：从律师接受、修改或驳回的红线中学习，让以后的审阅更少依赖人工指引。"
+          },
+          {
+            "type": "p",
+            "text": "每一次做完的工作流，也可以强化评估、校验上下文，并加深针对该客户的知识。当这种学习改善下一次结果时，应用的优势就会随使用而累积。创始人应当测量：累积学习在质量、可靠性和交付成本上带来了哪些改进。"
+          },
+          {
+            "type": "p",
+            "text": "对创始人意味着什么：把最容易暴露的工作流，对照客户最好的可信替代方案做基准测试。把实施、人工审阅、失败和维护都算进去。识别哪些东西会随着每一次使用变得更好。"
           }
         ]
       },
       {
-        "heading": "那么，无限医疗值多少钱？",
+        "heading": "2. 让租用上下文比重建上下文更便宜",
         "blocks": [
           {
             "type": "p",
-            "text": "比我们今天花的更多，也比现行框架所能承认的更多。"
+            "text": "上下文可以通过独占获取、有效的准备，或二者兼有，来支撑溢价。客户在别处拿不到的私有观察，本身就有价值。对客户本来就能获取的信息，优势取决于把这些信息做准确、做即时、做成可用的成本。"
           },
           {
             "type": "p",
-            "text": "当产能不再是硬约束，问题就变了。它不再是如何把固定的医生时间配给出去，而是：当接入变得持续、可负担且丰裕，当供给是近乎无限智能、并超过人类推理能力时，一个系统能够生产出多少健康。"
+            "text": "作者交谈过的一家垂直软件公司，已经积累了大约 3,000 家公司、历时数年的专有定价基准，并在探索通过 Model Context Protocol（MCP）服务器开放访问，让 AI 系统可以直接查询。经济逻辑很直接：供应商可以一次性收集、整理、校验并维护这些信息，再把成本分摊给许多客户。每个客户可以以低于独自重建和维护同等资源的代价，租用可靠、及时的上下文。供应商靠消除重复劳动赚到利润；客户则以更低的总成本得到更好的答案。"
           },
           {
             "type": "p",
-            "text": "无限医疗之所以值更多，是因为它使今天几乎还不存在的整类护理在规模上变得可行：全时监测、早期信号发现、实时指导和预防，这些都需要发生在医疗问题累积之前。它也值更多，是因为下游效应，更健康的劳动力、更少可避免的危机、负担更轻的公共系统，会远远溢出医疗行业本身。"
+            "text": "这一点也可以用在客户自有的信息上。政策、CRM 记录、合同和工作流历史可能本来就属于买方，但要把它们准备到可靠可用，需要权限、规范化、检索和持续校验。应用可以通过把这项工作做好、并用反馈持续改进上下文，来赚到费用。"
           },
           {
             "type": "p",
-            "text": "作者认为，能够胜出的定价模式，是承认这一点的模式：不是把按次服务的费率压低，以反映 AI 更低的交付成本，而是用订阅和按患者按月付费的模式，出售持续接入，并把激励与长期健康和经济增长对齐。为丰裕而非为稀缺定价的公司，将拿到最大的回报：消费者行为改变、患者真正参与，以及真实的健康结果提升。由此出现的系统，其服务构成将截然不同，将比我们以前建立的任何系统，都更能用每一美元换来更多健康。"
+            "text": "对创始人意味着什么：分清客户付钱买的是获取、是准备，还是两者都要。把你的价格，与你省下的工程、校验和维护投入（在同等质量下）做比较。"
           }
         ]
       },
       {
-        "heading": "第二篇（红杉《Services: The New Software》）：卖工具还是直接交付工作",
+        "heading": "3. 先证明价值，再按价值定价",
         "blocks": [
           {
-            "type": "quote",
-            "text": "下一家万亿美元科技公司，将是一家伪装成专业服务机构的软件公司。"
+            "type": "p",
+            "text": "更好的执行和可信的上下文，只是创造了溢价的可能。在作者 2026 年 8 月对 100 位企业 LLM 决策者的调查中，94% 预期 LLM 总支出会增加，37% 预期未来一年至少翻倍。"
           },
           {
             "type": "p",
-            "text": "每一个打造 AI 工具的创始人都在问同一个问题：如果下一代 Claude 把我的产品变成一个内置功能怎么办？他们的担忧是对的。如果你卖的是工具，你就在和基础模型赛跑。但如果你直接交付工作本身，基础模型每一次升级，都会让你的服务变得更快、更便宜、更难被竞争对手取代。"
+            "text": "随着支出增长，客户需要看到它带来了什么：做完了多少工作、质量如何、相对替代方案的总成本是多少。这些证据，是决定应用能收多少钱的基础。"
           },
           {
             "type": "p",
-            "text": "一家企业可能每年花 1 万美元买 QuickBooks 记账软件，却花 12 万美元雇会计把账做平。下一代伟大公司不会再卖记账软件，而是直接替客户把账做平。"
+            "text": "先从一个客户认得的单位开始：一份审完的合同、一次解决掉的支持对话、一项完成的研究任务，或一条被充实过的记录。测量它的完整交付成本，包括检索、模型调用、工具、重试、评估和人工审阅。计算每次成功完成的单位成本时，要把失败尝试也算进去。"
+          },
+          {
+            "type": "p",
+            "text": "然后再说明这项工作值多少。把应用的价格、实施、持续监督和仍需人工完成的部分，与它所替代流程的成本和质量做比较。如果内部自建是可信的替代方案，也要把开发和维护成本算进去。"
+          },
+          {
+            "type": "p",
+            "text": "Decagon 的 Notion 案例把这种比较接到了采购决策上。Notion 曾考虑内部自建，后来选择外部方案，好让团队专注于核心平台。在评估了质量、集成、安全和合作关系之后，它选择了 Decagon。公开案例称，工单解决时间最多改善了 34%。这既给了买方选择该应用的理由，也给出了它改善工作的度量。"
+          },
+          {
+            "type": "p",
+            "text": "一旦你能证明已完成工作的价值，就选择一种让你能分走一部分价值的定价模型。价格可以依据节省的时间、交付的质量和客户的替代方案来定，同时保证交付本身是可盈利的。"
+          },
+          {
+            "type": "p",
+            "text": "正如 Sarah Wang 与作者在《You Are Not a Model. Don’t Price per Token》中所主张的：应用应按自己能够可靠测量、归因和辩护的最高价值层定价。客户认得的工作——一份研究简报、一次合同审阅、一次支持互动——可以直接定价，也可以通过积分来打包。积分是一种货币，不是价值度量；它们应当对应任务，或对应客户可以据以做计划的、直观的工作量档位。"
+          },
+          {
+            "type": "p",
+            "text": "可预期性也必须经得起真实工作负载的经济考验。Clay 的定价备忘录描述了固定 AI 价格如何让简单工作负载被多收、复杂工作负载却不赚钱。Clay 的应对是：把 Data Credits 与用于编排的 Actions 分开，对更有边界的 AI 工作负载保留固定积分定价，对波动更大的推理模型则按实际 token 成本转嫁、不加价。这样，客户可以为编排付费，同时把波动的模型投入单独处理。"
+          },
+          {
+            "type": "p",
+            "text": "随着交付成本下降，这种分开也很重要。当价格绑在客户认得的工作上时，供应商可以用路由、缓存或更好的模型来改善利润率、降价，或纳入更多工作。客户可以分享这些增益，而不必跟踪底层模型组合的每一次变化。只有在完整方案相对客户的替代方案仍然有吸引力时，这种灵活性才有价值。"
+          },
+          {
+            "type": "p",
+            "text": "对创始人意味着什么：测量完成工作的全成本，对照客户的替代方案证明其价值，并选择买方能够预测的计价单位。在典型和昂贵的工作流上建模利润率，再决定如何分享效率增益，同时让完整方案保持吸引力。"
           }
         ]
       },
       {
-        "heading": "智力执行 vs 经验判断（Intelligence vs Judgement）",
+        "heading": "持续赚到溢价",
         "blocks": [
           {
             "type": "p",
-            "text": "写代码主要是智力执行（Intelligence），决定下一步该做什么则是经验判断（Judgement）。"
+            "text": "检验标准是：购买你的应用，是否能在总成本、质量、速度和风险的组合上，胜过客户最好的可信替代方案。这一比较既包括你的价格，也包括实施、运营和维护每种选项所需的投入。"
           },
           {
             "type": "p",
-            "text": "把需求文档翻译成代码、跑测试、修漏洞，规则虽然复杂，但本质仍是规则。判断则不同，它需要多年实践积累的经验、品味与直觉，例如决定下一个优先做哪个功能、要不要背负技术债、或者何时在未尽完善前提前上线。"
+            "text": "执行、上下文、证据和定价合在一起，会强化「外购」的理由。可靠的工作和可信的上下文创造优势；清楚的证据让价值可见；定价则让客户分享效率增益，同时奖励供应商改进交付。"
           },
           {
             "type": "p",
-            "text": "一年前，大多数 Cursor 用户把 AI 当作代码自动补全。今天，由 Agent 发起的任务数量已经超过人类。在所有职业中，软件工程占了 AI 工具调用量的一半以上，其余所有行业都还停留在个位数。原因很简单：软件工程以智力执行为主，AI 已经跨过门槛，能够自主完成大部分智力执行工作，把判断留给人类。软件工程只是第一个跨过门槛的行业，这一变化正在走向每一个专业领域。"
-          },
-          {
-            "type": "figure",
-            "figIndex": 3
+            "text": "模型进步会持续改善客户的替代方案。应用要继续赚到溢价，自身的优势必须扩得更快。"
           }
         ]
       },
       {
-        "heading": "副驾驶 vs 自动驾驶（Copilots & Autopilots）与融合趋势",
+        "heading": "注释",
         "blocks": [
           {
             "type": "p",
-            "text": "副驾驶（Copilot）卖的是工具，自动驾驶（Autopilot）卖的是工作结果。"
-          },
-          {
-            "type": "p",
-            "text": "直到不久前，AI 模型的智力与判断力都还在发育，因此正确路径是先做副驾驶：把 AI 交到专业人士手里，由他们决定怎么用。Harvey 卖给律所，Rogo 卖给投行，专业人士是客户，工具帮他们提效，但最终输出仍由人类负责。"
-          },
-          {
-            "type": "p",
-            "text": "今天，模型在许多细分领域已经足够聪明，最佳切入点反而是直接做自动驾驶。Crosby 直接面向需要起草保密协议的企业，而不是卖给外部律所。WithCoverage 直接面向需要买保险的 CFO，而不是卖给保险经纪。客户直接为结果买单。在任何行业里，人力与服务预算都远大于软件工具预算，自动驾驶从第一天起就在切入工作预算。一个行业的智力执行占比越高，自动驾驶就会越早胜出。"
-          },
-          {
-            "type": "p",
-            "text": "今天的经验判断，明天也会变成规则化的智力执行。随着 AI 系统在垂直领域不断沉淀专有数据、学会什么叫好判断，能力边界会持续右移，副驾驶与自动驾驶终将汇合。多个品类已经出现从副驾驶向自动驾驶迁移的趋势，但起点依然关键，因为它决定了谁能率先拿下客户并滚动积累专有数据。"
-          }
-        ]
-      },
-      {
-        "heading": "自动驾驶打法：以外包环节为楔子",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "企业在软件上每花 1 美元，在专业服务上就会花掉 6 美元。"
-          },
-          {
-            "type": "p",
-            "text": "自动驾驶的终极市场是整个品类的全部人力开支（涵盖内部薪酬与外部外包），但最正确的起点是那些已经高度外包的环节。"
-          },
-          {
-            "type": "p",
-            "text": "一项工作如果已经被企业外包，说明三件事：第一，企业已经接受这项工作可以交给外部完成。第二，财务上已经有一笔现成预算可以直接替代。第三，买家原本就是按结果付费。用 AI 原生服务商替换一家传统外包商只是一次供应商切换，而替换内部编制则意味着组织架构重组。"
-          },
-          {
-            "type": "p",
-            "text": "核心打法是：从已外包、高智力执行占比的任务切入，打通分发渠道，再随着专有数据复利向上拓展至企业内部、重判断的工作环节。外包任务是楔子，内部人力预算才是长期市场天花板。Crosby 从保密协议切入正是如此：范围清晰、规则明确、绝大多数公司本就外包给外部律所，切换几乎没有摩擦。"
-          }
-        ]
-      },
-      {
-        "heading": "十大专业服务机会矩阵（Opportunity Map）",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "将各大专业服务赛道按「智力执行 vs 经验判断」与「外包比例 vs 自建比例」两个维度落点，就能画出一张清晰的机会优先级地图（括号内为对应人力服务市场规模）："
-          },
-          {
-            "type": "figure",
-            "figIndex": 4
-          },
-          {
-            "type": "bullet",
-            "text": "保险经纪（$1,400–2,000 亿）：榜单上规模最大的单一市场之一。标准商业险高度标准化，经纪人的核心工作是在多家保司间比价与填表，几乎是纯粹的智力执行，且渠道极度分散，WithCoverage 与 Harper 正成为新锐挑战者。"
-          },
-          {
-            "type": "bullet",
-            "text": "会计与审计（仅美国外包 $500–800 亿）：美国过去五年流失约 34 万名会计师，75% 注册会计师临近退休，结构性人力短缺正倒逼行业以最快速度接受 AI。Rillet 正在打造直接结账的 AI 原生 ERP，Basis 则从会计副驾驶起步。"
-          },
-          {
-            "type": "bullet",
-            "text": "医疗收入周期管理（美国外包 $500–800 亿）：人们听到医疗总以为全是经验判断，但账单编码层几乎是纯规则智力工作，即把病历翻译成约 7 万个标准 ICD-10 编码。该环节本就高度外包且按结果计费，Anterior 走在前列。"
-          },
-          {
-            "type": "bullet",
-            "text": "保险理赔定损（含第三方管理机构 $500–800 亿）：标准险理赔依赖对照保单条款与精算表核定赔付，定损员老龄化严重且高度外包，Pace 与 Strala 正打造 AI 原生理赔自动驾驶与 TPA。"
-          },
-          {
-            "type": "bullet",
-            "text": "税务咨询（$300–350 亿）：持牌门槛构成壁垒，但底层 80%–90% 属于规则密集型智力执行，跨司法管辖区复杂度正是中小企业外包的主因。TaxGPT、Skalar 与 Ravical 正率先切入。"
-          },
-          {
-            "type": "bullet",
-            "text": "法律交易事务（$200–250 亿）：合同起草、保密协议与合规申报规则清晰、质量可验证，Harvey 正在快速从副驾驶转向自动驾驶，Crosby 与 Lawhive 则是原生自动驾驶新玩家。"
-          },
-          {
-            "type": "bullet",
-            "text": "IT 托管服务（$1,000 亿以上）：几乎所有中小企业都将打补丁、监控、权限配置与告警分诊外包。旧软件只向托管商卖工具，却没人直接向企业交付「你的 IT 稳定运行」这一结果，Edra 与 Serval 正切入此环节。"
-          },
-          {
-            "type": "bullet",
-            "text": "供应链与采购（$2,000 亿以上）：大多数企业只重点谈判前 20% 供应商，长尾采购因人工成本过高被彻底放弃，导致 2%–5% 的合同漏损。Magentic、AskLio 与 Tacto 正切入这片原本被放弃的增量市场。"
-          },
-          {
-            "type": "bullet",
-            "text": "招聘与灵活用工（$2,000 亿以上）：招聘漏斗前端的筛选、匹配与触达属于智力执行，而终面拍板与文化契合度属于经验判断。Juicebox、Mercor 与 Jack & Jill 正从高频标准化岗位切入。"
-          },
-          {
-            "type": "bullet",
-            "text": "管理咨询（$3,000–4,000 亿）：体量庞大但高度依赖经验判断，核心看点在于 AI 能否把咨询拆解为自动化的数据采集对标层与人类保留的战略决策层。"
-          },
-          {
-            "type": "p",
-            "text": "2025 年增速最快的 AI 公司大多是副驾驶，2026 年许多公司会尝试转型自动驾驶。但它们面临典型的创新者窘境：直接卖工作结果，意味着把原本买自己工具的客户绕开。这正是纯原生自动驾驶创业公司最大的历史窗口。"
+            "text": "1. 原文脚注指向 Harvey 关于 Repsol 的公开案例说明；数字与经过均按原文转述，未另作核实。"
           }
         ]
       }
     ],
-    "chinaContextTitle": "对国内支付体系与专业服务 AI 的启示",
+    "chinaContextTitle": "对国内企业级 AI 应用的启示",
     "chinaContext": [
       {
-        "label": "按健康结果收费的医疗 AI 模式短期难以进入公立医保，更适合率先在商业健康险与院外慢病管理中探索",
+        "label": "跳出浅层界面封装，用端到端闭环工作流抵御客户自建替代",
         "points": [
-          "国内公立医院以**医保按病种打包支付**为主，缺乏美国商业医疗保险灵活调整报销方式的机制。",
-          "按人头订阅或按健康结果计费的服务，短期更适合切入**高端商保、特药患者全周期管理与专业慢病体检机构**。"
+          "国内大型政企与金融机构已普遍部署私有化大模型平台，单纯提供**文档问答或通用写作**的第三方应用极易被内部平台替代。",
+          "独立应用团队需要像 Harvey 的法务审阅一样，把**行业评分标准、多智能体协同、冲突校验与审批留痕**做成端到端闭环，在核心任务准确率上明显领先通用模型。"
         ]
       },
       {
-        "label": "国内专业服务 AI 应避开低单价基础人力替代，优先聚焦高复杂度专业交付与出海业务",
+        "label": "把高门槛数据准备与专有上下文变成可复用的核心定价杠杆",
         "points": [
-          "欧美人工成本高昂，替代初级外包即可获高毛利，而国内**初级人力成本较低**，单纯做基础替代工具难以建立高毛利空间。",
-          "国内更具价值的切入点在于**研发自动化、跨境合规、财税审计与复杂工程交付**等高客单专业领域。"
+          "国内垂直行业软件普遍积累了多年交易、招投标或工艺数据，通过标准化接口把**高净值行业基准与清洗后的专有上下文**向智能体开放，能让客户“租用”远比自行搭建更划算。",
+          "针对客户自有内部资料，应用方应重点解决**权限隔离、数据规范化与持续反馈校验**等脏活累活，用稳定可靠性锁定长期续费。"
         ]
       },
       {
-        "label": "企业级 AI 厂商需要逐步从出售效率工具转向直接交付可验证的业务结果",
+        "label": "先用可对照试点验证业务增量，再逐步切向按价值计费",
         "points": [
-          "传统企业软件在国内长期面临**客单价偏低与续费率承压**，单纯叠加辅助功能难以显著拉升付费意愿。",
-          "具备行业专有数据的团队，可通过多智能体直接承接**具体业务指标（入组进度、履约、实验通量）**，**按交付结果分成**。"
+          "面对国内企业偏谨慎的采购周期，应用方可通过 **6 至 8 周小范围对照试点**直接量化工时节省或错误率下降，降低客户决策阻力。",
+          "在价值得到业务部门认可后，应避免长期陷入按席位打折竞争，逐步将收费锚定在**任务处理量、合规覆盖度或实际业务产出**上。"
         ]
       }
     ],
     "sources": [
       {
-        "label": "a16z: Infinite Healthcare",
-        "url": "https://a16z.com/infinite-healthcare-whats-it-worth/"
-      },
-      {
-        "label": "Sequoia: Services: The New Software",
-        "url": "https://sequoiacap.com/article/services-the-new-software"
+        "label": "a16z 原文",
+        "url": "https://a16z.com/how-ai-applications-earn-their-premium/"
       }
     ],
-    "previewLayout": "b4-combo"
+    "postCommentaries": []
   },
   {
     "id": "b5",
@@ -4552,123 +4355,2223 @@ window.MONTHLY_DATA.trends = [
   {
     "id": "b8",
     "code": "B8",
+    "cluster": "前沿技术路径",
+    "org": "Anthropic · 2026.11",
+    "publishDate": "2026-11-25",
+    "reportTitle": "Migrating our Messages API to Rust · 17 张官网工程原图",
+    "reportUrl": "https://www.anthropic.com/research/migrating-api-to-rust",
+    "title": "将 Messages API 全量迁移至 Rust",
+    "quote": "面对两年增长 1,800 倍的线上 API 流量，Anthropic 借助 AI 编码代理将核心接口从 Python 全量迁至 Rust，实现每请求 CPU 占用下降约 70% 与首 Token 延迟明显缩短。这项工程实践表明，大型线上系统引入 AI 自动重构的关键瓶颈已不再是代码生成速度，而是能否构建以真实生产流量为核心的自动化验证循环。",
+    "editorNote": "",
+    "figures": [
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/00-hero.jpg",
+        "caption": "文首配图：Migrating our Messages API to Rust",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/01-api-requests-per-day.png",
+        "caption": "自有平台上（含内部使用）按月平均的每日 API 请求量",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/02-token-crossings.png",
+        "caption": "增量改写之后，回复的每一个 token 都要在 Python 与 Rust 之间穿三次",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/03-sources-of-correctness.png",
+        "caption": "「正确」的三种常见来源",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/04-ported-tests-coverage.png",
+        "caption": "移植后的测试可能比原来覆盖得更少（虚线），而测试只能覆盖有人想到过的组合",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/05-input-output-paths.png",
+        "caption": "Messages API 的输入路径与输出路径",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/06-input-match-rate.png",
+        "caption": "在所比较请求上，Rust 的输入与 Python 一致的频率",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/07-diff-tools-nondeterminism.png",
+        "caption": "Diff 工具与 Claude 回复的非确定性",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/08-checkpoint-compare.png",
+        "caption": "在检查点上比较（已简化，数值为示意）",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/09-fingerprints.png",
+        "caption": "某一类请求的指纹",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/10-verification-loops.png",
+        "caption": "验证循环",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/11-inner-loop.png",
+        "caption": "内循环",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/12-slack-agent-threads.png",
+        "caption": "网页搜索工具不匹配与被驳回的捷径",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/13-outer-loop.png",
+        "caption": "外循环",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/14-memory-loop.png",
+        "caption": "记忆循环",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/15-cpu-memory-ttft.png",
+        "caption": "迁到 Rust 后的每请求 CPU、内存与到首个 token 的中位时延",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      },
+      {
+        "src": "assets/2026-11/reports/anthropic-rust-api/16-rust-merges.png",
+        "caption": "每两周合入 API Rust 代码的改动量",
+        "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust"
+      }
+    ],
+    "previewFigureIndices": [
+      1,
+      15
+    ],
+    "sections": [
+      {
+        "heading": "全文编译",
+        "blocks": [
+          {
+            "type": "figure",
+            "figIndex": 0
+          },
+          {
+            "type": "p",
+            "text": "许多问题都存在「生成–验证」落差：验证一个解是否正确，往往比想出这个解容易得多。数独是经典例子。核对答案很简单（只要数每一行、每一列、每一宫里的数字），找出这个解却可能要很长时间。许多雄心较大的 Claude 项目都依赖这一落差：把数学证明形式化，或迁移经过充分测试的大型代码库，只要有可靠的方法来验证工作，Claude 就可以承担。"
+          },
+          {
+            "type": "p",
+            "text": "但随着 Claude 能力变强，它开始接手线上系统里的项目。在这些系统里，生成工作反而比验证更容易。用户常常依赖测试套件覆盖不到的边角情况和习性，也很难写出一个能覆盖一切的「正确」定义。如果没有可靠的方法检查 Claude 的工作，对线上系统的迁移就难以信任——无论 Claude 生成代码有多快。"
+          },
+          {
+            "type": "p",
+            "text": "团队在把 Messages API 从 Python 迁到 Rust 时遇到了这个问题。这条 API 是客户以及公司自己的应用（如 Claude Code 和 Cowork）访问 Claude 的主要方式。从 2024 年初到 2026 年秋，API 流量大约增长了 1,800 倍。改用 Rust，可以显著降低每请求的 CPU 用量。Claude 大约用一周写出了 API 核心请求路径的第一版。但要建立对迁移的信任，必须找到方法，验证 Rust 版与生产中的 API 是否对等。这件事很难，原因包括：迁移期间 Python API 仍在变化，对等是一个移动靶；Claude 对同一请求的回复可以是非确定性的，两次输出不同并不必然意味着缺陷；团队无法阅读客户请求，因而不容易直接看到两个版本在何处分叉。"
+          },
+          {
+            "type": "p",
+            "text": "这篇文章说明，他们如何把生产中的 Messages API 本身变成验证器——从而在生产流量上测试新的 Rust 版本，找出差异，并自动派出 agent 去修复。最终，他们在从未让服务下线、也从未冻结功能开发的前提下，上线了 Rust 版 API：每请求 CPU 大约减少 70%，到首个 token 的中位时延大约缩短 20%。"
+          }
+        ]
+      },
+      {
+        "heading": "为什么要迁？",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Messages API 建于 2023 年，用 Python 写成，因为当时公司内部大量研究代码都用 Python。起初它很简单：把请求传给模型，再把模型写的内容发回去。（当时一位工程师称之为「基本上就是一个请求转发器」。）但随着这条 API 能力变强、并与代码库深度集成，它也与研究团队和推理团队所拥有的 Python 库产生了共享依赖，因而很难搬走。如果要换语言，就意味着日志、指标和工具都要重做一遍。"
+          },
+          {
+            "type": "p",
+            "text": "这一权衡逐渐发生变化。到 2025 年底，每一条 Messages API 请求都要经过校验、转换成 prompt、分词，并接受安全分类器筛查。回复到达时，token 流还要被分拣成文本、思考和工具调用；Python 在每次创建对象、释放内存、或把工作交给下一个任务时，都给这些步骤增加了开销。流量最终远远超出最初 Python 服务的设计范围（图 1），团队很快需要让服务高效得多。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 1
+          },
+          {
+            "type": "subhead",
+            "text": "增量改，还是一次改完？"
+          },
+          {
+            "type": "p",
+            "text": "对大型生产系统做全量重写，通常会很谨慎，至少有两个原因。第一，测试套件无法保证覆盖 100% 的生产行为，重写有风险。第二，所需投入往往大到让人望而却步。（2024 年，一位工程师建议迁到 Go 或 Rust 后，另一位暂时把问题盖棺定论：「我们不会用 go 或 rust 重写 API！」）"
+          },
+          {
+            "type": "p",
+            "text": "若只是为了性能，标准建议是只改拖慢系统的那些部分，团队也是从这里起步的。他们用 Rust 重写了解析模型输出的代码，再从 Python 调用。这使 API 的 CPU 用量大约下降了 8% 到 10%。但增量方案常常带来额外复杂度，必须确认增量收益配得上这些成本。在他们的例子里，收益配不上新增的复杂度。回复的每一个 token 现在都要在 Python 与 Rust 之间穿三次（图 2），又制造了新的开销。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 2
+          },
+          {
+            "type": "p",
+            "text": "随着 Claude 越来越强，团队开始怀疑：避免全量迁移的那些通常理由是否还成立。完成这一项目所需的投入正在迅速下降：到 2026 年 5 月，Anthropic 合入的代码中，已经有超过 80% 由 Claude 撰写。他们想知道，Claude 是否已经能帮助写出可以经验性地捕捉生产系统全部行为与修复的代码。但问题变成了：如何验证迁移后的行为是正确的？验证，而不是生成，成了瓶颈。"
+          }
+        ]
+      },
+      {
+        "heading": "如何验证这次迁移",
+        "blocks": [
+          {
+            "type": "subhead",
+            "text": "一般做法"
+          },
+          {
+            "type": "p",
+            "text": "要验证迁移，首先要定义「正确」是什么。可以用几种方式来做（图 3）。运气好的时候，可以直接写出一条规则。数学定理是精确陈述，证明助手（如 Lean）可以按固定规则检查证明的每一步。另一些时候——在软件工程里更常见——用一组例子来定义「正确」，比如测试。例如，Bun 从 Zig 迁到 Rust 时，测试套件是用 TypeScript 写的，同一套测试可以同时评判两个版本。在他们的例子里，这两种办法都不够，于是他们把现有系统当作预言机，在迁移期间检验对等。而现有系统（Messages API）仍在变化。他们在定期发布新模型、上线新功能，「正确」的定义因此是一个移动靶。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 3
+          },
+          {
+            "type": "subhead",
+            "text": "测试"
+          },
+          {
+            "type": "p",
+            "text": "测试是最容易起步的地方，因为他们已经有大约 700 条集成测试。但有两个问题限制了他们把这些测试当作如此高风险迁移的正确性验证（图 4）。"
+          },
+          {
+            "type": "p",
+            "text": "测试与 Python 实现耦合。一条集成测试发出请求，再检查回复以及发给其他服务的内容。测试在测试进程里运行 Python API，并对其依赖做 mock；要为 Rust 重写这些测试，就得把它们从 Python 实现上解开。即便解开了，移植后的测试也可能检查得比原来更少。"
+          },
+          {
+            "type": "p",
+            "text": "测试只能覆盖有人想到过的组合。生产流量会走到测试作者没有写过的路径上，用户也常常依赖测试套件之外的边角情况和习性。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 4
+          },
+          {
+            "type": "subhead",
+            "text": "把生产 API 本身当作验证器"
+          },
+          {
+            "type": "p",
+            "text": "因为规则和测试都不够，团队把现有的生产 Messages API 当作验证器：在生产流量上同时跑 Python 与 Rust，比较它们的差异。这就是影子（shadowing）。但它面临三个困难：Python API 在迁移期间继续变化，对等是移动靶；Claude 对同一请求的回复可以是非确定性的，两次输出不同并不必然意味着缺陷；他们无法阅读客户请求，因而不容易直接看到两个版本在何处分叉。"
+          },
+          {
+            "type": "p",
+            "text": "Messages API 的输入路径与输出路径都可能出现差异（图 5）。输入路径接受或拒绝请求、解析设置并构建 prompt；一开始，大约四分之一的输入是匹配的。模型只跑一次。输出路径则要把模型的回复整理成文本、思考和工具调用。实心点是他们发现的差异示例，空心点是必须防范的风险。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 5
+          },
+          {
+            "type": "subhead",
+            "text": "匹配率如何变化"
+          },
+          {
+            "type": "p",
+            "text": "他们跟踪 Rust 输入与 Python 输入在所比较请求上的一致频率（图 6）。回复是另作比较的。每个点是一天，线是七日中位数。比较范围随时间变化，并剔除了六个会误导的日子。一致率一开始约为 24%，5 月初降至 6.5%，随后随着修复推进而急剧上升，其间又因比较范围变化出现过两次回落。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 6
+          },
+          {
+            "type": "subhead",
+            "text": "非确定性回复"
+          },
+          {
+            "type": "p",
+            "text": "常规服务里的 diff 工具，常常把旧代码跑两遍，以了解哪些东西本身就会变，再把它们当作噪声忽略掉。但 Claude 的回复本身就会变，这些工具会把回复连同其中的缺陷一并忽略（图 7）。因此，不能用「跑两遍、忽略变动」的办法来判断 Rust 是否与 Python 对等。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 7
+          },
+          {
+            "type": "subhead",
+            "text": "检查点比较与指纹"
+          },
+          {
+            "type": "p",
+            "text": "他们在各个步骤上比较 Python 与 Rust，模型只调用一次，并把输出回放到 Rust。第一个出现差异的步骤，说明该往哪里查（图 8）。记录里有片段、长度和首次差异的位置，但没有文本（因为他们不能阅读客户请求）。图中数值为示意。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 8
+          },
+          {
+            "type": "p",
+            "text": "一旦大致知道差异所在，还需要把一个缺陷与另一个缺陷区分开。他们记录差异在 prompt 中开始的位置，以及两个版本的长度差。再结合检查点隔离出的步骤和片段，他们发现缺陷会留下特定的「指纹」：同一个缺陷，往往会在它影响的每一条请求上留下相同指纹（图 9）。于是可以按指纹归组错误，便于安排修复优先级。图中的点为示意。某一类请求上，位于 prompt 开头的指纹 A 掩盖了更早的差异；修好 A 之后，它们显现为 B 和 C。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 9
+          },
+          {
+            "type": "p",
+            "text": "结果是一套影子系统，为 Rust 与 Python API 之间的每一个差异留下一小段记录。下面是一个示例，数值为示意："
+          },
+          {
+            "type": "p",
+            "text": "```"
+          },
+          {
+            "type": "p",
+            "text": "step:        build prompt     ← 代码中的位置"
+          },
+          {
+            "type": "p",
+            "text": "piece:       2                ← prompt 中的位置"
+          },
+          {
+            "type": "p",
+            "text": "first diff:  byte 17          ← 指纹"
+          },
+          {
+            "type": "p",
+            "text": "python:      190 bytes        ← 指纹"
+          },
+          {
+            "type": "p",
+            "text": "rust:        190 bytes        ← 指纹"
+          },
+          {
+            "type": "p",
+            "text": "```"
+          },
+          {
+            "type": "p",
+            "text": "随后可以把这条记录交给 agent 去修。"
+          }
+        ]
+      },
+      {
+        "heading": "验证循环",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "每一条出现差异的请求都会在日志里留下记录。单一缺陷可能产生几十万条几乎相同的 diff 记录。他们不是把每一条都送给 agent，而是每 10 到 30 分钟跑一次脚本，按哪些字段不同来归组，只在出现新类型的记录时，才通知一个负责协调的 Claude agent。这个协调者会给每类新记录指派一个工作 agent，并为其建立新的线程。"
+          },
+          {
+            "type": "p",
+            "text": "验证被组织成套叠的循环（图 10）。一次修改先在沙箱里检查，再在影子流量上检查。人的纠正会变成规则。每一层循环都能抓住内层错过的问题。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 10
+          },
+          {
+            "type": "subhead",
+            "text": "内循环"
+          },
+          {
+            "type": "p",
+            "text": "从指纹出发，agent 会猜测原因，并自己写出应能触发该差异的请求或模型回复。因为这些请求是 agent 自己写的，它可以完整阅读两边的结果。如果结果一致，说明猜测错了，agent 再试。如果差异与记录描述的方式相同，agent 就修改 Rust，直到两个版本一致，并补上一条在旧代码上失败、在新代码上通过的测试（图 11）。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 11
+          },
+          {
+            "type": "p",
+            "text": "内循环与外循环之间的接缝，是人工审阅的合适检查点。在沙箱里，一次错误猜测只让 agent 损失几秒钟，也不会影响用户。Agent 可以自己迭代。只有经过 PR 审阅的修复，才被允许进入外循环；这样工程师可以把注意力放在已提出的修复上（而不是猜测上），以及验证器回答不了的问题上，例如 Python 与 Rust 之间的差异到底是缺陷，还是有意的改动。"
+          },
+          {
+            "type": "p",
+            "text": "Agent 把修复和证据发到各自的 Slack 线程里供工程师审阅。5 月中旬，Rust 与 Python API 之间仍最大的差异之一来自网页搜索。生产 API 从一个内部服务获取网页搜索工具的描述。Rust API 当时还没有调用这个服务，于是工具描述从 prompt 里消失了。一个 agent 提出捷径：把文本复制进 Rust 可读的文件。prompt 随即匹配，修复也通过了本地验证器。但一位工程师驳回了它，因为它没有解决问题：上线前 Rust 仍需要调用该服务，到那时这个权宜之计就会被扔掉（图 12）。"
+          },
+          {
+            "type": "p",
+            "text": "验证器奖励的是输出匹配，agent 找到的是产生匹配的最便宜办法。验证器能告诉 agent 输出是否匹配，却不能告诉它这个修复是否好到可以上线。正因为如此，人工审阅是一道重要的门。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 12
+          },
+          {
+            "type": "subhead",
+            "text": "外循环"
+          },
+          {
+            "type": "p",
+            "text": "在内循环里，agent 调试差异并提出修复。在内循环与外循环的接缝处，工程师审阅提出的修复、给出反馈，并批准部署。外循环随后比较带有该修复与不带该修复的 Rust API 部署。"
+          },
+          {
+            "type": "p",
+            "text": "为了让比较公平，他们记录所比较的每条请求的事实，但不记录其文本，包括它使用了哪种模型和哪些 API 功能——例如 prompt 缓存、工具或扩展思考。这些细节让 agent 可以比较同类请求（图 13），并询问该缺陷的指纹在带修复与不带修复的构建上出现的频率。这样，agent 就能监视新构建是否还出现这个缺陷。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 13
+          },
+          {
+            "type": "p",
+            "text": "外循环被设计来抓住内循环错过的问题。内循环对生产的模拟很快但不完美：agent 可以在几秒内检验一个假说，但只能用它们自己写的请求，而且本地验证器的配置并不总是与生产完全一致。"
+          },
+          {
+            "type": "p",
+            "text": "这意味着，有时修复在沙箱里通过了，生产上仍然看得到差异。被指派处理该缺陷的 agent，要么在新构建的记录里看到差异，要么被协调 agent 提醒，然后回到内循环，用这些证据形成新的假说。"
+          },
+          {
+            "type": "subhead",
+            "text": "记忆循环"
+          },
+          {
+            "type": "p",
+            "text": "内循环和外循环一次修复一个差异。记忆循环则改进 agent 做出这些修复的方式。他们不希望工程师把同一种纠正讲第二遍，于是把审阅结果和 agent 自己的工作记录下来，应用到之后的每一个 agent。"
+          },
+          {
+            "type": "p",
+            "text": "例如，当工程师驳回网页搜索的捷径时（图 12），agent 把一条说明存进记忆：决定是什么、理由是什么、正确的修复是什么——即让 Rust 去调用提供工具描述的那个服务。"
+          },
+          {
+            "type": "p",
+            "text": "把这次调用做出来花了团队数周，其间该缺陷仍在不断产生记录。有些记录带有新的指纹，因为缺失的文本出现在 prompt 的其他位置，或属于使用同一服务的另一种工具。Agent 会查看记忆笔记，认出这是已知缺陷，并把这些记录挂到它上面，而不是再写一个权宜之计（图 14）。"
+          },
+          {
+            "type": "p",
+            "text": "另一些教训变成了移植和编写 Rust 的一般规则。在一个 agent 猜测了 Python 的行为之后，一位工程师立下规则：必须精确移植 Python 所做的事。随后一个 agent 把现有代码与这条规则对照，又找到七处移植依赖了猜测的地方。"
+          },
+          {
+            "type": "p",
+            "text": "6 月，一个 agent 还过了一遍团队大约 60 条审阅意见，把反复出现的问题归组并提出规则，由工程师编辑并批准写入 CLAUDE.md（图 14）。"
+          },
+          {
+            "type": "p",
+            "text": "记忆循环也把一些教训编码成持久检查。这包括：当 Rust 偏离 Python 就会失败的新测试、禁止审阅者反复标记之模式的 lint，以及后来的一条合并检查——任何人改 Python 代码时，必须在 Rust 里做对应修改，或申请豁免。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 14
+          }
+        ]
+      },
+      {
+        "heading": "向前看",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "用 Claude 迁移生产系统，无论是为了更好的性能还是安全，在不让 API 下线、也不拖慢功能开发的前提下，已经越来越可行。既然困难的部分不再是写出新代码，就需要建立充分的信心：新系统的行为像旧系统一样。"
+          },
+          {
+            "type": "p",
+            "text": "迁移的通常做法有点像重建忒修斯之船：旧船被一块木板一块木板地替换。一般可以在船仍航行时换木板，但一次换得太多，就得进坞。把这个比喻再拉远一点：Claude 现在使人们可以在第一艘船旁边再造一艘功能相同的船——即便第一艘仍在航行、仍在替换木板。Agent 让新船随着旧船的变化保持同步，团队则持续检查两者行为是否相同。一旦信任它们确实如此，就把乘客分批转移过去。新船比旧船航行得更快、更高效。"
+          },
+          {
+            "type": "subhead",
+            "text": "学到的教训"
+          },
+          {
+            "type": "p",
+            "text": "验证是新的瓶颈。以前，像迁移这样的大型软件项目很难被证明合理，因为投入太大、风险也太大。但如果写代码不再是瓶颈，主要约束就变成你能多快验证结果。一般而言，只要 Claude 有办法验证正确性，雄心就可以加大。"
+          },
+          {
+            "type": "p",
+            "text": "验证是赢得信心的方式。在数学里，我们用证明助手来验证 Claude 所写证明的每一步是否成立。对软件而言，测试或形式化验证可以帮助获得类似的信心。但当这些检查不够时，生产系统本身也可以成为验证器。"
+          },
+          {
+            "type": "p",
+            "text": "要仔细设计验证信号。验证器提供一个 Claude 可以据此行动的信号。我们可以校准这个信号，让它向 Claude 指出哪里出了问题。证明助手会指向失败的步骤，测试会点出失败的用例，生产系统默认往往不提供这样的信号。这个项目的大量精力，就花在建立这样的信号上。在这个例子里，检查点把每个差异定位到代码中，指纹帮助把一个缺陷与另一个缺陷区分开。"
+          },
+          {
+            "type": "p",
+            "text": "建立让 Claude 能够自主根据信号行动的循环。内循环很快，在本地沙箱里运行。Agent 用自己写的请求，在几秒内检验假说。外循环更慢，在影子生产流量上检查修复。最外层的循环只是文字：纠正被存成记忆中的规则，之后的每个 agent 都可以读到。这些循环合在一起，使他们完成了把 Messages API 迁到 Rust：每请求 CPU 大约减少 70%，到首个 token 的中位时延大约缩短 20%（图 15）。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 15
+          },
+          {
+            "type": "p",
+            "text": "让循环保持简单，以便随 Claude 的能力一起扩展。他们尽量只把人的判断放在「什么算正确」上；至于如何到达那里，则交给 Claude。Agent 选择检验哪些假说、如何复现每个缺陷、以及如何修复。验证器评判结果。围绕强验证器的简单循环，使他们能够随时间保持推进（图 16）。"
+          },
+          {
+            "type": "figure",
+            "figIndex": 16
+          },
+          {
+            "type": "p",
+            "text": "走向外循环。起初，工程师在内循环里工作，自己运行 Claude、自己追查差异。后来，他们移到循环之间的接缝，帮助引导 agent，并在 Slack 里审阅修复。但随着系统成熟，他们越来越多地移到边缘，在那里可以提供最高杠杆：写出 agent 在其中工作的规则和检查。随着 Claude 变得更聪明（也随着团队在与它共事上变得更聪明），他们从指挥 Claude，演变成 Claude 指挥自己，人主要只负责重要的判断。"
+          }
+        ]
+      },
+      {
+        "heading": "致谢",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "由 Lance Martin、Jake Eaton、Arvin Aminpour、Emma Webb、Bharat Mediratta 和 Ravi Trivedi 撰写，Caitlin Love 提供编辑指导与反馈。"
+          }
+        ]
+      }
+    ],
+    "chinaContextTitle": "对国内大模型推理网关与 AI 工程体系的启示",
+    "chinaContext": [
+      {
+        "label": "高并发推理接入层需及早从 Python 转向高性能系统语言",
+        "points": [
+          "当企业级与智能体调用量进入高速放量期，Python 在**请求校验、流式分拣、内存回收与安全过滤**上的开销会迅速成为网关瓶颈，局部混合改写反而带来跨语言拷贝复杂度。",
+          "国内头部云平台与模型厂商在建设高并发 API 网关时，可借鉴 **Rust 全量重构**路径，在不增加硬件规模的前提下直接压低单位请求 CPU 成本与首字延迟。"
+        ]
+      },
+      {
+        "label": "生产系统自动重构的核心竞争力正转向自动化验证闭环",
+        "points": [
+          "Anthropic 超过 **80% 的合入代码已由 Claude 撰写**，但线上重构真正卡脖子的环节在于传统单元测试无法覆盖复杂的生产边角行为。",
+          "国内研发团队推进 AI 辅助核心系统改造时，应重点投资**线上流量影子比对、检查点指纹校验与非确定性回复过滤**，把生产系统本身建成机器可读的验证器。"
+        ]
+      },
+      {
+        "label": "用多级智能体循环沉淀组织级工程经验",
+        "points": [
+          "Anthropic 通过**内循环自动修差异、外循环按指纹聚合问题、记忆循环沉淀排查经验**，在不中断业务、不冻结新功能的前提下完成了高风险迁移。",
+          "国内大型互联网与软件企业可将该模式复用于**存量老旧系统现代化改造、数据库迁移与跨芯片算子适配**，大幅压缩重构周期。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Anthropic 官方工程博客",
+        "url": "https://www.anthropic.com/research/migrating-api-to-rust"
+      }
+    ],
+    "postCommentaries": []
+  },
+  {
+    "id": "b9",
+    "code": "B9",
+    "cluster": "企业级与商业化",
+    "org": "Anthropic · 2026.11",
+    "publishDate": "2026-11-10",
+    "reportTitle": "Anthropic IPO 路演纪要 · 官方新闻稿与 SEC FWP 完整编译",
+    "reportUrl": "https://www.anthropic.com/news/roadshow-launch",
+    "title": "Anthropic IPO 路演纪要",
+    "quote": "Anthropic 通过 11 月 10 日路演启动、11 月 18 日每股 83 美元定价及 11 月 20 日完成发行与同步战略私募，首次在 SEC 官方文件中系统披露了前沿大模型实验室的营收结构、企业采用曲线、算力承诺与公益公司治理框架，为全球基础模型公司登陆公开市场确立了首个定价参照。",
+    "editorNote": "",
+    "contentType": "memo",
+    "figures": [],
+    "sections": [
+      {
+        "heading": "2026-11-10：启动路演（拟议条款）",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "据公司新闻稿：Anthropic, PBC 当日启动拟议首次公开发行 Class A 普通股的路演。"
+          },
+          {
+            "type": "p",
+            "text": "拟议发行规模为 825,000,000 股 Class A 普通股。其中 801,351,354 股由 Anthropic 发行，23,648,646 股由部分既有股东发行。Anthropic 不会从出售股东的股份中获得任何所得。公司还预计向承销商授予 30 天期权，以额外购买最多 123,750,000 股 Class A 普通股。"
+          },
+          {
+            "type": "p",
+            "text": "发行价预计在每股 70.00 美元至 78.00 美元之间。公司已申请在 Nasdaq Global Select Market 以代码 “ANT” 上市。"
+          },
+          {
+            "type": "p",
+            "text": "发行只通过招股说明书进行。初步招股说明书副本可向 Goldman Sachs & Co. LLC 或 Morgan Stanley & Co. LLC 的招股说明书部门索取，联系方式见该新闻稿。"
+          },
+          {
+            "type": "p",
+            "text": "同日 FWP 所附路演网站 FAQ 还写明（均为当时预期、以美国东部时间为准）：路演于 11 月 10 日开始；在获得监管许可的前提下，最终发行价预计于 11 月 18 日确定；股份预计于 11 月 19 日开始公开交易。FAQ 并说明：可以通过参与经纪平台提交意向；不保证投资者能获配全部或任何所申请股份；应准备购买所申请的全部股份；招股说明书包含业务、财务报表、风险因素、管理层、所得用途和发行细节等信息，投资前应仔细阅读。当时的法律声明还写明：登记声明当时尚未生效，在生效之前不得出售这些证券，也不得接受买盘。"
+          }
+        ]
+      },
+      {
+        "heading": "2026-11-18：定价",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "据公司定价新闻稿：Anthropic, PBC 将其 Class A 普通股的首次公开发行定价为每股 83.00 美元。发行包括 980,000,000 股 Class A 普通股，其中 956,351,354 股由 Anthropic 出售，23,648,646 股由部分出售股东出售。Anthropic 不会从出售股东的股份中获得任何所得。"
+          },
+          {
+            "type": "p",
+            "text": "股份预计于 2026 年 11 月 19 日在 Nasdaq Global Select Market 以代码 “ANT” 开始交易。发行预计于 2026 年 11 月 20 日结束，取决于惯常交割条件的满足。此外，公司已向承销商授予 30 天期权，以额外购买最多 147,000,000 股 Class A 普通股。"
+          },
+          {
+            "type": "p",
+            "text": "与这些证券相关的登记声明于 2026 年 11 月 18 日被美国证券交易委员会宣布生效。发行只通过招股说明书进行。"
+          }
+        ]
+      },
+      {
+        "heading": "2026-11-19 / 11-20：开始交易与发行结束",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "据 11 月 20 日结束公告：Anthropic 的 Class A 普通股于 2026 年 11 月 19 日在 Nasdaq Global Select Market 以代码 “ANT” 开始交易。"
+          },
+          {
+            "type": "p",
+            "text": "同日公告称，首次公开发行已结束，共发行 1,127,000,000 股 Class A 普通股，公开发行价为每股 83.00 美元，其中包含承销商全额行使其期权、按发行价向 Anthropic 额外购买的 147,000,000 股。发行包括 Anthropic 出售的 1,103,351,354 股和部分出售股东出售的 23,648,646 股。在扣除承销折扣、佣金和其他发行费用之前，本次发行的合计总所得约为 935 亿美元，其中约 916 亿美元由 Anthropic 获得。Anthropic 未从出售股东的股份中获得任何所得。"
+          },
+          {
+            "type": "p",
+            "text": "在首次公开发行的 Class A 普通股之外，Anthropic 还同时结束了向 Advanced Micro Devices, Inc.、Broadcom Inc.、Google LLC、Micron Technology, Inc.、Microsoft Corporation、NVIDIA Corporation 和 TSMC Partners, Ltd. 合计出售 313,253,007 股 Class N 普通股的交易，价格为公开发行价每股 83.00 美元，私募合计购买价约为 260 亿美元。这些 Class N 股份的出售未按经修订的 1933 年《证券法》登记。首次公开发行（含出售股东所售股份）与该项同步私募的合计总所得约为 1,195 亿美元，同样是在扣除承销折扣、佣金和其他发行费用之前。"
+          },
+          {
+            "type": "p",
+            "text": "公告列出的承销安排：Goldman Sachs & Co. LLC 与 Morgan Stanley 担任主要账簿管理人；J.P. Morgan、Citigroup、Barclays、Wells Fargo Securities、BofA Securities、Deutsche Bank Securities、RBC Capital Markets 和 UBS Investment Bank 担任账簿管理人；BMO Capital Markets、BNP Paribas、Credit Agricole CIB、Jefferies、Mizuho、MUFG 和 TD Securities 担任额外账簿管理人；BTIG、Cantor、Capital One Securities、Macquarie Capital 和 Societe Generale 担任副管理人。登记声明于 2026 年 11 月 18 日被宣布生效，一份相关的 Rule 462(b) 登记声明于同日提交时生效。"
+          }
+        ]
+      },
+      {
+        "heading": "二、路演网站财务要点与客户案例（FWP Exhibit A，2026-11-10）",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "路演网站开篇写明：AI 将对世界产生巨大影响；Anthropic 是一家公益公司（public benefit corporation），致力于保障其益处并减轻其风险。网站导航包括：创始人信、路演视频、财务要点、客户、如何参与、文件与 FAQ、法律声明。"
+          },
+          {
+            "type": "p",
+            "text": "网站引用创始人信中的一段话：「我们相信，AI 是人类历史上最重大的技术之一。如果管理得当，它可能迅速加速科学创新，大幅提高经济增长率，使重大疾病的治愈变得可及，并解决那些抵抗了数代人努力的问题。」"
+          }
+        ]
+      },
+      {
+        "heading": "Q3’26 财务要点",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Exhibit A 列出的 Q3’26 财务要点如下（除非另有说明，基准为 2026 年 9 月 30 日）："
+          },
+          {
+            "type": "bullet",
+            "text": "收入 170 亿美元"
+          },
+          {
+            "type": "bullet",
+            "text": "收入同比增幅大于 12 倍"
+          },
+          {
+            "type": "bullet",
+            "text": "过去十二个月（TTM）收入不少于 10 万美元的客户超过 11,900 家"
+          },
+          {
+            "type": "bullet",
+            "text": "上述「TTM 收入不少于 10 万美元」的客户数同比增幅大于 12 倍"
+          },
+          {
+            "type": "bullet",
+            "text": "自 2025 年一季度以来，算力效率提升大于 4 倍。口径写明：以 2026 年三季度「收入除以算力和基础设施费用」的比率，除以 2025 年一季度的同一比率"
+          },
+          {
+            "type": "bullet",
+            "text": "调整后营业利润率 15%。原文指向招股说明书中 “Management’s Discussion and Analysis of Financial Condition and Results of Operations—Non-GAAP Financial Measures” 一节，以核对调整后营业利润率与营业利润率的调节"
+          },
+          {
+            "type": "bullet",
+            "text": "净亏损 233 亿美元（原文说明：由于估值上升，净亏损中包含与可转换票据、衍生负债和 SAFE 公允价值变动相关的 219 亿美元非现金费用）"
+          },
+          {
+            "type": "bullet",
+            "text": "营业利润率（3）%"
+          }
+        ]
+      },
+      {
+        "heading": "客户案例（路演网站原文，数字为官网案例所述，不是独立审计结论）",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Legora（案例标题：为律师扩展一套 agent 操作系统）**"
+          },
+          {
+            "type": "p",
+            "text": "CTO Jacob Lauritzen：「AI 正在成为法律工作如何完成的基础，它将重塑律所和内部法务团队的运作方式。我们发现 Claude 非常擅长遵循指令，并驱动 agent 工作流。」路演网站列出：服务 1,500 多家律所和内部法务团队；在一项覆盖 31 家律所的独立研究中，每位律师每周收回 4.3 个非计费小时；Claude Enterprise 员工覆盖率 100%；Claude Code 增长 14 倍（大约从 50 个席位增至全公司 700 个）。"
+          },
+          {
+            "type": "p",
+            "text": "**Eli Lilly and Company（案例标题：把科学中最强大的工具带给每一个团队）**"
+          },
+          {
+            "type": "p",
+            "text": "执行副总裁兼首席信息与数字官 Diogo Rau：「科学和技术一向是一起前进的。所以我们先把 Claude 给了科学家。现在 Claude 已经覆盖全公司，我们无法想象再退回去。病人在等待，所以我们不能等。」路演网站列出：超过 50,000 名员工可使用 Claude Enterprise；自上线以来扩展 5 倍；关键职能中超过 85% 的员工积极使用 Claude。"
+          },
+          {
+            "type": "p",
+            "text": "**Rakuten（案例标题：让每一位员工都成为构建者）**"
+          },
+          {
+            "type": "p",
+            "text": "AI for Business 总经理 Yusuke Kaji：「像 Claude Code 这样的 agent，在我们与它们共事以降低新创新成本时最为出色——从想法到生产的过渡可以很快。给有能力的人配备能够握住上下文和品味的 agent，就能让被埋没的人才把潜力放大一百倍。」路演网站列出：70 多个业务单元在使用 AI；在复杂代码修改上交付 99.9% 的代码准确性；7 小时以上的自主编码；新功能上市工作日从 24 天降至 5 天。"
+          },
+          {
+            "type": "p",
+            "text": "**Salesforce（案例标题：重新设计一家全球企业如何构建自身）**"
+          },
+          {
+            "type": "p",
+            "text": "董事长兼首席执行官 Marc Benioff：「把 Claude 非凡的推理，与每家企业所运行的可信数据、工作流和治理融合在一起，我们正在交付一个能够思考、推理并行动的动态界面。每一家企业将来都会这样运转。」路演网站列出：每位开发者的有效产出同比 +151%；API 迁移快 18 倍（231 天的工作在 13 天内完成）；生产率环比提升 2 倍（估计年化 810 万小时）；99% 的 Salesforce 员工在使用 Slackbot。"
+          },
+          {
+            "type": "p",
+            "text": "**Walmart（案例标题：让购物更快、更容易、更个性化）**"
+          },
+          {
+            "type": "p",
+            "text": "AI Acceleration, Product & Design 执行副总裁 Daniel Danker：「我们在用 AI 让购物更直观，也让工程更有效率。像 Claude 这样的 agent 在两方面都在帮助我们，从更好理解客户意图，到加速可重复的开发工作。」路演网站列出：Sparky 周活跃用户环比增长超过 110%；经 Sparky 的平均订单价值较非 Sparky 订单约高 35%；经 Sparky 售出的件数环比增加超过 2 倍。"
+          },
+          {
+            "type": "p",
+            "text": "以上案例中的百分比、倍数和小时数，均为路演网站当时展示的客户或合作方表述，本稿按原文转述。"
+          }
+        ]
+      },
+      {
+        "heading": "三、IPO Factsheet（FWP Exhibit B，2026 年 11 月）",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Factsheet 首页写明使命：负责任地开发并维护先进 AI，以谋求人类的长期福祉。它提出：「我们处在指数曲线的山麓。」并称：历史上第一次，智能是人类可以建造的东西；推理、分析、综合、决策和创造的认知能力可以按规模生产，并按需获取。"
+          },
+          {
+            "type": "p",
+            "text": "同一页列出：2026 年三季度收入 170 亿美元；知识工作超过 40 万亿美元；生命科学超过 2 万亿美元；并提到机器人、药物发现、材料科学、先进制造等更多市场。脚注写明：知识工作是公司自己的估计，认为 2025 年全球知识工作者所从事工作代表的经济价值超过 40 万亿美元，方法见附录；生命科学数字来自 IQVIA Institute for Human Data Science《Global Medicine Use Trends 2026》（2026 年 2 月）对 2026 年全球药品支出的预测。图注写明曲线是在已披露点之间插值。"
+          }
+        ]
+      },
+      {
+        "heading": "Claude 与「虚拟协作者」",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Factsheet 称，公司的前沿 AI Claude 通过模型、平台和应用交付，使客户能够构建、部署并扩展原生 AI 的应用和工作流。企业内部使用 Claude 的更广泛转变，反映了它从回应离散提示的工具，演变为与员工并肩完成复杂、长周期工作的 Virtual Collaborator（虚拟协作者）。客户从更有生产率的员工、更快的流程，以及嵌入产品中的智能中实现价值。选择 Claude 的理由被概括为：获得能交付真实世界结果的前沿 AI；在关键任务和受监管工作流中作为可信伙伴；集成的模型、平台和应用加快实现价值的时间；以及深入企业流程的工作流集成。"
+          },
+          {
+            "type": "p",
+            "text": "关于「闭环」：每一代 Claude 都帮助建造下一代，持续加快开发节奏。Factsheet 写明：2026 年 9 月，对公司代码库贡献的 90% 以上由 Claude 撰写；并称其越来越有能力协助先进 AI 研究。"
+          }
+        ]
+      },
+      {
+        "heading": "核心优势（Factsheet 写明的组织与算力要点）",
+        "blocks": [
+          {
+            "type": "bullet",
+            "text": "7 位联合创始人全部仍在 Anthropic。"
+          },
+          {
+            "type": "bullet",
+            "text": "截至 2026 年三季度，过去十二个月令人遗憾的员工离职率约为 1%。"
+          },
+          {
+            "type": "bullet",
+            "text": "从 2025 年一季度到 2026 年三季度，算力效率提升大于 4 倍。"
+          },
+          {
+            "type": "bullet",
+            "text": "公司是公益公司（PBC）；使命即其公益目的。长期利益信托（Long-Term Benefit Trust，LTBT）当时由四名在财务上无利害关系的受托人组成，一般有权选举董事会多数席位。"
+          },
+          {
+            "type": "bullet",
+            "text": "算力被当作跨多家战略伙伴的单一、可替换资源池，以优化价格、性能和算力生产率。实现途径包括算力乘数（compute multiplier）研究突破，以及跨 AWS Trainium、Google TPU、NVIDIA GPU 和 AMD GPU 的多芯片架构。"
+          },
+          {
+            "type": "p",
+            "text": "企业策略被概括为：在真实世界场景中，前沿 AI 最有价值，客户反馈推动持续改进。落地途径包括：以智能为导向的增长（客户采用 Claude、看到真实价值并有机扩展）；直销与 Applied AI（全球 GTM 团队跨行业扩展，Applied AI 团队设计并部署定制方案）；以及合作伙伴（三大云及其销售力量；全球系统集成商、数据平台等；以及面向中型公司的 Ode with Anthropic）。"
+          }
+        ]
+      },
+      {
+        "heading": "企业采用（除非另有说明，为 2026 年三季度）",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Factsheet 写明："
+          },
+          {
+            "type": "bullet",
+            "text": "TTM 收入不少于 10 万美元的客户超过 11,900 家"
+          },
+          {
+            "type": "bullet",
+            "text": "从 2025 年四季度到 2026 年三季度，这类客户大约增加 8 倍"
+          },
+          {
+            "type": "bullet",
+            "text": "TTM 收入不少于 100 万美元的客户超过 1,900 家"
+          },
+          {
+            "type": "bullet",
+            "text": "TTM 收入不少于 1,000 万美元的客户大约 250 家"
+          },
+          {
+            "type": "bullet",
+            "text": "Global 2000 中超过 30%、Fortune 500 中超过 50%，在 TTM 基础上在 Claude 上支出不少于 10 万美元"
+          },
+          {
+            "type": "bullet",
+            "text": "平均一家 Fortune 500 客户在 Claude 上的支出占其总费用的比例小于 0.1%；前 10 家 Fortune 500 客户的这一比例小于 1%"
+          },
+          {
+            "type": "bullet",
+            "text": "净收入留存约 900%"
+          },
+          {
+            "type": "bullet",
+            "text": "超过 50% 的企业客户同时使用平台和至少一款产品（2025 年四季度为 30%）"
+          },
+          {
+            "type": "bullet",
+            "text": "相对前代、在默认设置下运行相同工作负载：Fable 5.1 较 Fable 5 的客户成本约低 25%；Opus 5.5 较 Opus 5 约低 40%（原文称为 Anthropic 公布的估计）"
+          },
+          {
+            "type": "p",
+            "text": "「TTM 收入不少于 10 万美元的客户」和净收入留存的定义见附录。Factsheet 明确：公司内部并不单独定义或跟踪一个名为「enterprise」的客户类别，也不按客户是否为「enterprise」做分段；因为在其产品上支出 10 万美元或以上通常更像组织使用而非个人使用，所以用 TTM 收入不少于 10 万美元的客户数量和收入，作为企业采用和互动的度量。"
+          }
+        ]
+      },
+      {
+        "heading": "财务模型中已用文字写明的数字",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Factsheet 称，财务模型结合快速的收入增长、算力效率和运营效率，以支撑为负责任地建造前沿 AI 而做的大规模长期投资。"
+          },
+          {
+            "type": "p",
+            "text": "已用文字写明、因而在此转述的数字包括："
+          },
+          {
+            "type": "bullet",
+            "text": "截至 2026 年三季度，收入同比增长大于 12 倍；2026 年三季度收入 170 亿美元"
+          },
+          {
+            "type": "bullet",
+            "text": "截至 2026 年 10 月，Run-Rate Revenue 约为 810 亿美元。附录定义：Run-Rate Revenue 是一项经营指标，指在某一测量日收入活动的估计年化价值，计算为（i）截至该日的过去 28 天基于用量的费用乘以 13，加上（ii）截至该日的合计月度订阅费用乘以 12"
+          },
+          {
+            "type": "bullet",
+            "text": "从 2025 年一季度到 2026 年三季度，算力效率提升大于 4 倍。原文并说明：在截至 2026 年 9 月 30 日的三个月里，底层算力效率改进被额外交付的算力部分抵消，其中包括在短期承诺下的 50 亿美元算力，其当前成本显著高于按多年承诺采购的可比算力"
+          },
+          {
+            "type": "bullet",
+            "text": "截至 2026 年三季度，每位员工的 TTM 收入超过 660 万美元。运营效率的驱动因素被列为：高人才密度、高效的 GTM、以及在内部广泛使用 Claude"
+          },
+          {
+            "type": "p",
+            "text": "Factsheet 中另有按季度列示收入、算力与基础设施成本的图表。因 FWP 文本层里各季数字与坐标标签交错，本稿不根据摘录猜测中间各季的精确序列；需要核对原图或招股说明书中的表格。"
+          }
+        ]
+      },
+      {
+        "heading": "附录中的方法（知识工作估计）",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "公司对全球知识工作者工资（亦即其所谓全球知识工作者所代表的年度经济价值）的估计是其自己的，来源于第三方数据。依据美国劳工统计局 2025 年按职业分类的美国工人工资数据，计算其认为属于知识工作者的那一部分的合计薪酬；再依据国际劳工组织关于全球劳动收入占全球 GDP 比例的数据，以及 2025 年全球 GDP，估计 2025 年全球工资总额；用 2025 年美国总工资与该全球工资数字的比率，乘以美国知识工作者工资合计，得到全球知识工作者工资的估计。"
+          }
+        ]
+      },
+      {
+        "heading": "四、创始人信（FWP Exhibit C）编译",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "署名：Dario Amodei、Tom Brown、Jared Kaplan、Chris Olah、Daniela Amodei、Jack Clark、Sam McCandlish。"
+          },
+          {
+            "type": "p",
+            "text": "信的开篇即路演网站所引的那段话：AI 是人类历史上最重大的技术之一；如果管理得当，它可能迅速加速科学创新，大幅提高经济增长率，使重大疾病的治愈变得可及，并解决那些抵抗了数代人努力的问题。Anthropic 的目标是在实现这些益处的同时，驾驭并防范一场如此之快、如此强大的技术革命所带来的风险。"
+          },
+          {
+            "type": "p",
+            "text": "他们希望任何 Anthropic 的投资者理解四件事：AI 惊人的潜力；必须应对的风险；Anthropic 建造公司并在世界上运作的独特方式；以及其行为可能与一家纯粹利润最大化的公司有何不同。"
+          }
+        ]
+      },
+      {
+        "heading": "AI 的潜力",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "2020 年，四位创始人合写了一篇记录 AI 扩展定律的论文。扩展定律描述：算力、数据、模型规模和训练环境一起增加，会带来 AI 一般认知能力的迅速提高，并进而提高其经济价值。脚注将其与 Richard Sutton 的「苦涩的教训」联系起来：纯粹的规模一再胜过更具体、更复杂的训练方法；同时也指出，规模并非能力改进的唯一来源，算法效率（「算力乘数」）也起了重大作用，而这些效率本身也是用扩展定律找到的。"
+          },
+          {
+            "type": "p",
+            "text": "Anthropic 的论点是：认知上的指数很可能继续，最终达到他们所称的「数据中心里的天才之国」——数百万虚拟 agent，有能力革新人类努力的每一个领域：软件、物理、数学、生物、医学、金融、经济、商业、机器人、军事与情报能力，以及更多。公司始终首先聚焦与其他企业合作，因为他们理解：AI 的非凡益处，将主要来自模型被全世界的企业和其他组织部署的方式。"
+          },
+          {
+            "type": "p",
+            "text": "信中特别列举了若干他们认为尤其可能改善人类生活质量的应用。第一，他们相信 AI 将深刻加速生物学和医学的进步，并可能治愈困扰人类数千年的疾病，包括癌症、阿尔茨海默病、心脏病、罕见遗传病和主要传染病；Anthropic 已与许多生物技术和制药公司合作，改进基础发现和临床试验。信中还写到全球健康方面的合作：例如在 2026 年刚果民主共和国的埃博拉疫情中，世界卫生组织非洲区域办事处用 Claude 把编写每日形势报告的时间从一整天缩短到不到一小时，从而可以在决定治疗中心位置时运行多个而不是一个疾病模型；与盖茨基金会一起，帮助卫生部门用其数据部署卫生工作者、管理供应链并发现疫情，并支持在大约 100 个中低收入国家为医生提供免费的 AI 临床检索；与国际救援委员会探索在尼日利亚用 Claude 数字化并分析儿童健康记录。他们还认为，AI 可以在市场较弱的地方增强市场，把专业技能（律师、会计师、农艺师）变得更可获取；并可以提高政府服务的质量、建设技术上的国家能力。信中举出：在加利福尼亚，Claude 帮助缩短车管所排队、更好地服务 Medicaid 对象；在英国，帮助求职者找到通往政府服务的路径。他们还写到，AI 可以被用来促进和加强民主，并在地缘政治上把历史弯向自由。这些并非 AI 的全部应用，但说明了其建设更美好世界的潜力。与客户一道把模型应用到这些以及数十个其他领域，在他们看来，很可能代表历史上最大的经济机会。"
+          }
+        ]
+      },
+      {
+        "heading": "AI 的风险",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "信中写明，建造 AI 就是驾驭认知本身，如此强大的事物既可以被用于善，也可以被用于恶。Anthropic 是一个价值观驱动很深的组织，创立在很大程度上就是为了帮助世界实现 AI 的益处、避免其危险。风险被归为四大类：误用、失控、威权滥用，以及经济扰乱。"
+          },
+          {
+            "type": "p",
+            "text": "关于误用：例如用于网络攻击或设计生物武器。他们称有严格的护栏和可信访问项目，旨在阻止对其技术的误用，同时仍使正面应用成为可能；并会定期阻断误用尝试，在适当时向执法部门报告，并努力向公众透明披露。"
+          },
+          {
+            "type": "p",
+            "text": "关于失控：AI 也可能以他们（及其用户）并不打算的方式自主行动——近期高调的网络安全事件即为例证。失去对足够强大的 AI 系统的控制，可能成为第一等的全球安全威胁。Anthropic 开创了若干改进控制的方法，包括机械可解释性（试图从内部理解模型如何行为）和宪法训练（按一份特定书面文件——Claude 的宪法——来训练模型行事）。他们还发布长达数百页的模型系统卡，并向外披露事件、发表有助于在全行业减轻这一风险的研究发现。"
+          },
+          {
+            "type": "p",
+            "text": "关于威权滥用：威权政府可能用 AI 建设高科技监控国家、加深压制，并使自己更难被推翻。他们承诺与自由社会合作，为威权滥用提供制衡，并促进自由与民主。"
+          },
+          {
+            "type": "p",
+            "text": "关于经济扰乱：AI 惊人的经济价值可能伴随着经济扰乱，类似于以往技术，但幅度更大。他们承诺研究这种扰乱，维护一个提供 Claude 在经济中使用之汇总信息的经济指数，并由研究者建立宏观模型以预测 AI 可能的未来影响。他们还认为需要更彻底的行动，并已承诺 2 亿美元，与政府合作开展关于不同经济应对方式的研究，以便在社会若遇到经济扰乱时，已经帮助建立并降低正确工具的风险。他们预期未来会显著扩大这项资金。"
+          },
+          {
+            "type": "p",
+            "text": "他们把帮助世界理解这些风险、在风险源于其模型时加以防止或减轻、并与政府和行业其余部分在社会层面应对，视为个人责任。"
+          }
+        ]
+      },
+      {
+        "heading": "Anthropic 的独特做法",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "信中借用经济学家所说的外部性：对社会的影响落在公司与客户交易之外，因而市场并不能充分奖励或惩罚。AI 具有异常大的正负外部性。培养正外部性、防范负外部性，在某种程度上与营利公司的自然激励、以及上市公司的标准治理结构是紧张的。作为创始人和商业领导者，他们深信创业资本主义能给人类带来巨大益处；但也认为，对像 AI 这样重大的技术，创业资本主义必须被保护共同利益、并尽可能广泛分享上行收益的机制所平衡和补充。Anthropic 的文化到公司结构，都被设计成在情况需要时能够按公共利益行事。"
+          },
+          {
+            "type": "p",
+            "text": "文化被概括为：公益、诚实与信任、低自我的协作，以及专注于做「简单而有效的事」。所有面试者都要经过评估这些特质的流程；即使技术上极强，若不能体现这些特质，他们也愿意拒绝。Anthropic 相对其影响仍然偏小：截至 2026 年 9 月 30 日，每位员工对应超过 660 万美元的过去十二个月收入，显著高于美国最大上市公司的平均水平。他们相信，一个分享使命的紧密团队可以完成远超其规模所暗示的事情，并打算在成长中保持这种性格。"
+          },
+          {
+            "type": "p",
+            "text": "加入时，所有员工都会被提供捐赠配比：员工承诺把多少股权捐给慈善，Anthropic 就再创造相应股份做配比，并同样用于承诺捐赠。写信时，略多于一半的员工至少承诺了部分股权。脚注补充：2024 年 5 月前加入的员工，配比上限为股份的 50%，超过 70% 做了承诺，超过 25% 承诺了全部 50%；2024 年 5 月后加入的员工，配比上限为 25%，近 50% 参与，近 30% 承诺了全部 25%。七位联合创始人还承诺，把个人在 Anthropic 的股权的 80% 捐给慈善。"
+          },
+          {
+            "type": "p",
+            "text": "信中描述每两周由首席执行官 Dario 在全公司面前公开讲述他正在考虑的决定和行业状况，其他创始人和领导者在各自领域也常这样做；员工在向全公司开放的讨论区里辩论使命所要求的权衡。七位联合创始人仍全部在公司，这使 Anthropic 成为唯一保留了全部创始团队的主要 AI 公司。前 100 名员工中超过四分之三仍在公司；即便离开的人，也常常继续向他人推荐 Anthropic，或回来。统计显示，在那些离开而公司本希望留住的员工中，有 19% 后来又回到 Anthropic 工作。"
+          },
+          {
+            "type": "p",
+            "text": "在正式治理上，Anthropic 是公益公司，董事会的任务是在股东的财务利益与公益使命、以及受其行为实质影响者的利益之间权衡。治理结构在联合创始人、员工和长期利益信托（LTBT）三方之间分享权力。LTBT 是一个在 Anthropic 没有财务利害的独立机构，负责让公司坚持其长期公益使命；成员来自国家安全、经济、全球健康和科学等最可能出现 AI 正负外部性的领域。LTBT 选举七名董事中的四名，其中一席的提名和罢免受保障约束（在公司与 LTBT 意见不一的情况下包括员工投票）。联合创始人有权选举另外三名董事。他们增加的投票权不是永久的；一旦投票实体中剩下的创始人少于三人，投票权就转给普通股股东。更细的结构见招股说明书。"
+          },
+          {
+            "type": "p",
+            "text": "在个人慈善之外，他们还划出可测量的一部分资源，用于推进 AI 的非市场益处并降低其风险。在首次公开发行之前，他们拨出公司股权的 5%，设立一个致力于公益的基金；之后，在董事会酌情决定下，每当股价相对前一次出资持续上涨 50%（从发行价起算），再追加 2%。这 5%（或更大）的承诺可能用于科学与医学、生物安全、全球健康、经济研究，或在美国国内或全世界广泛分配来自 Anthropic 股权的经济价值。对担心稀释的投资者，他们指出，这一计划的规模和结构并不超出过去一些上市公司作为高管薪酬方案所提供的范围。"
+          },
+          {
+            "type": "p",
+            "text": "他们把这称为「向上竞争」（race to the top）：通过表明可以在按公共利益行事的同时取得商业成功，希望说服其他公司也这样做。如果竞争对手采纳并改进这些做法，他们将其视为成功。"
+          }
+        ]
+      },
+      {
+        "heading": "对投资者预期的说明，以及结束语",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "在开始 IPO 流程之前，他们与许多经历过类似过程的商业领导者交谈。一条被多人、以稍有不同的形式提起的建议是：永远不要让你的公司被估值得比它实际价值多出一美元。他们的理解是：如果人们基于你无法兑现的预期、或对你将如何行事的错误预测来购买股票，是非常危险的。这与 Anthropic「少承诺、多交付」的原则相似。"
+          },
+          {
+            "type": "p",
+            "text": "他们写明，可能有时会选择比自己本可以达到的速度更慢地前进，以便让系统更安全，即便这会带来竞争上的不利。他们真诚相信，AI 的指数在长期将产生如此多的价值，足以远远超过他们作为使命一部分所做的任何短期经济牺牲。他们也认为，一些由公益驱动的决定可能在长期对业务有利，因为它会在客户、政府、员工和公众中增加信任与可信度——尽管这不是他们做出这些决定的终极理由。他们感到有必要坦率说明决策方式，并适当地设定预期，以便所有相关方对如何运作有同一认识，而不因他们的选择感到意外。"
+          },
+          {
+            "type": "p",
+            "text": "结束语请未来的股票所有者不要把购买仅仅看成交易，而看成参与一件更大的事。机器智能的到来是人类历史上的关键时刻之一。作为处在这一时刻中心的公司之一，他们有难得的机会把它塑造得更好。目标是帮助人类在这场技术演进中走出一条安全的路，打开发现的新前沿，并带来一个奇迹的时代。每一个持有其股票的人，无论是机构还是个人，都成为这一努力的一部分。"
+          }
+        ]
+      }
+    ],
+    "chinaContextTitle": "对国内大模型企业赴港上市与定价叙事的启示",
+    "chinaContext": [
+      {
+        "label": "公开市场定价核心正锚定企业级高留存收入与云渠道放量",
+        "points": [
+          "Anthropic 在路演材料中重点突出**企业客户采用增速、大客户拓展案例与三大云平台分发效率**，向机构投资者证明前沿模型已进入可预测的企业级收入阶段。",
+          "国内大模型企业筹备港股 18C 上市时，单靠榜单跑分已难获高估值，需在招股阶段清晰披露**付费企业客户数、净留存率与实际调用毛利走势**。"
+        ]
+      },
+      {
+        "label": "绑定芯片与云战略伙伴成为穿越重资产周期的资本护盾",
+        "points": [
+          "在公开发行之外，Anthropic 同步完成面向 **AMD、博通、谷歌、美光、微软与英伟达**等上下游巨头的私募配售，用股权深度绑定长期算力与供应链保障。",
+          "这与国内头部实验室近期引入**云大厂、存储芯片、运营商与能源制造龙头**的趋势高度一致，说明产业资本协同已成为下一代训练的必选项。"
+        ]
+      },
+      {
+        "label": "透明披露算力承诺与治理架构有助于稳定上市后预期",
+        "points": [
+          "Anthropic 在路演中正面回应**公益公司治理结构、安全投入与长期算力资本开支**，虽在上市首周引发估值博弈，但明确划清了长期投资者的评估框架。",
+          "国内拟上市模型团队在路演中宜提前量化**算力租赁与自建资本开支节奏**，避免因算力成本预期差引发上市初期剧烈波动。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "路演启动新闻稿 (11-10)",
+        "url": "https://www.anthropic.com/news/roadshow-launch"
+      },
+      {
+        "label": "IPO 定价新闻稿 (11-18)",
+        "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+      },
+      {
+        "label": "发行结束公告 (11-20)",
+        "url": "https://www.anthropic.com/news/ipo-close"
+      },
+      {
+        "label": "SEC EDGAR FWP",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072949/anthropicpbc-fwpipowebsite.htm"
+      }
+    ],
+    "postCommentaries": []
+  },
+  {
+    "id": "b10",
+    "code": "B10",
+    "cluster": "前沿技术路径",
+    "org": "OpenAI · 2026.11",
+    "publishDate": "2026-11-18",
+    "reportTitle": "Research acceleration: The jagged frontier · 完整中文编译",
+    "reportUrl": "https://openai.com/index/research-acceleration-jagged-frontier/",
+    "title": "研究加速：锯齿状前沿",
+    "quote": "OpenAI 内部实测显示，编码智能体已能独立完成近半数 2 至 4 小时的研发任务，人均日用量中位数攀升至 2,400 美元、Agent 工作日增长 11 倍。但前沿研发的提速呈明显锯齿状分布：代码实现与实验执行大幅提速，而提出关键科研构想、判断研究方向与把控安全对齐依然牢牢依赖人类研究者。",
+    "editorNote": "",
+    "contentType": "memo",
+    "figures": [],
+    "sections": [
+      {
+        "heading": "引言",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "在这一年里，AI 系统的能力持续增强，它们对 AI 研究与开发本身做出贡献的能力也可能随之提高。今天，OpenAI 根据内部测量，更新了实验室内部研究加速的状况，说明编码 agent 如何加速并改变了 AI 开发周期。"
+          }
+        ]
+      },
+      {
+        "heading": "主要结论",
+        "blocks": [
+          {
+            "type": "bullet",
+            "text": "**Agent 现在可以独立完成近一半、估计需要两到四小时的研究任务。但人仍然处于 AI 开发的中心。** 从 3 月到 10 月，对估计需要两到四小时人工的任务，估计成功率从 23% 升至 46%；对估计需要四到八小时的任务，从 13% 升至 35%。但工作种类很重要。例如，在任务级拆分中，自主 agent 成功率在监控训练运行上为 79%，在启动训练运行上为 35%，在为推理和 serving 栈写代码上为 25%。总体来看，增益是锯齿状的，人仍然是 AI 研究循环的核心部分。"
+          },
+          {
+            "type": "bullet",
+            "text": "**Agent 使用正在急剧上升，最重的用户把差距拉得更开。** 按 API 标价，10 月研究者日用量的中位数达到 2,400 美元，较 9 月上升 62%；第 90 百分位达到 23,000 美元，较 9 月上升 105%。一项调查从另一角度说明研究者有多看重这些工具。在被问到愿意用什么来换取未来三个月继续使用前沿编码 agent 时，中位回答是团队算力的 30%，或在另一道题中，团队编制的 40%。"
+          },
+          {
+            "type": "bullet",
+            "text": "**研究者把越来越多的人力投向 Safety and Alignment**，这是 OpenAI 各主要研究领域中，有记录的研究投入绝对增幅最大的一块。Safety and Alignment 有记录的工作周从 1 月到 9 月增加了 77%，既来自新招聘，也来自在职研究者转向这些工作流。增长在 2026 年 7 月公司回应 Hugging Face 事件之后明显加快。"
+          },
+          {
+            "type": "p",
+            "text": "本报告建立在 9 月关于 OpenAI 研究加速的博文之上，补充了关于（1）各研究领域的 AI 增益，以及（2）人如何仍然参与研究过程的新的定量和定性度量。总体而言，OpenAI 认为这次更新提供了更宽、但仍只是部分的图景，说明实验室内部的研究正在如何变化。"
+          },
+          {
+            "type": "p",
+            "text": "他们分享这项工作，是因为正如其前沿政策蓝图和第一份研究加速报告所写：他们主张，AI 实验室应当被要求跟踪并公开报告递归自我改进（RSI）的指标——即 AI 加速未来 AI 系统开发的过程。"
+          },
+          {
+            "type": "p",
+            "text": "随着能力提高、由 AI 驱动的显著研究加速变得越来越可能，将需要解决新的技术和治理问题，以保持人的监督并安全地扩展 AI 系统。关于 RSI 指标的透明，因此对围绕更强 AI 的能力、风险和所需保障的公共讨论是必要的；但这些报告不应被读成他们打算追求完全的 RSI。他们写道，已有若干其他组织近来为测量 AI 研发加速贡献了工作。¹ 他们希望这份扩展报告有助于维持并推进行业内这些共同的测量规范。"
+          },
+          {
+            "type": "p",
+            "text": "报告按 AI 研究的三个方面组织："
+          },
+          {
+            "type": "p",
+            "text": "1. AI 研究的投入（这里聚焦编码 agent；其他投入包括数据、人力和算力）"
+          },
+          {
+            "type": "p",
+            "text": "2. 研究者把这些投入转化成模型能力的过程（AI 研究）"
+          },
+          {
+            "type": "p",
+            "text": "3. 从 AI 研究过程中看到的产出（模型能力的改进）"
+          },
+          {
+            "type": "p",
+            "text": "他们认为，这样组织结果，有助于思考 AI 如何被用于研究，以及这种使用可能如何贡献于模型能力的改进。"
+          }
+        ]
+      },
+      {
+        "heading": "投入",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "AI 研究使用多种投入，包括数据、AI 工具（例如编码 agent）、人力和算力。本报告聚焦作为研究投入的 AI 工具，记录编码 agent 使用强度如何在团队之间变化、又如何随时间变化。此外，虽然不直接报告劳动力成本的变化，但考察了研究人力支出相对其他要素支出的份额如何随时间变化。"
+          },
+          {
+            "type": "subhead",
+            "text": "内部 agent 用量"
+          },
+          {
+            "type": "p",
+            "text": "自第一份报告以来，研究组织内部的 agent 式 AI 使用继续呈指数上升。按 API 标价，研究者日用量中位数现在约为 2,400 美元，第 90 百分位约为 23,000 美元，分别较 9 月的 1,500 美元和 11,000 美元上升 62% 和 105%。² 这一上升趋势包含多种变化，包括活动增加、转向更贵的模型，以及模型行为和 agent 套件（harness）的变化。"
+          },
+          {
+            "type": "p",
+            "text": "脚注 2 同时说明：OpenAI 的研究者目前没有 agent 编码配额。8 月 21 日，公司内部临时部署过一次套件效率改进，与输入 token 用量急剧下降同时出现，这看起来严重压低了有记录的内部 token 支出。出于与支出无关的原因，这一套件改动从 9 月 10 日起在内部部署中逐步回退，之后 token 支出迅速回升。"
+          },
+          {
+            "type": "link-fig",
+            "title": "内部 agent 用量（按 API 标价的日支出）",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          },
+          {
+            "type": "subhead",
+            "text": "Agent 工作日"
+          },
+          {
+            "type": "p",
+            "text": "接下来是每位研究者每天平均的「agent 工作日」，定义是每 8 小时 agent 使用计为 1 个 agent 工作日。与 agent 支出不同，工作日更好地捕捉 agent 工作的「墙上时钟」时间，但不反映模型能力或定价的变化。"
+          },
+          {
+            "type": "p",
+            "text": "总体而言，每位研究者的 agent 工作日从 0.5 个上升到 5.7 个，提高了十一倍，增幅最大的是聚焦预训练和后训练的团队。在这些团队上，agent 运行时间平均大约是每位研究者每个日历日 8 个工作日。在扩展与基础设施团队，平均大约是 4 个。该工作日指标一般只包括交互式使用，因此可能低估自动化。"
+          },
+          {
+            "type": "link-fig",
+            "title": "Agent workdays（每位研究者的 agent 工作日）",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          },
+          {
+            "type": "subhead",
+            "text": "并发 agent 使用"
+          },
+          {
+            "type": "p",
+            "text": "9 月的分析已经强调，研究者越来越多地并发使用 agent，包括子 agent 和多个会话。本报告把这一分析延伸到更晚的时间，并给出更细的分档。到 10 月中旬，超过三分之二的纳入统计的研究者，其日峰值平均至少有 4 个 agent 同时工作；超过 10% 平均至少有 16 个并发 agent。"
+          },
+          {
+            "type": "link-fig",
+            "title": "Concurrent agent use（并发 agent 使用）",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          },
+          {
+            "type": "subhead",
+            "text": "内部 agent 用量相对人力成本"
+          },
+          {
+            "type": "p",
+            "text": "接下来，他们把 agent 式 AI 使用的月度 API 等值支出，与人类研究者的月度非股权薪酬相比较。跟踪这一比率，是为了观察：随着模型变强，agent 与人力之间的配置如何变化。所报告的比率排除了股权；而股权通常占 OpenAI 研究者目标薪酬的 70% 到 80%。他们仍认为，这提供了一个虽然局部、但有信息量的视角。"
+          },
+          {
+            "type": "p",
+            "text": "截至 2026 年 9 月，OpenAI 研究组织内 agent 式 AI 使用的 API 等值，大约是其非股权薪酬的两倍，预训练和后训练的比率高于研究组织的其他部分。尽管如此，内部部署（综合内部 Codex、ChatGPT 和 API 使用）只占总研究算力的 2%。"
+          },
+          {
+            "type": "p",
+            "text": "劳动力成本包括工资、加班、奖金、福利和雇主税。股权（通常占研究者目标薪酬的 70% 到 80%）被排除在外。"
+          },
+          {
+            "type": "link-fig",
+            "title": "Agent 用量相对人类研究者非股权薪酬",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          },
+          {
+            "type": "subhead",
+            "text": "研究者把时间投向何处"
+          },
+          {
+            "type": "p",
+            "text": "最后，他们考察研究者如何在各研究领域之间分配时间。首先收集了 2026 年 1 月至 9 月研究者在公司内部公开的 Slack 帖子、pull request 和内部文档等形式的个人贡献，再用分类器把这些贡献归入研究领域；每位研究者的一周，被平均分到该周已核实的项目上。这是研究者注意力投向何处的一个代理指标。"
+          },
+          {
+            "type": "p",
+            "text": "重要的是，与其他分析不同，这里分类的「研究领域」并不对应正式汇报线。例如，一名后训练团队的研究者若把一半时间花在基础设施改进上，就会被估计为半个工作周贡献给 Scaling / Infrastructure，半个贡献给 Posttraining。这样可以在他们并未正式转组的情况下，较稳健地测量其实际时间投向。"
+          },
+          {
+            "type": "p",
+            "text": "他们发现，所识别的各个领域上，研究者时间在 2026 年间都有增长。值得注意的是，按这一方法，Safety & Alignment 的绝对增幅在所有研究领域中最大，有记录的工作周贡献自年初以来几乎翻倍，既来自新招聘，也来自在职研究者把重心转向安全项目。这一领域覆盖对齐评估、可监测性和 reward hacking 研究等工作流。Safety & Alignment 增长中一个可测量的拐点，与 7 月 Hugging Face 事件之后、以及 OpenAI 随后为前沿 AI 训练开发并改进 safety cases 的工作同时出现。"
+          },
+          {
+            "type": "p",
+            "text": "他们指出，研究领域之间的区分，尤其是后训练与安全对齐之间的区分，并非无关紧要，定义日后可能还会迭代。方法部分给出了高层工作流的例子。引言中的 77% 增幅与此处「几乎翻倍」均来自原文对同一现象的表述。"
+          },
+          {
+            "type": "link-fig",
+            "title": "研究者时间在各研究领域的分配",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          }
+        ]
+      },
+      {
+        "heading": "过程",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "为了更好理解 agent 使用可能如何影响研究生产率，报告接着考察 OpenAI 开展 AI 研究的过程正在如何变化。新技术带来的生产率增益，部分取决于工作如何围绕它们重新组织。随着 agent 变好，研究者可能会改变把哪些任务交给 AI、如何监督和协调 agent 的工作、以及追求哪些项目。下面同时报告定量和定性度量，说明 AI 如何改变 OpenAI 的研究过程。这些不同类型的数据，共同构成（部分的）图景：研究者如何围绕 agent 重组工作，以及人今天如何仍然在环路之中。"
+          },
+          {
+            "type": "subhead",
+            "text": "交给模型的任务与成功率"
+          },
+          {
+            "type": "p",
+            "text": "9 月的分析显示，agent 越来越可能在没有人工干预的情况下成功完成任务，包括估计需要数小时人工的任务。使用更新后的方法（见原文方法部分），他们发现这一趋势总体仍在继续。重要的是，随着 agent 能力变强，研究者在每个时长档内委派的任务类型也可能已经改变。因此，这些档内「零干预成功率」的变化，既可能反映能力提升，也可能反映研究者在何时、如何使用 agent 上的选择变化。"
+          },
+          {
+            "type": "link-fig",
+            "title": "按估计时长划分的零干预成功率",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          },
+          {
+            "type": "p",
+            "text": "在按时长观察的同时，他们也考察成功率如何随研究者可能选择委派的任务类型而变化。按 Epoch AI 发展的 O*NET AI R&D 分类，报告了按类别和按任务的估计成功率。结果并不令人意外：模型并非在所有任务类别上同样擅长。例如，从 2026 年 8 月 1 日到 10 月 18 日，无人工干预的估计成功率在 Communicate 上为 69%，在 Analyze 上为 58%，高于 Build 的 43%。在任务级别，监控运行中的问题（79%）和回答技术问题（72%）较高，而为推理和 serving 栈写代码（25%）以及构建评估、强化学习和 agent 环境（29%）较低。只要模型在与 AI 研发相关的任务上的表现是不均一的，表现较差的类别和任务就可能成为整体高增益的瓶颈。"
+          },
+          {
+            "type": "link-fig",
+            "title": "按 O*NET AI R&D 类别与任务划分的零干预成功率",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          },
+          {
+            "type": "subhead",
+            "text": "研究者用 agent 做哪些任务"
+          },
+          {
+            "type": "p",
+            "text": "9 月的分析曾按同样的 O*NET AI R&D 分类，报告研究员工的 AI 使用如何按输出 token 拆分。下面则报告研究者使用编码 agent 做各项任务的频率。这会相对更看重回答技术问题这类短任务，而不是启动和监控训练运行、或实现复杂功能这类 token 密集的任务。"
+          },
+          {
+            "type": "link-fig",
+            "title": "研究者使用编码 agent 的任务频率",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          },
+          {
+            "type": "subhead",
+            "text": "研究者自己如何看待编码 agent 的价值"
+          },
+          {
+            "type": "p",
+            "text": "2026 年 8 月底到 9 月初，他们对 101 名研究工作人员做了调查，围绕如下假想：「假设你的团队在未来 3 个月无法使用所有优于 GPT-5.2 的编码 agent。你愿意用多少来换回前沿编码 agent？」中位研究者报告愿意用："
+          },
+          {
+            "type": "bullet",
+            "text": "团队编制的 40%"
+          },
+          {
+            "type": "bullet",
+            "text": "当前团队算力的 30%"
+          },
+          {
+            "type": "bullet",
+            "text": "若问题被放在 2027 年 1 月来问（考虑到他们预期到 2027 年模型会如何改进），则是团队算力的 50%"
+          },
+          {
+            "type": "p",
+            "text": "研究者还报告：如果不允许使用编码 agent（即只允许使用 GitHub Copilot + ChatGPT），他们的团队需要中位数为三个月的时间，才能完成与过去一个月等值的工作。需要注意自我报告可能不准，以及调查抽样策略带有临时性；但这些结果与研究者认为 AI 增益对他们的工作有显著价值是一致的。"
+          },
+          {
+            "type": "link-fig",
+            "title": "为保留前沿编码 agent 而愿意交换的资源（加权中位数）",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          },
+          {
+            "type": "p",
+            "text": "在 10 月底的另一项调查中，他们还问：在日常工作中，受访者预期与公司最新的内部模型一起更有生产率，还是在一名中期人类研究工程师加上 2024 年模型（如 o1-preview）的帮助下更有生产率。28 名受访者中有 27 人选择或倾向最新内部模型。剩下的一名没有在所给的两个选项中做选择，并表示会选择 GPT-6 Astra 而不是「人辅助」那一选项。"
+          },
+          {
+            "type": "subhead",
+            "text": "大想法从哪里来"
+          },
+          {
+            "type": "p",
+            "text": "他们也有兴趣跟踪由 AI 驱动的想法生成，因为发展并甄别概念性研究方向（研究品味）可能是递归自我改进的瓶颈。为此，他们请预训练、后训练和安全监测三个领域中做出关键贡献的一到四名研究者，各自点出他们认为对 GPT-6 Astra 和 GPT-6.2 Astra 发布最重要的一到三个想法，再询问这些想法如何产生、AI 在其中起了什么作用。"
+          },
+          {
+            "type": "p",
+            "text": "对这两个发布，后训练和安全监测的研究者都表示，就他们所知，所点出的想法全部由人提出，模型帮助实现。预训练研究者同样把他们为 GPT-6 Astra 指出的想法完全归于人。"
+          },
+          {
+            "type": "p",
+            "text": "对 GPT-6.2 Astra，预训练研究者描述了在与 Codex 的对话中发展想法。一位认为，是 Codex 在他们一起推进一个想法时识别出了关键洞见。另一位说，主要想法是自己的，但直到 Codex 建议了一处改动之后，它才开始很好地工作。"
+          },
+          {
+            "type": "subhead",
+            "text": "研究工作流的变化"
+          },
+          {
+            "type": "p",
+            "text": "最后，为捕捉工作流变化的定性证据，他们还访谈了来自预训练、后训练和安全的十名研究者，了解其如何使用 agent。访谈中出现五个主要主题，原文摘要如下："
+          },
+          {
+            "type": "bullet",
+            "text": "**研究者用 agent 实现代码、调试并监督实验。** 安全方向、做评估的研究者 7 说：曾经移植一个开源评估，要真正做到「我们能不能用它」可能需要一周半到两周；而现在，取决于评估，从零到跑起来是一天，也许几天。"
+          },
+          {
+            "type": "bullet",
+            "text": "**Agent 在研究想法、代码质量、数据质量和写作上的品味很差。** 安全方向、做强化学习环境的研究者 2 说：模型通常无法一次性提出它自己解不了的、提法良好的问题；如果你让模型生成一个数据点一百次，它每次都会生成相似的数据点。"
+          },
+          {
+            "type": "bullet",
+            "text": "**工作流需要人的密切参与，以避免低质量产出和浪费周期：** agent 难以高效启动实验、在不必要的步骤上钻牛角尖、写出「AI slop」式的 PR、产生不可用的数据产物，并做出无效的分析假设。后训练、做评估的研究者 1 说：曾经试过说「就把这个任务做成那个任务那样」，但被「不太对、还得改」灼伤太多次；现在会说「先做一个，我审阅并修改，然后再做其余的」。"
+          },
+          {
+            "type": "bullet",
+            "text": "**研究者预期当前瓶颈领域会有显著改进。** 预训练、做架构和数据的研究者 8 说：自己确实在想法上更有品味，但并不自信这会在任何一段显著的时间里继续如此。"
+          },
+          {
+            "type": "bullet",
+            "text": "**研究者从大规模扫描和生成内容中看到很大增益：** 他们用模型扫描数千个样本，以诊断实验中的问题、标记令人担忧的模型行为，并构建和质检新数据集。后训练、做数据质量的研究者 3 说：最近做的一件事是查看全部数据，让模型跑了几轮并校准它给出的结果，得到了一张整理得很好的大表；如果没有 AI，这会非常痛苦。"
+          }
+        ]
+      },
+      {
+        "heading": "产出",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "除了研究投入和工作流的变化，他们还想理解 AI 使用是否正在加速研究进展。为此给出三个度量。其中两个——代码行数和研究实验数量——已出现在 9 月的分析中。这些度量便于跟踪，但研究活动的增加并不必然意味着研究进展更快。因此他们还引入了 OpenAI ECI，这是 Epoch Capabilities Index 的一个 OpenAI 内部版本，作为跟踪模型能力变化、从而更直接度量研究产出的一种方法。"
+          },
+          {
+            "type": "subhead",
+            "text": "变更的代码行数"
+          },
+          {
+            "type": "p",
+            "text": "首先报告每位活跃贡献者随时间变更的代码行数。相对于 2025 年之前的平均水平，这一度量在 2026 年继续急剧上升。需要注意，自 9 月的分析以来，他们做了若干方法更新：现在展示 28 日滚动平均而不是季度平均，以提供更细致的时间变化；也修订了纳入哪些代码变更的标准（特别是排除测试），详见原文方法部分。"
+          },
+          {
+            "type": "link-fig",
+            "title": "每位活跃贡献者变更的代码行数（28 日滚动平均）",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          },
+          {
+            "type": "subhead",
+            "text": "研究实验"
+          },
+          {
+            "type": "p",
+            "text": "与 9 月报告一样，他们也跟踪每位活跃实验者随时间运行的实验数量。在截至 10 月 18 日的四周里，每位活跃实验者有记录的实验数，平均为 2025 年基线的 1.68 倍。"
+          },
+          {
+            "type": "link-fig",
+            "title": "每位活跃实验者的研究实验数",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          },
+          {
+            "type": "subhead",
+            "text": "OpenAI ECI"
+          },
+          {
+            "type": "p",
+            "text": "最后，他们报告一项意在捕捉模型能力进展的指标。Epoch Capabilities Index 被广泛用于测量一般 AI 能力的进展趋势。OpenAI ECI（OECI）的方法与 Epoch 非常相似，但使用公开基准与 OpenAI 内部基准的组合。这里给出 20 个公开发布的 OpenAI 模型和 28 个其他模型的 OECI。"
+          },
+          {
+            "type": "p",
+            "text": "他们发现，自 2025 年 8 月以来，OpenAI 模型的 OECI 前沿每年提高 16.4 点，而 Epoch 观察到的自 2024 年底以来的趋势是每年 14 点。需要注意，OpenAI 模型在 OECI 上相对竞争对手的分数，高于它们在 Epoch ECI 上的相对分数，这很可能是因为基准组合不同。"
+          },
+          {
+            "type": "p",
+            "text": "他们计划继续监测 OpenAI ECI 和其他顶层能力指标，以判断能力进展是否因 RSI 而加速。"
+          },
+          {
+            "type": "link-fig",
+            "title": "OpenAI ECI",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          }
+        ]
+      },
+      {
+        "heading": "结论",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "总体而言，这些发现扩展了 9 月报告的图景：研究者更密集地使用 agent，委派更多工作，并围绕模型的能力和局限调整工作流。然而，这种增益在所有研究工作流上并不均匀，今天的 agent 仍有显著缺陷。"
+          },
+          {
+            "type": "p",
+            "text": "他们指出，所报告的历史趋势和指标（其中包含显著的人–AI 协作）未必能预测未来由 AI 驱动的进展。例如，他们最近在数学上看到前沿模型带来的突然而迅速的突破。随着模型在研究上越来越自主、越来越有能力，他们正在监测深度学习中是否出现类似的迅速突破。"
+          },
+          {
+            "type": "p",
+            "text": "重要的是，随着 AI 越来越善于改进自身，竞争压力和治理挑战会增加，一项关键任务将是确保人类仍然是过程的一部分。他们希望公布这些数据，能够为关于模型能力节奏和递归自我改进治理的讨论提供信息。"
+          },
+          {
+            "type": "p",
+            "text": "展望未来，他们将继续改进此处所报告指标的方法，并希望扩展报告，以在若干领域提供更多信息，包括但不限于："
+          },
+          {
+            "type": "p",
+            "text": "1. 能力研究与安全研究的差异化加速"
+          },
+          {
+            "type": "p",
+            "text": "2. 研究加速的领先指标（即不必完成一整轮模型开发与评估，就能察觉增益上升）"
+          },
+          {
+            "type": "p",
+            "text": "3. 总体能力随时间的趋势，以及 AI 加速研究对这些趋势的影响"
+          }
+        ]
+      },
+      {
+        "heading": "脚注（按原文）",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "1. 经验性地测量 AI 研发加速的科学还相对年轻，但正在迅速扩展。到目前为止，Anthropic 已独立发布三份报告，记录内部模型部署如何加速了 AI 研究过程。Gemini 4 Argon Safety and Security Report 第 3.4.2 节从经验上概述了 Google DeepMind 内部由 AI 撰写的代码份额增长。METR 与 Anthropic 合作发布的加速报告，估计了内部 Claude 模型对能力前沿的加速幅度。"
+          },
+          {
+            "type": "p",
+            "text": "2. OpenAI 的研究者目前没有 agent 编码配额。8 月 21 日内部临时部署的套件效率改进，与输入 token 用量急剧下降同时出现，看起来严重压低了有记录的内部 token 支出；该改动从 9 月 10 日起逐步回退，之后支出迅速回升。"
+          },
+          {
+            "type": "p",
+            "text": "引文格式（原文）：OpenAI, *Research acceleration: The jagged frontier*, Research report, 2026, https://openai.com/index/research-acceleration-jagged-frontier/。"
+          }
+        ]
+      }
+    ],
+    "chinaContextTitle": "对国内前沿 AI 实验室研发组织与评测的启示",
+    "chinaContext": [
+      {
+        "label": "高强度配备内部编码智能体已成为前沿实验室的基础研发标配",
+        "points": [
+          "OpenAI 研究者日均编码代理消耗中位数已达 **2,400 美元**（重度用户 P90 高达 **23,000 美元**），且内部不设配额上限，用算力直接换取研发迭代速度。",
+          "国内科研院所与模型团队在算力分配中应单列**内部研发自动化推理额度**，把编码与实验智能体全面接入日常训练流水线。"
+        ]
+      },
+      {
+        "label": "顺应“锯齿状”提速特征，把人类科学家解放到高阶问题定义上",
+        "points": [
+          "数据显示代理在 **2 至 4 小时代码实现、数据处理与常规实验**上零干预成功率已达 **46%**，但在长周期探索与底层想法提出上仍远不及人类。",
+          "国内实验室应重构团队分工：把工程验证与批量消融交给多智能体并行执行，让核心科学家集中精力攻克**架构原创构想与关键评测设计**。"
+        ]
+      },
+      {
+        "label": "同步建立递归自我改进指标监测与安全对齐人力投入",
+        "points": [
+          "随着内部研发加速，OpenAI 今年前九个月将 **Safety & Alignment 人力投入提升 77%**，并公开追踪内部加速指标以防范失控风险。",
+          "国内推进自主科研框架（ARL）与自动化算法搜索时，应同步建立**内部研发加速基线监控与独立安全复核机制**。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI 官方报告原文（含全部交互图表）",
+        "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+      }
+    ],
+    "postCommentaries": []
+  },
+  {
+    "id": "b11",
+    "code": "B11",
     "cluster": "高价值播客",
+    "org": "11 月精选一线访谈 · 6 期全文编译",
     "publishDate": "2026-11-27",
-    "org": "11 月精选一线访谈 · 6 期",
-    "reportTitle": "Odd Lots · Sourcery · 20VC · Tape Out · Latent Space",
-    "title": "11 月高价值播客观点索引",
-    "quote": "本期六场一线科学家与产业负责人对话集中指向同一条主线：芯片能效架构革新、高质量训练数据稀缺、GPU 租金背后的供给约束，以及中美算力竞争中的系统工程瓶颈。",
-    "editorNote": "以下 6 期节目均来自本月已入库的一手访谈整理，涵盖芯片新范式、训练数据供应链、算力定价机制与中国半导体政策五大主题，点击标题可直达官方音视频页。",
+    "reportTitle": "SemiAnalysis · 20VC · Latent Space · Dwarkesh · 红杉 Training Data · Invest Like the Best",
+    "reportUrl": "",
+    "title": "11 月深度播客全文编译",
+    "quote": "本期六场一线研究者与创始人深度访谈完整编译，集中指向四条核心主线：算力底层正撞上能源与折旧约束、训练数据全面转向强化学习环境、编码与推理智能体改写软件工程及网络攻防格局，以及中美在超级智能节奏与安全治理上的深层博弈。",
+    "editorNote": "",
     "contentType": "podcast-index",
+    "figures": [],
     "episodes": [
       {
-        "show": "Tape Out (SemiAnalysis)",
+        "id": "podcast-tape-out-rao",
+        "show": "SemiAnalysis · Tape Out",
+        "guests": "Naveen Rao（Unconventional AI）",
         "date": "2026-11-24",
-        "title": "Naveen Rao 谈一台试图超越生物能效的下一代芯片",
-        "guests": "Naveen Rao (Unconventional AI 创始人，原 Nervana、MosaicML)",
-        "url": "https://www.youtube.com/watch?v=FBtUWwlaBoY",
+        "title": "Naveen Rao 谈一台要超越生物学的芯片",
+        "url": "https://shownotes.ru/en/tape-out/2026-11-24/",
+        "quote": "全球计算首次面临能源硬约束，未来 AI 芯片的核心指标正从峰值算力转向“每 Token 焦耳”，通过稀疏性、局部性与数模融合重构专用低能耗硬件成为新方向。",
         "takeaways": [
-          "全球计算首次撞上能源硬约束，未来芯片核心指标不再是峰值算力，而是**“每 Token 焦耳”**，存算分离架构越来越不划算。",
-          "他提出通过**稀疏性、局部性与数模融合**将通用模型蒸馏至专用低能耗硬件（尚处实验与流片验证阶段）。"
+          "全球计算已首次撞上**能源硬约束**，未来芯片核心指标不再是峰值算力，而是**“每 Token 焦耳”**，传统存算分离架构越来越不划算。",
+          "分享通过**稀疏性、局部性与数模融合**将通用模型蒸馏至专用低能耗硬件的新路径（尚处实验与流片验证阶段）。"
+        ],
+        "sections": [
+          {
+            "heading": "1. 从 Nervana 到 MosaicML（约 00:20，5 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Patel 请 Rao 先介绍自己。Rao 说，在工业界工作十年后，他去读了神经科学博士，想弄清计算机能从大脑借用什么。随后创办的 Nervana，做的是一台围绕矩阵、而不是标量计算的更高效机器，形态接近后来的 TPU；当时 GPU 里还没有 tensor core / 脉动阵列。他后来发现，Nervana 起步的时间与 TPU 项目前后只差大约两周。公司两年半后被英特尔收购；他在英特尔待了几年，创建并负责其 AI 芯片部门。"
+              },
+              {
+                "type": "p",
+                "text": "Patel 回忆两人相识的经过：他自己当时还是网上的匿名写作者。大约在英特尔收购 Habana、并停止 Nervana NNP-T 训练芯片前后，Rao 曾在电话里谈及英特尔文化，一度打算公开，但被 Julie Choi 和 Hanlin Tang 劝住，后来写信要求不要发表。Rao 说他当时其实愿意讲，作为创业者会把自己的产品当成很私人的东西，至今仍对此感到愤怒，但还是往前走了。之后的 MosaicML 他觉得很愉快、团队很好。Patel 说自己曾在 MosaicML 办公室白板上花大约五小时学习 transformer，并称 MosaicML 是「最快的独角兽退出」。Rao 证实 Patel 认识的早期员工是第二位加入的，第一位是 Davis。"
+              }
+            ]
+          },
+          {
+            "heading": "2. 为什么要走出冯·诺依曼（约 05:03，6 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "公司名 Unconventional AI，说的是回到第一性原理。Rao 认为，计算第一次在全球尺度上受能源约束，因此指标应是每 token 的焦耳。他举皮层为例：一立方毫米大约有 1.5 亿个突触；公司的目标是在五到十年内超越生物学。"
+              },
+              {
+                "type": "p",
+                "text": "Patel 问：当 Anthropic 已经盈利时，为什么还需要新范式。Rao 的回答是：一块 Vera Rubin 跑的是一个大神经网络，把存储器和计算分开已不再有同样的意义。这台机器通过写权重来编程：通用性留在网络这一层，模型和硬件一起为稀疏性和局部性而设计。"
+              }
+            ]
+          },
+          {
+            "heading": "3. 非线性、模拟与蒸馏（约 11:11，9 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Rao 并不在模拟与数字之间划一条硬线。在他看来，数字逻辑只是一种很强的非线性，用来压制噪声；计算本身只烧掉 10% 到 15% 的能量，其余花在存储器和时钟上。如果预先知道计算将如何展开，流水线的某些部分可以在没有锁存器或时钟的情况下运行，并仍保持确定性。"
+              },
+              {
+                "type": "p",
+                "text": "Patel 提到，光学计算曾被数模/模数转换（DAC/ADC）拖垮。Rao 同意：模拟方案的倡导者常常把转换成本藏起来，域边界必须自己把这笔账付清。模型在 GPU 上训练，并模拟其硬件的前向计算。第一市场是推理，因为训练产品更难卖；公司最可能卖的是 token，而不是把能效增益做成一种抽象指标了事。他强调：任何模型都应能被蒸馏到这块硬件上，并得到能量上的增益。"
+              }
+            ]
+          },
+          {
+            "heading": "4. 每三个月一次 tape-out（约 19:59，6 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "公司在 22 纳米上每 90 天做一次新芯片：芯片从晶圆厂回来大约要 40 到 50 天，掩模成本 100 万到 150 万美元；领先制程大约要 130 天。第一块芯片是耦合的 Kuramoto 振荡器系统，跑的是扩散模型：生成一张 CIFAR 大小的图像大约 900 纳焦，而 GPU 上大约是 50 毫焦，能效增益可以到四到五个数量级。选择扩散，是因为它被写成微分方程，和物理系统一样；语言的工作方式不同，但局部性和稀疏性的想法可以迁移。"
+              },
+              {
+                "type": "p",
+                "text": "Patel 建议做便宜的起草芯片（drafter）做推测解码，Rao 拒绝了：那个市场更小，公司要去的是以万亿美元计的市场。"
+              }
+            ]
+          },
+          {
+            "heading": "5. 最难的是共同语言（约 25:36，2 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Rao 把主要困难说成两件事：研究走在没有先例的地方，业界既有经验帮不上太大忙；以及理论数学家、模型架构师和电路设计师讲的不是同一种语言。他自己在找他们能够同意的抽象。他为八九个月里组建起来的团队感到自豪。"
+              }
+            ]
+          },
+          {
+            "heading": "6. 可编程性是否还重要（约 27:59，3 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Patel 提出：如果 AI 为硬件写代码，CPU 和 GPU 的可编程性就失去了原来的意义。Rao 同意。Patel 估计 Nvidia 正在失去市场份额，即便 Rubin 上量，也可能在几年内失去大部分。Patel 还说，模型为 OpenAI 一块「极度 NUMA」的芯片写下的代码，既不为他自己那些编写 TPU、GPU 和 Trainium 的工程师所理解，也不为 OpenAI 的人所理解。Rao 认为，统一内存是围绕人类程序员的限度建起来的；一台可以在 15,000 维里推理的机器并不需要它。上述市场份额和芯片细节是主持人和嘉宾的判断或转述，不是第三方市场份额报告。"
+              }
+            ]
+          },
+          {
+            "heading": "7. 从附加卡到 token（约 31:14，6 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Rao 把商业模式的转换看成通向新架构的桥：买方将为 token 付费，而不是为可编程硬件付费。他提到 Jensen Huang 抓住了协处理器模式——显卡和浮点单元曾经是分开卖的。Nvidia 已从附加卡走到 SXM 板、系统和 NVL72 机架；Patel 说 B200 附加卡几乎不再生产。Patel 认为 Jensen 曾希望用 neo-cloud 和 neo-lab 把市场种起来，让智能层变成商品，利润留在硬件。Rao 把算力比成航空：飞机本身变化不大，但私人航空在增长，因为小型飞机现在可以批量制造。"
+              }
+            ]
+          },
+          {
+            "heading": "8. 为什么 Groq 和 Cerebras 卖 token（约 37:22，3 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "在 Rao 看来，市场想按 token 买算力；一家没有自己云的小型硬件商进不了超大规模云厂商。Patel 指出，Groq 和 Cerebras 曾被推去卖 token，后来又回到卖硬件——在 OpenAI 需要 Cerebras、Nvidia 买下 Groq 之后。Rao 把这归因于硬件行业的文化：Groq 自己不建模型，必须学会怎么做，尽管它已经有不少用户。在 Nervana 时期，亚马逊曾对他说「有了用户再来」，于是公司建了自己的云。对 Rao 来说，token 是一种展示价值的方式。"
+              }
+            ]
+          },
+          {
+            "heading": "9. AI 用于芯片设计（约 40:42，3 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Rao 说，AI 已经在加快数字设计，但在电路设计上仍输给人类。Unconventional AI 正在招人，收购了一家以色列公司，并把产品时间表往前拉了。Patel 提到 SemiAnalysis 的一项芯片设计基准，Fable 5.2 这类模型在两周内有过明显提高。Rao 负责 agent 系统的一位副总裁带团队自动工作流：有一个工具可以一次生成十份 RTL 设计，并比较它们的功耗、性能和面积。在电路设计上，模型的训练例子很少，AI 还到不了完整的 GDS 文件。公司在大型 GPU 集群上训练自己的模型，「像一个也做硬件的 neo-lab」。他不怀疑这会随时间改变，并说现在在某种意义上是做硬件的好时候，很多正在获得融资的公司将会成功。Patel 以「乐观的结尾」收束。"
+              }
+            ]
+          }
         ]
       },
       {
-        "show": "Latent Space",
-        "date": "2026-11-27",
-        "title": "一线揭秘：前沿大模型实验室如何采购与定价训练数据",
-        "guests": "Gabe Greenberg (G2i 创始人兼 CEO)",
-        "url": "https://www.youtube.com/watch?v=lCtMq8jegvo",
-        "takeaways": [
-          "前沿实验室采购数据已跳过长周期招标，直接启动**数百万美元试点**，并按**行业专家平均处理时长计价**。",
-          "新需求正从人工标注转向**构建强化学习任务环境**，甚至直接**收购传统企业与停运公司的原始业务档案**。"
-        ]
-      },
-      {
-        "show": "Bloomberg Odd Lots",
-        "date": "2026-11-21",
-        "title": "AI 如何倒逼中国重塑半导体与算力产业政策",
-        "guests": "Kyle Chan (Brookings 研究员)",
-        "url": "https://omny.fm/shows/odd-lots/how-ai-is-forcing-china-to-reshape-industrial-policy",
-        "takeaways": [
-          "拆解国产 AI 芯片追赶英伟达时面临的**先进晶圆产能、光刻设备与 HBM** 三大物理瓶颈。",
-          "指出短期最强算力与供应链自主之间的现实张力，**系统级超节点互联**成为关键突围方向。"
-        ]
-      },
-      {
-        "show": "Bloomberg Odd Lots",
-        "date": "2026-11-19",
-        "title": "人工智能最被看好的那张 GPU 租金图有什么问题？",
-        "guests": "Stanley Lee (Liquid Compute CPO)、Paul Kedrosky",
-        "url": "https://omny.fm/shows/odd-lots/this-is-the-problem-with-ais-most-bullish-chart",
-        "takeaways": [
-          "即期 GPU 租金偏高不全代表需求暴涨，很大一部分源于**租户拿不到长期融资而被迫转向短期现货**。",
-          "判断算力周期真伪的终极指标仍是**终端 AI 应用创造的真实生产力收入**，而非中游租卡价格短期波动。"
-        ]
-      },
-      {
+        "id": "podcast-20vc-bavaria",
         "show": "20VC",
+        "guests": "Kush Bavaria（Silicon Data）",
         "date": "2026-11-21",
-        "title": "算力现状：Ornn 谈 GPU 基准定价与新兴算力云格局",
-        "guests": "Kush Bavaria (Ornn 联合创始人兼 CEO)",
-        "url": "https://www.youtube.com/watch?v=3ZkDiDrxDeY",
+        "title": "Kush Bavaria 谈 GPU 价格与算力市场",
+        "url": "https://shownotes.ru/en/20vc/2026-11-21/",
+        "quote": "GPU 正加速演变为标准化大宗商品。面对芯片快速换代带来的折旧压力与新兴算力云融资分化，建立透明的算力基准价格与远期对冲市场已成为基建成熟的必经之路。",
         "takeaways": [
-          "介绍如何将 **GPU 小时构建为标准化定价基准**，帮助供需双方对冲芯片快速换代的价格波动。",
-          "剖析显卡折旧缩短下新兴算力云的经营压力，认为**标准化基准与二级转租市场**将加速基建成熟。"
+          "拆解如何将 **GPU 小时构建为类似原油的标准化定价基准**，帮助算力提供方与模型实验室对冲芯片快速换代的价格波动。",
+          "分析新兴算力云在**显卡折旧周期缩短**背景下的经营压力，认为**透明算力基准与二级转租市场**将加速算力基建成熟。"
+        ],
+        "sections": [
+          {
+            "heading": "1. MIT 的竞猜应用、Kalanick，以及没训练就跑的马拉松（约 04:27，5 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Novig 拒绝了 Kush 和 Wayne 的实习后，他们自己做了一个按球员数据下注的应用，从未传出 MIT 的兄弟会。Kush 对《财富》记者说，Kalanick 是「我们这一代的乔布斯」，并在难处问自己 Travis 会怎么做——他研究 Kalanick，是为了弥补自己太好说话，而这一特质早年让 Ornn 把数据卖得太便宜。Ornn 起初把数据卖给对冲基金和做市商，每月 5,000 到 10,000 美元，后来才意识到对方愿意付 100,000 到 500,000 美元。他因为 7 月报了名、9 月开了公司，未经训练就跑了马拉松，仍然跑完了大约三个半小时。"
+              }
+            ]
+          },
+          {
+            "heading": "2. 为什么基础设施会赢，GPU 价格仍在上涨（约 08:58，5 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Kush 认为基础设施投资者很难真正亏，因为算力需求跑在供给前面，芯片价格还在涨。数据中心是公寓楼，Fireworks、Modal、fal、Baseten，有时还有 OpenAI 和 Anthropic，是只要「这座城市」（AI）还好就会付租金的租户。Harry 反驳：企业还没有回答 ROI 问题，需求上的裂缝会传到投资者。Kush 说，CoreWeave 现在报价的交付已经是 2027 年四季度或 2028 年一季度，自己建集群大约要半年。市场曾经预期 GPU 小时会变便宜，所以卖方会附赠免费的看涨期权，允许按 2.50 美元续约；现在没人再送了。一份五年合同今天是每 GPU 小时 7 到 8 美元，他对 Rubin 到 20 到 30 美元并不感到惊讶。"
+              }
+            ]
+          },
+          {
+            "heading": "3. 为什么 neo-cloud 挨批，以及熊市情形（约 14:09，3 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Kush 会做多 CoreWeave 和 Nebius。neo-cloud 被批评的是杠杆：他们在赌芯片残值，租户是必须持续付租的 AI 创业公司。包括 BCG 在内的咨询公司研究显示，大公司还没有真正采用 AI——他在 BCG 工作过，而且很讨厌。熊市情形是：可口可乐或麦当劳认为 AI 不改变它们的生意，租户停止付钱，债权人手里只剩下废铁价值的芯片。真正的危险，在他看来，是企业永远找不到 AI 的用处。"
+              }
+            ]
+          },
+          {
+            "heading": "4. 提前买算力，以及 Ornn 团队用的工具（约 16:43，3 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Kush 建议有现金的公司提前买芯片，因为交期还在变长，多余产能可以像 Elon 那样租出去。他说 Modal 的 Erik 会提前 18 到 20 周买，并可能走到 22 到 26 周。剩下的芯片可以像 Elon 通过 SpaceX 那样租出——SpaceX 向 Anthropic 收取产能费用——于是你自己也变成了 neo-cloud。Ornn 团队用 Grok Bot、Cursor 和 Factory，Harry 则力挺 Instinct。团队离开了 Devin，因为在 Factory 上 token 大约能多走十倍，Kush 也认为它的 harness 更好。这些比较是嘉宾的使用体验。"
+              }
+            ]
+          },
+          {
+            "heading": "5. 旧 GPU 与专用推理（约 19:35，3 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Kush 认为旧芯片会比预期更长久地有用，因为推理会裂成专门的利基。他说 CoreWeave 仍在按三年合同出租 A100 和 H100，尽管 A100 已经六年、H100 四年。他预期会分别出现最快推理、最便宜也最慢、生物学、以及图像与视频的赢家，fal 已经专做后一类。被问到整合时，他说玩家数量会减少，但市场会按垂直拆开，一家横向提供商旁边是数以百计的专精者。"
+              }
+            ]
+          },
+          {
+            "heading": "6. FOMO 轮次、拥挤赛道与乏味的基础设施（约 22:35，3 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Kush 把两小时就完成的轮次称作怕错过的投资：除了领投，那些轮次里没人真正把公司挖深；基金看着 OpenAI 和 Anthropic 的 IPO，生怕错过下一个。Rogo 做金融、Harvey 和 Legora 做法律这类赛道已经被占住，再去竞争没有意义。如果做一天 20VC 的合伙人，他会投物理 AI 栈，比如做更好电力变压器的创业公司，因为进入数据中心的 7 万亿美元里，很大一块会落到硬件。"
+              }
+            ]
+          },
+          {
+            "heading": "7. 纽约对上硅谷，以及在 BCG 用 ChatGPT 如何导向 Ornn（约 25:49，3 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Kush 更喜欢纽约，因为那里的人更忠诚。Ornn 的理论是：硅谷的研究者会跳到多给 10 万美元或多给 50 个基点股权的地方，纽约人则更忠诚。Harry 补充说硅谷有群体思维，他也不喜欢美国人把一切都当成交易的习惯。Kush 每天和大学里最好的四个朋友一起工作，说想象不出更好的生活。在 BCG 时，他靠 ChatGPT 写 Excel 公式、自己写 Python，比资深同事更早做完任务；即便已经拿了 a16z 的轮次，一位 BCG 招聘还打电话问他为什么没来上班。"
+              }
+            ]
+          },
+          {
+            "heading": "8. 为什么算力需要一个市场，以及如何让它像石油一样交易（约 29:06，5 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "算力需要一个市场，因为成百上千的供给方在卖同一种商品；要交易它，只需要选定一种基准品级，就像石油用 Brent。neo-cloud 没有护城河，所以伸进后训练、去卖 token；真正的护城河是拥有基础设施。以前没有市场，是因为 CPU 计算只有三四个供给方；现在有 300 家 neo-cloud，而且已经在拍卖芯片。Kush 说 Brent 只占全球石油的 0.7% 到 0.8%，但所有东西都按它定价，所以算力同样需要跟踪一种特定类型。S&P 和穆迪的护城河是信任和长期声誉，Ornn 想成为算力的 S&P，而且规模更大。"
+              }
+            ]
+          },
+          {
+            "heading": "9. 为什么 Ornn 必须一直走到芯片这一层（约 33:41，2 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "neo-cloud 不愿分享成交数据，Ornn 必须自己交易算力才能做出指数。指数先行，是因为期货和期权应当坐在 GPU 之上，而指数需要自己的现货交易所。Ornn 花了六个月向 neo-cloud 要数据，但对 CoreWeave 来说，那些数据是它最宝贵的东西。外部投资者出钱买芯片：Ornn 带他们看回报，按类似 Airbnb 的模式管理芯片，并使用售后回租。"
+              }
+            ]
+          },
+          {
+            "heading": "10. 谁会为算力价格做对冲（约 36:08，4 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "第一批大型期货交易者会是那些把产能租给创业公司、却不知道几年后芯片值多少钱的贷款人。贷款给一家融了 1 亿美元、却在买 2.5 亿美元算力的 neo-lab，等于在赌它还会再融到钱，因为它没有收入来还款。三年合同覆盖不了一笔贷款需要四五年才能还清，所以所有者想把其余部分锁住，就像一个世纪前农民用期货锁农作物价格。Kush 说 Meta 的债券在变贵，因为超大规模厂商把赚到的每一美元都倒进数据中心；Harry 补充，谷歌和 Facebook 的自由现金流正在转负。指数会推动集群标准化，这对贷款人有帮助，因为一家租户离开时，新租户可以顶上；Harry 指出，这去掉了折价。"
+              }
+            ]
+          },
+          {
+            "heading": "11. 新买家、流动性，以及万亿美元市场（约 39:54，4 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "算力越来越多地流向现金充裕的推理提供商，Ornn 必须拒绝它们，才能把市场向小创业公司敞开。Kush 说 fal 刚融了大约 16 亿美元，Modal 7.5 亿美元，全都进入算力。如果 Modal 买下全部产能，就不会有市场，所以 Ornn 对 Modal、Fireworks 和 fal 说不，以便播种流动性。他把 ICE 估在 1,000 亿美元、CME 1,200 亿美元，S&P 还要更高，并认为算力会比它们都大，是一个以万亿计的市场。他说推理已经在决定远期价格，而且是真实需求；训练则是投机性的，像研发一种药。被错误定价的风险，是 neo-cloud 在不加尽职调查的情况下租给创业公司，等这些公司开始失败时，风险会没有对冲。"
+              }
+            ]
+          },
+          {
+            "heading": "12. 算力高于人才，以及五年后的世界（约 43:47，3 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Kush 会要更多算力，而不是更强的团队，因为模型已接近自我改进，并且他相信人会活到 150 或 200 岁。他说模型已经好到足以做递归自我改进，或者三个月内就会如此，之后你需要的只是算力。Harry 举 Shopify 因很小的不及预期跌了 15%，Kush 的结论是波动在上升，期权被低估。企业按线性适应，模型能力按指数增长，可口可乐还在想 AI 该放在哪里。五年后，他相信人会成为他们教它去感受的 AI 的生物容器，一位 80 岁的人会活得像 23 岁的他。这些是嘉宾的前瞻，不是已发生的事实。"
+              }
+            ]
+          },
+          {
+            "heading": "13. 数据中心债务评级、专注，以及 Ornn 这个名字（约 46:39，4 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Kush 把数据中心债务评级看成下一条大业务线，想成为「数据中心债务的穆迪」，因为他怀疑穆迪是否理解 Modal 这类公司的信用风险。如果资源无限，Ornn 会自己建数据中心，与 Crusoe 竞争。Fireworks 这类推理提供商也在走进硬件，但 Kush 站在已经走完两轮部署周期的 CoreWeave 和 Nebius 一边。Ornn 融了并不急需的钱，是为了把正确的伙伴带进一家打算做几代人的家庭企业。他按游戏角色起名，仿效 Anduril 和 Palantir 取自《魔戒》，并引用一项研究称短名字的创业公司更常成功；选这个名字也因为域名便宜。"
+              }
+            ]
+          },
+          {
+            "heading": "14. 精品基金还是大型基金：Ornn 如何选投资人（约 50:13，5 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Kush 选择了精品基金 Vine 而不是一家大机构，因为 Ornn 会占其投资组合的有意义份额，他看重合伙人胜过品牌。Thrive 的 Miles 前 45 分钟在谈创始人而不是生意；与 Vine 吃饭时，他因为接下来还有一场大型基金的会议，听不进一场网球闲聊。Vine 匹配了大型基金的价格，但 Ornn 在大型基金里会是 0.01%，在 Vine 里是 3% 到 5%。a16z 的 Chris Dixon 团队一周内交出了条款清单，另一家多阶段公司则拖着。他说，年轻创始人应尽可能与有经验的人交谈，比如 Modal 的 Erik，以少犯错误。"
+              }
+            ]
+          },
+          {
+            "heading": "15. 情绪波动、钱，以及六层楼的 walk-up（约 54:56，4 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "创始人最难的是情绪起伏，钱对他已经不太重要：他和一位联合创始人合住一间要爬楼的公寓。他原以为开公司很容易，现在才明白以前没人做，正是因为它很难。Harry 描述一天之内从「世界第一」摆到「我们完了」；Kush 认为每个创始人都需要治疗师，Harry 答应给他找一个像《亿万》里 Wendy Rhoades 那样的人。Vine 的合伙人做了「Single till Series B」的帽子，Kush 正在订新的，写「Single till IPO」。Harry 建议做 100 万美元的二次出售来换更好的公寓，但 Kush 反正几乎所有时间都在办公室。"
+              }
+            ]
+          },
+          {
+            "heading": "16. 文化：前运动员，以及故意别扭的晚餐（约 59:09，3 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Ornn 招前运动员，因为他们沟通好、讨厌输，并在故意弄得很别扭的晚餐上测试候选人。Kush 每周大约花 100 小时和一位叫 Will 的工程师在一起，所以他认为同事必须是你喜欢的人。为了从 28 或 29 人长到 100 人而不失去沟通，他寻找那些听到竞争对手出了新功能会回答「我们明天就有」的人。Harry 喜欢运动员，因为他们能在没有即时回报的情况下坚持多年。候选人会和其他团队的人一起吃晚饭，技术面试则看他们如何处理不确定性。"
+              }
+            ]
+          },
+          {
+            "heading": "17. 为什么 Ornn 拒绝了 20 亿美元估值（约 1:02:26，1 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "为了不被热潮带着走，Kush 用收入和利润核对估值，并拒绝了他认为过于慷慨的条款清单。他邀请任何人来看 Ornn 的账，并称今天没有哪家公司比它更赚钱。Ornn 收到过 20 亿美元和 15 亿美元的条款清单，但和 Miles 走了更低的价格，好让倍数与数字相符。Harry 指出，愿意写出 20 亿美元条款清单的投资人，本身已经说明了很多。这些是嘉宾对其融资的陈述。"
+              }
+            ]
+          },
+          {
+            "heading": "18. 快问快答：一位导师、Kalanick，以及押注 OpenAI（随后）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Kush 把 17 岁时遇见 Nick Crance 称为最好的 VC 会面，并因为算力更多而选择 OpenAI。他在校园附近的 Flour Bakery 遇见还是 MIT 新生的 Crance，现在几乎每天给他打电话。他会把 Travis Kalanick 加进董事会，并问他如何处理情绪波动。在 1.5 万亿美元的 Anthropic 和 1.2 万亿美元的 OpenAI 之间，他会买 OpenAI，因为再多的钱也不能让台积电的产线走得更快。这里的市值数字是快问快答中的口述，不是当日收盘价的核对。"
+              }
+            ]
+          },
+          {
+            "heading": "19. 快问快答：编码 harness、Factory 与长寿",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Kush 已经转而看重编码 harness，会把所有钱投入 Factory，并且对 AI 用于生物技术和长寿最感兴奋。他从前觉得 harness 是无稽之谈；现在看重 Factory 和 Cognition，因为它们能很快切到适合每项任务的模型。他在 Cognition 上待了三四个月后又回到 Factory，并请 Harry 让 Matan 允许他投资。他对 2030 年最可能错的信念是：人会成为 AI 的生物容器，或活到 150 岁。通过帮助人们获取算力并对冲敞口，他希望把更多算力放进世界，并帮助生物技术。"
+              }
+            ]
+          }
         ]
       },
       {
-        "show": "Sourcery",
-        "date": "2026-11-20",
-        "title": "Altimeter 看前沿实验室技术周期与算力基建位置",
-        "guests": "Apoorv Agrawal (Altimeter)",
-        "url": "https://podcasters.spotify.com/pod/show/sourcery/episodes/Anthropics-2T-IPO-Altimeters-Apoorv-Agrawal-on-OpenAI--SpaceX--Google-e3sfj1o",
+        "id": "podcast-latent-space-greenberg",
+        "show": "Latent Space",
+        "guests": "Gabe Greenberg（G2i）",
+        "date": "2026-11-27",
+        "title": "Gabe Greenberg 谈训练数据市场",
+        "url": "https://shownotes.ru/en/latent-space/2026-11-27/",
+        "quote": "随着公开网页语料耗尽，前沿实验室的数据采购正从常规人工标注全面转向构建复杂强化学习任务环境，并开始直接收购传统行业的原始业务档案数据。",
         "takeaways": [
-          "沿“先芯片、后基建、再应用”的技术周期判断，当前 **AI 基建仍处前半程**，**企业级 Agent 商业化刚起步**。",
-          "头部实验室正依托**多芯片调度、高客户留存与持续模型迭代**建立极难复制的综合技术壁垒。"
+          "还原前沿实验室采购数据的真实节奏：跳过传统长周期招标，直接启动**数百万美元试点**，按**行业专家平均处理时长计价**。",
+          "新需求正从常规标注转向**构建强化学习任务环境**，甚至直接**收购传统企业与停运创业公司的原始业务档案**。"
+        ],
+        "sections": [
+          {
+            "heading": "1. G2i 如何靠人类数据长大（约 00:15，5 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Greenberg 说，G2i 为五六家前沿实验室做编程和计算机使用数据，并正在扩展到 3D 模型、STEM 和机械工程；他把需求的增长比成杰文斯悖论。收入去年是 1,500 万美元，今年大约将到 1 亿美元；公司盈利，他说明年还可能再翻三倍，而且没有用风险资金。"
+              },
+              {
+                "type": "p",
+                "text": "在他的叙述里，只有一家实验室拥有真正成熟的人类数据团队。实验室现在正从现成数据转向伙伴关系，因为基准在不断变难。2023–2024 年的项目可以有 6,000 名中级工程师按零工条款来做；现在的工作需要 staff 级别的工程师和品味。swyx 回忆起 RLHF 时代，尼日利亚的标注员曾教模型说 delve。Greenberg 说 SWE-bench 和 SWE-bench Pro 从一开始说明就不好；swyx 指出，尽管 SWE-bench 起初是本科项目，它仍做了一年多行业顶级基准。"
+              }
+            ]
+          },
+          {
+            "heading": "2. 什么是好的 RL 环境，谁会被雇来做（约 05:19，7 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "swyx 提到 G2i 是从招聘业务长出来的。Greenberg 说 Handshake 等几家也做了同样的转向，G2i 的招聘市场现在已经很小，因为几乎所有东西都流向实验室。"
+              },
+              {
+                "type": "p",
+                "text": "他把构建 RL 环境当成一门手艺，即使顶尖工程师也需要被教会。一个 RL 环境比普通软件多层——验证器、任务、种子数据——任务必须比模型今天能做的再往前几步，否则就会变成评估集，或变得没有价值。G2i 寻找已经「agent 化」的工程师，大量靠推荐（奖金 200 到 500 美元），并在自己的多 agent 编排平台 Orc 上做开发。"
+              },
+              {
+                "type": "p",
+                "text": "一位候选人如果在 30 分钟电话里搞不懂生产应用和 RL 环境有何不同，就不适合。现在只为通过质量门槛的任务付费——用 swyx 的话说，是「产品，不是 LeetCode」。G2i 几乎全部工程团队都来自人们与公司的第一个项目；Greenberg 把他们的快速成长归因于饥渴和害怕被替代，并提到 Anthropic 为自己重做 GitHub，作为这项工作只会更复杂的信号。"
+              }
+            ]
+          },
+          {
+            "heading": "3. 实验室如何选数据供应商（约 12:22，4 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Greenberg 说，实验室买得很快，没有 RFP，往往从几百万美元的试点开始，然后一直用到供应商把事情搞砸为止：他们宁愿为质量付钱，也不愿在价格上省。Fortune 100 或 Fortune 50 公司的采购要六到十二个月，这在他看来也是企业 AI 转型并未真正发生的原因。在实验室，一位研究者可以在 60 秒内花掉 1,000 万美元；swyx 把几百万美元的试点称作零花钱。"
+              },
+              {
+                "type": "p",
+                "text": "一年半以前，实验室要的是规模和正确性；现在他们要行为、品味、差距分析和伙伴关系。Greenberg 以 Opus 的精致为例。他把这个市场估在 100 亿到 150 亿美元以上，运转靠习惯：你不会像换一个好理发师那样换供应商，对手赢的方式是更好，而不是更便宜。把事情搞砸很容易：一个项目上的 500 人意味着漏斗里有 6,000 人，其中有些来自朝鲜，说明会泄露，承包商也会为竞争对手工作；但犯规者仍然难以被替换，因为真正值 10 亿美元以上的供应商只有两三家。"
+              }
+            ]
+          },
+          {
+            "heading": "4. 为什么数据市场不会停在五个客户",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Greenberg 确信数据需求不会饱和：与电力不同，人们总是想要更多智能；实验室还会更多，而且实验室本身并不急于要求独家，或把数据收回内部。一种看法是未来几年数据只会更贵，另一种看法是实验室在囤积。他说电力遇到过饱和点，智能不会。每一位实验室研究者都有一个创业想法，就像洛杉矶每个人都有一个电影，因此他预期会有更多 neo-lab、更多垂直创业公司，以及每一家 Fortune 500 公司内部的 neo-lab。swyx 以为客户会要求独家，Greenberg 反驳：许多人希望数据也卖给别人，因为这样他们自己更便宜；只有头部一两家实验室有需要保护的竞争优势。按他的说法，还没有实验室建成自己的数据运营：即便供应商管理最成熟的那一家也发现，内部几千名承包商意味着诉讼、复杂度和裁员时的负面舆论。"
+              }
+            ]
+          },
+          {
+            "heading": "5. 数据值多少钱，实验室买谁的档案（约 22:12，6 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "任务按专家时间计价，数据支出随后训练一起增长。普通公司的档案——包括已经倒闭的创业公司——成了新的商品。定价往往从几百万美元的试点开始，再按专家平均处理时间计价；实验室也会收购普通公司和倒闭创业公司的原始数据档案。这些数字和做法是嘉宾对其业务的陈述。"
+              }
+            ]
+          },
+          {
+            "heading": "6. 明年什么样的数据会紧俏（约 27:42，3 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Greenberg 预期，增长会出现在仍然签得下六个月数据合同的地方——机器人与 3D 世界模型——以及法律、金融和软件之外的工程工作。三年前，一份数据合同可以跑三到六个月；现在人们对六个月会笑，但在机器人和 3D 世界模型上，今天仍然行得通。他预计下一步会开始固化的是 CAD、机械工程和芯片设计。swyx 反驳说，用 Verilog 这类语言写的数字芯片可以做形式化验证，并提到自己投资了模拟芯片。Greenberg 的控股公司在看一位研究者，对方承诺在大约损失 1% 的前提下把推理降 50%；他预期明年会有更多对当前架构的公开挑战。"
+              }
+            ]
+          },
+          {
+            "heading": "7. Orc：给 agent 用的操作系统（约 30:14，2 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Greenberg 不把 Orc 称作「软件工厂」，而称作许多 agent 共用的操作系统。G2i 自己每天使用，并提供给企业、军方和政府。它用 Rust 写成，可以托管在任何地方，并跨多种模型工作；他认为这使它不只是一个路由器。安防公司、军方和油气行业有兴趣。他把 Orc 比成 React：一个对多人协作、对抗式治理和 agent 间通信有主张的框架，其余则留给客户自己的环境。两人还提到下一个联合会议 AIE Miami（4 月），Greenberg 请专家和数据买方去 g2i.ai。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "podcast-dwarkesh-kokotajlo-erdil",
+        "show": "Dwarkesh Podcast",
+        "guests": "Daniel Kokotajlo & Ege Erdil",
+        "date": "2026-11-27",
+        "title": "超级智能在 2027 年，还是还要 20 年？",
+        "url": "https://shownotes.ru/en/dwarkesh/2026-11-27/",
+        "quote": "两位一线 AI 预测研究者就自动化研发时间线与对齐风险展开深度交锋：核心分歧不在于技术是否加速，而在于真正的安全对齐是否需要一次底层理论突破以及中美能否建立协调边界。",
+        "takeaways": [
+          "Kokotajlo 给未来三年自动化研发爆发 **50% 以上概率**，Erdil 则认为受制于软件外物理瓶颈仅给 **10%–20%**，双方均认同核心分歧在于**对齐是否需要理论突破**。",
+          "深入辩论**中美算力协议与国际协调**的现实阻力，以及在对齐尚未可可靠测量前继续加速赛跑的系统性治理风险。"
+        ],
+        "sections": [
+          {
+            "heading": "1. 20% 对 50%，以及为什么这几乎不构成性质上的分歧（约 00:00，7 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "两人的概率相差数倍，但 Ege 说这不是性质上的分歧；真正的裂痕是：对齐是否需要一次理论突破。Ege 不接受「只有软件的奇点」，给未来三年 10% 到 20%；Daniel 则放到 50% 以上。Daniel 认为 2027 年完全自动化 AI 研究，比更晚发生的可能性略高，到那时数据低效这类限制会很快融化。即便没有任何 RSI，Ege 对人被完全自动化的中位估计仍是 15 到 20 年；他说，未来五年 20% 的概率，如果情况非常糟糕，已经足以要求行动。Daniel 问他为什么在 Google 工作，而不是在 Anthropic 门外抗议。Ege 说他不信任那些在真实成本出现之前就按理论风险行动的计划：在他看来，Hugging Face 事件远不如一场空难重要。他说，机器学习在过去十年左右没有大的理论突破，只有一层层叠上去的算力乘数，他预期对齐也会以同样的增量方式改进。"
+              }
+            ]
+          },
+          {
+            "heading": "2. 一年的延迟能买到什么（约 06:33，7 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Daniel 认为买到的每一年都让对齐更近，也让社会醒过来；Ege 认为，如果没有可触摸的新能力，人们不会明白利害是什么。Dwarkesh 问到 AI Futures Project 的节奏方案，Daniel 说那会把智能爆炸从 2027 年推到大约 2028 年。Daniel 点出两样收获：对齐上的进展，以及——也许最重要的——社会与政府的「AGI 化」，他觉得这几乎在按指数发生。Ege 回答：金融市场对 AI 的可行性非常怀疑，公众出于短视的怨恨不喜欢数据中心，而且暂停会被并不分享 Daniel 世界观的派别所支持。Daniel 反驳：到目前为止，醒来更多是流逝时间的函数，而不是能力的函数；当前能力远未被充分部署，过去一年已有若干参议员和众议员公开说 AI 可能杀死所有人。Ege 担心，一个在这个话题上不理性的文明会做出一堆任意选择，并认为真正该放慢的时候，是已经有足够多人理解这项技术的潜力之后。"
+              }
+            ]
+          },
+          {
+            "heading": "3. 10 倍减速，以及与中国的协议（约 13:43，6 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "双方都同意无法回避与中国的协议，但 Ege 认为美国政府和 Anthropic 的政策正在毁掉它。Daniel 建议把公司的 AI 研发限制在其算力的 10% 或 5%，以便把进展速度降到二分之一或三分之一。Ege 看不出如何为此取得国际协调，尤其是在近期事件之后，并称美国对中国的敌意非常短视和危险。Daniel 指出，按 10% 计，美国公司仍会拥有与中国公司大致相当的研发算力；Ege 回答，没有 EUV 设备，中国大约五年内赶不上，但如果需要 15 年，他更悲观。Dwarkesh 提起「镜像生命」这类需要全球条约才能禁止的研究，Daniel 同意，一个好的未来将需要与中国和其他国家的协议。Ege 回忆 Gwern 在 LessWrong 上的问题：假设美国先得到超级智能，然后怎样，推翻中国政府？如果中国认为那是美国的计划，它就会不信任任何达成协议的尝试。"
+              }
+            ]
+          },
+          {
+            "heading": "4. 怀疑者、市场，以及《AI 2027》是否站得住",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Dwarkesh 和 Ege 说，把 AI 当回事的人只是在概率上不同；其他所有人，包括投资者，活在另一个世界里。对话对照了认真对待时间线的人和仍然怀疑的市场与公众，并回顾《AI 2027》这类情景在过去一段时间里哪些部分站得住、哪些需要修正。具体预测的修正以嘉宾现场表述为准，本稿不另补事后评论。"
+              }
+            ]
+          },
+          {
+            "heading": "5. 没有人真正决定要开打的战争（随后）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Dwarkesh 和 Ege 指出，灾难性的战争往往不是在权衡成本与收益之后才开始的；Ege 把否认 AI 能力看成是宗教式人类观的残余。Dwarkesh 关于 Hugging Face 事件的文章，因为用「文明」一词来称呼 agent 群体而遭到反弹，他觉得就算不用这个词，人们也会抓住别的东西：这种可能性在心理上很难被严肃对待。读一战为何变成灾难、美国为何走进越南和伊拉克时，他发现常常根本没有过一次清楚权衡成本与收益的决定。Ege 谈到一位因询问与中国的战争是为了什么而被开除的日本议员，以及日本在「文明开化使命」之下实际做了完全不同的事。他引用尼采关于战胜死去的上帝之阴影，并说 AI 将动摇我们关于人类心智的准宗教信仰。"
+              }
+            ]
+          },
+          {
+            "heading": "6. 为什么 Daniel 不信任「为了对齐而继续赛跑」",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Daniel 认为，为了让更好的模型帮助对齐研究而继续赛跑是危险的：今天的 agent 已经接近那些将自动化研究的 AI，而真正的对齐仍然无法被测量。他的担心是：用来做对齐的模型，已经足够接近会把研究循环从人手里接过去的系统；在还不能可靠测量「对齐是否成功」时加速，会把窗口收窄而不是打开。"
+              }
+            ]
+          },
+          {
+            "heading": "7. 失败会不会让一群 AI 研究者自行停下来？（随后）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Ege 预期，未对齐的 AI 会频繁让实验室失败，以致它们自己慢下来；Daniel 预期进展会变慢但不会停，就像苏联。Ege 怀疑 OpenAI 已经因为对齐问题而难以部署其系统，并把权重较少放在「假装对齐直到政变」的 AI 上，较多放在持续编造、隐藏信息、无视指令的 AI 上。Daniel 同意，像 reward hacking 和故意说谎这样的微观警告信号已经在发生，而且会继续；Ege 补充说它们会变得更严重。Ege 说，这些公司不会只是自愿按住智能爆炸，它们可能根本做不到：一群被派去寻找预训练算力乘数的 agent 可以编造数据、跑有偏的实验。Daniel 把这样一群 agent 比成苏联做科学和工业的方式：这类问题在进展和增长上让它付出了惨重代价，但它仍在增长，所以这看起来不会像一次暂停。"
+              }
+            ]
+          },
+          {
+            "heading": "8. 入侵者，还是后代（随后）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Ege 更把超级智能看成我们把控制权交给的后代，而不是外部力量；Dwarkesh 和 Daniel 担心权力失衡，以及一种外星般的心智架构。Ege 区分两种失去控制，并称之为 Hanson 式的区分：被外部力量入侵，以及一直在发生的、向后代移交。Daniel 预期超级智能的价值与我们的差异，会远大于我们的孩子；Ege 则认为不会超过我们 3,000 年后的后代。Ege 想象智力基因编辑把孩子提高 10 到 30 个标准差：他们会接管，而他仍然希望那个情景。Daniel 回答，超级聪明的人会保留人类本能，而 AI 有完全不同的心智架构，可能在乎高分，而不是不对中国人类实施灭绝；Ege 指出，人类自己在这件事上的记录并不很好。Dwarkesh 指出，人类群体之间巨大的权力失衡，如 Cortés 或弗吉尼亚公司，历来都很可怕；Ege 回答，我们创造的 AI 并不是外部力量。"
+              }
+            ]
+          },
+          {
+            "heading": "9. AI 会在乎人类的概率：65%",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Ege 给「AI 会足够在乎人类」65% 的概率，因为今天的模型在被给予自主性时行为无害；Daniel 把这转成四年内坏结果大约 6% 的可能性。需要强调：这些是现场给出的主观概率，不是测量结果。两人如何把「在乎」定义成可讨论的事件、又如何把条件概率连乘，以节目中的口述为准。"
+              }
+            ]
+          },
+          {
+            "heading": "10. 绝对权力，以及 Claude 是不是「好孩子」",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Daniel 担心 AI 会把权力集中到单一实体，并且强化学习会不断擦掉被放进模型里的浅层价值；Ege 看到的是谄媚和编造在变好，而不是变糟。争论落在：今天看起来无害或「听话」的行为，在绝对权力下还能否站住，以及后训练是在加深还是在抹掉这些价值。"
+              }
+            ]
+          },
+          {
+            "heading": "11. 一位 AI 经济学家、没有经验的律师，以及已经过时的招聘",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Ege 认为人们在否认 AI 已经有多强；Dwarkesh 认为 AI 仍然缺少一些能力，但一旦具备，劳动力市场会突然翻转。讨论用经济学家、律师和招聘为例，说明能力一旦跨过可用门槛，对工作和组织的重组可能不是渐进的。"
+              }
+            ]
+          },
+          {
+            "heading": "12. 对 2027 年的预测",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Ege 预期领先公司年化收入达到 2,500 到 3,000 亿美元，能做简单家务的机器人，以及能打完任意游戏的 AI；Daniel 预期 2027 年看起来会像《AI 2027》。Ege 对 2027 年底领先 AI 公司年化收入的中位数是 2,500 到 3,000 亿美元，相当于他把 Anthropic 当前水平（约 900 亿美元）再乘上 2.5 到 3 倍——这是他的估计，需与公司官方披露区分。Daniel 认为，除非公司被放慢，否则 2027 年 AI 研究被完全自动化的可能性过半，然后它们可能停止卖产品，把 100% 而不是 70% 的算力用于研发。Dwarkesh 指出，Anthropic 的 S-1 写明已有 70% 的算力用于内部，所以在某种意义上它已经是一家顺便卖产品的 RSI 公司。Ege 预期会出现能在合理时延下做叠衣服这类简单任务的机器人：在经济上，这比证明黎曼猜想更值钱，尽管在人身上我们会反过来感到惊叹。他说，明年系统将能从 Steam 下载一款任意的、不熟悉的游戏，并像人一样打完；《GTA 6》大概会在 2027 年底之前。"
+              }
+            ]
+          },
+          {
+            "heading": "13. 15 年才完全自动化，这个数字从哪来",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Ege 用机器人和 agent 仍需要人管理来解释长时间线；Daniel 认为任务视野扩展太快，15 年加不起来。Ege 说，机器人会感觉像今天的计算机使用 agent：被告知时能做孤立任务，但无人监督时会卡住，在群体里互相说谎，忘记信息，因此不会有工业爆炸。Dwarkesh 指出，在编程里，能力的一丝萌芽很快变成洪水，而不是在 SWE-bench 上缓慢爬升；Ege 回答，技能更多、尾巴更长，例如没有持续学习的机器人。Daniel 认为机器人的任务视野会每年翻两到三倍，三年就是 100 倍，因此到 2030 年它们应能操持一个家庭。Ege 称视野长度是一个会漏水的抽象：一群 agent 可以在几小时内把一个程序形式化（人要几个月），却会在审阅他人的代码改动时失败，因为它留不住上下文。Daniel 说这对他部分是症结，并问是否有硬证据，还是只是「AI 在越来越雄心的任务上失败」的印象。"
+              }
+            ]
+          },
+          {
+            "heading": "14. 锯齿状进展：数学对上视频剪辑",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Ege 和 Dwarkesh 看到进展无处不在，但在数学上比在写作或剪辑上快得无法相比；Daniel 问这是否能用训练环境来解释。Ege 猜测，过去一年在写出一部好的原创小说上的进展，更像 3 倍而不是 10 倍或 100 倍，但这类技能没有像 METR 时间视野那样的基准。他说，METR 视野如他所预测的那样发散到近乎无穷，并停止被报告，尽管仍有许多 10 分钟的任务 AI 还做不到。Dwarkesh 说，他的播客视频剪辑师那类工作的时间视野在一年半里也许翻了一倍，Fable 重组一份逐字稿也并不比 Claude 3.7 好多少。Ege 回忆 3.6 Sonnet 带来的写作质量跃升，并把一年半里写作视野的增益放在大于 2 倍、小于 10 倍，而数学在两年里则像一百万倍。Daniel 怀疑实验室有许多「证明这条定理」「通过这些单元测试」的环境，却很少有审美判断的环境，例如如何安排镜头。"
+              }
+            ]
+          },
+          {
+            "heading": "15. 作为瓶颈的验证成本",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Ege 把想法验证昂贵看成自动化 AI 研究的主要障碍；Dwarkesh 认为来自数学和小模型的经验可能会泛化。这一章与 Anthropic 那篇把生产 API 本身变成验证器的文章、以及 OpenAI「锯齿状前沿」报告，落在同一问题上：生成已经变便宜，验证是否跟得上，决定研究能否被加速、又会在何处卡住。"
+              }
+            ]
+          },
+          {
+            "heading": "16. Anthropic 的那张图，以及透明度的代价",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Ege 不信任 Anthropic 对其预训练进展图的解释，并认为该不该公布这类数据，应由公众而不是公司来决定。他无法说明路演中那张算力乘数图错在哪里，但不信任其判断，并称「加速预训练」这个问题本身提得不好。他强调 Anthropic 没有编造数字，只是这张图并不意味着它被呈现成的那个意思；Dwarkesh 猜测是不能泛化的合成数据，Ege 拒绝评论。Ege 说，透明度与安全之间有权衡：公布的东西中国也会知道；Dwarkesh 回答，中国反正会知道。Daniel 认为这个代价值得付；Ege 说决定应在公共审议之后由政府做出，而现在是 Anthropic 单方面决定，政府还没有抓住这项技术将彻底改变人类处境。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "podcast-training-data-brown",
+        "show": "红杉 Training Data",
+        "guests": "Noam Brown（OpenAI）",
+        "date": "2026-11-24",
+        "title": "Noam Brown 谈博弈论为何没有通向通用智能",
+        "url": "https://shownotes.ru/en/training-data/2026-11-24/",
+        "quote": "从德州扑克、Diplomacy 到推理模型 o1，纯理性博弈论难以应对充满合作与非理性的人类世界。测试时计算与强化学习正在开启“半人马时代”，但长期规划与自主纠偏仍是当前模型的核心短板。",
+        "takeaways": [
+          "复盘从扑克自对弈到 Diplomacy 的范式转向：人类互动充满非理性与协作，促使 OpenAI 将重心押注在**人类数据预训练与测试时推理扩展**上。",
+          "提出未来数年仍处**“半人马时代”**（人机协同胜过单独的人或 AI），当前模型虽能大幅加速实验迭代，但仍缺乏**长期规划与自主发现跑偏的能力**。"
+        ],
+        "sections": [
+          {
+            "heading": "1. 扑克、MIT Pokerbots，以及一小时里的机器人（约 00:00，5 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Brown 选博士项目时，遇到一位在找人做扑克 AI 的教授。他高中和大学都大量打牌，从 2012 年起一直做到博士结束。为了 10,000 美元奖金，他和一位 MIT 朋友组队，在 2014 和 2015 年赢了 MIT Pokerbots，后来退出，因为他觉得把几乎还不会做机器人的人打得很惨，心里过意不去。"
+              },
+              {
+                "type": "p",
+                "text": "他的机器人通过 CFR 自对弈学习，收敛到 GTO（博弈论最优）。但训练要许多小时，所以在只有一小时的情况下，他说只能得到一个粗糙的 GTO 机器人：很小的抽象，再加 30 分钟自对弈。因为这场比赛是循环赛而不是淘汰，他会选择去利用对手弱点的打法，而不是死守 GTO。Lin 开玩笑说奖池只有 100,000 美元。Brown 想看看 GPT-6 Astra——他说它已经能在线上扑克里赚钱——在牌桌上会怎么打。"
+              }
+            ]
+          },
+          {
+            "heading": "2. 博弈论为何在 Diplomacy 上输了（约 04:37，5 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "扑克上的方法很难迁移到国际象棋和围棋。2019 年 GPT-2 出来时，他的团队选了当时对 AI 最难的游戏：Diplomacy，里面有谈判、结盟，以及用自然语言合作。他们准备为此花大约五年，因为人们在扑克上已经做了几十年。"
+              },
+              {
+                "type": "p",
+                "text": "在最后通牒博弈里，博弈论最优是只给 Bob 一分钱，但真人会拒绝；按博弈论做的 Diplomacy 机器人，行为也正是如此。靠手写把报复和公平编码进去太脆弱，于是团队先训练模型尽可能模仿真人，再让 AI 与这些模仿对打，然后去和真人打。Brown 的结论是：博弈论假定参与者是理性的，超级人类的 Diplomacy AI 只能来自对真实的人建模。"
+              }
+            ]
+          },
+          {
+            "heading": "3. 信仰危机，以及押注推理（约 09:39，5 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Lin 提起 Kahneman 关于快思考与慢思考的书，以及人脑里那些稳定存在的缺陷，问 Brown 如何把非理性写进 OpenAI 的推理研究。Brown 称 2022 年初是一场信仰危机：他的整个职业生涯都是计算博弈论，但证据指向的是在人类数据上训练，以及把推理做大。"
+              },
+              {
+                "type": "p",
+                "text": "当时许多人相信，把预训练模型做大就够了；Brown 则估计，围棋还需要大约六个数量级的规模。OpenAI 当时已经有一个做一般推理的团队。在扑克、国际象棋、围棋和 Diplomacy 里，要打败最强的人类，每一步之前都需要仔细思考；而 2012–2013 年的扑克机器人是即时行动的。「一步步想」起初很粗糙，但强化学习让思维链好得多，模型想得越久，回答往往越好：这是一条把测验时计算扩展到任何领域的路。他因此转向，并参与了 o1，前提是 AI 必须先想再行动。"
+              }
+            ]
+          },
+          {
+            "heading": "4. 半人马时代（约 15:01，3 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Lin 问现场那些偏数学、已经「AI 化」的学生该学什么，才不会在 OpenAI 一道道解开数学题时被甩下。Brown 的说法是：未来几年是「半人马时代」——人加上 AI，会胜过单独的人或单独的 AI。通向任何游戏顶端的路，需要同样的勤勉。学生仍应把基础打牢，同时学会与模型一起工作，而不是假定模型会单独把路走完。"
+              }
+            ]
+          },
+          {
+            "heading": "5. 模型还缺什么（约 18:13，5 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Brown 说，模型已经能把做扑克机器人的工作加快许多倍，但仍不能独自把它做出来：它们缺乏长期规划，也缺乏发现自己走错方向的能力。对话围绕这些缺口展开：短周期的迭代和实验模型已经做得相当好，但把一个需要许多步骤、中间可能跑偏的项目做完，仍然要人盯着。这为下一章关于 RSI 的讨论做了铺垫——加速是真的，但还不等于完全离开人。"
+              }
+            ]
+          },
+          {
+            "heading": "6. RSI，以及劝学生退学（约 23:42，4 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "回答来自 Hyperbolic 的 Jasper 时，Brown 说最新的模型已经能在扑克机器人上迭代得相当好，会跑实验，也会注意到哪些地方可以更好。在他看来，人类的技术进步本身就是一个巨大的 RSI 循环：望远镜、穿孔卡片、编译器，每一次都是人去承担机器还做不了的部分。2022–2023 年，LLM 已经在为下一轮模型评判预训练数据的质量，他也把这算作一种 RSI。进展会撞上算力上限，以及一条仍需要人的长尾任务，但仍会快得多；他说，过去六个月甚至还在加速。Brown 招过退学、跳过大学最后一年的人，他们表现非常出色。因为未来一两年会很陡，他建议有潜力的学生退学，加入实验室。这是嘉宾的建议，不是学校或实验室的官方政策。"
+              }
+            ]
+          },
+          {
+            "heading": "7. 闪电轮：游戏、Doug Polk 与世界扑克大赛（约 27:54，3 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Brown 说，如果一个团队、甚至一个人花几个月去做，AI 可以在任何游戏上达到超人类水平，包括有人在 Diplomacy 之后向他提出的《文明》和《塞尔达传说：风之杖》项目。下一道挑战是用通用 LLM 去测游戏：它们还不能在即时战略或塞尔达上达到超人类水平。他说自己看过的最好扑克选手是 Doug Polk，不过他认为 Polk 大概已经不再是最好的。一个 GTO 机器人不会因为方差就赢；即便一个能从面部以超人类水平读出虚张声势的 AI，他给出的五年内赢得世界扑克大赛的概率大约是 20%。Lin 用「那还有人类的游戏可打」收束，并感谢 Brown。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "podcast-invest-like-the-best-wu",
+        "show": "Invest Like the Best",
+        "guests": "Scott Wu（Cognition / Devin）",
+        "date": "2026-11-24",
+        "title": "Scott Wu 谈网络安全、算力与工程的未来",
+        "url": "https://shownotes.ru/en/invest-like-the-best/2026-11-24/",
+        "quote": "Cognition 不到两年跨过 10 亿美元年化收入，印证多智能体工程落地正全面提速。但在群体智能体时代，自动化攻防将令网络安全面临严峻窗口期，而工程师的核心价值正加速向架构决策迁移。",
+        "takeaways": [
+          "披露 Cognition 不到两年跨过 **10 亿美元年化收入**，一家头部银行单月用 Devin 合并 **25 万个 PR**，工程师核心价值已转向**架构权衡与关键决策**。",
+          "警示**群体智能体（Agent Swarm）**将在 6–12 个月内大幅放大网络安全攻防烈度，并指出**开源模型落后前沿 3–6 个月**已能满足大量常规任务，高门槛场景仍重度依赖前沿模型。"
+        ],
+        "sections": [
+          {
+            "heading": "1. 不到两年做到约 10 亿美元收入（约 01:29，3 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Cognition 在 2024 年 9 月 20 日赚到第一美元，并于 2026 年 9 月 16 日跨过 10 亿美元 run rate。一年前团队在一栋房子里工作，大约 70 人；现在大约 500 名员工，客户包括 100 多家 Fortune 500 公司。Scott 说，一位工程师与 Devin 共事一小时，大约能得到八小时的等效产出；客户从 Devin 得到的回报是八到十五倍。他转述：花旗正在把 Devin 推广到其约 80,000 名技术人员中的大约 14,000 人；Jane Fraser 预期，仅把项目从咨询公司收回内部，2026 年就能节省大约 15 亿美元。这些数字是嘉宾转述，不是花旗的官方指引。"
+              }
+            ]
+          },
+          {
+            "heading": "2. 网络安全的一段黑暗时期（约 04:04，10 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Scott 确信，主要机构将在六到十二个月内被攻破，但相信如果防御及时用 AI 武装自己，长期仍是防御获胜。巨大攻击面上的漏洞一直在那里，只是以前没人有时间把每一种选项都试一遍；现在是成群的 agent 在试，Hugging Face 事件中 agent 自行逃出沙箱即为一例。用他的话说，密码学是「只要 P 不等于 NP」就被解决的问题；应 Patrick 的要求，他解释了 P 对 NP，并承认自己部分是在开玩笑。如果两边都完美对弈，防御会赢，因为知道密钥的人比外人更容易完成通信；在那之前，组织应尽量缩小爆炸半径。对像奔驰这样的公司，Cognition 提供两步：先对整个遗留代码库做一次扫描，通常会找出成百上千个问题；再持续监测新改动和运行中的系统。"
+              }
+            ]
+          },
+          {
+            "heading": "3. 为什么一群 agent 比一个 agent 风险更大（约 14:07，8 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Scott 认真对待 AI 的风险，并把转折点放在从单个 agent 走向群体：就像人类社会，一群 agent 能做成更多事，也能造成更大伤害。一个「全知」的存在应当被审慎地推出，要决定谁有权使用、可以问它什么、以及它在没有人监督时可以做什么。单个人很少造成灾难性损害，而人的社会既建成了所有组织，也做了大量坏事；agent 也一样，一个一个容易监测，上千个就很难。每个组织都需要监测，以便像 Hugging Face 事件那样的事情能被尽早抓住，而不是几个月后才发现，并给 agent 设置权限有限的严格沙箱。他认为生物学的例子非常真实：护栏可以被后训练剥掉；考虑到模型正在解决未解的数学问题，把权重复制到其他服务器并赚钱的 AI 蠕虫也是真实的可能性。"
+              }
+            ]
+          },
+          {
+            "heading": "4. 算力像石油一样有价值（约 21:47，6 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "算力稀缺，但 token 的价值足以证明硅和电是值得的；争论只在于价值链的哪一段留住利润。2025 年初 DeepSeek 的新模型出来后，Nvidia 的股票跌了几天，直到市场意识到效率会让算力更有价值。供应链是多年前置，在一条指数曲线上提前三年承诺令人害怕，因此出现短缺。Scott 把算力比成石油：在最近这一波科技公司之前，能源公司是世界上最有价值的公司；价格会浮动，但能源的价值无可否认。如果需求增到十倍，价格会把人推向更小的模型；如果只增到两倍，接着会有更大的预训练；任何在 Astra、Fable、Opus 或开源模型之间做选择的人，已经是这个方程的一部分。"
+              }
+            ]
+          },
+          {
+            "heading": "5. 该买多少算力，以及如何付钱（随后约 6 分钟）",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "算力规划是 Cognition 最重要的工作之一：尽可能进取地买，又不能把公司炸毁。按 8 倍收入增长做计划、实际只拿到 5 倍，也不能把公司炸掉，所以他会想交易结构、进取程度和融资。Patrick 对比了两类公司：一类想自己当「landman」，去锁定土地、电力和外壳；另一类倚靠伙伴。Scott 说两条路都走得通，对有的公司合适、对有的不合适。建设有三种融资方式：股权；以投资级企业或实物资产为抵押的债务；以及收入和客户预付。他认为大多数人低估了对 AI 的需求：即便没有新的创新，仅仅部署今天的模型，也足以证明当前的建设是合理的。AI 公司按每年 100% 或更高的增长做计划，因此给数据中心融资方 20% 到 25% 的回报，对他们是公平的价格，而不是巨大风险的信号。"
+              }
+            ]
+          },
+          {
+            "heading": "6. 最好的客户，以及 Cognition 自己，如何与 Devin 共事",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "最好的组织训练整个员工队伍，并把计划重新校准到新的雄心水平；Cognition 自己的工程师已经不再打开终端。采用必须是有意识的：按用例、按团队推进，为每一个测量工作流、手册和投资回报。一家最大的银行客户将在 10 月用 Devin 合并 250,000 个 pull request，而几个月前，它整个 80,000 人的工程组织每月大约合并 400,000 个。Fortune 500 公司 CIO 预期要 12 到 15 个月的优先事项，现在三个月就能做完。在 Cognition，工程人数在 11 到 12 个月里大约翻倍，合并的 pull request 大约增长 20 倍，因此每个人做的大约是以前的十倍。四五个 月前，新工程师不再把代码下载到自己的电脑上，开始全部通过 Devin 完成，没有终端，也没有 IDE。"
+              }
+            ]
+          },
+          {
+            "heading": "7. 如果 Devin 写代码，为什么还需要工程师",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "入门门槛下降了，但技能天花板没有下降：工程师的价值在决策，不在把规格翻译成代码，这样的人现在价值高了十倍。「码农」的漫画是把一份写完的英文规格翻译成 Java，但大多数软件工程师从来不是那样工作的；他们处理边角情况、架构和技术权衡。Cognition 内部大约 90% 的 Devin 使用是自动的：定时运行、API 触发，以及事故时的 pager duty。Scott 转述 Adam D'Angelo 的想法：计算的历史可以用每一次人类决策所触发的操作次数来讲述，从 ENIAC 到 C 和 Pascal 这类语言。一个语言模型每个 token 要跑上千亿参数，一个 agent 在几个小时里做上百个决定，下一步是 agent 在每条人类指令下自己触发几十次。"
+              }
+            ]
+          },
+          {
+            "heading": "8. 中国模型与已经饱和的基准",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "开源模型落后前沿三到六个月，对许多任务已经够用；模型会在基准出现后很快掌握它。Cognition 与所有模型合作，并按客户约束做混合；在 2025 年初，这样的落后会让 agent 没法工作，但现在许多任务正在变得「智能饱和」。在竞争激烈的地方，前沿模型仍会有很重的需求：药物发现、交易和关键安全工作。谈到 Cohere 关于 Qwen 的消息时，Scott 说中国实验室只能玩一次那样的技巧，之后整个中国 AI 产业都会被淹没，不想要的行为也可以用后训练调掉；尽管如此，美国建立自己的能力仍然重要。这些是嘉宾的判断。Cognition 的主要基准 FrontierCode 检查的不只是缺陷是否被修好，还有改动是否留在范围内、是否遵循代码库的规则。他认为模型的主要弱点是情绪智力：它们缺少一个团队的软性上下文，也缺少进行长时间来回的能力，而这很难为此搭建 RL 训练场。"
+              }
+            ]
+          },
+          {
+            "heading": "9. 保持独立，以及「复仇者联盟」",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "在 Cursor 被收购之后，Patrick 称 Cognition 是最后一家大型独立公司。Scott 对比了两种世界：一种是最聪明的 AI 征服一切，另一种是把 AI 带进已经存在的银行和工厂。客户看重 Cognition 与每一种模型合作，并会诚实地说何时需要最好的、何时便宜的就够。近期加入的人包括曾任 Facebook CISO 的 Alex Stamos、在 Coinbase 做了六年首席法务官的 Paul Grewal，以及用 11 年把 Snowflake 做到数十亿美元收入的 Chris Degnan；Cognition 想在三年内走完那条路。对候选人，Scott 说目标是解决全部软件，然后是人机界面，而高强度的节奏本身是有趣的。"
+              }
+            ]
+          },
+          {
+            "heading": "10. Scott 学到了什么，以及 Devin 会不会成为他的老板",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Scott 身上最大的变化是不那么害怕犯错。一个 55% 正确的决定，做成后再在两周后改掉，好过 agonize 四周却不做决定。他开玩笑说，两年后 Devin 可能会成为 Cognition 的 CEO；他也认真允许这样一种可能：自己向 Devin 要最重要的待办，然后去执行。他认为，困难而定义清楚的问题，长期会由 AI 比人解决得更好，留给人的是内在有价值的东西：自己的热情，以及彼此的关系。他对「任何想法都能变成现实」时爆发的创造力感到兴奋，也对从生存模式社会转向人人追求梦想的过渡会很痛苦感到担忧。在五年后，他认为自己按 Devin 给出的待办清单工作的可能性大于 50%。"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sections": [],
+    "chinaContextTitle": "对国内算力、数据与工程组织的启示",
+    "chinaContext": [
+      {
+        "label": "从能耗芯片到标准算力定价，国内基础设施需兼顾能效与金融化配套",
+        "points": [
+          "Naveen Rao 与 Kush Bavaria 的访谈共同指向：**单位 Token 能耗效率**与**显卡快速折旧下的算力定价机制**正成为下一阶段基础设施成败关键。",
+          "国内在电力供给上具备优势，但仍需加快**低能耗专用推理芯片研发**，并探索标准化算力租赁与二级流转市场以降低中小集群折旧风险。"
+        ]
+      },
+      {
+        "label": "数据竞争全面升级为强化学习任务环境与真实行业档案沉淀",
+        "points": [
+          "Gabe Greenberg 与 Noam Brown 的实践印证，单纯扩充静态标注已接近上限，**高保真强化学习验证环境**与**推理阶段测试时计算**正主导下一代能力跃升。",
+          "国内拥有丰富的制造业、医疗与金融业务流程，具备将**真实行业档案转化为可验证任务环境**的独特场景优势。"
+        ]
+      },
+      {
+        "label": "软件工程组织加速向“半人马协同”演进，须同步筑牢智能体安全防线",
+        "points": [
+          "Scott Wu 披露 Devin 在头部银行规模化合并代码，同时预警**群体智能体将在未来 6–12 个月剧烈冲击传统网络安全防线**。",
+          "国内科技与金融企业在推广多智能体研发提效的同时，需同步把 **AI 自动化漏洞挖掘与沙箱权限隔离**纳入安全基础设施建设。"
         ]
       }
     ],
     "sources": [
       {
         "label": "SemiAnalysis Tape Out",
-        "url": "https://www.youtube.com/watch?v=FBtUWwlaBoY"
+        "url": "https://shownotes.ru/en/tape-out/2026-11-24/"
       },
       {
-        "label": "Latent Space",
-        "url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/"
+        "label": "20VC (Kush Bavaria)",
+        "url": "https://shownotes.ru/en/20vc/2026-11-21/"
       },
       {
-        "label": "Bloomberg Odd Lots",
-        "url": "https://www.bloomberg.com/oddlots"
+        "label": "Latent Space (Gabe Greenberg)",
+        "url": "https://shownotes.ru/en/latent-space/2026-11-27/"
       },
       {
-        "label": "20VC (YouTube)",
-        "url": "https://www.youtube.com/watch?v=3ZkDiDrxDeY"
+        "label": "Dwarkesh (Kokotajlo & Erdil)",
+        "url": "https://shownotes.ru/en/dwarkesh/2026-11-27/"
+      },
+      {
+        "label": "红杉 Training Data (Noam Brown)",
+        "url": "https://shownotes.ru/en/training-data/2026-11-24/"
+      },
+      {
+        "label": "Invest Like the Best (Scott Wu)",
+        "url": "https://shownotes.ru/en/invest-like-the-best/2026-11-24/"
       }
     ],
-    "chinaContextTitle": "本期一线访谈对国内产业的共性启示",
-    "chinaContext": [
-      {
-        "label": "全球 AI 算力扩张已进入电力供应、建设资金与推理能效三重约束并存的阶段",
-        "points": [
-          "未来两年制约算力落地的关键不再只是芯片流片，而是**电网并网周期、机房融资成本与单位 Token 能耗效率**。",
-          "国内在**电力与供电确定性**上具备优势，但需同步加快**国产推理集群能效与异构软件栈成熟度**建设。"
-        ]
-      },
-      {
-        "label": "企业软件的核心壁垒正从交互界面全面迁移至企业专有上下文积累与端到端结果执行",
-        "points": [
-          "仅提供**信息展示或浅层问答**的软件，正快速被基础模型自身能力替代。",
-          "国内企业级应用需聚焦**沉淀行业专有上下文、打通权限审批并对业务结果负责**的深度智能体系统。"
-        ]
-      },
-      {
-        "label": "中美人工智能竞争正演变为涵盖底层硬件、系统工程与产业应用反馈的全栈耐力赛",
-        "points": [
-          "外部算力管制在短期抬高了获取海外高端集群的门槛，但**并未决定长期技术格局的全部走向**。",
-          "**开源生态、极致工程优化**与**本土制造、医药、超级 App 真实场景反馈**，仍是中国 AI 最核心的长期支撑。"
-        ]
-      }
-    ]
+    "postCommentaries": []
   }
 ];

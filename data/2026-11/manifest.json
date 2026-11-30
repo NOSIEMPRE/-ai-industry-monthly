@@ -29,12 +29,12 @@
     {
       "part": "B",
       "id": "part-b-trends",
-      "name": "机构观点（B1–B8）",
+      "name": "机构观点（B1–B11）",
       "file": "data/2026-11/part-b/trends.js",
       "assetsDir": "assets/2026-11/reports/",
       "cadence": "半月度滚动更新",
       "status": "ready",
-      "notes": "已合入 B1–B7 完整中文编译与 144 张原文图表/动图，并完成 B1–B8 要点式国内启示升级"
+      "notes": "已合入 B1–B10 完整中文编译（含 Menlo 16 张官网 PNG 原图、a16z 应用溢价、Anthropic Rust 迁移 17 图、Anthropic IPO 路演纪要、OpenAI 锯齿状前沿）与 B11 六期深度播客完整编译，共 159 张原文图表/动图"
     },
     {
       "part": "C",

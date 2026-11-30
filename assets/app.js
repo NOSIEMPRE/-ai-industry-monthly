@@ -7,6 +7,16 @@
   var charts = window.MONTHLY_CHARTS || {};
   var prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var urlParams = new URLSearchParams(window.location.search || "");
+  var isPreviewMode = urlParams.get("preview") === "1" || window.MONTHLY_PREVIEW_MODE === true;
+  var isInternalMode = urlParams.get("internal") === "1" || window.MONTHLY_INTERNAL_MODE === true;
+
+  function isAllowedItem(item) {
+    if (!item) return false;
+    if (item.example === true && !isPreviewMode) return false;
+    if ((item.confidential === true || item.visibility === "internal") && !isInternalMode) return false;
+    return true;
+  }
 
   function esc(str) {
     return String(str == null ? "" : str)
@@ -16,14 +26,179 @@
       .replace(/"/g, "&quot;");
   }
 
-  function renderSources(list, prefix) {
+  function renderSources(list, prefix, kind) {
     if (!list || !list.length) return "";
     var links = list
       .map(function (s) {
         return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + "</a>";
       })
       .join('<span aria-hidden="true">·</span>');
-    return '<div class="sources-row"><span>' + (prefix || "来源：") + "</span>" + links + "</div>";
+    var cls = "sources-row" + (kind === "fact" ? " src-fact" : (kind === "comment" ? " src-comment" : ""));
+    var badge = kind === "fact"
+      ? '<span class="src-badge fact">' + esc(prefix || "事实来源") + "</span>"
+      : (kind === "comment"
+          ? '<span class="src-badge comment">' + esc(prefix || "评论来源") + "</span>"
+          : "<span>" + esc(prefix || "来源：") + "</span>");
+    return '<div class="' + cls + '">' + badge + links + "</div>";
+  }
+
+  var CMT_TYPE_LABELS = {
+    report: "机构研报",
+    x: "X / Twitter",
+    blog: "博客",
+    youtube: "YouTube",
+    podcast: "播客",
+    media: "媒体",
+    memo: "专家纪要"
+  };
+
+  var STANCE_LABELS = {
+    bull: "偏乐观",
+    bear: "偏谨慎",
+    neutral: "中性",
+    mixed: "多维"
+  };
+
+  function renderCommentaries(list, groupId) {
+    var items = (list || []).filter(isAllowedItem);
+    if (!items.length) return "";
+
+    var types = ["all"];
+    items.forEach(function (c) {
+      var t = c.type || "media";
+      if (types.indexOf(t) === -1) types.push(t);
+    });
+
+    var filterHtml = types.length > 2
+      ? '<div class="cmt-filters" role="group" aria-label="按渠道筛选评论">' +
+          types
+            .map(function (t, idx) {
+              var lbl = t === "all" ? "全部 (" + items.length + ")" : (CMT_TYPE_LABELS[t] || t);
+              return '<button type="button" class="cmt-filter-btn ' + (idx === 0 ? "active" : "") + '" data-cmt-group="' + esc(groupId) + '" data-cmt-type="' + esc(t) + '">' + esc(lbl) + "</button>";
+            })
+            .join("") +
+        "</div>"
+      : "";
+
+    var cardsHtml = items
+      .map(function (c) {
+        var t = c.type || "media";
+        var typeLbl = CMT_TYPE_LABELS[t] || t;
+        var stanceHtml = c.stance && STANCE_LABELS[c.stance]
+          ? '<span class="cmt-stance ' + esc(c.stance) + '">' + esc(STANCE_LABELS[c.stance]) + "</span>"
+          : "";
+        var pointsHtml = c.points && c.points.length
+          ? '<ul class="clean-list cmt-points">' + c.points.map(function (pt) { return "<li>" + esc(pt) + "</li>"; }).join("") + "</ul>"
+          : "";
+        var quoteHtml = c.quote
+          ? '<blockquote class="cmt-quote">“' + esc(c.quote) + "”</blockquote>"
+          : "";
+        var titleHtml = c.url
+          ? '<a class="cmt-title" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.title || "查看原文") + " ↗</a>"
+          : (c.title ? '<div class="cmt-title-plain">' + esc(c.title) + "</div>" : "");
+
+        return (
+          '<article class="cmt-card" data-cmt-type="' + esc(t) + '">' +
+            '<div class="cmt-head">' +
+              '<span class="cmt-type">' + esc(typeLbl) + "</span>" +
+              '<strong class="cmt-author">' + esc(c.author || "匿名") + "</strong>" +
+              (c.handle ? '<span class="cmt-handle">' + esc(c.handle) + "</span>" : "") +
+              stanceHtml +
+              (c.date ? '<time class="cmt-date">' + esc(c.date) + "</time>" : "") +
+            "</div>" +
+            titleHtml +
+            pointsHtml +
+            quoteHtml +
+          "</article>"
+        );
+      })
+      .join("");
+
+    return (
+      '<div class="cmt-section" data-cmt-group="' + esc(groupId) + '">' +
+        '<div class="cmt-bar"><span class="src-badge comment">评论来源</span><h4>有名有姓三方观点与争论（' + items.length + "）</h4>" + filterHtml + "</div>" +
+        '<div class="cmt-grid">' + cardsHtml + "</div>" +
+      "</div>"
+    );
+  }
+
+  function renderDebateChain(chain) {
+    if (!chain) return "";
+    var stepsHtml = (chain.steps || [])
+      .map(function (st) {
+        var head = esc(st.role || "观点") + (st.speaker ? " · " + esc(st.speaker) : "");
+        var link = st.url ? ' <a class="fig-src-link" href="' + esc(st.url) + '" target="_blank" rel="noopener noreferrer">出处 ↗</a>' : "";
+        return '<div class="debate-dim"><b>' + head + link + "</b><p>" + esc(st.text || st.detail || "") + "</p></div>";
+      })
+      .join("");
+    var dimsHtml = (chain.dimensions || [])
+      .map(function (d) {
+        return '<div class="debate-dim"><b>' + esc(d.label) + "</b><p>" + esc(d.detail) + "</p></div>";
+      })
+      .join("");
+    var campsHtml = (chain.camps || [])
+      .map(function (cp) {
+        var pts = (cp.points || []).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
+        return '<div class="debate-camp"><h5>' + esc(cp.name) + '</h5><ul class="clean-list">' + pts + "</ul></div>";
+      })
+      .join("");
+    return (
+      '<div class="card debate-box">' +
+        '<div class="card-head"><h3>' + esc(chain.title || "关键分歧推理链") + "</h3></div>" +
+        (stepsHtml ? '<div class="debate-dims">' + stepsHtml + "</div>" : "") +
+        (dimsHtml ? '<div class="debate-dims">' + dimsHtml + "</div>" : "") +
+        (campsHtml ? '<div class="two-col">' + campsHtml + "</div>" : "") +
+      "</div>"
+    );
+  }
+
+  function renderFigureCard(fig, idx) {
+    if (!fig || !fig.src) return "";
+    var pageStr = fig.page != null && fig.page !== "" ? String(fig.page) : "";
+    var pageBadge = pageStr
+      ? '<span class="fig-page">' + esc(/^(P\.|Fig)/i.test(pageStr) ? pageStr : "P." + pageStr) + "</span>"
+      : "";
+    var srcLink = fig.sourceUrl
+      ? '<a class="fig-src-link" href="' + esc(fig.sourceUrl) + '" target="_blank" rel="noopener noreferrer">原图出处 ↗</a>'
+      : "";
+    return (
+      '<figure class="orig-figure">' +
+        '<div class="orig-fig-frame zoomable-img" data-img-src="' + esc(fig.src) + '" data-img-caption="' + esc(fig.caption || ("图 " + (idx + 1))) + '" data-img-source="' + esc(fig.sourceUrl || "") + '">' +
+          '<img src="' + esc(fig.src) + '" alt="' + esc(fig.caption || ("原图 " + (idx + 1))) + '" loading="lazy" decoding="async">' +
+          '<span class="chart-zoom-hint">⤢ 放大原图</span>' +
+        "</div>" +
+        '<figcaption class="orig-fig-cap">' +
+          pageBadge +
+          "<span>" + esc(fig.caption || "") + "</span>" +
+          srcLink +
+        "</figcaption>" +
+      "</figure>"
+    );
+  }
+
+  function renderPodcastIndex(episodes) {
+    if (!episodes || !episodes.length) return "";
+    return (
+      '<div class="podcast-grid">' +
+        episodes
+          .map(function (ep) {
+            var takes = (ep.takeaways || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+            return (
+              '<article class="podcast-card">' +
+                '<div class="podcast-meta"><span class="cmt-type">' + esc(ep.show || "播客") + "</span>" +
+                  (ep.guests ? '<span class="podcast-guests">' + esc(ep.guests) + "</span>" : "") +
+                  (ep.date ? '<time class="cmt-date">' + esc(ep.date) + "</time>" : "") +
+                "</div>" +
+                (ep.url
+                  ? '<a class="cmt-title" href="' + esc(ep.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ep.title) + " ↗</a>"
+                  : '<div class="cmt-title-plain">' + esc(ep.title) + "</div>") +
+                (takes ? '<ul class="clean-list cmt-points">' + takes + "</ul>" : "") +
+              "</article>"
+            );
+          })
+          .join("") +
+      "</div>"
+    );
   }
 
   function renderEyebrow(code, tags, rightMeta) {
@@ -44,11 +219,21 @@
 
   function renderCover() {
     var m = data.meta;
-    var targets = { M: "#m1", A: "#a1", B: "#b1", C: "#c1", D: "#d1", E: "#e1" };
-    var agendaHtml = m.parts
+    var targets = { A: "#a1", B: "#b1", C: "#c1", D: "#d1", E: "#e1" };
+    // Macro (M) is now folded into Part C (投融资水温与宏观环境) so opening starts directly with tech & commercialization
+    var coverParts = (m.parts || [])
+      .filter(function (p) { return p.code !== "M"; })
       .map(function (p) {
+        if (p.code === "C" && data.macro && data.macro.length && p.title.indexOf("宏观") === -1) {
+          return { id: p.id, code: p.code, title: "投融资水温与宏观环境" };
+        }
+        return p;
+      });
+    var agendaHtml = coverParts
+      .map(function (p, idx) {
+        var isWide = coverParts.length === 5 && idx >= 3;
         return (
-          '<a class="agenda-card" href="' + targets[p.code] + '">' +
+          '<a class="agenda-card' + (isWide ? " wide" : "") + '" href="' + (targets[p.code] || "#" + p.id) + '">' +
             '<div class="agenda-top"><span>PART ' + esc(p.code) + '</span><span class="agenda-count"><i>↗</i></span></div>' +
             '<div class="agenda-title">' + esc(p.title) + "</div>" +
           "</a>"
@@ -68,7 +253,7 @@
             '<p class="cover-sub">' + esc(m.subtitle) + "</p>" +
             '<p class="cover-meta">' + esc(m.org) + "</p>" +
           "</div>" +
-          '<nav class="agenda-grid reveal d1" aria-label="本期议程">' + agendaHtml + "</nav>" +
+          '<nav class="agenda-grid ' + (coverParts.length === 5 ? "cols-5" : "") + ' reveal d1" aria-label="本期议程">' + agendaHtml + "</nav>" +
         "</div>" +
       "</section>"
     );
@@ -88,27 +273,75 @@
 
   function renderExecutiveSummary() {
     var ex = data.meta.executiveSummary;
-    if (!ex) return "";
-    var cardsHtml = ex.items
-      .map(function (it) {
-        return (
-          '<div class="exec-card">' +
-            '<div class="exec-card-top">' +
-              '<span class="exec-num">' + esc(it.num) + "</span>" +
-              '<span class="exec-tag">' + esc(it.tag) + "</span>" +
-            "</div>" +
-            '<h3 class="exec-verdict">' + esc(it.verdict) + "</h3>" +
-          "</div>"
-        );
-      })
-      .join("");
+    var ft = data.meta.fundThesis;
+    if (!ex && !ft) return "";
+
+    var cardsHtml = ex && ex.items
+      ? '<div class="exec-grid reveal d1">' +
+          ex.items
+            .map(function (it) {
+              return (
+                '<div class="exec-card">' +
+                  '<div class="exec-card-top">' +
+                    '<span class="exec-num">' + esc(it.num) + "</span>" +
+                    '<span class="exec-tag">' + esc(it.tag) + "</span>" +
+                  "</div>" +
+                  '<h3 class="exec-verdict">' + esc(it.verdict) + "</h3>" +
+                "</div>"
+              );
+            })
+            .join("") +
+        "</div>"
+      : "";
+
+    var fundThesisHtml = "";
+    if (ft && ft.layers) {
+      var visibleLayers = ft.layers.filter(isAllowedItem);
+      if (visibleLayers.length) {
+        var layersHtml = visibleLayers
+          .map(function (ly, lyIdx) {
+            var listItems = ly.questions || ly.points || [];
+            var qHtml = listItems
+              .map(function (q) { return "<li>" + esc(q) + "</li>"; })
+              .join("");
+            var refsHtml = (ly.reportRefs || [])
+              .map(function (ref) {
+                var refId = typeof ref === "string" ? ref : (ref && ref.id) || "";
+                var refLabel = typeof ref === "string" ? (ref.toUpperCase() + " 完整阅读 ↗") : ((ref && ref.label) ? (ref.label + " ↗") : (refId.toUpperCase() + " 完整阅读 ↗"));
+                return '<button type="button" class="ft-ref-btn" data-open-report="' + esc(refId) + '">' + esc(refLabel) + "</button>";
+              })
+              .join("");
+            var confTag = ly.confidential || ly.visibility === "internal"
+              ? '<span class="conf-badge">内部研讨</span>'
+              : "";
+            var layerCode = ly.code || ("L" + (lyIdx + 1));
+            var layerTitle = ly.title || ly.label || "";
+            var layerSummary = ly.summary || ly.statement || "";
+            return (
+              '<div class="ft-layer">' +
+                '<div class="ft-layer-head"><span class="ft-code">' + esc(layerCode) + "</span><h4>" + esc(layerTitle) + "</h4>" + confTag + "</div>" +
+                (layerSummary ? '<p class="ft-summary">' + esc(layerSummary) + "</p>" : "") +
+                (qHtml ? '<ul class="clean-list ft-qs">' + qHtml + "</ul>" : "") +
+                (refsHtml ? '<div class="ft-refs">' + refsHtml + "</div>" : "") +
+              "</div>"
+            );
+          })
+          .join("");
+        fundThesisHtml =
+          '<div class="fund-thesis-wrap reveal d2">' +
+            '<div class="card-head"><h3>' + esc(ft.title || "从头部 AI Fund 报告看一级市场在关心什么") + "</h3></div>" +
+            '<div class="ft-grid">' + layersHtml + "</div>" +
+          "</div>";
+      }
+    }
 
     return (
-      '<section class="screen" id="' + esc(ex.id) + '" data-nav-group="01 本月核心研判" data-nav-code="' + esc(ex.code) + '" data-nav-title="本月核心研判">' +
+      '<section class="screen" id="' + esc((ex && ex.id) || "exec") + '" data-nav-group="01 本月核心研判" data-nav-code="' + esc((ex && ex.code) || "01") + '" data-nav-title="本月核心研判">' +
         '<div class="wrap">' +
-          renderEyebrow(ex.code, ["本月核心研判"], "2026.11") +
-          '<h2 class="slide-title reveal"><span>' + esc(ex.title) + "</span></h2>" +
-          '<div class="exec-grid reveal d1">' + cardsHtml + "</div>" +
+          renderEyebrow((ex && ex.code) || "01", ["本月核心研判"], data.meta.issueCode) +
+          '<h2 class="slide-title reveal"><span>' + esc((ex && ex.title) || "本月核心研判") + "</span></h2>" +
+          cardsHtml +
+          fundThesisHtml +
         "</div>" +
       "</section>"
     );
@@ -146,7 +379,11 @@
   }
 
   function renderMacroSlide(item) {
+    if (!isAllowedItem(item)) return "";
     var chartSvg = item.chartType && charts[item.chartType] ? charts[item.chartType]() : "";
+    var origFigsHtml = item.figures && item.figures.length
+      ? '<div class="orig-fig-grid">' + item.figures.map(renderFigureCard).join("") + "</div>"
+      : "";
 
     var renderBulletList = function (list) {
       return (
@@ -165,18 +402,21 @@
         '<div class="card"><div class="card-head"><h3>' + esc(item.factsTitle) + "</h3></div>" + renderBulletList(item.facts) + "</div>" +
         '<div class="card blue-wash"><div class="card-head"><h3>' + esc(item.impactTitle) + "</h3></div>" + renderBulletList(item.impacts) + "</div>" +
       "</div>" +
-      renderSources(item.sources);
+      renderSources(item.sources, "事实来源", "fact");
+
+    var visualHtml = origFigsHtml
+      ? '<div class="chart-card reveal d2">' + origFigsHtml + "</div>"
+      : (chartSvg
+          ? '<div class="chart-card reveal d2"><div class="chart-box">' + chartSvg + '</div><p class="chart-caption">' + esc(item.chartCaption) + "</p></div>"
+          : "");
 
     return (
-      '<section class="screen" id="' + esc(item.id) + '" data-nav-group="M 宏观环境" data-nav-code="' + esc(item.code) + '" data-nav-title="' + esc(item.title) + '">' +
+      '<section class="screen" id="' + esc(item.id) + '" data-nav-group="C 投融资水温与宏观环境" data-nav-code="' + esc(item.code) + '" data-nav-title="' + esc(item.title) + '">' +
         '<div class="wrap">' +
-          renderEyebrow(item.code, item.tags, "") +
+          renderEyebrow(item.code, ["宏观背景"].concat(item.tags || []), "") +
           '<h2 class="slide-title reveal"><span>' + esc(item.title) + "</span></h2>" +
           renderVerdict(item.verdict, "核心判断") +
-          '<div class="chart-card reveal d2">' +
-            '<div class="chart-box">' + chartSvg + "</div>" +
-            '<p class="chart-caption">' + esc(item.chartCaption) + "</p>" +
-          "</div>" +
+          visualHtml +
           renderCollapsible("深度拆解", detailHtml) +
         "</div>" +
       "</section>"
@@ -184,12 +424,16 @@
   }
 
   function renderNewsSlide(item) {
-    var microChartHtml =
-      item.chartType && charts[item.chartType]
-        ? '<div class="chart-card reveal d2"><div class="chart-box">' + charts[item.chartType]() + "</div></div>"
-        : "";
+    if (!isAllowedItem(item)) return "";
 
-    var tlHtml = item.timeline
+    var visualHtml = "";
+    if (item.figures && item.figures.length) {
+      visualHtml = '<div class="chart-card reveal d2"><div class="orig-fig-grid">' + item.figures.map(renderFigureCard).join("") + "</div></div>";
+    } else if (item.chartType && charts[item.chartType]) {
+      visualHtml = '<div class="chart-card reveal d2"><div class="chart-box">' + charts[item.chartType]() + "</div></div>";
+    }
+
+    var tlHtml = (item.timeline || [])
       .map(function (t) {
         return (
           '<div class="tl-item ' + (t.hot ? "hot" : "") + '">' +
@@ -200,74 +444,181 @@
       })
       .join("");
 
+    var visibleCmts = (item.commentaries || []).filter(isAllowedItem);
+    var hasDeepCmts = visibleCmts.length > 0;
+    var cmtBoardHtml = hasDeepCmts ? renderCommentaries(visibleCmts, "news-" + item.id) : "";
+    var debateHtml = item.debateChain ? renderDebateChain(item.debateChain) : "";
+
+    var viewsCardHtml =
+      '<div class="card" style="display:flex;flex-direction:column">' +
+        '<div class="card-head"><h3>' + (hasDeepCmts ? "多空综述" : "各方观点") + "</h3></div>" +
+        '<div class="view-stack">' +
+          (item.views && item.views.bull ? '<div class="view-card bull"><span class="view-badge">偏乐观视角</span><div>' + esc(item.views.bull) + "</div></div>" : "") +
+          (item.views && item.views.bear ? '<div class="view-card bear"><span class="view-badge">偏谨慎视角</span><div>' + esc(item.views.bear) + "</div></div>" : "") +
+        "</div>" +
+        renderSources(item.viewSources, "评论来源", "comment") +
+      "</div>";
+
     var detailHtml =
-      '<div class="news-bg-strip">' +
-        '<span class="news-bg-label">背景</span>' +
-        "<p>" + esc(item.background) + "</p>" +
-      "</div>" +
+      (item.background
+        ? '<div class="news-bg-strip"><span class="news-bg-label">背景</span><p>' + esc(item.background) + "</p></div>"
+        : "") +
       '<div class="news-body-grid">' +
         '<div class="card" style="display:flex;flex-direction:column">' +
           '<div class="card-head"><h3>事实与时间线</h3></div>' +
           '<div class="timeline">' + tlHtml + "</div>" +
-          renderSources(item.factSources) +
+          renderSources(item.factSources, "事实来源", "fact") +
         "</div>" +
-        '<div class="card" style="display:flex;flex-direction:column">' +
-          '<div class="card-head"><h3>各方观点</h3></div>' +
-          '<div class="view-stack">' +
-            '<div class="view-card bull"><span class="view-badge">偏乐观视角</span><div>' + esc(item.views.bull) + "</div></div>" +
-            '<div class="view-card bear"><span class="view-badge">偏谨慎视角</span><div>' + esc(item.views.bear) + "</div></div>" +
-          "</div>" +
-          renderSources(item.viewSources) +
-        "</div>" +
-      "</div>";
+        viewsCardHtml +
+      "</div>" +
+      debateHtml +
+      cmtBoardHtml;
+
+    var foldLabel = hasDeepCmts
+      ? "事件脉络与三方评论（" + visibleCmts.length + " 条）"
+      : "事件脉络与各方观点";
 
     return (
       '<section class="screen" id="' + esc(item.id) + '" data-nav-group="A 本月重点新闻" data-nav-code="' + esc(item.code) + '" data-nav-title="' + esc(item.title) + '">' +
         '<div class="wrap">' +
-          renderEyebrow(item.code, item.tags, "") +
+          renderEyebrow(item.code, item.tags, item.firstDate || "") +
           '<h2 class="slide-title reveal"><span>' + esc(item.title) + "</span></h2>" +
           renderVerdict(item.why, "核心判断") +
-          microChartHtml +
-          renderCollapsible("事件脉络与各方观点", detailHtml) +
+          visualHtml +
+          renderCollapsible(foldLabel, detailHtml) +
         "</div>" +
       "</section>"
     );
   }
 
+  /* Registry of Part B full reports for the Full Report Reader modal */
+  var reportsById = {};
+
+  function hasFullReportContent(item) {
+    return Boolean(
+      (item.sections && item.sections.length) ||
+      (item.figures && item.figures.length) ||
+      (item.episodes && item.episodes.length) ||
+      (item.postCommentaries && item.postCommentaries.filter(isAllowedItem).length)
+    );
+  }
+
+  function renderTrendClusterBar(trendsList) {
+    var clusters = [];
+    trendsList.forEach(function (t) {
+      var c = t.cluster || t.topicCluster;
+      if (c && clusters.indexOf(c) === -1) clusters.push(c);
+    });
+    if (clusters.length < 2) return "";
+    var btns = ['<button type="button" class="filter-btn active" data-trend-cluster="all">全部主题 (' + trendsList.length + ")</button>"]
+      .concat(
+        clusters.map(function (c) {
+          return '<button type="button" class="filter-btn" data-trend-cluster="' + esc(c) + '">' + esc(c) + "</button>";
+        })
+      )
+      .join("");
+    return '<div class="trend-cluster-strip"><div class="wrap"><div class="filter-bar" role="group" aria-label="按主题筛选机构报告">' + btns + "</div></div></div>";
+  }
+
   function renderTrendSlide(item) {
-    var deltaHtml = item.bullets
+    if (!isAllowedItem(item)) return "";
+    reportsById[item.id] = item;
+
+    var cluster = item.cluster || item.topicCluster || "";
+    var isConfidential = item.confidential === true || item.visibility === "internal";
+    var hasFull = hasFullReportContent(item);
+    var figCount = (item.figures || []).length;
+    var postCmts = (item.postCommentaries || []).filter(isAllowedItem);
+
+    var deltaHtml = (item.bullets || [])
       .map(function (b, idx) {
         return '<div class="delta-note"><span class="delta-idx">0' + (idx + 1) + "</span><p>" + esc(b) + "</p></div>";
       })
       .join("");
 
-    var chartSvg = charts[item.chartType] ? charts[item.chartType]() : "";
+    // Visual-first rule: if original figures[] are provided, render original images as first-class citizens!
+    // Never replace original figures with redrawn SVG. Fall back to chartType SVG only for legacy items without figures[].
+    var visualHtml = "";
+    if (figCount > 0) {
+      var previewFigs = item.figures.slice(0, 2);
+      var moreNote = figCount > 2
+        ? '<div class="fig-more-bar"><span>已嵌入原图 <b>' + figCount + '</b> 张（含地图与原表，点击进入完整阅读查看全部）</span><button type="button" class="reader-open-btn compact" data-open-report="' + esc(item.id) + '">⤢ 完整阅读（全部 ' + figCount + " 张原图）</button></div>"
+        : "";
+      visualHtml =
+        '<div class="chart-card reveal d2">' +
+          '<div class="orig-fig-grid ' + (previewFigs.length === 1 ? "single" : "") + '">' + previewFigs.map(renderFigureCard).join("") + "</div>" +
+          moreNote +
+        "</div>";
+    } else if (item.contentType === "podcast-index" && item.episodes && item.episodes.length) {
+      visualHtml = '<div class="reveal d2">' + renderPodcastIndex(item.episodes.slice(0, 4)) + "</div>";
+    } else if (item.contentType === "memo") {
+      // No-image longform memo (e.g., Startup Research 中国LLM讨论纪要) — clean typography, never fake a chart
+      visualHtml = "";
+    } else if (item.chartType && charts[item.chartType]) {
+      visualHtml =
+        '<div class="chart-card reveal d2">' +
+          '<div class="chart-box">' + charts[item.chartType]() + "</div>" +
+          (item.chartCaption ? '<p class="chart-caption">' + esc(item.chartCaption) + "</p>" : "") +
+        "</div>";
+    }
 
-    var chinaHtml = item.chinaContext
+    var chinaHtml = (item.chinaContext || [])
       .map(function (c) {
         return '<div class="china-item"><b>' + esc(c.label) + "</b><p>" + esc(c.text) + "</p></div>";
       })
       .join("");
 
-    var detailHtml =
-      '<div class="delta-pair">' + deltaHtml + "</div>" +
-      '<div class="card">' +
-        '<div class="card-head"><h3>' + esc(item.chinaContextTitle) + "</h3></div>" +
-        '<div class="china-strip">' + chinaHtml + "</div>" +
-        renderSources(item.sources) +
-      "</div>";
+    var readerBtnHtml = "";
+    if (hasFull) {
+      var metaPieces = [];
+      if (item.sections && item.sections.length) metaPieces.push(item.sections.length + " 章完整编译");
+      if (figCount) metaPieces.push(figCount + " 张原图");
+      if (postCmts.length) metaPieces.push(postCmts.length + " 条外部解读");
+      if (item.episodes && item.episodes.length) metaPieces.push(item.episodes.length + " 期索引");
+      readerBtnHtml =
+        '<div class="reader-cta-bar reveal d2">' +
+          '<button type="button" class="reader-open-btn" data-open-report="' + esc(item.id) + '">' +
+            '<span>⤢ 进入完整阅读</span>' +
+            (metaPieces.length ? '<small>' + esc(metaPieces.join(" · ")) + "</small>" : "") +
+          "</button>" +
+          (item.publishDate ? '<span class="reader-pub-date">发布日期：' + esc(item.publishDate) + "</span>" : "") +
+        "</div>";
+    } else if (isPreviewMode) {
+      readerBtnHtml =
+        '<div class="reader-cta-bar reveal d2">' +
+          '<span class="preview-slot-badge">正文待补 · 完整编译与原图待月报回填</span>' +
+        "</div>";
+    }
+
+    var detailParts = [];
+    if (deltaHtml) detailParts.push('<div class="delta-pair">' + deltaHtml + "</div>");
+    if (chinaHtml) {
+      detailParts.push(
+        '<div class="card">' +
+          '<div class="card-head"><h3>' + esc(item.chinaContextTitle || "国内对照与延伸") + "</h3></div>" +
+          '<div class="china-strip">' + chinaHtml + "</div>" +
+          renderSources(item.sources, "事实来源", "fact") +
+        "</div>"
+      );
+    } else if (item.sources && item.sources.length) {
+      detailParts.push(renderSources(item.sources, "事实来源", "fact"));
+    }
+    if (postCmts.length) {
+      detailParts.push(renderCommentaries(postCmts, "trend-" + item.id));
+    }
+
+    var tags = [item.org].concat(cluster ? [cluster] : []);
+    var confBadgeHtml = isConfidential ? ' <span class="conf-badge">内部研讨 · 请勿外传</span>' : "";
 
     return (
-      '<section class="screen" id="' + esc(item.id) + '" data-nav-group="B 机构观点与核心趋势" data-nav-code="' + esc(item.code) + '" data-nav-title="' + esc(item.title) + '">' +
+      '<section class="screen trend-screen" id="' + esc(item.id) + '" data-trend-cluster="' + esc(cluster) + '" data-nav-group="B 机构观点与核心趋势" data-nav-code="' + esc(item.code) + '" data-nav-title="' + esc(item.title) + '">' +
         '<div class="wrap">' +
-          renderEyebrow(item.code, [item.org], item.reportTitle) +
-          '<h2 class="slide-title reveal"><span>' + esc(item.title) + "</span></h2>" +
+          renderEyebrow(item.code, tags, item.reportTitle || "") +
+          '<h2 class="slide-title reveal"><span>' + esc(item.title) + "</span>" + confBadgeHtml + "</h2>" +
           renderVerdict(item.quote, "核心判断") +
-          '<div class="chart-card reveal d2">' +
-            '<div class="chart-box">' + chartSvg + "</div>" +
-            '<p class="chart-caption">' + esc(item.chartCaption) + "</p>" +
-          "</div>" +
-          renderCollapsible("报告细项与国内对照", detailHtml) +
+          readerBtnHtml +
+          visualHtml +
+          (detailParts.length ? renderCollapsible("报告细项与国内对照", detailParts.join("")) : "") +
         "</div>" +
       "</section>"
     );
@@ -276,7 +627,7 @@
   function renderFundingOverview() {
     var ov = data.funding.overview;
 
-    var synHtml = ov.synthesis
+    var synHtml = (ov.synthesis || [])
       .map(function (s) {
         var bodyHtml =
           s.bullets && s.bullets.length
@@ -292,6 +643,31 @@
       })
       .join("");
 
+    // Optional Cmt Q1 (总体水温环比变化) & Q3 (中美资本风向对照) structured blocks
+    var waterTempHtml = "";
+    if (ov.waterTemp && ov.waterTemp.length) {
+      waterTempHtml =
+        '<div class="card reveal d1">' +
+          '<div class="card-head"><h3>本月总体水温与环比变化</h3></div>' +
+          '<div class="water-grid">' +
+            ov.waterTemp
+              .map(function (w) {
+                return '<div class="water-item"><b>' + esc(w.sector) + '</b><span class="water-delta">' + esc(w.delta || "") + "</span><p>" + esc(w.note) + "</p></div>";
+              })
+              .join("") +
+          "</div>" +
+        "</div>";
+    }
+
+    var marketWindHtml = "";
+    if (ov.marketWind && (ov.marketWind.us || ov.marketWind.china)) {
+      marketWindHtml =
+        '<div class="two-col">' +
+          (ov.marketWind.us ? '<div class="card"><div class="card-head"><h3>美国市场风向</h3></div><p class="syn-text">' + esc(ov.marketWind.us) + "</p></div>" : "") +
+          (ov.marketWind.china ? '<div class="card blue-wash"><div class="card-head"><h3>中国市场风向</h3></div><p class="syn-text">' + esc(ov.marketWind.china) + "</p></div>" : "") +
+        "</div>";
+    }
+
     var ribbonSvg = charts.c1SummaryRibbon ? charts.c1SummaryRibbon() : "";
     var usMax = Math.max.apply(null, ov.sectorChart.map(function (it) { return it.value || 1; }));
     var cnMax = Math.max.apply(null, ov.cnMixChart.map(function (it) { return it.amount || 1; }));
@@ -299,15 +675,17 @@
     var cnChart = charts.fundingBars ? charts.fundingBars(ov.cnMixChart, cnMax, false) : "";
 
     var detailHtml =
+      marketWindHtml +
       '<div class="two-col">' + synHtml + "</div>" +
-      renderSources(ov.sources);
+      renderSources(ov.sources, "事实来源", "fact");
 
     return (
-      '<section class="screen" id="' + esc(ov.id) + '" data-nav-group="C 投融资跟踪" data-nav-code="' + esc(ov.code) + '" data-nav-title="11 月投融资总览">' +
+      '<section class="screen" id="' + esc(ov.id) + '" data-nav-group="C 投融资水温与宏观环境" data-nav-code="' + esc(ov.code) + '" data-nav-title="11 月投融资总览">' +
         '<div class="wrap">' +
-          renderEyebrow(ov.code, ["月度趋势总览"], "2026-11-01 至 11-27") +
+          renderEyebrow(ov.code, ["投融资水温总览"], "2026-11-01 至 11-27") +
           '<h2 class="slide-title reveal"><span>' + esc(ov.title) + "</span></h2>" +
           renderVerdict(ov.verdict, "核心判断") +
+          waterTempHtml +
           '<div class="chart-card reveal d1" style="padding:12px 16px"><div class="chart-box">' + ribbonSvg + "</div></div>" +
           '<div class="two-col reveal d2">' +
             '<div class="card"><div class="card-head"><h3>海外 11 月大额股权与 IPO 分布</h3></div><div class="chart-box">' + usChart + "</div></div>" +
@@ -318,6 +696,8 @@
       "</section>"
     );
   }
+
+  var dealsProfileRegistry = {};
 
   function renderDealsTableSlide(regionKey, regionLabel, hasValuation) {
     var section = data.funding[regionKey];
@@ -333,11 +713,18 @@
       .join("");
 
     var rowsHtml = section.deals
-      .map(function (d) {
+      .map(function (d, dIdx) {
+        var dealKey = regionKey + "-" + dIdx;
+        var hasProfile = Boolean(d.profile);
+        if (hasProfile) dealsProfileRegistry[dealKey] = d;
+        var companyCellHtml = hasProfile
+          ? '<button type="button" class="deal-profile-btn" data-open-deal="' + esc(dealKey) + '">' + esc(d.company) + ' <span>详情 ↗</span></button>'
+          : esc(d.company) + (isPreviewMode ? ' <span class="preview-mini-slot">背景待补</span>' : "");
+
         return (
           '<tr data-sector="' + esc(d.sector) + '">' +
             '<td class="mono col-date" data-label="日期">' + esc(d.date) + "</td>" +
-            '<td class="co-name col-company" data-label="公司">' + esc(d.company) + "</td>" +
+            '<td class="co-name col-company" data-label="公司">' + companyCellHtml + "</td>" +
             '<td class="col-sector" data-label="赛道"><span class="sector-chip">' + esc(d.sector) + "</span></td>" +
             '<td class="col-round" data-label="轮次">' + esc(d.round) + "</td>" +
             '<td class="mono col-amount" data-label="金额">' + esc(d.amount) + "</td>" +
@@ -350,7 +737,7 @@
       .join("");
 
     return (
-      '<section class="screen" id="' + esc(section.id) + '" data-nav-group="C 投融资跟踪" data-nav-code="' + esc(section.code) + '" data-nav-title="' + esc(regionLabel) + ' 11 月重点交易">' +
+      '<section class="screen" id="' + esc(section.id) + '" data-nav-group="C 投融资水温与宏观环境" data-nav-code="' + esc(section.code) + '" data-nav-title="' + esc(regionLabel) + ' 11 月重点交易">' +
         '<div class="wrap">' +
           renderEyebrow(section.code, [regionLabel], section.period) +
           '<h2 class="slide-title reveal"><span>' + esc(section.title) + "</span></h2>" +
@@ -404,16 +791,21 @@
       })
       .join("");
 
+    var ruleBarHtml = em.inclusionRule
+      ? '<div class="inclusion-bar reveal d1"><span class="inclusion-label">收录口径</span><p>' + esc(em.inclusionRule) + "</p></div>"
+      : "";
+
     return (
       '<section class="screen" id="' + esc(em.id) + '" data-nav-group="D 产业图谱" data-nav-code="' + esc(em.code) + '" data-nav-title="具身智能演进图谱">' +
         '<div class="wrap">' +
           renderEyebrow(em.code, ["具身智能图谱", "阶段 × 中美对照"], "") +
           '<h2 class="slide-title reveal"><span>' + esc(em.title) + "</span></h2>" +
           renderVerdict(em.verdict, "核心判断") +
+          ruleBarHtml +
           '<div class="matrix-wrap reveal d1"><div class="matrix-grid">' + heads + body + "</div></div>" +
           '<div class="eyebrow reveal d2" style="justify-content:space-between">' +
             '<div style="display:flex;gap:10px;align-items:center"><span class="co-chip hot">蓝底</span><span>本月动态</span><span class="co-chip">灰底</span><span>阶段代表</span></div>' +
-            renderSources(em.sources) +
+            renderSources(em.sources, "事实来源", "fact") +
           "</div>" +
         "</div>" +
       "</section>"
@@ -497,6 +889,10 @@
       })
       .join("");
 
+    var ruleBarHtml = cm.inclusionRule
+      ? '<div class="inclusion-bar reveal d1"><span class="inclusion-label">收录口径</span><p>' + esc(cm.inclusionRule) + "</p></div>"
+      : "";
+
     return (
       '<section class="screen" id="' + esc(cm.id) + '" data-nav-group="D 产业图谱" data-nav-code="' + esc(cm.code) + '" data-nav-title="AI 算力全产业链图谱">' +
         '<div class="wrap">' +
@@ -511,6 +907,7 @@
           "</div>" +
           '<h2 class="slide-title reveal"><span>' + esc(cm.title) + "</span></h2>" +
           renderVerdict(cm.thesis, "核心判断") +
+          ruleBarHtml +
           '<div class="mapping-board reveal d2" id="computeStages">' + rowsHtml + "</div>" +
           '<div class="compute-inspector reveal d2" id="computeInspector">' +
             '<div class="inspector-left">' +
@@ -520,7 +917,44 @@
             '<div style="font:600 11.5px/1.5 var(--font-mono);color:#93C5FD;max-width:300px">现金流方向：<br><span style="color:#FFFFFF">' + esc(cm.cashflow) + "</span></div>" +
           "</div>" +
           '<div class="migration-grid reveal d3">' + migHtml + "</div>" +
-          renderSources(cm.sources, "一手财报与公告来源：") +
+          renderSources(cm.sources, "事实来源", "fact") +
+        "</div>" +
+      "</section>"
+    );
+  }
+
+  function renderExtraSectorMap(mapItem) {
+    if (!isAllowedItem(mapItem)) return "";
+    var ruleHtml = mapItem.inclusionRule
+      ? '<div class="inclusion-bar reveal d1"><span class="inclusion-label">收录口径</span><p>' + esc(mapItem.inclusionRule) + "</p></div>"
+      : "";
+    var catsHtml = (mapItem.categories || [])
+      .map(function (cat) {
+        var cos = (cat.companies || [])
+          .map(function (co) {
+            var isNew = co.isNewThisMonth || co.hot;
+            var label = esc(co.name) + (co.note ? " · " + esc(co.note) : "");
+            return co.url
+              ? '<a class="co-chip ' + (isNew ? "hot" : "") + '" href="' + esc(co.url) + '" target="_blank" rel="noopener noreferrer">' + label + " ↗</a>"
+              : '<span class="co-chip ' + (isNew ? "hot" : "") + '">' + label + "</span>";
+          })
+          .join("");
+        return '<div class="card"><div class="card-head"><h3>' + esc(cat.name) + '</h3>' + (cat.sub ? "<small>" + esc(cat.sub) + "</small>" : "") + '</div><div class="chip-group" style="margin-top:0">' + cos + "</div></div>";
+      })
+      .join("");
+    var figsHtml = mapItem.figures && mapItem.figures.length
+      ? '<div class="chart-card reveal d2"><div class="orig-fig-grid">' + mapItem.figures.map(renderFigureCard).join("") + "</div></div>"
+      : "";
+    return (
+      '<section class="screen" id="' + esc(mapItem.id) + '" data-nav-group="D 产业图谱" data-nav-code="' + esc(mapItem.code) + '" data-nav-title="' + esc(mapItem.title) + '">' +
+        '<div class="wrap">' +
+          renderEyebrow(mapItem.code, mapItem.tags || ["产业图谱"], "") +
+          '<h2 class="slide-title reveal"><span>' + esc(mapItem.title) + "</span></h2>" +
+          renderVerdict(mapItem.verdict, "核心判断") +
+          ruleHtml +
+          figsHtml +
+          (catsHtml ? '<div class="two-col reveal d2">' + catsHtml + "</div>" : "") +
+          renderSources(mapItem.sources, "事实来源", "fact") +
         "</div>" +
       "</section>"
     );
@@ -565,23 +999,52 @@
   var partsMap = {};
   data.meta.parts.forEach(function (p) { partsMap[p.code] = p; });
 
+  // Part C now houses both Funding Water-Temp (C1-C3) and Macro Environment (M1-M2)
+  var partCDef = partsMap.C
+    ? {
+        id: partsMap.C.id,
+        code: partsMap.C.code,
+        title: (data.macro && data.macro.length && partsMap.C.title.indexOf("宏观") === -1)
+          ? "投融资水温与宏观环境"
+          : partsMap.C.title
+      }
+    : { id: "pc-sec", code: "C", title: "投融资水温与宏观环境" };
+
+  // Sort news ascending by optional firstDate (stable fallback to original order if missing)
+  var sortedNews = (data.news || [])
+    .map(function (item, idx) { return { item: item, idx: idx }; })
+    .filter(function (w) { return isAllowedItem(w.item); })
+    .sort(function (a, b) {
+      var da = a.item.firstDate || "";
+      var db = b.item.firstDate || "";
+      if (da && db && da !== db) return da < db ? -1 : 1;
+      return a.idx - b.idx;
+    })
+    .map(function (w) { return w.item; });
+
+  var visibleTrends = (data.trends || []).filter(isAllowedItem);
+  var extraMapsHtml = (data.maps && data.maps.extraMaps ? data.maps.extraMaps : [])
+    .map(renderExtraSectorMap)
+    .join("");
+
   var deckHtml = [
     renderCover(),
     renderExecutiveSummary(),
-    partsMap.M ? renderPartDivider(partsMap.M) : "",
-    (data.macro || []).map(renderMacroSlide).join(""),
     renderPartDivider(partsMap.A),
-    data.news.map(renderNewsSlide).join(""),
+    sortedNews.map(renderNewsSlide).join(""),
     renderPartDivider(partsMap.B),
-    data.trends.map(renderTrendSlide).join(""),
-    renderPartDivider(partsMap.C),
+    renderTrendClusterBar(visibleTrends),
+    visibleTrends.map(renderTrendSlide).join(""),
+    renderPartDivider(partCDef),
     renderFundingOverview(),
     renderDealsTableSlide("us", "美国 / 海外", true),
     renderDealsTableSlide("china", "中国", false),
+    (data.macro || []).map(renderMacroSlide).join(""),
     renderPartDivider(partsMap.D),
     renderEmbodiedMap(),
     renderEmbodiedCases(),
     renderComputeMap(),
+    extraMapsHtml,
     renderTopicsSlide()
   ].join("");
 
@@ -893,12 +1356,20 @@
         closeChartModal();
         return;
       }
+      if (reportModal && reportModal.classList.contains("open")) {
+        closeReportModal();
+        return;
+      }
+      if (companyModal && companyModal.classList.contains("open")) {
+        closeCompanyModal();
+        return;
+      }
       if (drawer.classList.contains("open")) {
         closeDrawer();
         return;
       }
     }
-    if (chartModal && chartModal.classList.contains("open")) return;
+    if ((chartModal && chartModal.classList.contains("open")) || (reportModal && reportModal.classList.contains("open")) || (companyModal && companyModal.classList.contains("open"))) return;
     if (e.target.closest("input, textarea, select")) return;
     if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === "ArrowRight") {
       e.preventDefault();
@@ -912,7 +1383,7 @@
   updateActive(0);
 
   /* ==================== Interactive Funding Table Filters ==================== */
-  document.querySelectorAll(".filter-btn").forEach(function (btn) {
+  document.querySelectorAll(".filter-btn[data-region]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var region = btn.getAttribute("data-region");
       var sector = btn.getAttribute("data-sector");
@@ -924,6 +1395,21 @@
       rows.forEach(function (row) {
         var match = sector === "全部" || row.getAttribute("data-sector") === sector;
         row.style.display = match ? "" : "none";
+      });
+    });
+  });
+
+  /* ==================== Part B Topic Cluster Filter ==================== */
+  document.querySelectorAll(".filter-btn[data-trend-cluster]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var targetCluster = btn.getAttribute("data-trend-cluster");
+      document.querySelectorAll(".filter-btn[data-trend-cluster]").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      document.querySelectorAll(".trend-screen").forEach(function (sec) {
+        var c = sec.getAttribute("data-trend-cluster") || "";
+        var match = targetCluster === "all" || c === targetCluster;
+        sec.style.display = match ? "" : "none";
       });
     });
   });
@@ -992,9 +1478,10 @@
     });
   });
 
-  /* ==================== Click-to-Zoom Interactive SVG Chart Lightbox (Mobile & PC) ==================== */
+  /* ==================== Click-to-Zoom Unified Lightbox (SVG + Original PNG/JPG/GIF) ==================== */
   var chartModal = document.createElement("div");
   chartModal.className = "chart-modal";
+  chartModal.id = "chartModal";
   chartModal.setAttribute("role", "dialog");
   chartModal.setAttribute("aria-modal", "true");
   chartModal.setAttribute("aria-hidden", "true");
@@ -1003,6 +1490,7 @@
       '<div class="chart-modal-bar">' +
         '<div class="chart-modal-title" id="cmTitle">图表放大查看</div>' +
         '<div class="chart-modal-controls">' +
+          '<a class="cm-btn cm-src" id="cmSourceLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none">原图出处 ↗</a>' +
           '<button type="button" class="cm-btn" id="cmZoomOut" aria-label="缩小">−</button>' +
           '<button type="button" class="cm-btn" id="cmZoomReset" aria-label="重置缩放">100%</button>' +
           '<button type="button" class="cm-btn" id="cmZoomIn" aria-label="放大">+</button>' +
@@ -1012,7 +1500,7 @@
       '<div class="chart-modal-viewport" id="cmViewport">' +
         '<div class="chart-modal-stage" id="cmStage"></div>' +
       "</div>" +
-      '<div class="chart-modal-tip">矢量无损放大 · 手机端可左右拖动或双指缩放 · 点击空白处或按 Esc 关闭</div>' +
+      '<div class="chart-modal-tip" id="cmTip">支持自由缩放与拖动 · 手机端可左右滑动或双指缩放 · 点击空白处或按 Esc 关闭</div>' +
     "</div>";
   document.body.appendChild(chartModal);
 
@@ -1020,6 +1508,7 @@
   var cmStage = document.getElementById("cmStage");
   var cmViewport = document.getElementById("cmViewport");
   var cmZoomReset = document.getElementById("cmZoomReset");
+  var cmSourceLink = document.getElementById("cmSourceLink");
   var cmScale = 1;
   var cmBaseWidth = 960;
 
@@ -1033,16 +1522,15 @@
 
   function openChartModal(svgEl, titleText) {
     var clone = svgEl.cloneNode(true);
-    // Avoid duplicate IDs inside the live DOM
     clone.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
     cmStage.innerHTML = "";
     cmStage.appendChild(clone);
     cmTitle.textContent = titleText || "图表放大查看";
+    cmSourceLink.style.display = "none";
 
     var vb = (svgEl.getAttribute("viewBox") || "").trim().split(/\s+/);
     var naturalW = vb.length === 4 ? parseFloat(vb[2]) : 960;
     var isMobile = window.innerWidth <= 900;
-    // On mobile, render at ~1.18x natural SVG width so every chart label is immediately large & crisp (~12-15px)
     cmBaseWidth = isMobile
       ? Math.max(Math.round(naturalW * 1.18), naturalW >= 800 ? 1120 : (naturalW >= 500 ? 700 : 540))
       : Math.min(1220, Math.max(Math.round(naturalW * 1.1), window.innerWidth * 0.78));
@@ -1055,10 +1543,38 @@
     cmViewport.scrollTop = 0;
   }
 
+  function openImageModal(src, caption, sourceUrl) {
+    var img = document.createElement("img");
+    img.src = src;
+    img.alt = caption || "原图放大查看";
+    img.className = "cm-orig-img";
+    cmStage.innerHTML = "";
+    cmStage.appendChild(img);
+    cmTitle.textContent = caption || "原图放大查看";
+    if (sourceUrl) {
+      cmSourceLink.href = sourceUrl;
+      cmSourceLink.style.display = "";
+    } else {
+      cmSourceLink.style.display = "none";
+    }
+
+    var isMobile = window.innerWidth <= 900;
+    cmBaseWidth = isMobile ? Math.max(960, window.innerWidth * 2.2) : Math.min(1240, window.innerWidth * 0.82);
+    applyCmScale(1);
+
+    chartModal.classList.add("open");
+    chartModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    cmViewport.scrollLeft = 0;
+    cmViewport.scrollTop = 0;
+  }
+
   function closeChartModal() {
     chartModal.classList.remove("open");
     chartModal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    if ((!reportModal || !reportModal.classList.contains("open")) && (!companyModal || !companyModal.classList.contains("open"))) {
+      document.body.style.overflow = "";
+    }
   }
 
   document.getElementById("cmZoomIn").addEventListener("click", function () { applyCmScale(cmScale + 0.25); });
@@ -1086,6 +1602,293 @@
         "图表放大查看";
       openChartModal(svg, label);
     });
+  });
+
+  /* ==================== Full Report Reader Overlay (Part B Longform + Original Figures) ==================== */
+  var reportModal = document.createElement("div");
+  reportModal.className = "reader-modal";
+  reportModal.id = "reportReaderModal";
+  reportModal.setAttribute("role", "dialog");
+  reportModal.setAttribute("aria-modal", "true");
+  reportModal.setAttribute("aria-hidden", "true");
+  reportModal.innerHTML =
+    '<div class="reader-panel">' +
+      '<div class="reader-topbar">' +
+        '<div class="reader-meta" id="rrMeta"></div>' +
+        '<div class="reader-actions">' +
+          '<a class="cm-btn" id="rrOrigLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none">原报告链接 ↗</a>' +
+          '<button type="button" class="cm-btn close" id="rrClose" aria-label="关闭">✕ 关闭</button>' +
+        "</div>" +
+      "</div>" +
+      '<div class="reader-scroll" id="rrBody"></div>' +
+    "</div>";
+  document.body.appendChild(reportModal);
+
+  var rrMeta = document.getElementById("rrMeta");
+  var rrOrigLink = document.getElementById("rrOrigLink");
+  var rrBody = document.getElementById("rrBody");
+
+  function openReportModal(reportId) {
+    var item = reportsById[reportId];
+    if (!item || !isAllowedItem(item)) return;
+
+    var isConf = item.confidential === true || item.visibility === "internal";
+    var cluster = item.cluster || item.topicCluster || "";
+    rrMeta.innerHTML =
+      '<span class="code-stamp">' + esc(item.code) + "</span>" +
+      '<span class="rr-org">' + esc(item.org) + "</span>" +
+      (cluster ? '<span class="sector-chip">' + esc(cluster) + "</span>" : "") +
+      (item.publishDate ? '<span class="rr-date">' + esc(item.publishDate) + "</span>" : "") +
+      (isConf ? '<span class="conf-badge">内部研讨 · 请勿外传</span>' : "");
+
+    var primaryUrl = item.reportUrl || (item.sources && item.sources[0] && item.sources[0].url) || "";
+    if (primaryUrl) {
+      rrOrigLink.href = primaryUrl;
+      rrOrigLink.style.display = "";
+    } else {
+      rrOrigLink.style.display = "none";
+    }
+
+    var allFigs = item.figures || [];
+    var usedFigIndices = {};
+
+    var sectionsHtml = (item.sections || [])
+      .map(function (sec, sIdx) {
+        var paras = (sec.paragraphs || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+        var bullets = sec.bullets && sec.bullets.length
+          ? '<ul class="clean-list">' + sec.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>"
+          : "";
+        var callout = sec.callout ? '<div class="rr-callout">' + esc(sec.callout) + "</div>" : "";
+        var inlineFigs = [];
+        if (sec.figureRefs && sec.figureRefs.length) {
+          sec.figureRefs.forEach(function (fIdx) {
+            if (allFigs[fIdx]) {
+              usedFigIndices[fIdx] = true;
+              inlineFigs.push(renderFigureCard(allFigs[fIdx], fIdx));
+            }
+          });
+        }
+        if (sec.figures && sec.figures.length) {
+          sec.figures.forEach(function (f, fi) {
+            inlineFigs.push(renderFigureCard(f, fi));
+          });
+        }
+        var figBlock = inlineFigs.length
+          ? '<div class="orig-fig-grid ' + (inlineFigs.length === 1 ? "single" : "") + '">' + inlineFigs.join("") + "</div>"
+          : "";
+
+        return (
+          '<section class="rr-section">' +
+            '<h3><span class="rr-sec-idx">' + (sIdx < 9 ? "0" : "") + (sIdx + 1) + "</span>" + esc(sec.heading) + "</h3>" +
+            paras +
+            bullets +
+            callout +
+            figBlock +
+          "</section>"
+        );
+      })
+      .join("");
+
+    // Render any remaining original figures not placed inline inside sections[]
+    var remainingFigs = [];
+    allFigs.forEach(function (f, idx) {
+      if (!usedFigIndices[idx]) remainingFigs.push(renderFigureCard(f, idx));
+    });
+    var galleryHtml = remainingFigs.length
+      ? '<section class="rr-section"><h3><span class="rr-sec-idx">FIG</span>原报告完整图表（共 ' + allFigs.length + ' 张）</h3><div class="orig-fig-grid">' + remainingFigs.join("") + "</div></section>"
+      : "";
+
+    var episodesHtml = item.episodes && item.episodes.length
+      ? '<section class="rr-section"><h3><span class="rr-sec-idx">POD</span>高价值播客索引</h3>' + renderPodcastIndex(item.episodes) + "</section>"
+      : "";
+
+    var editorNoteHtml = item.editorNote
+      ? '<div class="rr-editor-note"><b>极短点评</b><p>' + esc(item.editorNote) + "</p></div>"
+      : "";
+
+    var postCmtsHtml = renderCommentaries(item.postCommentaries, "reader-" + item.id);
+
+    var emptyNotice = !sectionsHtml && !galleryHtml && !episodesHtml && isPreviewMode
+      ? '<div class="rr-empty">正文待补 · 等待月报写入完整编译与原图资源</div>'
+      : "";
+
+    rrBody.innerHTML =
+      '<div class="rr-container">' +
+        '<h2 class="rr-title">' + esc(item.title) + "</h2>" +
+        (item.reportTitle ? '<div class="rr-subtitle">' + esc(item.reportTitle) + "</div>" : "") +
+        (item.quote ? '<div class="rr-thesis">' + esc(item.quote) + "</div>" : "") +
+        editorNoteHtml +
+        sectionsHtml +
+        galleryHtml +
+        episodesHtml +
+        emptyNotice +
+        postCmtsHtml +
+        renderSources(item.sources, "事实来源", "fact") +
+      "</div>";
+
+    reportModal.classList.add("open");
+    reportModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    rrBody.scrollTop = 0;
+  }
+
+  function closeReportModal() {
+    reportModal.classList.remove("open");
+    reportModal.setAttribute("aria-hidden", "true");
+    if ((!chartModal || !chartModal.classList.contains("open")) && (!companyModal || !companyModal.classList.contains("open"))) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  document.getElementById("rrClose").addEventListener("click", closeReportModal);
+  reportModal.addEventListener("click", function (e) {
+    if (e.target === reportModal) closeReportModal();
+  });
+
+  /* ==================== Company Deep-Dive Drawer (Part C Deal Profiles) ==================== */
+  var companyModal = document.createElement("div");
+  companyModal.className = "reader-modal";
+  companyModal.id = "companyModal";
+  companyModal.setAttribute("role", "dialog");
+  companyModal.setAttribute("aria-modal", "true");
+  companyModal.setAttribute("aria-hidden", "true");
+  companyModal.innerHTML =
+    '<div class="reader-panel compact">' +
+      '<div class="reader-topbar">' +
+        '<div class="reader-meta" id="coMeta"></div>' +
+        '<div class="reader-actions">' +
+          '<a class="cm-btn" id="coSrcLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none">一手信源 ↗</a>' +
+          '<button type="button" class="cm-btn close" id="coClose" aria-label="关闭">✕ 关闭</button>' +
+        "</div>" +
+      "</div>" +
+      '<div class="reader-scroll" id="coBody"></div>' +
+    "</div>";
+  document.body.appendChild(companyModal);
+
+  var coMeta = document.getElementById("coMeta");
+  var coSrcLink = document.getElementById("coSrcLink");
+  var coBody = document.getElementById("coBody");
+
+  function openCompanyModal(dealKey) {
+    var d = dealsProfileRegistry[dealKey];
+    if (!d || !d.profile) return;
+    var p = d.profile;
+    var stageLabel = p.stageType === "zero-to-one" ? "从 0 到 1 新公司" : "已有融资公司";
+
+    coMeta.innerHTML =
+      '<span class="code-stamp">' + esc(d.sector) + "</span>" +
+      '<span class="rr-org">' + esc(d.round + " · " + d.amount) + "</span>" +
+      '<span class="sector-chip">' + esc(stageLabel) + "</span>";
+
+    if (d.sourceUrl) {
+      coSrcLink.href = d.sourceUrl;
+      coSrcLink.style.display = "";
+    } else {
+      coSrcLink.style.display = "none";
+    }
+
+    var fieldDefs = p.stageType === "zero-to-one"
+      ? [
+          ["业务本质（干什么）", p.summary],
+          ["商业模式与创新点", p.businessModel],
+          ["技术路线与故事", p.techRoute],
+          ["创始团队背景", p.founders],
+          ["领投方与关注点", p.investorFocus || d.investors],
+          ["相关评述", p.commentary]
+        ]
+      : [
+          ["公司定位", p.summary],
+          ["融资前成绩", p.priorMetrics],
+          ["最新进展与成果", p.latestProgress],
+          ["本轮资金用途", p.useOfFunds],
+          ["竞争环境变化", p.competition],
+          ["投资方与背书", p.investorFocus || d.investors],
+          ["外部评述", p.commentary]
+        ];
+
+    var rowsHtml = fieldDefs
+      .filter(function (row) { return row[1] || isPreviewMode; })
+      .map(function (row) {
+        var val = row[1] ? esc(row[1]) : '<span class="preview-mini-slot">待补</span>';
+        return "<tr><td>" + esc(row[0]) + "</td><td>" + val + "</td></tr>";
+      })
+      .join("");
+
+    coBody.innerHTML =
+      '<div class="rr-container">' +
+        '<h2 class="rr-title">' + esc(d.company) + "</h2>" +
+        '<div class="rr-subtitle">' + esc(d.date + " · " + d.round + " · " + d.amount + (d.valuation ? " · 估值 " + d.valuation : "")) + "</div>" +
+        '<table class="case-table co-profile-table"><tbody>' + rowsHtml + "</tbody></table>" +
+      "</div>";
+
+    companyModal.classList.add("open");
+    companyModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    coBody.scrollTop = 0;
+  }
+
+  function closeCompanyModal() {
+    companyModal.classList.remove("open");
+    companyModal.setAttribute("aria-hidden", "true");
+    if ((!chartModal || !chartModal.classList.contains("open")) && (!reportModal || !reportModal.classList.contains("open"))) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  document.getElementById("coClose").addEventListener("click", closeCompanyModal);
+  companyModal.addEventListener("click", function (e) {
+    if (e.target === companyModal) closeCompanyModal();
+  });
+
+  /* ==================== Delegated Interactive Clicks (Commentaries, Reports, Deals, Original Images) ==================== */
+  document.addEventListener("click", function (e) {
+    // 1. Commentary channel filter pills
+    var cmtBtn = e.target.closest(".cmt-filter-btn");
+    if (cmtBtn) {
+      var grp = cmtBtn.getAttribute("data-cmt-group");
+      var tp = cmtBtn.getAttribute("data-cmt-type");
+      var sec = cmtBtn.closest(".cmt-section");
+      if (sec) {
+        sec.querySelectorAll(".cmt-filter-btn").forEach(function (b) { b.classList.toggle("active", b === cmtBtn); });
+        sec.querySelectorAll(".cmt-card").forEach(function (card) {
+          var match = tp === "all" || card.getAttribute("data-cmt-type") === tp;
+          card.style.display = match ? "" : "none";
+        });
+      }
+      return;
+    }
+
+    // 2. Open Full Report Reader (or jump to slide if summary-only)
+    var repBtn = e.target.closest("[data-open-report]");
+    if (repBtn) {
+      var repId = repBtn.getAttribute("data-open-report");
+      var repItem = reportsById[repId];
+      if (repItem && (hasFullReportContent(repItem) || isPreviewMode)) {
+        openReportModal(repId);
+      } else {
+        var targetSec = document.getElementById(repId);
+        if (targetSec) targetSec.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+      }
+      return;
+    }
+
+    // 3. Open Company Profile Deep-Dive
+    var dealBtn = e.target.closest("[data-open-deal]");
+    if (dealBtn) {
+      openCompanyModal(dealBtn.getAttribute("data-open-deal"));
+      return;
+    }
+
+    // 4. Zoom any Original Figure Image (PNG / JPG / GIF)
+    var imgBox = e.target.closest(".zoomable-img");
+    if (imgBox) {
+      openImageModal(
+        imgBox.getAttribute("data-img-src"),
+        imgBox.getAttribute("data-img-caption"),
+        imgBox.getAttribute("data-img-source")
+      );
+      return;
+    }
   });
 
   /* ==================== Interactive Collapsible Detail Drawers + Global Mode Toggle ==================== */

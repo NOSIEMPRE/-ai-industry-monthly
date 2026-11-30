@@ -29,7 +29,7 @@
     {
       "part": "B",
       "id": "part-b-trends",
-      "name": "机构观点与核心趋势（B1–B8）",
+      "name": "机构观点（B1–B8）",
       "file": "data/2026-11/part-b/trends.js",
       "assetsDir": "assets/2026-11/reports/",
       "cadence": "半月度滚动更新",

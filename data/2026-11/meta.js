@@ -37,7 +37,7 @@ window.MONTHLY_DATA.meta = {
   },
   parts: [
     { id: "pa", code: "A", title: "本月重点新闻" },
-    { id: "pb", code: "B", title: "机构观点与核心趋势" },
+    { id: "pb", code: "B", title: "机构观点" },
     { id: "pc-sec", code: "C", title: "投融资水温与宏观环境" },
     { id: "pd", code: "D", title: "产业图谱" },
     { id: "pe", code: "E", title: "重点议题" }

@@ -600,12 +600,6 @@
     var figCount = (item.figures || []).length;
     var postCmts = (item.postCommentaries || []).filter(isAllowedItem);
 
-    var deltaHtml = (item.bullets || [])
-      .map(function (b, idx) {
-        return '<div class="delta-note"><span class="delta-idx">0' + (idx + 1) + "</span><p>" + esc(b) + "</p></div>";
-      })
-      .join("");
-
     // Visual-first rule: if original figures[] are provided, render original images as first-class citizens!
     // Never replace original figures with redrawn SVG. Fall back to chartType SVG only for legacy items without figures[].
     var visualHtml = "";
@@ -632,11 +626,13 @@
         "</div>";
     }
 
-    var chinaHtml = (item.chinaContext || [])
+    var chinaList = item.chinaContext || [];
+    var chinaHtml = chinaList
       .map(function (c) {
         return '<div class="china-item"><b>' + esc(c.label) + "</b><p>" + esc(c.text) + "</p></div>";
       })
       .join("");
+    var chinaGridCls = "china-strip" + (chinaList.length ? " cnt-" + Math.min(chinaList.length, 4) : "");
 
     var readerBtnHtml = "";
     if (hasFull) {
@@ -661,12 +657,11 @@
     }
 
     var detailParts = [];
-    if (deltaHtml) detailParts.push('<div class="delta-pair">' + deltaHtml + "</div>");
     if (chinaHtml) {
       detailParts.push(
         '<div class="card">' +
-          '<div class="card-head"><h3>' + esc(item.chinaContextTitle || "国内对照与延伸") + "</h3></div>" +
-          '<div class="china-strip">' + chinaHtml + "</div>" +
+          '<div class="card-head"><h3>' + esc(item.chinaContextTitle || "对国内相关领域的启示") + "</h3></div>" +
+          '<div class="' + chinaGridCls + '">' + chinaHtml + "</div>" +
           renderSources(item.sources, "事实来源", "fact") +
         "</div>"
       );
@@ -679,16 +674,19 @@
 
     var tags = [item.org].concat(cluster ? [cluster] : []);
     var confBadgeHtml = isConfidential ? ' <span class="conf-badge">内部研讨 · 请勿外传</span>' : "";
+    var foldLabel = chinaHtml && postCmts.length
+      ? "对国内相关领域的启示与外部讨论"
+      : (chinaHtml ? "对国内相关领域的启示" : "外部观点与讨论");
 
     return (
-      '<section class="screen trend-screen" id="' + esc(item.id) + '" data-trend-cluster="' + esc(cluster) + '" data-nav-group="B 机构观点与核心趋势" data-nav-code="' + esc(item.code) + '" data-nav-title="' + esc(item.title) + '">' +
+      '<section class="screen trend-screen" id="' + esc(item.id) + '" data-trend-cluster="' + esc(cluster) + '" data-nav-group="B 机构观点" data-nav-code="' + esc(item.code) + '" data-nav-title="' + esc(item.title) + '">' +
         '<div class="wrap">' +
           renderEyebrow(item.code, tags, item.reportTitle || "") +
           '<h2 class="slide-title reveal"><span>' + esc(item.title) + "</span>" + confBadgeHtml + "</h2>" +
           renderVerdict(item.quote, "核心判断") +
           readerBtnHtml +
           visualHtml +
-          (detailParts.length ? renderCollapsible("报告细项与国内对照", detailParts.join("")) : "") +
+          (detailParts.length ? renderCollapsible(foldLabel, detailParts.join("")) : "") +
         "</div>" +
       "</section>"
     );

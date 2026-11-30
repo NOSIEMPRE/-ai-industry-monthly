@@ -216,8 +216,9 @@
       .replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
   }
 
-  function renderPodcastIndex(episodes) {
+  function renderPodcastIndex(episodes, parentCode) {
     if (!episodes || !episodes.length) return "";
+    var codePrefix = parentCode || "B9";
     return (
       '<div class="podcast-grid">' +
         episodes
@@ -227,7 +228,7 @@
             if (hasEpFull) {
               reportsById[epId] = {
                 id: epId,
-                code: "B11." + (idx + 1),
+                code: codePrefix + "." + (idx + 1),
                 org: ep.show + (ep.guests ? " · " + ep.guests : ""),
                 title: ep.title,
                 reportTitle: ep.show + " · " + (ep.date || ""),
@@ -662,7 +663,7 @@
           "</div>";
       }
     } else if (item.contentType === "podcast-index" && item.episodes && item.episodes.length) {
-      visualHtml = '<div class="reveal d2">' + renderPodcastIndex(item.episodes) + "</div>";
+      visualHtml = '<div class="reveal d2">' + renderPodcastIndex(item.episodes, item.code) + "</div>";
     } else if (item.contentType === "memo") {
       // No-image longform memo (e.g., Startup Research 中国LLM讨论纪要) — clean typography, never fake a chart
       visualHtml = "";
@@ -2340,7 +2341,9 @@
   }
 
   var GLOSS_PROSE_SELECTOR = [
+    ".verdict-statement",
     ".verdict-body",
+    ".exec-verdict",
     ".news-bg-strip p",
     ".timeline > div",
     ".debate-dim p",
@@ -2501,7 +2504,8 @@
       backdrop.classList.remove("open");
       backdrop.setAttribute("aria-hidden", "true");
 
-      var rect = trigger.getBoundingClientRect();
+      var rects = trigger.getClientRects();
+      var rect = (rects && rects.length ? rects[0] : trigger.getBoundingClientRect());
       var vw = window.innerWidth;
       var vh = window.innerHeight;
       var popW = Math.min(320, vw - 28);

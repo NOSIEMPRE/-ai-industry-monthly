@@ -188,10 +188,6 @@
 
   function renderFigureCard(fig, idx, eager) {
     if (!fig || !fig.src) return "";
-    var pageStr = fig.page != null && fig.page !== "" ? String(fig.page) : "";
-    var pageBadge = pageStr
-      ? '<span class="fig-page">' + esc(/^\d+$/.test(pageStr) ? "P." + pageStr : pageStr) + "</span>"
-      : "";
     var srcLink = fig.sourceUrl
       ? '<a class="fig-src-link" href="' + esc(fig.sourceUrl) + '" target="_blank" rel="noopener noreferrer">原图出处 ↗</a>'
       : "";
@@ -203,8 +199,7 @@
           '<span class="chart-zoom-hint">⤢ 放大原图</span>' +
         "</div>" +
         '<figcaption class="orig-fig-cap">' +
-          pageBadge +
-          "<span>" + esc(fig.caption || "") + "</span>" +
+          '<span class="fig-cap-text">' + esc(fig.caption || "") + "</span>" +
           srcLink +
         "</figcaption>" +
       "</figure>"

@@ -8,7 +8,7 @@ window.MONTHLY_DATA.trends = [
     "publishDate": "2026-11-30",
     "reportTitle": "Cybersecurity Monday: The COVID Moment Is Here · SemiAnalysis",
     "reportUrl": "https://semianalysis.com/p/cybersecurity-monday-the-covid-moment",
-    "title": "Cybersecurity Monday（网络安全周一）",
+    "title": "Cybersecurity Monday",
     "quote": "模型能力跃升与开源低成本推理普及，正大幅拉低自动化漏洞挖掘与网络攻击门槛，使攻防格局进一步向攻击方倾斜。大量潜伏多年的软件老漏洞、供应链凭据泄露以及新兴 GPU 云的数据留存失守，正在将网络安全推向全行业集中暴露期，前沿模型实验室与大型企业均将网络防御视为下一阶段刚性投入，而快速打补丁并可控回滚的变更管理能力将成为真正分水岭。",
     "editorNote": "",
     "figures": [

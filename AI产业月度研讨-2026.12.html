@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/styles.css?v=20261201v1">
+  <link rel="stylesheet" href="assets/styles.css?v=20261201v19">
 </head>
 <body>
 
@@ -31,7 +31,7 @@
     </div>
     <div class="counter">
       <button id="prev" type="button" aria-label="上一页">◀</button>
-      <span id="pc">01 / 03</span>
+      <span id="pc">01 / --</span>
       <button id="next" type="button" aria-label="下一页">▶</button>
     </div>
   </header>
@@ -55,29 +55,44 @@
   <!-- Main Deck Container (Data-Driven) -->
   <main id="deck"></main>
 
-  <!-- Modular Monthly Data (2026.12 Rolling Demo) -->
-  <script src="data/2026-12/meta.js?v=20261201v1"></script>
-  <!-- Part A: Key Industry News -->
-  <script src="data/2026-12/part-a/news.js?v=20261201v1"></script>
-  <!-- Part B: Institutional Research & Core Trends -->
-  <script src="data/2026-12/part-b/trends.js?v=20261201v1"></script>
-  <!-- Part C: Funding Overview -> Unified Macro -> US/Overseas Deals -> China Deals -->
-  <script src="data/2026-12/part-c/overview.js?v=20261201v1"></script>
-  <script src="data/2026-12/part-c/macro.js?v=20261201v1"></script>
-  <script src="data/2026-12/part-c/deals-us.js?v=20261201v1"></script>
-  <script src="data/2026-12/part-c/deals-china.js?v=20261201v1"></script>
-  <!-- Part D: Industry Maps -->
-  <script src="data/2026-12/part-d/embodied.js?v=20261201v1"></script>
-  <script src="data/2026-12/part-d/compute.js?v=20261201v1"></script>
-  <!-- Part E: Key Discussion Topics -->
-  <script src="data/2026-12/part-e/topics.js?v=20261201v1"></script>
+  <!-- Unified Multi-Issue Registry (Defaults to 2026-12, Supports Switching to 2026-11) -->
+  <script src="data/issues.js?v=20261201v19"></script>
+  <script>
+    (function () {
+      var VERSION = "20261201v19";
+      window.MONTHLY_FORCE_ISSUE = "2026-12";
+      window.MONTHLY_TAB_BASE = "index.html";
+      var issues = window.MONTHLY_ISSUES || [];
+      var params = new URLSearchParams(window.location.search || "");
+      var requested = params.get("issue") || window.MONTHLY_FORCE_ISSUE;
+      var active = null;
+      for (var i = 0; i < issues.length; i++) {
+        if (issues[i].id === requested || issues[i].code === requested) {
+          active = issues[i];
+          break;
+        }
+      }
+      if (!active && issues.length) active = issues[issues.length - 1];
+      window.MONTHLY_ACTIVE_ISSUE = active ? active.id : requested;
 
-  <!-- Cross-Issue Commercial & AI Industry Glossary -->
-  <script src="data/glossary.js?v=20261201v1"></script>
+      var queue = (active ? active.scripts : []).concat([
+        "data/glossary.js",
+        "assets/logos.js",
+        "assets/charts.js",
+        "assets/app.js"
+      ]);
 
-  <!-- Visualization, Brand Marks & Interactive Deck Engine -->
-  <script src="assets/logos.js?v=20261201v1"></script>
-  <script src="assets/charts.js?v=20261201v1"></script>
-  <script src="assets/app.js?v=20261201v1"></script>
+      function loadNext(idx) {
+        if (idx >= queue.length) return;
+        var s = document.createElement("script");
+        s.src = queue[idx] + "?v=" + VERSION;
+        s.async = false;
+        s.onload = function () { loadNext(idx + 1); };
+        s.onerror = function () { loadNext(idx + 1); };
+        document.body.appendChild(s);
+      }
+      loadNext(0);
+    })();
+  </script>
 </body>
 </html>

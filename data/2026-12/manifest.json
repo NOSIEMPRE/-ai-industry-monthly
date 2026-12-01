@@ -74,6 +74,15 @@
     },
     {
       "part": "D",
+      "id": "part-d-cybersecurity",
+      "name": "D1 · 网络安全与 AI 防御产业图谱",
+      "file": "data/2026-12/part-d/cybersecurity.js",
+      "cadence": "月度滚动更新",
+      "status": "in-progress",
+      "notes": "已完成四层十环节 v1 图谱（核心技术、代表产品、商业化与 2026 动向），待结合 Grokbot 图谱进一步对齐精修"
+    },
+    {
+      "part": "D",
       "id": "part-d-embodied",
       "name": "D1–D2 · 具身智能图谱与标杆案例",
       "file": "data/2026-12/part-d/embodied.js",

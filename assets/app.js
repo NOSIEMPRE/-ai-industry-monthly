@@ -394,7 +394,7 @@
         '<div class="verdict-rail">' +
           '<span class="verdict-kicker"><i aria-hidden="true"></i>' + esc(label || "核心判断") + "</span>" +
         "</div>" +
-        '<p class="verdict-statement">' + esc(text) + "</p>" +
+        '<p class="verdict-statement">' + renderInline(text) + "</p>" +
       "</div>"
     );
   }
@@ -1220,17 +1220,17 @@
           return (
             '<li class="inspector-row">' +
               '<span class="inspector-lead">' + tierDot + "<span>" + esc(it.label) + "</span></span>" +
-              '<span class="inspector-item-text">' + metaHtml + esc(it.text) + "</span>" +
+              '<span class="inspector-item-text">' + metaHtml + renderInline(it.text) + "</span>" +
             "</li>"
           );
         })
         .join("");
       var footHtml = nd.bizModel
-        ? '<div class="inspector-foot' + (hasTier ? " has-tier" : "") + '"><span class="inspector-foot-tag">商业模式</span><span class="inspector-item-text">' + esc(nd.bizModel) + "</span></div>"
+        ? '<div class="inspector-foot' + (hasTier ? " has-tier" : "") + '"><span class="inspector-foot-tag">商业模式</span><span class="inspector-item-text">' + renderInline(nd.bizModel) + "</span></div>"
         : "";
       return '<ul class="inspector-list' + (hasTier ? " has-tier" : "") + '">' + rows + "</ul>" + footHtml;
     }
-    return '<p class="inspector-text">' + esc(nd.detail || "") + "</p>";
+    return '<p class="inspector-text">' + renderInline(nd.detail || "") + "</p>";
   }
 
   function renderMapSpotlights(spotlights) {
@@ -1245,8 +1245,8 @@
               return (
                 "<tr>" +
                   '<td class="spot-dim">' + esc(r[0]) + "</td>" +
-                  "<td>" + esc(r[1]) + "</td>" +
-                  "<td>" + esc(r[2]) + "</td>" +
+                  "<td>" + renderInline(r[1]) + "</td>" +
+                  "<td>" + renderInline(r[2]) + "</td>" +
                 "</tr>"
               );
             })
@@ -1260,7 +1260,7 @@
                   return (
                     '<div class="spot-step">' +
                       '<div class="spot-step-head"><span class="spot-step-num">' + esc(st.num) + "</span><strong>" + esc(st.title) + "</strong></div>" +
-                      "<p>" + esc(st.desc) + "</p>" +
+                      "<p>" + renderInline(st.desc) + "</p>" +
                     "</div>"
                   );
                 })
@@ -1274,7 +1274,7 @@
                   return (
                     '<div class="spot-case">' +
                       '<div class="spot-case-head"><strong>' + esc(it.name) + '</strong><span class="spot-case-meta">' + esc(it.meta) + "</span></div>" +
-                      '<p class="spot-case-desc">' + esc(it.desc) + "</p>" +
+                      '<p class="spot-case-desc">' + renderInline(it.desc) + "</p>" +
                     "</div>"
                   );
                 })
@@ -1287,7 +1287,7 @@
             return (
               '<div class="spot-takeaway">' +
                 '<span class="spot-takeaway-label">' + esc(tk.label) + "</span>" +
-                '<span class="spot-takeaway-text">' + esc(tk.text) + "</span>" +
+                '<span class="spot-takeaway-text">' + renderInline(tk.text) + "</span>" +
               "</div>"
             );
           })
@@ -1402,7 +1402,7 @@
 
     var migHtml = (cm.migration || [])
       .map(function (m) {
-        return '<div class="migration-card"><b>' + esc(m.step) + "</b><p>" + esc(m.text) + "</p></div>";
+        return '<div class="migration-card"><b>' + esc(m.step) + "</b><p>" + renderInline(m.text) + "</p></div>";
       })
       .join("");
 
@@ -1410,7 +1410,7 @@
     var spotlightsOnTop = cm.spotlightsPosition === "top" && !!spotlightsHtml;
 
     var ruleBarHtml = cm.inclusionRule
-      ? '<div class="inclusion-bar reveal d1"><span class="inclusion-label">收录口径</span><p>' + esc(cm.inclusionRule) + "</p></div>"
+      ? '<div class="inclusion-bar reveal d1"><span class="inclusion-label">收录口径</span><p>' + renderInline(cm.inclusionRule) + "</p></div>"
       : "";
 
     var valueStripHtml = cm.valueHighlights && cm.valueHighlights.length
@@ -1421,7 +1421,7 @@
                 '<div class="value-anchor-card">' +
                   '<div class="va-label">' + esc(vh.label) + "</div>" +
                   '<strong class="va-val">' + esc(vh.value) + "</strong>" +
-                  '<p class="va-note">' + esc(vh.note) + "</p>" +
+                  '<p class="va-note">' + renderInline(vh.note) + "</p>" +
                 "</div>"
               );
             })
@@ -1484,8 +1484,8 @@
         return (
           "<tr>" +
             '<td class="vc-track">' + esc(r.track) + "</td>" +
-            "<td>" + esc(r.us) + "</td>" +
-            "<td>" + esc(r.cn) + "</td>" +
+            "<td>" + renderInline(r.us) + "</td>" +
+            "<td>" + renderInline(r.cn) + "</td>" +
             '<td class="vc-status-cell"><span class="vc-status tone-' + esc(r.statusTone || "gap") + '">' + esc(r.status) + "</span></td>" +
           "</tr>"
         );
@@ -1499,7 +1499,7 @@
             return (
               '<li class="bb-row">' +
                 '<span class="bb-row-label">' + esc(rw.label) + "</span>" +
-                '<span class="bb-row-text">' + esc(rw.text) + "</span>" +
+                '<span class="bb-row-text">' + renderInline(rw.text) + "</span>" +
               "</li>"
             );
           })
@@ -2337,7 +2337,7 @@
     rowsEl.innerHTML = rows
       .filter(function (r) { return !!r.text; })
       .map(function (r) {
-        return '<div class="cp-row"><dt>' + esc(r.label) + '</dt><dd class="cp-row-text">' + esc(r.text) + "</dd></div>";
+        return '<div class="cp-row"><dt>' + esc(r.label) + '</dt><dd class="cp-row-text">' + renderInline(r.text) + "</dd></div>";
       })
       .join("");
 

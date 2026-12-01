@@ -1372,6 +1372,15 @@
       })
       .join("");
 
+    var regionHtml = cm.regionFilter
+      ? '<span class="lens-divider" aria-hidden="true"></span>' +
+        '<div class="lens-pills" data-chain-region role="group" aria-label="地区筛选">' +
+          '<button type="button" class="lens-btn active" data-region="all">全球</button>' +
+          '<button type="button" class="lens-btn" data-region="global">海外</button>' +
+          '<button type="button" class="lens-btn" data-region="cn">中国</button>' +
+        "</div>"
+      : "";
+
     var legendHtml = cm.legend && cm.legend.length
       ? '<div class="tier-legend reveal d1">' +
           cm.legend
@@ -1415,7 +1424,10 @@
         '<div class="wrap">' +
           '<div class="lens-bar reveal">' +
             renderEyebrow(cm.code, cm.eyebrowTags || ["产业图谱"], "") +
-            '<div class="lens-pills" data-chain-lens role="group" aria-label="图谱分析视角">' + lensHtml + "</div>" +
+            '<div class="lens-controls">' +
+              '<div class="lens-pills" data-chain-lens role="group" aria-label="图谱分析视角">' + lensHtml + "</div>" +
+              regionHtml +
+            "</div>" +
           "</div>" +
           '<h2 class="slide-title reveal"><span>' + esc(cm.title) + "</span></h2>" +
           renderVerdict(cm.thesis, "核心判断") +
@@ -2127,28 +2139,37 @@
     });
 
     var lensWrap = mapSec.querySelector("[data-chain-lens]");
+    var regionWrap = mapSec.querySelector("[data-chain-region]");
     var isChipFilter = mapSec.getAttribute("data-chip-filter") === "1";
     if (lensWrap) {
       var lensBtns = [].slice.call(lensWrap.querySelectorAll(".lens-btn"));
+      var regionBtns = regionWrap ? [].slice.call(regionWrap.querySelectorAll(".lens-btn")) : [];
       var allChips = isChipFilter ? [].slice.call(stagesEl.querySelectorAll(".cyber-chip")) : [];
-      lensBtns.forEach(function (lb) {
-        lb.addEventListener("click", function () {
-          var lens = lb.getAttribute("data-lens");
-          lensBtns.forEach(function (b) { b.classList.toggle("active", b === lb); });
-          if (lens === "all") {
+      var activeLens = "all";
+      var activeRegion = "all";
+
+      function applyChainFilters() {
+        if (isChipFilter) {
+          var isFiltering = activeLens !== "all" || activeRegion !== "all";
+          if (!isFiltering) {
             stagesEl.classList.remove("lens-active", "china-lens", "chip-filter-active");
             nodeBtns.forEach(function (n) { n.classList.remove("dimmed", "highlighted"); });
             allChips.forEach(function (ch) { ch.classList.remove("chip-match", "chip-dim"); });
-          } else if (isChipFilter) {
+          } else {
             stagesEl.classList.add("lens-active", "chip-filter-active");
-            stagesEl.classList.toggle("china-lens", lens === "china");
+            stagesEl.classList.toggle("china-lens", activeRegion === "cn" || activeLens === "china");
             nodeBtns.forEach(function (n) {
               var chips = [].slice.call(n.querySelectorAll(".cyber-chip"));
               var hitCount = 0;
               chips.forEach(function (ch) {
-                var hit = lens === "china"
-                  ? ch.getAttribute("data-cn") === "1"
-                  : ch.getAttribute("data-tier") === lens;
+                var isCn = ch.getAttribute("data-cn") === "1";
+                var tierHit = activeLens === "all"
+                  ? true
+                  : (activeLens === "china" ? isCn : ch.getAttribute("data-tier") === activeLens);
+                var regionHit = activeRegion === "all"
+                  ? true
+                  : (activeRegion === "cn" ? isCn : !isCn);
+                var hit = tierHit && regionHit;
                 ch.classList.toggle("chip-match", hit);
                 ch.classList.toggle("chip-dim", !hit);
                 if (hit) hitCount++;
@@ -2156,16 +2177,37 @@
               n.classList.toggle("highlighted", hitCount > 0);
               n.classList.toggle("dimmed", hitCount === 0);
             });
+          }
+        } else {
+          if (activeLens === "all") {
+            stagesEl.classList.remove("lens-active", "china-lens");
+            nodeBtns.forEach(function (n) { n.classList.remove("dimmed", "highlighted"); });
           } else {
             stagesEl.classList.add("lens-active");
-            stagesEl.classList.toggle("china-lens", lens === "china");
+            stagesEl.classList.toggle("china-lens", activeLens === "china");
             nodeBtns.forEach(function (n) {
               var tags = (n.getAttribute("data-lenses") || "").split(",");
-              var hit = tags.indexOf(lens) !== -1;
+              var hit = tags.indexOf(activeLens) !== -1;
               n.classList.toggle("highlighted", hit);
               n.classList.toggle("dimmed", !hit);
             });
           }
+        }
+      }
+
+      lensBtns.forEach(function (lb) {
+        lb.addEventListener("click", function () {
+          activeLens = lb.getAttribute("data-lens");
+          lensBtns.forEach(function (b) { b.classList.toggle("active", b === lb); });
+          applyChainFilters();
+        });
+      });
+
+      regionBtns.forEach(function (rb) {
+        rb.addEventListener("click", function () {
+          activeRegion = rb.getAttribute("data-region");
+          regionBtns.forEach(function (b) { b.classList.toggle("active", b === rb); });
+          applyChainFilters();
         });
       });
     }

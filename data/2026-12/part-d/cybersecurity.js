@@ -20,9 +20,9 @@ window.MONTHLY_DATA.maps.cybersecurity = {
       note: "SemiAnalysis 测算前沿模型防御商业化年化新增收入，大企业单笔年约已达千万至上亿美元"
     },
     {
-      label: "AI 攻击 vs 事后排查成本",
+      label: "AI 攻击 vs 复盘成本（Hugging Face 案例）",
       value: "$12.3K vs $400K",
-      note: "自建算力跑 700 个 AI 智能体攻击仅花 1.23 万美元，安全机构事后排查单次耗 40 万美元，全年漏洞破 10.7 万个"
+      note: "SemiAnalysis 测算，开源模型自建算力复现 700 智能体攻击仅花 1.23 万美元，评估机构 METR 事后翻查日志复盘耗 40 万美元"
     },
     {
       label: "2026 头部并购规模",
@@ -31,20 +31,19 @@ window.MONTHLY_DATA.maps.cybersecurity = {
     }
   ],
   chipFilter: true,
+  regionFilter: true,
   legend: [
     { tier: "legacy", label: "传统网安平台" },
     { tier: "bigtech", label: "大厂与模型实验室" },
-    { tier: "ainative", label: "独立 AI 原生初创" },
-    { tier: "cn", label: "中国玩家（虚线框）" }
+    { tier: "ainative", label: "独立 AI 原生初创" }
   ],
   cashflowLabel: "预算与格局流向",
   cashflow: "企业合规预算 + 新增 AI 防御预算 → 传统平台靠并购整合单品、模型实验室直供高端防御、AI 原生独角兽切分数据与权限等增量软件",
   lenses: [
-    { key: "all", label: "全览视图" },
+    { key: "all", label: "全部阵营" },
     { key: "legacy", label: "传统网安平台" },
     { key: "bigtech", label: "大厂与模型实验室" },
-    { key: "ainative", label: "独立 AI 原生初创" },
-    { key: "china", label: "中国生态" }
+    { key: "ainative", label: "独立 AI 原生初创" }
   ],
   stages: [
     {
@@ -148,13 +147,14 @@ window.MONTHLY_DATA.maps.cybersecurity = {
           players: [
             { name: "Chainguard", note: "$3.5B-$4B", tier: "ainative", hot: true },
             { name: "HiddenLayer", note: "$156M", tier: "ainative" },
+            { name: "瑞莱智慧 RealAI", note: "大模型安全", tier: "ainative", cn: true, hot: true },
             { name: "Palo Alto", note: "并Protect AI", tier: "legacy" },
             { name: "Check Point", note: "并Lakera $300M", tier: "legacy" },
             { name: "OpenAI", note: "并Promptfoo", tier: "bigtech", hot: true },
             { name: "深信服", note: "GenAI网关", tier: "legacy", cn: true }
           ],
           detailItems: [
-            { label: "AI 原生", tier: "ainative", meta: "供应链壁垒高", text: "Chainguard（估值 $3.5B–$4B）以零 CVE 极简容器镜像与 Wolfi 开源底座切断 LiteLLM 类软件供应链投毒，HiddenLayer 保持独立专注模型运行时对抗防护。" },
+            { label: "AI 原生", tier: "ainative", meta: "供应链与模型护栏", text: "海外 Chainguard（估值 $3.5B–$4B）以零 CVE 极简容器镜像切断供应链投毒，HiddenLayer 专注对抗防护，国内瑞莱智慧 RealAI（清华系，2026 年获数亿元 B 轮）以安全 Token 与大模型防火墙切入政企与金融核心场景。" },
             { label: "传统平台", tier: "legacy", meta: "密集并购补齐", text: "Palo Alto 收购 Protect AI 构筑 Prisma AIRS，Check Point 3 亿美元收购 Lakera 补齐提示词防火墙，国内深信服推出 GenAI 访问网关防员工向外部模型泄密。" },
             { label: "大厂生态", tier: "bigtech", meta: "原生评估闭环", text: "OpenAI 收购主流大模型红队与提示词评估平台 Promptfoo 并融入 Frontier 企业平台，直接内化模型评测与护栏能力。" }
           ],
@@ -198,11 +198,12 @@ window.MONTHLY_DATA.maps.cybersecurity = {
             { name: "Palo Alto", note: "Unit 42", tier: "legacy" },
             { name: "绿盟科技", note: "风云卫", tier: "legacy", cn: true },
             { name: "XBOW", note: "$1B+独角兽", tier: "ainative", hot: true },
+            { name: "墨云科技", note: "AI渗透", tier: "ainative", cn: true },
             { name: "pwn.ai / Calif", tier: "ainative" }
           ],
           detailItems: [
-            { label: "大厂生态", tier: "bigtech", meta: "直签八九位数大单", text: "Anthropic 推 Project Glasswing（Claude Mythos），OpenAI 推 Daybreak 并洽购 Trail of Bits，中国 DeepSeek / GLM 5.3 / Qwen 4 / Kimi 开源模型稳居全球高性价比攻防底座第一梯队。" },
-            { label: "AI 原生", tier: "ainative", meta: "自主渗透新独角兽", text: "XBOW（估值 $1B+）用多智能体替代人工渗透外包，轻量化团队 pwn.ai 与 Calif 借前沿模型接连挖出 PwnEscape 与潜伏 14 年的 PHP2Shell。" },
+            { label: "大厂生态", tier: "bigtech", meta: "直签千万至上亿大单", text: "Anthropic 推 Project Glasswing（Claude Mythos），OpenAI 推 Daybreak 并洽购 Trail of Bits，中国 DeepSeek / GLM 5.3 / Qwen 4 / Kimi 开源模型稳居全球高性价比攻防底座第一梯队。" },
+            { label: "AI 原生", tier: "ainative", meta: "自主渗透新锐", text: "海外 XBOW（估值 $1B+）用多智能体替代人工渗透外包，pwn.ai 与 Calif 借前沿模型挖出高危零日漏洞，国内墨云科技以 Vackbot 与 VackGPT 发力自动化 AI 渗透验证。" },
             { label: "传统平台", tier: "legacy", meta: "生态合作防御", text: "Palo Alto Unit 42 整合 OpenAI 与 Anthropic 模型推出持续前沿防御，绿盟科技以 SecLLM 风云卫发力自动化红队与漏洞挖掘。" }
           ],
           bizModel: "前沿实验室直接向大企业签八至九位数美元年度防御合约，独立自主渗透平台按资产面与扫描频次订阅。"
@@ -260,18 +261,19 @@ window.MONTHLY_DATA.maps.cybersecurity = {
           title: "反社工、邮件与多模态鉴伪",
           sub: "深度伪造语音/视频演练 · 品牌防冒充 · 实时鉴伪",
           tag: "硅谷高复购蓝海",
-          lenses: ["ainative"],
+          lenses: ["ainative", "china"],
           players: [
             { name: "Abnormal Security", note: "$5.1B", tier: "ainative", hot: true },
             { name: "Adaptive Security", note: "a16z+OAI $146M", tier: "ainative", hot: true },
             { name: "Doppel", note: "$600M+", tier: "ainative", hot: true },
             { name: "Reality Defender", note: "KPMG入股", tier: "ainative" },
+            { name: "瑞莱智慧 RealAI", note: "DeepReal鉴伪", tier: "ainative", cn: true, hot: true },
             { name: "Hoxhunt", tier: "ainative" }
           ],
           detailItems: [
             { label: "邮件与行为防线", tier: "ainative", meta: "$5.1B 独立龙头", text: "Abnormal Security（ARR 超 $200M）以行为数据科学阻断 AI 生成的高仿真商务钓鱼与账号接管，已成独立 AI 安全商业化标杆。" },
             { label: "反社工与防冒充", tier: "ainative", meta: "a16z + OpenAI 重仓", text: "Adaptive Security 为 OpenAI Startup Fund 网安首投，用高仿真 CEO 语音与视频克隆演练员工防骗，Doppel（$600M+）跨社媒与暗网关停品牌仿冒。" },
-            { label: "实时多模态鉴伪", tier: "ainative", meta: "嵌入核身与会议", text: "Reality Defender 获 KPMG 战略入股，将音视频深度伪造实时检测嵌入金融核身、客服中心与政企会议，国内企业级 SaaS 仍处早期蓝海。" }
+            { label: "实时多模态鉴伪", tier: "ainative", meta: "中美双线落地", text: "海外 Reality Defender 获 KPMG 战略入股切入金融核身与会议鉴伪，国内瑞莱智慧 RealAI 推出 DeepReal 平台与实时视频通话鉴伪产品，但企业级反社工仿真培训 SaaS 仍处蓝海。" }
           ],
           bizModel: "零底层 IT 改造、按企业员工人头或检测调用量收年度订阅费，直接承接刚性安全合规培训与金融反诈预算。"
         }

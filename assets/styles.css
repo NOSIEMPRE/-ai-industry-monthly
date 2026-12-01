@@ -4942,11 +4942,23 @@ a.pano-chip:hover {
 }
 
 /* ==================== D1 Market-Position Tier Legend & Chip Fusion ==================== */
+.lens-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.lens-divider {
+  display: inline-block;
+  width: 1px;
+  height: 18px;
+  background: var(--line-strong);
+}
 .tier-legend {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   margin-bottom: 10px;
   padding: 6px 12px;
   background: var(--bg-soft);
@@ -4980,27 +4992,24 @@ a.pano-chip:hover {
 .cyber-chip.tier-ainative .chip-tier-dot {
   background: #D97706;
 }
-.tier-dot.tier-cn {
-  width: 12px;
-  height: 7px;
-  border-radius: 1px;
-  background: transparent;
-  border: 1.5px dashed #2563EB;
+[data-chip-filter="1"] .cyber-chip.cn {
+  border-style: solid;
+  border-color: var(--line-strong);
 }
-.cyber-chip.tier-ainative.hot {
+[data-chip-filter="1"] .cyber-chip.tier-ainative.hot {
   background: #FFFBEB;
   border-color: #FCD34D;
   color: #92400E;
 }
-.cyber-chip.tier-ainative.hot .cyber-chip-note {
+[data-chip-filter="1"] .cyber-chip.tier-ainative.hot .cyber-chip-note {
   color: #B45309;
 }
-.cyber-chip.tier-legacy.hot {
+[data-chip-filter="1"] .cyber-chip.tier-legacy.hot {
   background: #F1F5F9;
   border-color: #94A3B8;
   color: #0F172A;
 }
-.cyber-chip.tier-bigtech.hot {
+[data-chip-filter="1"] .cyber-chip.tier-bigtech.hot {
   background: #EFF6FF;
   border-color: #93C5FD;
   color: #1E40AF;

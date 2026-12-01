@@ -32,13 +32,12 @@ window.MONTHLY_DATA.maps.cybersecurity = {
   ],
   chipFilter: true,
   regionFilter: true,
+  enableProfiles: true,
   legend: [
     { tier: "legacy", label: "传统网安平台" },
     { tier: "bigtech", label: "大厂与模型实验室" },
     { tier: "ainative", label: "独立 AI 原生初创" }
   ],
-  cashflowLabel: "预算与格局流向",
-  cashflow: "企业合规预算 + 新增 AI 防御预算 → 传统平台靠并购整合单品、模型实验室直供高端防御、AI 原生独角兽切分数据与权限等增量软件",
   lenses: [
     { key: "all", label: "全部阵营" },
     { key: "legacy", label: "传统网安平台" },

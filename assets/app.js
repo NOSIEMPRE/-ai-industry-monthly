@@ -1328,13 +1328,19 @@
               title: nd.title,
               node: nd
             };
+            var profilesMap = (cm.enableProfiles && data.companyProfiles) ? data.companyProfiles : null;
             var playersHtml = (nd.players || [])
               .map(function (pl) {
                 var tierCls = pl.tier ? " tier-" + esc(pl.tier) : "";
-                var cls = "cyber-chip" + tierCls + (pl.hot ? " hot" : "") + (pl.cn ? " cn" : "");
+                var pKey = pl.profileKey || pl.name;
+                var hasProf = !!(profilesMap && profilesMap[pKey]);
+                var cls = "cyber-chip" + tierCls + (pl.hot ? " hot" : "") + (pl.cn ? " cn" : "") + (hasProf ? " has-profile" : "");
                 var dotHtml = pl.tier ? '<i class="chip-tier-dot"></i>' : "";
                 var lbl = esc(pl.name) + (pl.note ? ' <em class="cyber-chip-note">' + esc(pl.note) + "</em>" : "");
-                var attrs = (pl.tier ? ' data-tier="' + esc(pl.tier) + '"' : "") + (pl.cn ? ' data-cn="1"' : "");
+                var attrs =
+                  (pl.tier ? ' data-tier="' + esc(pl.tier) + '"' : "") +
+                  (pl.cn ? ' data-cn="1"' : "") +
+                  (hasProf ? ' data-profile-key="' + esc(pKey) + '" data-sector-idx="' + currentIdx + '" role="button" tabindex="0" title="点击查看公司商业化档案"' : "");
                 return '<span class="' + cls + '"' + attrs + ">" + dotHtml + lbl + "</span>";
               })
               .join("");
@@ -1383,11 +1389,14 @@
 
     var legendHtml = cm.legend && cm.legend.length
       ? '<div class="tier-legend reveal d1">' +
-          cm.legend
-            .map(function (lg) {
-              return '<span class="tier-legend-item"><i class="tier-dot tier-' + esc(lg.tier) + '"></i>' + esc(lg.label) + "</span>";
-            })
-            .join("") +
+          '<div class="tier-legend-items">' +
+            cm.legend
+              .map(function (lg) {
+                return '<span class="tier-legend-item"><i class="tier-dot tier-' + esc(lg.tier) + '"></i>' + esc(lg.label) + "</span>";
+              })
+              .join("") +
+          "</div>" +
+          (cm.enableProfiles ? '<span class="tier-legend-hint">点击公司标签查看商业化调研档案</span>' : "") +
         "</div>"
       : "";
 
@@ -1398,6 +1407,7 @@
       .join("");
 
     var spotlightsHtml = renderMapSpotlights(cm.spotlights);
+    var spotlightsOnTop = cm.spotlightsPosition === "top" && !!spotlightsHtml;
 
     var ruleBarHtml = cm.inclusionRule
       ? '<div class="inclusion-bar reveal d1"><span class="inclusion-label">收录口径</span><p>' + esc(cm.inclusionRule) + "</p></div>"
@@ -1419,30 +1429,47 @@
         "</div>"
       : "";
 
+    var lensControlsHtml =
+      '<div class="lens-controls">' +
+        '<div class="lens-pills" data-chain-lens role="group" aria-label="图谱分析视角">' + lensHtml + "</div>" +
+        regionHtml +
+      "</div>";
+
+    var topBarHtml = spotlightsOnTop
+      ? '<div class="lens-bar reveal">' + renderEyebrow(cm.code, cm.eyebrowTags || ["产业图谱"], "") + "</div>"
+      : '<div class="lens-bar reveal">' + renderEyebrow(cm.code, cm.eyebrowTags || ["产业图谱"], "") + lensControlsHtml + "</div>";
+
+    var matrixBarHtml = spotlightsOnTop
+      ? '<div class="matrix-section-bar reveal d2">' +
+          '<h3 class="matrix-section-title">' + esc(cm.matrixHeading || "全景分类框架") + "</h3>" +
+          lensControlsHtml +
+        "</div>"
+      : "";
+
+    var inspectorRightHtml = cm.cashflow
+      ? '<div class="inspector-right"><span class="inspector-right-label">' + esc(cm.cashflowLabel || "预算与价值流向") + '</span><p class="inspector-right-val">' + esc(cm.cashflow) + "</p></div>"
+      : "";
+
     return (
       '<section class="screen" id="' + esc(cm.id) + '" data-chain-map="' + esc(mapKey || cm.id || "chain") + '"' + (cm.chipFilter ? ' data-chip-filter="1"' : "") + ' data-nav-group="D 产业图谱" data-nav-code="' + esc(cm.code) + '" data-nav-title="' + esc(cm.navTitle || cm.title) + '">' +
         '<div class="wrap">' +
-          '<div class="lens-bar reveal">' +
-            renderEyebrow(cm.code, cm.eyebrowTags || ["产业图谱"], "") +
-            '<div class="lens-controls">' +
-              '<div class="lens-pills" data-chain-lens role="group" aria-label="图谱分析视角">' + lensHtml + "</div>" +
-              regionHtml +
-            "</div>" +
-          "</div>" +
+          topBarHtml +
           '<h2 class="slide-title reveal"><span>' + esc(cm.title) + "</span></h2>" +
           renderVerdict(cm.thesis, "核心判断") +
           valueStripHtml +
           ruleBarHtml +
+          (spotlightsOnTop ? spotlightsHtml : "") +
+          matrixBarHtml +
           legendHtml +
           '<div class="mapping-board reveal d2" data-chain-stages>' + rowsHtml + "</div>" +
-          '<div class="compute-inspector reveal d2" data-chain-inspector>' +
+          '<div class="compute-inspector' + (cm.cashflow ? "" : " is-full") + ' reveal d2" data-chain-inspector>' +
             '<div class="inspector-left">' +
               '<div class="inspector-kicker" data-inspector-kicker>' + esc(cm.stages[0].code) + " · " + esc(cm.stages[0].name) + " / " + esc(firstNode.title) + "</div>" +
               '<div class="inspector-body" data-inspector-body>' + renderInspectorDetailHtml(firstNode) + "</div>" +
             "</div>" +
-            '<div class="inspector-right"><span class="inspector-right-label">' + esc(cm.cashflowLabel || "预算与价值流向") + '</span><p class="inspector-right-val">' + esc(cm.cashflow) + "</p></div>" +
+            inspectorRightHtml +
           "</div>" +
-          spotlightsHtml +
+          (spotlightsOnTop ? "" : spotlightsHtml) +
           (migHtml ? '<div class="migration-grid reveal d3">' + migHtml + "</div>" : "") +
           renderSources(cm.sources, "事实来源", "fact") +
         "</div>" +
@@ -2211,7 +2238,139 @@
         });
       });
     }
+
+    /* Company Commercial Profile Modal Trigger (D1 clickable chips) */
+    var profChips = [].slice.call(stagesEl.querySelectorAll(".cyber-chip.has-profile"));
+    if (profChips.length && data.companyProfiles) {
+      profChips.forEach(function (chip) {
+        function handleChipOpen(e) {
+          e.stopPropagation();
+          e.preventDefault();
+          var key = chip.getAttribute("data-profile-key");
+          var sIdx = parseInt(chip.getAttribute("data-sector-idx"), 10);
+          var entry = chainMapNodeRegistry[mapKey] && chainMapNodeRegistry[mapKey][sIdx];
+          openCompanyProfileModal(key, entry);
+        }
+        chip.addEventListener("click", handleChipOpen);
+        chip.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") handleChipOpen(e);
+        });
+      });
+    }
   });
+
+  var companyModalEl = null;
+  var TIER_LABELS = {
+    legacy: "传统网安平台",
+    bigtech: "大厂与模型实验室",
+    ainative: "独立 AI 原生初创"
+  };
+
+  function ensureCompanyProfileModal() {
+    if (companyModalEl) return companyModalEl;
+    companyModalEl = document.createElement("div");
+    companyModalEl.id = "companyProfileModal";
+    companyModalEl.className = "cp-modal";
+    companyModalEl.setAttribute("role", "dialog");
+    companyModalEl.setAttribute("aria-modal", "true");
+    companyModalEl.setAttribute("aria-hidden", "true");
+    companyModalEl.innerHTML =
+      '<div class="cp-backdrop" data-cp-close></div>' +
+      '<div class="cp-dialog">' +
+        '<div class="cp-head">' +
+          '<div class="cp-head-meta">' +
+            '<span class="cp-tier-pill" data-cp-tier></span>' +
+            '<span class="cp-region-pill" data-cp-region></span>' +
+            '<span class="cp-sector-pill" data-cp-sector></span>' +
+          "</div>" +
+          '<button type="button" class="cp-close" data-cp-close aria-label="关闭档案">×</button>' +
+        "</div>" +
+        '<h3 class="cp-name" data-cp-name></h3>' +
+        '<div class="cp-headline" data-cp-headline></div>' +
+        '<dl class="cp-rows" data-cp-rows></dl>' +
+        '<div class="cp-peers" data-cp-peers></div>' +
+      "</div>";
+    document.body.appendChild(companyModalEl);
+
+    [].slice.call(companyModalEl.querySelectorAll("[data-cp-close]")).forEach(function (el) {
+      el.addEventListener("click", closeCompanyProfileModal);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && companyModalEl.classList.contains("open")) {
+        closeCompanyProfileModal();
+      }
+    });
+    return companyModalEl;
+  }
+
+  function closeCompanyProfileModal() {
+    if (!companyModalEl) return;
+    companyModalEl.classList.remove("open");
+    companyModalEl.setAttribute("aria-hidden", "true");
+  }
+
+  function openCompanyProfileModal(profileKey, sectorEntry) {
+    var prof = data.companyProfiles && data.companyProfiles[profileKey];
+    if (!prof) return;
+    var modal = ensureCompanyProfileModal();
+    var tierEl = modal.querySelector("[data-cp-tier]");
+    var regEl = modal.querySelector("[data-cp-region]");
+    var secEl = modal.querySelector("[data-cp-sector]");
+    var nameEl = modal.querySelector("[data-cp-name]");
+    var headEl = modal.querySelector("[data-cp-headline]");
+    var rowsEl = modal.querySelector("[data-cp-rows]");
+    var peersEl = modal.querySelector("[data-cp-peers]");
+
+    tierEl.innerHTML = '<i class="tier-dot tier-' + esc(prof.tier || "legacy") + '"></i>' + esc(TIER_LABELS[prof.tier] || "代表玩家");
+    regEl.textContent = prof.region || "";
+    secEl.textContent = sectorEntry ? sectorEntry.title : "";
+    secEl.style.display = sectorEntry ? "" : "none";
+    nameEl.textContent = prof.name;
+    headEl.textContent = prof.headline || "";
+
+    var rows = [
+      { label: "基础信息", text: prof.basics },
+      { label: "产品与技术", text: prof.product },
+      { label: "商业化进展", text: prof.commercial },
+      { label: "AI 时代看点", text: prof.aiAngle }
+    ];
+    rowsEl.innerHTML = rows
+      .filter(function (r) { return !!r.text; })
+      .map(function (r) {
+        return '<div class="cp-row"><dt>' + esc(r.label) + '</dt><dd class="cp-row-text">' + esc(r.text) + "</dd></div>";
+      })
+      .join("");
+
+    if (sectorEntry && sectorEntry.node && sectorEntry.node.players) {
+      var peerHtml = sectorEntry.node.players
+        .map(function (pl) {
+          var k = pl.profileKey || pl.name;
+          if (!data.companyProfiles[k]) return "";
+          var active = k === profileKey ? " active" : "";
+          return '<button type="button" class="cp-peer-btn' + active + '" data-peer-key="' + esc(k) + '"><i class="tier-dot tier-' + esc(pl.tier || "legacy") + '"></i>' + esc(pl.name) + "</button>";
+        })
+        .join("");
+      if (peerHtml) {
+        peersEl.innerHTML = '<span class="cp-peers-label">同赛道代表公司</span><div class="cp-peers-list">' + peerHtml + "</div>";
+        peersEl.style.display = "";
+        [].slice.call(peersEl.querySelectorAll("[data-peer-key]")).forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openCompanyProfileModal(btn.getAttribute("data-peer-key"), sectorEntry);
+          });
+        });
+      } else {
+        peersEl.style.display = "none";
+      }
+    } else {
+      peersEl.style.display = "none";
+    }
+
+    if (typeof enhanceGlossaryTerms === "function") {
+      enhanceGlossaryTerms(modal);
+    }
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
 
   /* ==================== Interactive Panorama Map Lens (D1) ==================== */
   var panoLensWrap = document.getElementById("panoramaLens");
@@ -3045,6 +3204,7 @@
     ".spot-case-desc",
     ".vc-table td",
     ".bb-row-text",
+    ".cp-row-text",
     ".rr-thesis",
     ".rr-section p",
     ".rr-section li",

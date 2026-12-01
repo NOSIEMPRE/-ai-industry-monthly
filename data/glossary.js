@@ -333,8 +333,36 @@ window.MONTHLY_GLOSSARY = [
     id: "pqc",
     term: "后量子密码（PQC）",
     category: "密码学",
-    aliases: ["后量子密码", "后量子算法", "ML-KEM", "ML-DSA", "PQC"],
-    def: "Post-Quantum Cryptography，面向未来大规模量子计算机时代设计的新一代公钥加密与签名标准（如 NIST 发布的 ML-KEM 密钥封装与 ML-DSA 数字签名），用于在现行古典密码失效前完成平滑替代。"
+    aliases: ["后量子密码", "抗量子密码", "后量子算法", "PQC"],
+    def: "Post-Quantum Cryptography，面向未来大型量子计算机时代设计的新一代数学加密体系。最大产业优势是纯软件、固件与芯片 IP 即可平滑升级，能直接复用现有互联网与云网络，取代现行 RSA 与椭圆曲线加密。"
+  },
+  {
+    id: "ml-kem",
+    term: "ML-KEM（抗量子密钥封装标准）",
+    category: "密码学",
+    aliases: ["ML-KEM"],
+    def: "美国国家标准局（NIST）于 2024 年定标的首批后量子国际标准（FIPS 203），基于模格数学难题，专门负责在互联网通信建立之初安全协商会话密钥。"
+  },
+  {
+    id: "ml-dsa",
+    term: "ML-DSA / DSA（数字签名标准）",
+    category: "密码学",
+    aliases: ["ML-DSA", "SLH-DSA", "DSA"],
+    def: "数字签名算法标准（Digital Signature Algorithm）。ML-DSA（FIPS 204，基于格密码）与 SLH-DSA（FIPS 205，基于哈希树）是 NIST 定标的抗量子数字签名标准，用于防伪验证网站证书与软件代码发布者身份。"
+  },
+  {
+    id: "nist-cnsa",
+    term: "NIST 与 CNSA 2.0",
+    category: "行业标准",
+    aliases: ["NIST", "CNSA", "CNSA 2.0", "FIPS"],
+    def: "NIST 为美国国家标准与技术研究院，负责制定全球通行的加密与 AI 安全国际标准（FIPS 系列）；CNSA 2.0 是美国国家安全局（NSA）发布的强制抗量子替换时间表，要求政府与国防系统在 2027 至 2035 年间全面完成加密升级。"
+  },
+  {
+    id: "nvd",
+    term: "NVD（美国国家漏洞数据库）",
+    category: "漏洞与攻防",
+    aliases: ["NVD"],
+    def: "National Vulnerability Database，由美国 NIST 维护的全球权威公开软件漏洞库，为每条公开漏洞分配 CVE 编号并评定严重等级，是衡量全球软件风险规模的通用风向标。"
   },
   {
     id: "crypto-agility",
@@ -414,11 +442,18 @@ window.MONTHLY_GLOSSARY = [
     def: "EDR 是装在电脑和服务器上的智能安全哨兵，实时监控异常进程并自动隔离入侵；XDR 将监控视野从终端进一步扩展到网络、云与邮件全链路联动处置（代表：CrowdStrike、SentinelOne）。"
   },
   {
-    id: "zero-trust-sase",
-    term: "零信任与 SASE / SSE",
+    id: "zero-trust",
+    term: "零信任（Zero Trust）",
     category: "网安产品",
-    aliases: ["零信任", "SASE", "SSE"],
-    def: "抛弃“进入公司内网即默认安全”的旧假设，对每次访问都持续核验身份与最小权限。SASE/SSE 将防火墙与安全访问网关搬到云端边缘交付，统一保护全球远程办公与多云访问（代表：Zscaler、Palo Alto、Cloudflare）。"
+    aliases: ["零信任"],
+    def: "抛弃“进入公司内网即默认安全”的旧假设，对每一次访问都持续核验用户身份、设备状态与最小权限，是现代企业云化与远程办公的基础安全架构。"
+  },
+  {
+    id: "sase",
+    term: "SASE / SSE（云边融合安全访问）",
+    category: "网安产品",
+    aliases: ["SASE", "SSE"],
+    def: "Secure Access Service Edge，把传统需要机房堆硬件的防火墙与内网网关搬到全球云边缘节点交付，统一保护分支机构、远程员工与多云访问（代表：Zscaler、Palo Alto、Cloudflare）。"
   },
   {
     id: "cnapp",
@@ -428,18 +463,32 @@ window.MONTHLY_GLOSSARY = [
     def: "Cloud-Native Application Protection Platform，专为多云时代打造的一体化安全平台，常以无代理方式快速扫描云端配置错误、漏洞、权限过宽与代码风险，并梳理出最高危攻击路径（代表：Wiz）。"
   },
   {
-    id: "siem-soar-soc",
-    term: "SOC / SIEM / SOAR（安全运营中枢）",
+    id: "soc",
+    term: "SOC（安全运营中心）",
     category: "网安产品",
-    aliases: ["SOC", "SIEM", "SOAR", "AI SOC"],
-    def: "SOC 是企业网络安全指挥大厅；SIEM 负责汇总全网日志告警供调查取证；SOAR 负责把常规处置编排成自动化流程。AI 智能体正在大幅接管初级告警研判，形成新一代 AI SOC。"
+    aliases: ["SOC", "AI SOC"],
+    def: "Security Operations Center，企业网络安全 7×24 小时值守指挥大厅，负责监控告警、排查入侵并应急处置。AI 智能体正在接管大量初级告警研判，形成新一代 AI SOC。"
   },
   {
-    id: "iam-pam-nhi",
-    term: "IAM / PAM 与非人类身份（NHI）",
+    id: "siem-soar",
+    term: "SIEM 与 SOAR（日志运营与自动响应）",
+    category: "网安产品",
+    aliases: ["SIEM", "SOAR"],
+    def: "SIEM 负责把全公司电脑、云端与网络设备的海量安全日志集中汇聚检索（代表：Splunk、Microsoft Sentinel）；SOAR 负责把常规处置步骤编排成自动封禁剧本，减少人工重复操作。"
+  },
+  {
+    id: "iam-pam",
+    term: "IAM 与 PAM（身份与特权访问管理）",
     category: "身份安全",
-    aliases: ["IAM", "PAM", "非人类身份", "NHI"],
-    def: "IAM 管理员工账号与单点登录权限，PAM 严控数据库与云根账号等高危特权。随着 AI 智能体和 API 密钥数量爆发，管理机器与智能体凭据的非人类身份（NHI）治理成为增长最快的新兴环节。"
+    aliases: ["IAM", "PAM", "SSO"],
+    def: "IAM 管理企业员工账号与单点登录（SSO）权限；PAM 专门严管数据库管理员、云根账号等最高危“万能钥匙”权限（代表：CyberArk，2026 年被 Palo Alto 以 211 亿美元收购）。"
+  },
+  {
+    id: "nhi",
+    term: "非人类身份（NHI）",
+    category: "身份安全",
+    aliases: ["非人类身份", "NHI"],
+    def: "Non-Human Identity，指企业内部 API 密钥、服务账号、自动化脚本与 AI 智能体所持有的机器身份。随着 AI 智能体数量迅速超过人类员工，管住机器身份不越权成为增长最快的身份安全环节。"
   },
   {
     id: "dspm",
@@ -456,18 +505,25 @@ window.MONTHLY_GLOSSARY = [
     def: "面向 AI 资产本身的“保护 AI”（Security for AI）安全体系，覆盖模型供应链漏洞扫描、运行时拦截提示词注入与越狱攻击，以及智能体工具调用权限管控（代表：HiddenLayer、Lakera、Protect AI）。"
   },
   {
-    id: "waf-ddos",
-    term: "WAF 与 DDoS 防护",
+    id: "waf",
+    term: "WAF（Web 应用防火墙）",
     category: "网安产品",
-    aliases: ["WAF", "DDoS"],
-    def: "WAF（Web 应用防火墙）专门过滤针对网站和 API 接口的恶意注入与漏洞探测；DDoS 防护用于抵御海量僵尸流量挤垮服务器，通常由边缘云网络厂商一线承接（代表：Cloudflare、Akamai）。"
+    aliases: ["WAF"],
+    def: "Web Application Firewall，部署在网站和 API 接口最前端的安全滤网，专门识别并拦截针对网页表单与接口的恶意代码注入和漏洞扫描（代表：Cloudflare、Akamai）。"
+  },
+  {
+    id: "ddos",
+    term: "DDoS（分布式拒绝服务攻击）",
+    category: "漏洞与攻防",
+    aliases: ["DDoS"],
+    def: "攻击者操控海量僵尸设备同时向目标网站发送垃圾流量，像堵车一样把正常服务器挤瘫。边缘云安全厂商通常通过全球清洗中心吸收恶意流量。"
   },
   {
     id: "mss",
     term: "安全托管运营（MSS）",
     category: "商业模式",
     aliases: ["MSS", "安全托管运营"],
-    def: "Managed Security Services，企业将全天候安全监测、告警研判与应急响应按年订阅外包给专业安全厂商运营。引入安全大模型与智能体后，大幅降低人工值守成本，正成为国内网安向订阅制转型的重要抓手。"
+    def: "Managed Security Services，企业将全天候安全监测、告警研判与应急响应按年订阅外包给专业安全厂商运营。引入安全大模型与智能体后，大幅降低人工值守成本，正成为国内网安向订阅制转型的重要路径。"
   },
   {
     id: "qkd",
@@ -480,15 +536,22 @@ window.MONTHLY_GLOSSARY = [
     id: "hrm-sat",
     term: "人类风险管理与反社工培训",
     category: "AI 安全",
-    aliases: ["反社工", "社会工程学", "人类风险管理", "深度伪造"],
-    def: "针对 AI 生成的高仿真语音克隆、深度伪造视频与精准钓鱼攻击，通过持续 AI 仿真演练与实时多模态鉴伪加固“人的薄弱环”（代表厂商：Adaptive Security、Doppel、Hoxhunt、Reality Defender）。"
+    aliases: ["反社工", "社会工程学", "人类风险管理", "深度伪造", "BEC"],
+    def: "社会工程学指攻击者通过假冒领导、高仿真钓鱼邮件（BEC）、克隆语音或深度伪造视频骗取员工信任与凭据。反社工平台通过 AI 仿真演练与实时鉴伪加固“人的薄弱环”（代表：Adaptive Security、Doppel、Abnormal）。"
   },
   {
     id: "indirect-prompt-injection",
     term: "间接提示词注入与认知投毒",
     category: "AI 安全",
     aliases: ["间接提示词注入", "认知投毒"],
-    def: "攻击者不直接对话目标大模型，而是把隐藏恶意指令埋入公开网页、邮件或外部知识库中。当企业检索智能体自动读取这些外部内容时，就会被无声劫持，泄露机密或输出被操纵的叙事。"
+    def: "攻击者不直接对话目标大模型，而是把隐藏恶意指令埋入公开网页、邮件或外部知识库中。当企业检索智能体自动读取这些外部内容时，就会被无声劫持，泄露机密或输出被操纵的错误信息。"
+  },
+  {
+    id: "ai4s",
+    term: "AI4S（AI 驱动科学研究）",
+    category: "AI 战略安全",
+    aliases: ["AI4S"],
+    def: "AI for Science，指利用大模型与自主干湿实验平台加速生物医药、新材料与化学研发。随着科研自动化提速，防止高危生物化学红线（CBRN）越界与核心科研数据外泄成为院所专属安全场景。"
   },
   {
     id: "ai4ss",
@@ -496,5 +559,61 @@ window.MONTHLY_GLOSSARY = [
     category: "AI 战略安全",
     aliases: ["AI4SS", "延伸安全", "认知域"],
     def: "区别于模型本体内生安全与具体业务应用安全，指 AI 能力外溢至公共舆论、多智能体意识形态对抗、关键基础设施安全与加密主权等国家级与社会级安全需求。"
+  },
+  {
+    id: "ot-ics",
+    term: "OT / 工控安全（运营技术）",
+    category: "云与基础设施安全",
+    aliases: ["OT", "工控安全", "工业控制系统"],
+    def: "Operational Technology，指直接控制电网、水厂、油气管道、工厂产线与交通信号等物理基础设施的工业控制系统。这类系统一旦宕机可能引发停电停飞等物理事故，对补丁验证与变更隔离要求极高（代表：Dragos、Claroty）。"
+  },
+  {
+    id: "bas-hvv",
+    term: "BAS 与护网行动（HVV）",
+    category: "漏洞与攻防",
+    aliases: ["BAS", "HVV", "护网"],
+    def: "BAS（入侵与攻击模拟）指自动化持续模拟黑客攻击路径以检验防线水位；护网行动（HVV）是国内每年面向金融、能源、政务等重点单位开展的国家级实兵红蓝网络攻防演练，也是国内政企安全预算的重要风向标。"
+  },
+  {
+    id: "cbrn",
+    term: "CBRN（生化放核高危红线）",
+    category: "AI 战略安全",
+    aliases: ["CBRN"],
+    def: "Chemical, Biological, Radiological, and Nuclear 的缩写，指化学、生物、放射性与核武相关的高危安全红线，是美英等国家级 AI 安全研究所（NIST CAISI、UK AISI）评估前沿大模型上线前的核心必测项。"
+  },
+  {
+    id: "crs",
+    term: "CRS（全自主网络推理系统）",
+    category: "漏洞与攻防",
+    aliases: ["CRS", "网络推理系统"],
+    def: "Cyber Reasoning System，指美国 DARPA 推动的无需人工介入、由 AI 自主完成代码漏洞挖掘、验证并自动生成修复补丁的闭环攻防系统。"
+  },
+  {
+    id: "formal-verification",
+    term: "形式化验证（Formal Verification）",
+    category: "AI 安全",
+    aliases: ["形式化验证", "Lean 4"],
+    def: "不同于跑测试用例“抽查”软件有没有错，形式化验证借助数学证明工具（如 Lean 4）从逻辑上严格证明加密协议、操作系统内核或芯片设计不存在某类安全漏洞，是源头安全的最高标准。"
+  },
+  {
+    id: "tc260",
+    term: "TC260（全国网安标委）",
+    category: "行业标准",
+    aliases: ["TC260"],
+    def: "全国网络安全标准化技术委员会（原信安标委），是中国负责制定网络安全、数据安全与生成式人工智能安全国家标准与评测规范的核心官方技术组织。"
+  },
+  {
+    id: "dlp-rag",
+    term: "DLP 与 RAG（防泄密与知识库检索）",
+    category: "网安产品",
+    aliases: ["DLP", "RAG"],
+    def: "DLP（数据防泄漏）指传统拦截员工外发机密文档的安全软件；RAG（检索增强生成）指企业把内部文档建成知识库供大模型实时查询回答，AI 时代需防范智能体通过 RAG 越权读取高密级资料。"
+  },
+  {
+    id: "arr-saas",
+    term: "ARR（年度经常性收入）",
+    category: "商业模式",
+    aliases: ["ARR"],
+    def: "Annual Recurring Revenue，衡量订阅制软件公司每年可稳定续费的合同收入规模。海外网安龙头凭借高留存 ARR 享有高估值，而国内网安正通过 AI 托管运营（MSS）从一次性硬件交付向 ARR 订阅转型。"
   }
 ];

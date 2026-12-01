@@ -1205,8 +1205,7 @@
     );
   }
 
-  function renderCybersecurityMap() {
-    var cm = data.maps && data.maps.cybersecurity;
+  function renderChainMapSlide(cm, mapKey) {
     if (!cm || !cm.stages || !cm.stages.length) return "";
     var firstNode = cm.stages[0].nodes[0];
     var nodeIdx = 0;
@@ -1286,10 +1285,10 @@
       : "";
 
     return (
-      '<section class="screen" id="' + esc(cm.id) + '" data-chain-map="cybersecurity" data-nav-group="D 产业图谱" data-nav-code="' + esc(cm.code) + '" data-nav-title="' + esc(cm.navTitle || cm.title) + '">' +
+      '<section class="screen" id="' + esc(cm.id) + '" data-chain-map="' + esc(mapKey || cm.id || "chain") + '" data-nav-group="D 产业图谱" data-nav-code="' + esc(cm.code) + '" data-nav-title="' + esc(cm.navTitle || cm.title) + '">' +
         '<div class="wrap">' +
           '<div class="lens-bar reveal">' +
-            renderEyebrow(cm.code, cm.eyebrowTags || ["网络安全图谱", "点击环节拆解"], "") +
+            renderEyebrow(cm.code, cm.eyebrowTags || ["产业图谱"], "") +
             '<div class="lens-pills" data-chain-lens role="group" aria-label="图谱分析视角">' + lensHtml + "</div>" +
           "</div>" +
           '<h2 class="slide-title reveal"><span>' + esc(cm.title) + "</span></h2>" +
@@ -1432,11 +1431,12 @@
   var dealsChinaHtml = renderDealsTableSlide("china", "中国", false);
   var partCHtml = fundingOverviewHtml + macroHtml + dealsUsHtml + dealsChinaHtml;
   var panoramaHtml = renderPanoramaMap();
-  var cybersecurityHtml = renderCybersecurityMap();
+  var cybersecurityHtml = renderChainMapSlide(data.maps && data.maps.cybersecurity, "cybersecurity");
+  var aiSecMatrixHtml = renderChainMapSlide(data.maps && data.maps.aiSecurityMatrix, "aiSecurityMatrix");
   var computeHtml = renderComputeMap();
   var embodiedHtml = renderEmbodiedMap();
   var embodiedCasesHtml = renderEmbodiedCases();
-  var partDHtml = panoramaHtml + cybersecurityHtml + computeHtml + embodiedHtml + embodiedCasesHtml + extraMapsHtml;
+  var partDHtml = panoramaHtml + cybersecurityHtml + aiSecMatrixHtml + computeHtml + embodiedHtml + embodiedCasesHtml + extraMapsHtml;
   var topicsHtml = renderTopicsSlide();
 
   var firstCId = (data.funding && data.funding.overview && data.funding.overview.id)
@@ -1446,6 +1446,7 @@
     || "";
   var firstDId = (data.maps && data.maps.panorama && data.maps.panorama.id)
     || (data.maps && data.maps.cybersecurity && data.maps.cybersecurity.id)
+    || (data.maps && data.maps.aiSecurityMatrix && data.maps.aiSecurityMatrix.id)
     || (data.maps && data.maps.compute && data.maps.compute.id)
     || (data.maps && data.maps.embodied && data.maps.embodied.id)
     || (data.maps && data.maps.extraMaps && data.maps.extraMaps[0] && data.maps.extraMaps[0].id)

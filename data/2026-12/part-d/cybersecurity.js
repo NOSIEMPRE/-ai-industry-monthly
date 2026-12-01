@@ -144,29 +144,31 @@ window.MONTHLY_DATA.maps.cybersecurity = {
         },
         {
           title: "自主攻防与防御基础模型 Neolab（独立新锐）",
-          sub: "防御专用模型 · 自主 AI 渗透 · 前沿零日实战",
+          sub: "防御专用模型 · 自主 AI 渗透 · 人机权限图谱",
           tag: "2026 爆发赛道",
           lenses: ["ai_native"],
           players: [
             { name: "XBOW", note: "$1B+ 独角兽", hot: true },
-            { name: "Corma", note: "$1B / 11月$125M", hot: true },
+            { name: "Corma", note: "$1B / 红杉NEA", hot: true },
+            { name: "Cymphony", note: "红杉$30M", hot: true },
             { name: "HiddenLayer", note: "$156M融资" },
             { name: "pwn.ai / Calif", note: "实战挖高危洞", hot: true }
           ],
-          detail: "入选依据：2026 年晋级独角兽或完成关键实战突破的独立 AI 安全新实验室（Neolab）。技术与商业化：XBOW（估值超 10 亿美元，累计融资超 2.7 亿美元）通过多智能体自主渗透测试替代低频人工外包，直接输出可验证利用证据。Corma（成立即获 10 亿美元估值，2026 年 11 月获 NEA、红杉等 1.25 亿美元 A 轮）专注从零训练防御专用基础模型并编排自主安全智能体处置告警。HiddenLayer（累计融资 1.56 亿美元）保持独立，聚焦模型运行时对抗防护。pwn.ai 与 Calif 分别凭借前沿模型挖出 PwnEscape 与 PHP2Shell，代表新一代轻量化 AI 漏洞研究团队。"
+          detail: "入选依据：2026 年晋级独角兽或获一线基金重仓的独立 AI 安全新实验室（Neolab）。技术与商业化：XBOW（估值超 10 亿美元，累计融资超 2.7 亿美元）以多智能体自主渗透测试替代低频人工外包，直接输出可验证利用证据。Corma（估值 10 亿美元，2026 年 11 月获 NEA、红杉等 1.25 亿美元 A 轮）专注从零训练防御专用基础模型并编排自主安全智能体。Cymphony（红杉领投 3,000 万美元）构建人类员工加 AI 智能体统一的劳动力权限图谱。HiddenLayer（累计融资 1.56 亿美元）保持独立，聚焦模型运行时对抗防护。pwn.ai 与 Calif 分别借助前沿模型挖出 PwnEscape 与 PHP2Shell。"
         },
         {
-          title: "算力云安全、ZDR 审计与凭据基础设施",
-          sub: "金丝雀探针审计 · 推理路由治理 · 密钥保管库",
-          tag: "薄弱环节补位",
-          lenses: ["ai_native"],
+          title: "后量子密码、人因防线与算力审计（特色独立方）",
+          sub: "PQC 迁移 · 反 AI 社工培训 · ZDR 探针审计",
+          tag: "高增长细分",
+          lenses: ["ai_native", "china"],
           players: [
-            { name: "Dragos", note: "200万条ZDR审计", hot: true },
-            { name: "OpenRouter", note: "清退3家/125端点", hot: true },
-            { name: "1Password", note: "凭据管理" },
-            { name: "HashiCorp Vault", note: "机密轮换" }
+            { name: "SandboxAQ / PQShield", note: "PQC领跑", hot: true },
+            { name: "Adaptive Security", note: "a16z+OAI $146M", hot: true },
+            { name: "Doppel", note: "$600M+估值", hot: true },
+            { name: "Dragos", note: "ZDR探针" },
+            { name: "国盾量子 / 三未信安 / 电科网安", cn: true }
           ],
-          detail: "入选依据：SemiAnalysis 报告揭示的 2026 年最脆弱信任链环节（新兴 GPU 云隔离、推理零数据留存与 API 密钥托管）中的核心代表。技术与动态：Dragos 在 2026 年以 200 万条金丝雀诱饵提示词揭穿多家推理云违背 ZDR 承诺，催生第三方推理隐私审计新需求。OpenRouter 随即清退三家服务商、撤销 125 个端点 ZDR 标识并上线持续探针验证。1Password（虽自身遭遇入侵事件，仍为企业凭据管理标杆）与 HashiCorp Vault 构成防止 API 密钥泄露与实现自动化密钥轮换的基础防线。"
+          detail: "入选依据：切中 2026 年三大结构性新增场景（后量子加密迁移、针对人的 AI 反社工培训与算力云 ZDR 审计）的头部独立代表。海外：SandboxAQ（累计融资超 3 亿美元）与 PQShield 领跑企业后量子密码盘点与芯片 IP 核，Adaptive Security（a16z 与 OpenAI Startup Fund 联合领投，累计融资超 1.46 亿美元）与 Doppel（估值超 6 亿美元）切入 AI 深度伪造演练与反社工，Dragos 以 200 万条金丝雀探针开辟推理云零数据留存审计。国内：国盾量子推进 QKD 加 PQC 双轨融合，三未信安与电科网安提供抗量子密码芯片与整机产品线。"
         }
       ]
     }

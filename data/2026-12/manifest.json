@@ -75,11 +75,20 @@
     {
       "part": "D",
       "id": "part-d-cybersecurity",
-      "name": "D1 · 网络安全与 AI 防御产业图谱",
+      "name": "D1 · 网络安全与 AI 防御产业图谱（三大阵营）",
       "file": "data/2026-12/part-d/cybersecurity.js",
       "cadence": "月度滚动更新",
-      "status": "in-progress",
-      "notes": "已完成四层十环节 v1 图谱（核心技术、代表产品、商业化与 2026 动向），待结合 Grokbot 图谱进一步对齐精修"
+      "status": "ready",
+      "notes": "按传统网安平台 / 大厂与模型实验室生态 / 独立 AI 原生初创三大阵营 MECE 划分，含市值与估值入选口径及并购归属"
+    },
+    {
+      "part": "D",
+      "id": "part-d-ai-security-matrix",
+      "name": "D2 · AI 安全技术纵深与中美布局对照",
+      "file": "data/2026-12/part-d/ai-security-matrix.js",
+      "cadence": "月度滚动更新",
+      "status": "ready",
+      "notes": "按 AI 安全（内生 / 应用与 AI4S / 延伸与 AI4SS）与 AI for 安全双轴矩阵梳理后量子密码、多智能体认知攻击、人因防线与中美落差"
     },
     {
       "part": "D",
@@ -105,8 +114,8 @@
       "name": "E1 · 本月重点研讨议题",
       "file": "data/2026-12/part-e/topics.js",
       "cadence": "月末定稿",
-      "status": "pending",
-      "notes": "待月末收口"
+      "status": "in-progress",
+      "notes": "已收敛 AI 安全四大产业 Big Bet、后量子迁移、多智能体认知对抗与人因防线五大议题"
     }
   ]
 }

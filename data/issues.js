@@ -31,6 +31,7 @@ window.MONTHLY_ISSUES = [
       "data/2026-12/part-c/deals-us.js",
       "data/2026-12/part-c/deals-china.js",
       "data/2026-12/part-d/cybersecurity.js",
+      "data/2026-12/part-d/ai-security-matrix.js",
       "data/2026-12/part-d/embodied.js",
       "data/2026-12/part-d/compute.js",
       "data/2026-12/part-e/topics.js"

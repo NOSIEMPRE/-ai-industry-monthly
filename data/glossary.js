@@ -468,5 +468,33 @@ window.MONTHLY_GLOSSARY = [
     category: "商业模式",
     aliases: ["MSS", "安全托管运营"],
     def: "Managed Security Services，企业将全天候安全监测、告警研判与应急响应按年订阅外包给专业安全厂商运营。引入安全大模型与智能体后，大幅降低人工值守成本，正成为国内网安向订阅制转型的重要抓手。"
+  },
+  {
+    id: "qkd",
+    term: "量子密钥分发（QKD）",
+    category: "密码学",
+    aliases: ["QKD", "量子密钥分发"],
+    def: "Quantum Key Distribution，利用单光子不可克隆等量子物理特性在专用光纤或卫星链路分发密钥的技术。与纯软件升级的后量子数学算法（PQC）不同，QKD 需硬件专网部署，适用于国家级政务、国防与金融核心干线。"
+  },
+  {
+    id: "hrm-sat",
+    term: "人类风险管理与反社工培训",
+    category: "AI 安全",
+    aliases: ["反社工", "社会工程学", "人类风险管理", "深度伪造"],
+    def: "针对 AI 生成的高仿真语音克隆、深度伪造视频与精准钓鱼攻击，通过持续 AI 仿真演练与实时多模态鉴伪加固“人的薄弱环”（代表厂商：Adaptive Security、Doppel、Hoxhunt、Reality Defender）。"
+  },
+  {
+    id: "indirect-prompt-injection",
+    term: "间接提示词注入与认知投毒",
+    category: "AI 安全",
+    aliases: ["间接提示词注入", "认知投毒"],
+    def: "攻击者不直接对话目标大模型，而是把隐藏恶意指令埋入公开网页、邮件或外部知识库中。当企业检索智能体自动读取这些外部内容时，就会被无声劫持，泄露机密或输出被操纵的叙事。"
+  },
+  {
+    id: "ai4ss",
+    term: "延伸安全（AI4SS / 国家与社会安全）",
+    category: "AI 战略安全",
+    aliases: ["AI4SS", "延伸安全", "认知域"],
+    def: "区别于模型本体内生安全与具体业务应用安全，指 AI 能力外溢至公共舆论、多智能体意识形态对抗、关键基础设施安全与加密主权等国家级与社会级安全需求。"
   }
 ];

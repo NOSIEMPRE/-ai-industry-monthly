@@ -5,7 +5,7 @@ window.MONTHLY_DATA.funding.us = {
   id: "c3",
   code: "C3",
   title: "海外 11 月重点交易明细",
-  verdict: "除头部大模型外，海外大额资金高度向头部项目集中，AI 制药与具身自主系统吸纳了过半份额，应用层仅青睐已跑通规模收入的平台。",
+  verdict: "除头部大模型外，海外大额资金高度向头部项目集中：AI 制药与具身自主系统吸纳了过半份额，应用层仅青睐已跑通规模收入的平台，种子与 A 轮则重注顶级科学家创办的底层新范式团队。",
   period: "2026-11-01 至 11-27 · 单笔 ≥$100M 股权融资与 IPO（22 笔）",
   deals: [
     {
@@ -19,7 +19,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "fal 官方公告",
-      sourceUrl: "https://x.com/fal/status/2117679688860508283"
+      sourceUrl: "https://x.com/fal/status/2117679688860508283",
+      profile: {
+        stageType: "growth",
+        summary: "面向图像、视频与音频等生成式媒体模型的**专用低延迟推理云平台**，为全球创意工具、营销与娱乐应用提供一键托管与极速推理引擎。",
+        priorMetrics: "依托生成式视频与多模态模型爆发，成为开发者调用 Flux、视频生成等开源及第三方媒体模型的默认推理入口之一。",
+        latestProgress: "一次性同步完成 **E 轮与 F 轮合计 16.5 亿美元**融资，红杉连续两轮领投，传闻估值跃升至 160 亿美元量级（未由公司官方披露）。",
+        useOfFunds: "扩建面向视频与多模态大吞吐推理的专用 GPU 集群，持续压低生成式媒体的推理延迟与单位算力成本。",
+        competition: "避开了通用文本大模型的正面价格战，凭借多模态算子优化与模型生态集聚效应，在视频推理细分云市场与传统大云厂形成错位竞争。",
+        investorFocus: "红杉领投 E 轮、Bessemer 领投 F 轮，英伟达继续跟投。",
+        commentary: "红杉合伙人 Sonya Huang 指出，**生成式视频带来的 Token 与算力消耗呈指数级放大**，正推动创意与营销行业重塑，fal 是直接承接这波算力红利的专用推理工厂。"
+      }
     },
     {
       date: "11-03",
@@ -32,7 +42,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Traversal 博客",
-      sourceUrl: "https://www.traversal.com/blog/traversal-series-b-120-million-ai-sre"
+      sourceUrl: "https://www.traversal.com/blog/traversal-series-b-120-million-ai-sre",
+      profile: {
+        stageType: "growth",
+        summary: "打造自主型 **AI 运维工程师（AI SRE）**，能够理解复杂生产系统的服务拓扑与日志链条，自动定位线上故障、实施修复并推动事后预防。",
+        priorMetrics: "公司披露今年**月度故障排查量从 513 次暴增至 73,202 次**（年内增长超 100 倍），已拿下 Nubank、Harvey、百事、美国运通与黑石等大型企业客户。",
+        latestProgress: "完成 1.2 亿美元 B 轮融资并迈入 10 亿美元独角兽阵营，成为企业级运维智能体赛道最快跑出规模落地的标杆之一。",
+        useOfFunds: "深化复杂分布式系统因果推理能力，扩展大型金融与消费品企业的生产级部署与安全治理体系。",
+        competition: "相比 Datadog 等传统可观测性仪表盘工具，Traversal 直接承担排查与修复动作，切入企业高昂的资深运维人力预算。",
+        investorFocus: "Kleiner Perkins、Redpoint 与 Khosla Ventures 联合领投。",
+        commentary: "Kleiner Perkins 合伙人 Mamoon Hamid 披露其年化经常性收入年内高速扩张，印证**高频、高痛点、结果可验证的工程运维场景**极易跑通企业级 AI 付费。"
+      }
     },
     {
       date: "11-05",
@@ -45,7 +65,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Agility 公告",
-      sourceUrl: "https://www.agilityrobotics.com/content/agility-becomes-first-u-s-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt"
+      sourceUrl: "https://www.agilityrobotics.com/content/agility-becomes-first-u-s-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt",
+      profile: {
+        stageType: "growth",
+        summary: "美国首家登陆公开市场的纯人形机器人上市公司（纳斯达克代码 **AGLT**），主打面向仓储物流搬运场景的双足人形机器人 Digit 系列。",
+        priorMetrics: "Digit 已累计运行**逾 6.5 万小时**，在 GXO 佐治亚工厂完成**逾 10 万个周转箱搬运**，俄勒冈 RoboFab 工厂设计年产能最高 1 万台。",
+        latestProgress: "通过 SPAC 合并及富士康领投的同步配售毛筹资约 4.65 亿美元，同时披露下一代 **Digit 5 已获逾 3 亿美元多年订单承诺**（需满足合同里程碑）。",
+        useOfFunds: "支持 Digit 5 在 2027 年上半年早期交付与年底全面供货，扩建量产产线并继续迭代整机可靠性与操作技能。",
+        competition: "相比 Figure、Genesis AI 等仍在高估值私募阶段押注通用大脑的对手，Agility 选择率先借助物流刚需订单和富士康制造能力登陆公开市场。",
+        investorFocus: "与 Churchill Capital Corp XI 合并上市，富士康领投战略配售。",
+        commentary: "作为美股首个纯人形机器人公开定价样本，公开市场将按季度检验其 3 亿美元订单承诺的**实际履约交付与单机毛利爬坡速度**。"
+      }
     },
     {
       date: "11-05",
@@ -58,7 +88,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Zipline 公告",
-      sourceUrl: "https://www.zipline.com/newsroom/zipline-raises-1-5-billion-to-build-nationwide-drone-delivery-network"
+      sourceUrl: "https://www.zipline.com/newsroom/zipline-raises-1-5-billion-to-build-nationwide-drone-delivery-network",
+      profile: {
+        stageType: "growth",
+        summary: "全球规模最大的自主无人机即时配送网络，已从早期非洲医疗物资运输全面扩张为面向美国零售与餐饮的全国级低空自主物流基建。",
+        priorMetrics: "累计商业自主飞行 **1.5 亿英里无安全事故**，今年仅达拉斯—沃斯堡地区配送超 **100 万单**，10 月订单中位送达时间仅 **19 分钟**。",
+        latestProgress: "以 **215 亿美元投后估值**完成 15 亿美元融资，与沃尔玛签下全国多年协议新增 **300 个配送站**，Uber 目标 2029 年经其日送 100 万单。",
+        useOfFunds: "扩建美国本土无人机整机制造产能，并在全美主要都市圈铺设自动化起降与补给站点网络。",
+        competition: "在物理自主配送领域形成极深的适航认证、安全飞行里程与头部零售渠道绑定壁垒，远超仍停留在局部试点的同行。",
+        investorFocus: "Paradigm、WCM、Layer Global 领投，Valor、Fidelity、Uber、摩根大通参投。",
+        commentary: "Zipline 的高估值说明美国资本极度青睐**在物理世界跑出千万级真实订单与可规模复制单位经济模型**的自主系统公司。"
+      }
     },
     {
       date: "11-06",
@@ -71,7 +111,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Shield AI 公告",
-      sourceUrl: "https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/"
+      sourceUrl: "https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/",
+      profile: {
+        stageType: "growth",
+        summary: "美国防务自主飞行与智能无人机龙头，核心产品为在无 GPS 与通信拒止环境下自主执行任务的 **Hivemind AI 飞行员系统**及 V-BAT 等无人平台。",
+        priorMetrics: "今年 3 月估值尚为 127 亿美元，核心自主飞行软件与无人机已进入美军及盟国批量采购体系，本财年预计保持**三位数收入增长**。",
+        latestProgress: "以 **288 亿美元估值**筹资 25 亿美元（含 H 轮、黑石专项股权与摩根大通贷款），同步以 **53 亿美元收购雷达公司 Echodyne**。",
+        useOfFunds: "完成对 Echodyne（产品已部署于 40 余国反无人机系统）的并购整合，补齐感知雷达硬件栈并加速国防自主平台交付。",
+        competition: "与 Anduril 共同重塑美国新一代防务科技格局，通过“软件自主大脑 + 并购核心传感器硬件”构建垂直一体化壁垒。",
+        investorFocus: "黑石集团专项股权 10 亿美元、摩根大通牵头 5 亿美元债务及核心成长基金参投 H 轮。",
+        commentary: "半年内估值从 127 亿翻倍至 288 亿美元，反映美国防务自主与反无人机需求已进入高频刚性采购周期。"
+      }
     },
     {
       date: "11-06",
@@ -84,7 +134,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "主流媒体",
       tierCode: "t2",
       sourceLabel: "Reuters / Bloomberg",
-      sourceUrl: "https://www.reuters.com/business/openai-secures-11-billion-funding-125-trillion-valuation-bloomberg-news-reports-2026-11-06/"
+      sourceUrl: "https://www.reuters.com/business/openai-secures-11-billion-funding-125-trillion-valuation-bloomberg-news-reports-2026-11-06/",
+      profile: {
+        stageType: "growth",
+        summary: "全球消费级与开发者 AI 龙头，构建 GPT 前沿模型、ChatGPT 超级入口、Codex 编码智能体及自建 Stargate 超大规模算力集群。",
+        priorMetrics: "今年 3 月完成 1,220 亿美元融资（估值 8,520 亿美元），当前**年化收入正逼近 500 亿美元**，内部编码智能体研发提速显著。",
+        latestProgress: "据彭博与路透报道，本轮**募资目标由 300 亿美元下调至约 200 亿美元**、试探估值回落至约 1.25 万亿美元，已到账首笔 110 亿美元，上市计划推迟至 2027 年。",
+        useOfFunds: "作为通往 2027 年公开上市前的过渡性资金，主要用于支撑下一代模型训练与 Stargate 集群扩建开支。",
+        competition: "Anthropic 率先上市并公开完整算力成本与企业采用增速，使私募机构开始以更严苛的资本效率标准审视 OpenAI 的千亿级算力扩张。",
+        investorFocus: "SoftBank、阿联酋 MGX 与 Coatue 等核心战略股东领衔首笔交割。",
+        commentary: "即便目标缩水三分之一，单笔 110 亿美元仍是科技史顶级私募交割，但节奏放缓标志着一级市场不再无条件为远期扩张愿景买单。"
+      }
     },
     {
       date: "11-09",
@@ -97,7 +157,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Nominal 博客",
-      sourceUrl: "https://nominal.io/blog/series-c"
+      sourceUrl: "https://nominal.io/blog/series-c",
+      profile: {
+        stageType: "growth",
+        summary: "成立四年、总部位于奥斯汀的**复杂硬件工程与测试 AI 平台**，服务飞机、航天器、核反应堆与智能工厂的遥测数据分析、异常诊断与自动验证。",
+        priorMetrics: "已服务 **80 多家商业与政府机构**（Anduril 为核心客户之一），10 月获美国空军选定 **7,120 万美元 STRATFI** 战略资金支持。",
+        latestProgress: "完成 2.4 亿美元 C 轮融资，估值达 **30 亿美元**，较今年 3 月 B 轮扩展时的 10 亿美元估值在 8 个月内翻至 3 倍。",
+        useOfFunds: "扩展面向航空航天、能源装备与先进制造的自动化硬件测试智能体，加速政府与大型工业客户部署。",
+        competition: "切入传统工业软件（如 MATLAB/LabVIEW）极度陈旧的硬件测试数据环节，用 AI 缩短高端装备研发与试飞验证周期，几乎没有大模型巨头直接竞争。",
+        investorFocus: "Lightspeed Venture Partners 领投，Insight Partners 联合领投。",
+        commentary: "Nominal 的爆发说明**面向硬科技研发与工业测试的垂直工程软件**客单价高、替换成本高，是极佳的 AI 商业化高地。"
+      }
     },
     {
       date: "11-09",
@@ -110,7 +180,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "主流媒体",
       tierCode: "t2",
       sourceLabel: "The Information",
-      sourceUrl: "https://www.theinformation.com/newsletters/dealmaker/cyeras-800-million-haul-shows-cyber-fever-broken"
+      sourceUrl: "https://www.theinformation.com/newsletters/dealmaker/cyeras-800-million-haul-shows-cyber-fever-broken",
+      profile: {
+        stageType: "growth",
+        summary: "企业级 **AI 数据安全态势管理（DSPM）**平台，自动发现、分类并管控跨云、数据库与 AI 智能体调用链中的敏感企业数据风险。",
+        priorMetrics: "随着大型企业大规模接入自主 AI 智能体，内部数据权限失控与越权访问成为 CIO 部署 AI 的最大阻碍，带动 Cyera 商业需求快速膨胀。",
+        latestProgress: "据 The Information 报道正以 **200 亿美元估值融资 8 亿美元**（属媒体披露，尚待公司正式公告确认）。",
+        useOfFunds: "强化面向企业多智能体运行时的实时数据脱敏、权限治理与 AI 驱动威胁防御能力。",
+        competition: "与同期 CrowdStrike 拟 439 亿美元收购 Zscaler 相呼应，AI 安全正从外围合规插件演变为大型企业采购 AI 时的必配基础设施。",
+        investorFocus: "据报道多家顶级成长期与主权机构愿意为 AI 时代的数据安全龙头给出极高估值溢价。",
+        commentary: "在智能体高频读写企业内网数据的新阶段，**数据权限治理与 AI 运行时安全**正成为增速最快的企业级预算板块之一。"
+      }
     },
     {
       date: "11-10",
@@ -123,7 +203,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Mercor 博客",
-      sourceUrl: "https://www.mercor.com/blog/series-d/"
+      sourceUrl: "https://www.mercor.com/blog/series-d/",
+      profile: {
+        stageType: "growth",
+        summary: "面向前沿大模型实验室与财富 500 强企业的**人类专家智力网络、模型评测与强化学习后训练环境基础设施**。",
+        priorMetrics: "CEO Brendan Foody 披露公司用 **27 个月将年化收入从 100 万美元做到 30 亿美元**（公司称史上最快），今年已收购 Deeptune，且当前推理支出已是员工薪酬的 3 倍。",
+        latestProgress: "以 **200 亿美元估值**完成 7.5 亿美元 D 轮融资（含员工老股转让），客户结构正从前沿实验室加速向自主训练模型的财富 500 强企业外溢。",
+        useOfFunds: "投入模型评测与后训练基础设施研究，大规模构建供 AI 智能体学习复杂真实业务工作流的强化学习环境。",
+        competition: "成功超越传统低附加值人工标注（如早期 Scale AI 模式），卡位前沿实验室最稀缺的**博士级领域专家数据与可验证强化学习环境**。",
+        investorFocus: "Benchmark、General Catalyst、英伟达、Salesforce、Zoom、Felicis 与 Apollo 关联基金等参投。",
+        commentary: "Mercor 的 30 亿美元年化体量是本月最具震撼力的产业信号之一：当公开网页语料耗尽，**高质量专业任务环境本身就是一门百亿级大生意**。"
+      }
     },
     {
       date: "11-10",
@@ -136,7 +226,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Path Robotics 公告",
-      sourceUrl: "https://www.path-robotics.com/news/path-robotics-announces-300-million-series-e-led-by-georgian"
+      sourceUrl: "https://www.path-robotics.com/news/path-robotics-announces-300-million-series-e-led-by-georgian",
+      profile: {
+        stageType: "growth",
+        summary: "工业物理 AI 与自主焊接机器人公司，通过视觉感知与实时闭环控制让机械臂无需人工逐件示教编程即可在真实产线自主完成重工业焊接。",
+        priorMetrics: "公司公告披露过去 18 个月**年度经常性收入（ARR）增至原来的 17 倍**，客户涵盖 HII、洛克希德·马丁、Saronic 等美国大型制造商。",
+        latestProgress: "完成 3 亿美元 E 轮融资，投后估值 **24.5 亿美元**，宣布将物理 AI 能力从单一焊接工序扩展至焊前备料与焊后检测全工厂流程。",
+        useOfFunds: "加大工业物理数据采集、训练算力与工厂级多工序通用模型研发投入，覆盖更多重工与造船产线。",
+        competition: "与泛化人形机器人路线不同，Path Robotics 借传统机械臂先在**高危、高缺工的工业焊接刚需场景**跑出 17 倍 ARR 增速，再横向扩张工序。",
+        investorFocus: "Georgian 领投，Tiger Global、Yamaha Motor Ventures、D. E. Shaw Ventures 与 NAVER Ventures 等参投。",
+        commentary: "证明了工业具身不必等待人形本体完全成熟，**专用工业场景 + 真实产线闭环数据**同样能支撑 24.5 亿美元估值与爆发式收入。"
+      }
     },
     {
       date: "11-11",
@@ -149,7 +249,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Balderton 公告",
-      sourceUrl: "https://www.balderton.com/news/fractile-raises-720m-to-build-the-hardware-that-pushes-ais-frontier-forward/"
+      sourceUrl: "https://www.balderton.com/news/fractile-raises-720m-to-build-the-hardware-that-pushes-ais-frontier-forward/",
+      profile: {
+        stageType: "growth",
+        summary: "2022 年成立的英国 AI 推理芯片公司，全栈自研突破显存墙的新型近存/存算融合芯片、整机系统与编译软件栈。",
+        priorMetrics: "核心技术路线将 **DRAM 直接封装在逻辑芯片上方**，既提供远高于 HBM 的内存带宽，又拥有远大于纯 SRAM 方案的片上容量，瞄准超长上下文每秒数千 Token 生成。",
+        latestProgress: "完成 **7.2 亿美元 C 轮融资**，参投方披露投后估值达 **70 亿美元**（英国政府称超 50 亿英镑），计划明年正式交付首批商用芯片与系统。",
+        useOfFunds: "推进首款商用推理芯片量产流片、系统级机柜交付以及面向主流大模型的编译器软件生态建设。",
+        competition: "直击当前推理与长程强化学习最核心的“显存带宽瓶颈”（对照 SALP Letter 5 论点），与 Groq、Cerebras 等纯 SRAM 方案以及英伟达 GPU 展开差异化竞争。",
+        investorFocus: "Thrive、Founders Fund、Lightspeed、Redpoint 领投，谷歌 CapitalG、贝莱德与英国主权 AI 基金跟投。",
+        commentary: "在芯片尚未大规模商用的节点就拿到 70 亿美元估值，说明硅谷与主权资本对**下一代打破 HBM 瓶颈的推理硬件架构**极度渴求。"
+      }
     },
     {
       date: "11-13",
@@ -162,7 +272,16 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Mirendil 公告",
-      sourceUrl: "https://mirendil.com/news/series-a/"
+      sourceUrl: "https://mirendil.com/news/series-a/",
+      profile: {
+        stageType: "zero-to-one",
+        summary: "致力于**用多智能体自动化前沿 AI 研发本身**，让单名科研人员借助数百个持续运行的研发智能体，完成过去需要整个实验室才能完成的模型训练任务。",
+        businessModel: "对外尚未公开商业定价细节，当前核心在于验证“极低算力 + 高度自动化智能体研发管线”生产前沿级模型的杠杆效应。",
+        techRoute: "公司披露 **1 名研究员在智能体协助下，仅用不到 1,000 万美元算力、3.5 个月便从零预训练出编程模型 Mirendil-Base**，并后训练出支持 1,000 万 Token 上下文的 Fern。内部工具 Lor 由数百个智能体连续数日自主写代码跑实验。",
+        founders: "由著名机器学习与泛化理论学者 **Behnam Neyshabur**（前 Google DeepMind / Blueshift 研究科学家）主导创办。",
+        investorFocus: "Kleiner Perkins 与 Clearlake Capital 领投，Google、Battery Ventures、Pear VC、S32 等参投 **10 亿美元 A 轮**。",
+        commentary: "A 轮直接融到 10 亿美元，高度呼应本月 OpenAI 与 SALP 关于**递归自我改进与多智能体研发加速**的主线，对高校科研团队极具震撼力。"
+      }
     },
     {
       date: "11-14",
@@ -175,7 +294,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "LangChain 博客",
-      sourceUrl: "https://blog.langchain.com/series-c/"
+      sourceUrl: "https://blog.langchain.com/series-c/",
+      profile: {
+        stageType: "growth",
+        summary: "全球最具影响力的智能体开发与运维基础设施平台，已从早期开源编排框架成功转型为不绑定底层框架的企业级智能体运行、评测与治理平台 **LangSmith**。",
+        priorMetrics: "公司披露已有**超 7,000 家机构使用 LangSmith**（含英伟达、丰田、Salesforce、Harvey、Rippling），Workday 借助其将新智能体上线周期从 5 个月缩至不到 1 天。",
+        latestProgress: "以 **30 亿美元估值**完成 3 亿美元 C 轮融资，并推出内置自动查错与修复的 LangSmith Engine 及基于运行轨迹的微调闭环。",
+        useOfFunds: "扩建企业级智能体沙箱托管、在线评测治理体系与基于生产轨迹的自动优化引擎。",
+        competition: "成功化解了“模型厂商自带 SDK 挤压开源框架”的质疑，卡位跨模型、跨框架的**企业级智能体可观测性与运行时治理层**。",
+        investorFocus: "Alphabet 旗下 CapitalG 领投，GIC、DFJ Growth、Salesforce Ventures、红杉与 Benchmark 参投。",
+        commentary: "为国内开源基础设施团队提供了经典商业化范本：开源框架拿开发者生态，真正赚大钱的是**企业生产级可观测、评估与治理平台**。"
+      }
     },
     {
       date: "11-16",
@@ -188,7 +317,16 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Corma 博客",
-      sourceUrl: "https://corma.ai/blog/three-months-in"
+      sourceUrl: "https://corma.ai/blog/three-months-in",
+      profile: {
+        stageType: "zero-to-one",
+        summary: "训练**防御型网络安全专用基础模型**，以「Corma Workforce」数字安全团队形态直接接入企业现有安全工具，端到端执行漏洞排查、入侵阻断与响应。",
+        businessModel: "面向大型金融机构与科技企业提供自主防御型安全智能体劳动力，切入网络安全人才极度紧缺与 AI 自动化攻击激增的刚性预算。",
+        techRoute: "并非在通用大模型上简单写提示词，而是自建专用网络安全基础模型，重点攻克对抗群体 AI 攻击所需的深层代码审计与攻防推理能力（公司坦言算力获取已是最大瓶颈之一）。",
+        founders: "由 CEO **Alon Pluda** 领衔创办，三个月前携 6,000 万美元结束隐身，快速成为红杉与 Khosla 押注的安全新星。",
+        investorFocus: "NEA 领投，红杉、Khosla Ventures 与 Coatue 跟投，结束隐身仅 3 个月估值即破 10 亿美元（累融 1.85 亿美元）。",
+        commentary: "与 Scott Wu 在播客中预警「未来 6–12 个月群体智能体将引发网络安全黑暗期」完美共振，资本认为**对抗 AI 攻击必须靠专门训练的防御基础模型**。"
+      }
     },
     {
       date: "11-17",
@@ -201,7 +339,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Isomorphic 公告",
-      sourceUrl: "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round"
+      sourceUrl: "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round",
+      profile: {
+        stageType: "growth",
+        summary: "由 Google DeepMind 联合创始人、诺奖得主 **Demis Hassabis** 创办的 AI 药物设计旗舰公司，将 AlphaFold 系列底层科学模型转化为自研与合作创新药管线。",
+        priorMetrics: "已与礼来、诺华等跨国药企达成重磅研发合作，并持续升级自有新一代药物设计引擎 **IsoDDE**，覆盖更复杂靶点与小分子/生物大分子设计。",
+        latestProgress: "正式完成 **50 亿美元 C 轮融资**，创下全球 AI 制药史上最大单笔融资纪录，全球顶级成长基金、科技巨头与主权基金罕见同台加码。",
+        useOfFunds: "大规模扩充 IsoDDE 科学计算基础设施、湿实验验证体系与自有 AI 设计候选药物的临床推进管线。",
+        competition: "凭借 DeepMind 顶级科研人才与 50 亿美元资本弹药，在 AI 制药底层模型与自有管线厚度上大幅拉开与普通计算化学公司的差距。",
+        investorFocus: "Greenoaks 与红杉资本联合领投，a16z、Alphabet、Thrive、MGX、淡马锡及英国主权 AI 基金全员参与。",
+        commentary: "这笔 50 亿美元融资标志 **AI for Science 正式进入与前沿大模型同等级别的资本周期**，也印证 Menlo 医疗报告中制药 AI 支出一年暴增 23 倍的趋势。"
+      }
     },
     {
       date: "11-17",
@@ -214,7 +362,16 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "PR Newswire",
-      sourceUrl: "https://www.prnewswire.com/news-releases/genesis-ai-raises-500m-series-a-at-3-5b-valuation-to-master-human-level-dexterity-in-general-purpose-robots-and-deploy-at-scale-302941249.html"
+      sourceUrl: "https://www.prnewswire.com/news-releases/genesis-ai-raises-500m-series-a-at-3-5b-valuation-to-master-human-level-dexterity-in-general-purpose-robots-and-deploy-at-scale-302941249.html",
+      profile: {
+        stageType: "zero-to-one",
+        summary: "瞄准**通用机器人人类级灵巧操作**的垂直一体化公司，自建数据采集体系、通用具身基础模型与旗舰整机 Eno。",
+        businessModel: "先切入先进制造与物流中的精细装配与搬运任务，中长期向商业服务与家庭泛化场景延伸。",
+        techRoute: "核心押注**穿戴式电子数据手套大规模采集人手精细力觉与动作数据**，解决互联网视频缺乏接触力反馈的痛点，进而训练高泛化操作大模型。",
+        founders: "由卡内基梅隆大学（CMU）同实验室出身的华人学者 **周衔（Xian Zhou）** 与 **Théophile Gervet** 联合创办。",
+        investorFocus: "Premji Invest、Khosla Ventures 与 Eclipse 联合领投 **5 亿美元 A 轮**（估值 35 亿美元），Durable Capital 等参投。",
+        commentary: "与 Physical Intelligence、Skild AI 形成美国具身大模型第一梯队，核心看点在于“数据手套采集高密度触觉数据”能否率先突破灵巧操作的泛化拐点。"
+      }
     },
     {
       date: "11-17",
@@ -227,7 +384,16 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Noeri 官网",
-      sourceUrl: "https://noeri.ai"
+      sourceUrl: "https://noeri.ai",
+      profile: {
+        stageType: "zero-to-one",
+        summary: "面向企业与科学研究场景打造**可定制、低成本的持续自我改进专用 AI 系统**，让模型在企业真实生产任务中不断学习进化。",
+        businessModel: "直接切入企业高价值专有工作流，按企业自有业务流量与真实质量/成本指标闭环交付，而非售卖通用聊天 API。",
+        techRoute: "让企业基于自有数据与专家知识构建专用 AI，系统在运行中**自动从任务执行、失败与人工纠正中持续学习**，自主优化工具编排并针对性微调企业专属模型。",
+        founders: "由斯坦福大学顶尖 AI 学者 **崔艺珍（Yejin Choi，前英伟达高级研究科学家、麦克阿瑟天才奖得主）** 与斯坦福学者 **Carlos Guestrin**（XGBoost 共同作者、前苹果机器学习负责人）联合创办。",
+        investorFocus: "Menlo Ventures 领投，Madrona、英伟达、NEA、思科、Snowflake 等产业与财务方联合出资 **1.1 亿美元**。",
+        commentary: "两位学术与工程大牛联手直击当前大模型“上线后不会持续学习”的本质短板，代表了**小而精、可持续自进化的企业专用模型**新路线。"
+      }
     },
     {
       date: "11-18",
@@ -240,7 +406,16 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Boltz 公告",
-      sourceUrl: "https://boltz.com/series-a"
+      sourceUrl: "https://boltz.com/series-a",
+      profile: {
+        stageType: "zero-to-one",
+        summary: "脱胎于开源生物分子结构预测模型 **Boltz** 的 AI 药物设计平台，致力于把前沿级生物分子结构预测与生成设计工具交付给全球一线药企科学家。",
+        businessModel: "以开源高影响力模型获取学术界与药企研发团队的极高渗透率，再通过企业级专用分子设计平台与分子 Token 用量实现高速商业变现。",
+        techRoute: "主攻开源可控的生物分子复合物结构预测与结合亲和力建模，公司披露**6 月以来付费客户的分子 Token 用量暴涨 50 倍**，已合作 **6 家全球前 20 强药企**。",
+        founders: "由 MIT CSAIL 顶尖计算生物学者 **Gabriele Corso** 等核心开源作者联合创办。",
+        investorFocus: "Bessemer Venture Partners 领投 1.1 亿美元 A 轮融资。",
+        commentary: "与 Isomorphic Labs 走闭源自研管线不同，Boltz 走的是**开源科学基础模型 + 药企平台化赋能**路径，极值得国内 AI4S 科研创业团队对照学习。"
+      }
     },
     {
       date: "11-18–20",
@@ -253,7 +428,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Anthropic 交割公告",
-      sourceUrl: "https://www.anthropic.com/news/ipo-close"
+      sourceUrl: "https://www.anthropic.com/news/ipo-close",
+      profile: {
+        stageType: "growth",
+        summary: "全球首家登陆公开市场的前沿大模型实验室（纳斯达克代码 **ANT**），凭借 Claude 与 Claude Code 在企业级编码、智能体与三大云市场建立领先地位。",
+        priorMetrics: "SEC FWP 披露 Q3'26 营收 **170 亿美元**（同比超 12 倍）、10 月年化收入约 **810 亿美元**、调整后运营利润率达 **15%**，拥有超 11,900 家 10 万美元以上企业客户。",
+        latestProgress: "11 月 18 日以每股 83 美元定价，11 月 20 日完成公开发行（含超额配售共 11.27 亿股）及向七大芯片/云巨头定向配售 260 亿美元，合计交割 1,195 亿美元。",
+        useOfFunds: "支撑约 **9,000 亿美元远期算力承诺**下的多芯片（TPU/Trainium/英伟达/AMD）集群建设、下一代前沿模型训练与安全研究。",
+        competition: "上市首周先涨后跌，反映公开市场一方面认可其极强的企业级增速与算力效率提升（超 4 倍），另一方面审慎评估巨额远期算力承诺与开源低价追赶。",
+        investorFocus: "高盛与大摩主承销，英伟达、谷歌、微软、AMD、博通、美光、台积电同步战略认购 260 亿美元。",
+        commentary: "Anthropic 上市为全球大模型行业确立了首个公开财务坐标系：企业留存、多芯片调度能力与单位任务成本降幅成为估值核心锚点。"
+      }
     },
     {
       date: "11-23",
@@ -266,7 +451,17 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Sierra 博客",
-      sourceUrl: "https://sierra.ai/blog/series-f-30b"
+      sourceUrl: "https://sierra.ai/blog/series-f-30b",
+      profile: {
+        stageType: "growth",
+        summary: "企业级自主客户服务与业务办理智能体平台，由前 Salesforce 联席 CEO **Bret Taylor** 与前 Google 资深高管 **Clay Bavor** 创办。",
+        priorMetrics: "成立仅两年半多，**年经常性收入（ARR）已突破 4 亿美元**，客户涵盖摩根大通、富国银行、汇丰、桑坦德、Cigna 与保德信等金融与医疗巨头。",
+        latestProgress: "以 **300 亿美元估值**完成 17.5 亿美元 F 轮融资，估值在 **6 个月内直接翻倍**，所有历史领投方全员加码。",
+        useOfFunds: "将智能体从“客服工单”全面拓展为企业“数字前门”，深入承担贷款发放、司机入职、保险理赔支付与客户留存等核心交易流程。",
+        competition: "开创并跑通了**按业务结果收费（而非按席位或按 Token 收费）**的标杆商业模式，成功抵御传统 CRM 巨头内置 Copilot 的反扑。",
+        investorFocus: "Greenoaks 与 Lightspeed 领投，Benchmark、红杉、GV 与 Tiger Global 全部追加。",
+        commentary: "Sierra 300 亿美元估值给所有 AI 应用创业者上了最直观一课：**应用溢价不在聊天界面，而在敢于接管核心业务结果并按结果收钱**。"
+      }
     },
     {
       date: "11-23",
@@ -279,7 +474,16 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Marlowe 官网",
-      sourceUrl: "https://marlowe.ai/introducing-marlowe.html"
+      sourceUrl: "https://marlowe.ai/introducing-marlowe.html",
+      profile: {
+        stageType: "zero-to-one",
+        summary: "2026 年 5 月才成立的**「多芯片 AI 推理工厂」**基础设施公司，专门针对爆发式推理负载从机房电力、网络、异构芯片到调度软件全栈协同设计。",
+        businessModel: "打破传统单一 GPU 通用出租模式，按不同模型推理负载动态匹配最优异构芯片，向模型公司与大企业出售更高性价比的推理吞吐能力。",
+        techRoute: "官网称数据中心、网络与软件各层协同优化叠加可将**整体推理性能与效率提升 2 至 3 倍**。首个站点 12 月即投运，已敲定今年部署 **Etched** 首批推理集群、明年部署 **AMD Helios** 系统。",
+        founders: "CEO **Dan Lewis**、CTO **Kutta Srinivasan** 联合创办，Eclipse 创始人 Lior Susan 任执行董事长，斯坦福教授 **Chris Ré** 任创始顾问。",
+        investorFocus: "Accel 领投 **2.77 亿美元种子轮**，Bessemer、Altimeter、Atreides、Valor、Eclipse 联合重仓。",
+        commentary: "成立半年即拿近 3 亿美元种子轮，直接印证行业共识：面向长程推理时代，**异构多芯片协同推理工厂**正在挑战纯英伟达通用算力云。"
+      }
     },
     {
       date: "11-24",
@@ -292,7 +496,16 @@ window.MONTHLY_DATA.funding.us = {
       tier: "公司公告",
       tierCode: "t1",
       sourceLabel: "Embo 官网",
-      sourceUrl: "https://embo.com/introducing-embo"
+      sourceUrl: "https://embo.com/introducing-embo",
+      profile: {
+        stageType: "zero-to-one",
+        summary: "新成立的前沿**机器人世界模型公司**，致力于让智能机器人深度理解物理规律与精细动作，在从未见过的真实环境中实现开箱即用。",
+        businessModel: "聚焦通用具身前沿基础模型研发，以高泛化物理世界模型切入下一代人形与通用机器人的核心智能底座。",
+        techRoute: "先用大规模互联网视频预训练物理世界模型，再用自有人形机器人队伍的真实交互经验微调，并通过**强化学习在“想象”的仿真空间中反复练习动作策略**。",
+        founders: "由强化学习世界模型 **Dreamer** 作者 **Danijar Hafner** 任 CEO，联合 VideoGPT 与 Diffusion Forcing 核心作者创办，成员来自 DeepMind、Meta、英伟达 Cosmos、伯克利与 MIT，曾搭建 7 万卡多模态训练基建。",
+        investorFocus: "a16z 领投 **1.1 亿美元种子轮**，Khosla Ventures、DST Global 与英伟达参投。",
+        commentary: "伯克利教授 Pieter Abbeel 公开点赞。Embo 与 Genesis AI 代表了美国具身大脑的两大鲜明技术流派：**视频预训练世界模型**与**数据手套触觉采集**。"
+      }
     }
   ],
   footnote: "同期推进中的高估值融资与大额并购：Databricks 洽谈 $225B 估值，Cognition 洽谈 $75B 估值融资 $2B+，ElevenLabs 洽谈 $33B 估值，Marvell 拟 $115B 收购 Lumentum，CrowdStrike 拟 $43.9B 收购 Zscaler。"

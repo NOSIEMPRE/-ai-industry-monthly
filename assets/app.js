@@ -281,9 +281,9 @@
 
   /* ==================== Section Renderers ==================== */
 
-  function renderCover() {
+  function renderCover(partTargets) {
     var m = data.meta;
-    var targets = { A: "#a1", B: "#b1", C: "#c1", D: "#d1", E: "#e1" };
+    var targets = partTargets || { A: "#a1", B: "#b1", C: "#c1", D: "#d1", E: "#e1" };
     // Macro (M) is now folded into Part C (投融资水温与宏观环境) so opening starts directly with tech & commercialization
     var coverParts = (m.parts || [])
       .filter(function (p) { return p.code !== "M"; })
@@ -296,8 +296,17 @@
     var agendaHtml = coverParts
       .map(function (p, idx) {
         var isWide = coverParts.length === 5 && idx >= 3;
+        var href = targets[p.code];
+        if (!href) {
+          return (
+            '<div class="agenda-card is-empty' + (isWide ? " wide" : "") + '" aria-disabled="true">' +
+              '<div class="agenda-top"><span>PART ' + esc(p.code) + '</span><span class="agenda-count"></span></div>' +
+              '<div class="agenda-title">' + esc(p.title) + "</div>" +
+            "</div>"
+          );
+        }
         return (
-          '<a class="agenda-card' + (isWide ? " wide" : "") + '" href="' + (targets[p.code] || "#" + p.id) + '">' +
+          '<a class="agenda-card' + (isWide ? " wide" : "") + '" href="' + esc(href) + '">' +
             '<div class="agenda-top"><span>PART ' + esc(p.code) + '</span><span class="agenda-count"><i>↗</i></span></div>' +
             '<div class="agenda-title">' + esc(p.title) + "</div>" +
           "</a>"
@@ -454,7 +463,7 @@
         '<ul class="clean-list syn-list">' +
           (list || [])
             .map(function (b) {
-              return '<li><strong class="syn-lead">' + esc(b.lead) + "：</strong>" + esc(b.text) + "</li>";
+              return '<li><strong class="syn-lead">' + esc(b.lead) + "：</strong>" + renderInline(b.text) + "</li>";
             })
             .join("") +
         "</ul>"
@@ -734,7 +743,9 @@
   }
 
   function renderFundingOverview() {
+    if (!data.funding || !data.funding.overview) return "";
     var ov = data.funding.overview;
+    var mNum = (data.meta && data.meta.issueCode && data.meta.issueCode.split(".")[1]) || "11";
 
     var synHtml = (ov.synthesis || [])
       .map(function (s) {
@@ -743,11 +754,11 @@
             ? '<ul class="clean-list syn-list">' +
                 s.bullets
                   .map(function (b) {
-                    return '<li><strong class="syn-lead">' + esc(b.lead) + "：</strong>" + esc(b.text) + "</li>";
+                    return '<li><strong class="syn-lead">' + esc(b.lead) + "：</strong>" + renderInline(b.text) + "</li>";
                   })
                   .join("") +
               "</ul>"
-            : '<p class="syn-text">' + esc(s.text) + "</p>";
+            : '<p class="syn-text">' + renderInline(s.text) + "</p>";
         return '<div class="card soft"><div class="card-head"><h3>' + esc(s.title) + "</h3></div>" + bodyHtml + "</div>";
       })
       .join("");
@@ -757,11 +768,12 @@
     if (ov.waterTemp && ov.waterTemp.length) {
       waterTempHtml =
         '<div class="card reveal d1">' +
-          '<div class="card-head"><h3>本月总体水温与环比变化</h3></div>' +
+          '<div class="card-head"><h3>本月各赛道水温与环比变化</h3></div>' +
           '<div class="water-grid">' +
             ov.waterTemp
               .map(function (w) {
-                return '<div class="water-item"><b>' + esc(w.sector) + '</b><span class="water-delta">' + esc(w.delta || "") + "</span><p>" + esc(w.note) + "</p></div>";
+                var toneCls = w.tone ? " tone-" + esc(w.tone) : "";
+                return '<div class="water-item' + toneCls + '"><div class="water-top"><b>' + esc(w.sector) + '</b><span class="water-delta">' + esc(w.delta || "") + "</span></div><p>" + renderInline(w.note) + "</p></div>";
               })
               .join("") +
           "</div>" +
@@ -770,10 +782,16 @@
 
     var marketWindHtml = "";
     if (ov.marketWind && (ov.marketWind.us || ov.marketWind.china)) {
+      var renderWindBody = function (val) {
+        if (Array.isArray(val)) {
+          return '<ul class="clean-list syn-list">' + val.map(function (pt) { return "<li>" + renderInline(pt) + "</li>"; }).join("") + "</ul>";
+        }
+        return '<p class="syn-text">' + renderInline(val) + "</p>";
+      };
       marketWindHtml =
         '<div class="two-col">' +
-          (ov.marketWind.us ? '<div class="card"><div class="card-head"><h3>美国市场风向</h3></div><p class="syn-text">' + esc(ov.marketWind.us) + "</p></div>" : "") +
-          (ov.marketWind.china ? '<div class="card blue-wash"><div class="card-head"><h3>中国市场风向</h3></div><p class="syn-text">' + esc(ov.marketWind.china) + "</p></div>" : "") +
+          (ov.marketWind.us ? '<div class="card"><div class="card-head"><h3>美国资本风向</h3></div>' + renderWindBody(ov.marketWind.us) + "</div>" : "") +
+          (ov.marketWind.china ? '<div class="card blue-wash"><div class="card-head"><h3>中国资本风向与中美对照</h3></div>' + renderWindBody(ov.marketWind.china) + "</div>" : "") +
         "</div>";
     }
 
@@ -789,16 +807,16 @@
       renderSources(ov.sources, "事实来源", "fact");
 
     return (
-      '<section class="screen" id="' + esc(ov.id) + '" data-nav-group="C 投融资水温与宏观环境" data-nav-code="' + esc(ov.code) + '" data-nav-title="11 月投融资总览">' +
+      '<section class="screen" id="' + esc(ov.id) + '" data-nav-group="C 投融资水温与宏观环境" data-nav-code="' + esc(ov.code) + '" data-nav-title="' + esc(ov.navTitle || (mNum + " 月投融资总览")) + '">' +
         '<div class="wrap">' +
-          renderEyebrow(ov.code, ["投融资水温总览"], "2026-11-01 至 11-27") +
+          renderEyebrow(ov.code, ["投融资水温总览"], ov.period || "2026-11-01 至 11-27") +
           '<h2 class="slide-title reveal"><span>' + esc(ov.title) + "</span></h2>" +
           renderVerdict(ov.verdict, "核心判断") +
           waterTempHtml +
           '<div class="chart-card reveal d1" style="padding:12px 16px"><div class="chart-box">' + ribbonSvg + "</div></div>" +
           '<div class="two-col reveal d2">' +
-            '<div class="card"><div class="card-head"><h3>海外 11 月大额股权与 IPO 分布</h3></div><div class="chart-box">' + usChart + "</div></div>" +
-            '<div class="card"><div class="card-head"><h3>中国 11 月硬科技与 AI4S 分布</h3></div><div class="chart-box">' + cnChart + "</div></div>" +
+            '<div class="card"><div class="card-head"><h3>' + esc(ov.usChartTitle || ("海外 " + mNum + " 月大额股权与 IPO 分布")) + '</h3></div><div class="chart-box">' + usChart + "</div></div>" +
+            '<div class="card"><div class="card-head"><h3>' + esc(ov.cnChartTitle || ("中国 " + mNum + " 月硬科技与 AI4S 分布")) + '</h3></div><div class="chart-box">' + cnChart + "</div></div>" +
           "</div>" +
           renderCollapsible("四维趋势拆解", detailHtml) +
         "</div>" +
@@ -809,7 +827,9 @@
   var dealsProfileRegistry = {};
 
   function renderDealsTableSlide(regionKey, regionLabel, hasValuation) {
+    if (!data.funding || !data.funding[regionKey] || !data.funding[regionKey].deals || !data.funding[regionKey].deals.length) return "";
     var section = data.funding[regionKey];
+    var mNum = (data.meta && data.meta.issueCode && data.meta.issueCode.split(".")[1]) || "11";
     var sectors = ["全部"];
     section.deals.forEach(function (d) {
       if (sectors.indexOf(d.sector) === -1) sectors.push(d.sector);
@@ -846,7 +866,7 @@
       .join("");
 
     return (
-      '<section class="screen" id="' + esc(section.id) + '" data-nav-group="C 投融资水温与宏观环境" data-nav-code="' + esc(section.code) + '" data-nav-title="' + esc(regionLabel) + ' 11 月重点交易">' +
+      '<section class="screen" id="' + esc(section.id) + '" data-nav-group="C 投融资水温与宏观环境" data-nav-code="' + esc(section.code) + '" data-nav-title="' + esc(regionLabel) + " " + esc(mNum) + ' 月重点交易">' +
         '<div class="wrap">' +
           renderEyebrow(section.code, [regionLabel], section.period) +
           '<h2 class="slide-title reveal"><span>' + esc(section.title) + "</span></h2>" +
@@ -866,7 +886,103 @@
     );
   }
 
+  function renderPanoramaMap() {
+    var pm = data.maps && data.maps.panorama;
+    if (!pm) return "";
+
+    var renderChip = function (co) {
+      var isHot = Boolean(co.hot || co.isNewThisMonth);
+      var isCn = Boolean(co.cn || co.region === "china");
+      var cls = "pano-chip" + (isHot ? " hot" : "") + (isCn ? " cn" : "");
+      var attrs = ' data-hot="' + (isHot ? "1" : "0") + '" data-cn="' + (isCn ? "1" : "0") + '"';
+      var inner = '<span class="pano-co">' + esc(co.name) + "</span>" + (co.note ? '<span class="pano-note">' + esc(co.note) + "</span>" : "");
+      if (co.url) {
+        return '<a class="' + cls + '"' + attrs + ' href="' + esc(co.url) + '" target="_blank" rel="noopener noreferrer">' + inner + "</a>";
+      }
+      return '<span class="' + cls + '"' + attrs + ">" + inner + "</span>";
+    };
+
+    var coreHtml = (pm.coreLayers || [])
+      .map(function (layer) {
+        var subsHtml = (layer.subsectors || [])
+          .map(function (sub) {
+            return (
+              '<div class="pano-sub">' +
+                '<div class="pano-sub-head"><b>' + esc(sub.name) + "</b>" + (sub.desc ? "<span>" + esc(sub.desc) + "</span>" : "") + "</div>" +
+                '<div class="pano-chips">' + (sub.companies || []).map(renderChip).join("") + "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+        return (
+          '<div class="pano-layer">' +
+            '<div class="pano-layer-head"><span class="pano-num">' + esc(layer.num) + "</span><h4>" + esc(layer.name) + '</h4><span class="pano-tag">' + esc(layer.tag || "") + "</span></div>" +
+            '<div class="pano-subs">' + subsHtml + "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+
+    var indHtml = (pm.industries || [])
+      .map(function (ind) {
+        var subsHtml = (ind.subsectors || [])
+          .map(function (sub) {
+            return (
+              '<div class="pano-ind-sub">' +
+                '<div class="pano-ind-sub-label">' + esc(sub.name) + "</div>" +
+                '<div class="pano-chips">' + (sub.companies || []).map(renderChip).join("") + "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+        return (
+          '<div class="pano-ind-card">' +
+            '<div class="pano-ind-head"><h4>' + esc(ind.name) + "</h4>" + (ind.tag ? "<span>" + esc(ind.tag) + "</span>" : "") + "</div>" +
+            subsHtml +
+          "</div>"
+        );
+      })
+      .join("");
+
+    var ruleBarHtml = pm.inclusionRule
+      ? '<div class="inclusion-bar reveal d1"><span class="inclusion-label">收录口径</span><p>' + renderInline(pm.inclusionRule) + "</p></div>"
+      : "";
+
+    return (
+      '<section class="screen" id="' + esc(pm.id) + '" data-nav-group="D 产业图谱" data-nav-code="' + esc(pm.code) + '" data-nav-title="AI 产业全景图谱">' +
+        '<div class="wrap">' +
+          '<div class="lens-bar reveal">' +
+            renderEyebrow(pm.code, ["AI 产业全景 MAPPING", "AI 本身 × AI＋实体产业"], "") +
+            '<div class="lens-pills" id="panoramaLens" role="group" aria-label="全景图谱筛选">' +
+              '<button type="button" class="lens-btn active" data-plens="all">全览视图</button>' +
+              '<button type="button" class="lens-btn" data-plens="hot">11 月新动态</button>' +
+              '<button type="button" class="lens-btn" data-plens="cn">中国玩家</button>' +
+            "</div>" +
+          "</div>" +
+          '<h2 class="slide-title reveal"><span>' + esc(pm.title) + "</span></h2>" +
+          renderVerdict(pm.verdict, "核心判断") +
+          ruleBarHtml +
+          '<div class="pano-board reveal d2" id="panoramaBoard">' +
+            '<div class="pano-band">' +
+              '<div class="pano-band-head"><span class="pano-glyph">AI</span><h3>AI 产业本身</h3><small>算力底座 → 模型与研发基座 → 水平与垂直应用</small></div>' +
+              '<div class="pano-core-grid">' + coreHtml + "</div>" +
+            "</div>" +
+            '<div class="pano-band plus">' +
+              '<div class="pano-band-head"><span class="pano-glyph teal">＋</span><h3>AI＋实体产业</h3><small>重点实体板块商业落地与当月资本映射</small></div>' +
+              '<div class="pano-ind-grid">' + indHtml + "</div>" +
+            "</div>" +
+          "</div>" +
+          '<div class="eyebrow reveal d2" style="justify-content:space-between;margin-top:10px">' +
+            '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pano-chip hot" style="pointer-events:none"><span class="pano-co">蓝底</span></span><span>11 月新上市 / 新融资 / 重大动态</span><span class="pano-chip" style="pointer-events:none"><span class="pano-co">白底</span></span><span>细分赛道代表标杆</span></div>' +
+            renderSources(pm.sources, "事实来源", "fact") +
+          "</div>" +
+        "</div>" +
+      "</section>"
+    );
+  }
+
   function renderEmbodiedMap() {
+    if (!data.maps || !data.maps.embodied) return "";
     var em = data.maps.embodied;
     var heads =
       '<div class="matrix-hd">阶段</div>' +
@@ -922,12 +1038,13 @@
   }
 
   function renderEmbodiedCases() {
+    if (!data.maps || !data.maps.embodiedCases) return "";
     var ec = data.maps.embodiedCases;
     var cards = ec.cases
       .map(function (c) {
         var rows = c.rows
           .map(function (r) {
-            return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>";
+            return "<tr><td>" + esc(r[0]) + "</td><td>" + renderInline(r[1]) + "</td></tr>";
           })
           .join("");
         return (
@@ -954,6 +1071,7 @@
   }
 
   function renderComputeMap() {
+    if (!data.maps || !data.maps.compute) return "";
     var cm = data.maps.compute;
     var logosLib = window.BRAND_LOGOS || { render: function (k) { return '<span class="logo-badge text-only">' + esc(k) + "</span>"; } };
     var firstNode = cm.stages[0].nodes[0];
@@ -1070,6 +1188,7 @@
   }
 
   function renderTopicsSlide() {
+    if (!data.topics || !data.topics.items || !data.topics.items.length) return "";
     var tp = data.topics;
     var cards = tp.items
       .map(function (it, idx) {
@@ -1080,14 +1199,21 @@
           })
           .join("");
         var thesisHtml = it.thesis
-          ? '<div class="topic-thesis"><b>初步判断</b>' + esc(it.thesis) + "</div>"
+          ? '<div class="topic-thesis"><b>本月锚点</b>' + renderInline(it.thesis) + "</div>"
           : "";
+        var anglesHtml = it.angles && it.angles.length
+          ? '<ul class="clean-list topic-angles">' +
+              it.angles.map(function (ag) {
+                return '<li><strong class="syn-lead">' + esc(ag.label) + "：</strong>" + renderInline(ag.text) + "</li>";
+              }).join("") +
+            "</ul>"
+          : '<p class="topic-q"><b>研讨焦点：</b>' + renderInline(it.desc) + "</p>";
         return (
           '<div class="topic-card ' + (isWide ? "wide" : "") + '">' +
             '<div class="topic-head"><span class="topic-num">' + esc(it.num) + '</span><div class="topic-refs" style="margin:0;padding:0">' + refsHtml + "</div></div>" +
             "<h3>" + esc(it.title) + "</h3>" +
             thesisHtml +
-            '<p class="topic-q"><b>研讨焦点：</b>' + esc(it.desc) + "</p>" +
+            anglesHtml +
           "</div>"
         );
       })
@@ -1096,8 +1222,9 @@
     return (
       '<section class="screen" id="' + esc(tp.id) + '" data-nav-group="E 重点议题" data-nav-code="' + esc(tp.code) + '" data-nav-title="本月重点研讨议题">' +
         '<div class="wrap">' +
-          renderEyebrow(tp.code, ["重点研讨议题"], "") +
+          renderEyebrow(tp.code, ["重点研讨议题", "面向科研与创业圆桌"], "") +
           '<h2 class="slide-title reveal"><span>' + esc(tp.title) + "</span></h2>" +
+          (tp.verdict ? renderVerdict(tp.verdict, "研讨导引") : "") +
           '<div class="topics-grid reveal d1">' + cards + "</div>" +
         "</div>" +
       "</section>"
@@ -1136,25 +1263,53 @@
     .map(renderExtraSectorMap)
     .join("");
 
+  var newsHtml = sortedNews.map(renderNewsSlide).join("");
+  var trendsHtml = visibleTrends.map(renderTrendSlide).join("");
+  var fundingOverviewHtml = renderFundingOverview();
+  var macroHtml = (data.macro || []).map(renderMacroSlide).join("");
+  var dealsUsHtml = renderDealsTableSlide("us", "美国 / 海外", true);
+  var dealsChinaHtml = renderDealsTableSlide("china", "中国", false);
+  var partCHtml = fundingOverviewHtml + macroHtml + dealsUsHtml + dealsChinaHtml;
+  var panoramaHtml = renderPanoramaMap();
+  var computeHtml = renderComputeMap();
+  var embodiedHtml = renderEmbodiedMap();
+  var embodiedCasesHtml = renderEmbodiedCases();
+  var partDHtml = panoramaHtml + computeHtml + embodiedHtml + embodiedCasesHtml + extraMapsHtml;
+  var topicsHtml = renderTopicsSlide();
+
+  var firstCId = (data.funding && data.funding.overview && data.funding.overview.id)
+    || (data.macro && data.macro[0] && data.macro[0].id)
+    || (data.funding && data.funding.us && data.funding.us.deals && data.funding.us.deals.length && data.funding.us.id)
+    || (data.funding && data.funding.china && data.funding.china.deals && data.funding.china.deals.length && data.funding.china.id)
+    || "";
+  var firstDId = (data.maps && data.maps.panorama && data.maps.panorama.id)
+    || (data.maps && data.maps.compute && data.maps.compute.id)
+    || (data.maps && data.maps.embodied && data.maps.embodied.id)
+    || (data.maps && data.maps.extraMaps && data.maps.extraMaps[0] && data.maps.extraMaps[0].id)
+    || "";
+
+  var partTargets = {
+    A: newsHtml && sortedNews[0] ? "#" + sortedNews[0].id : "",
+    B: trendsHtml && visibleTrends[0] ? "#" + visibleTrends[0].id : "",
+    C: partCHtml && firstCId ? "#" + firstCId : "",
+    D: partDHtml && firstDId ? "#" + firstDId : "",
+    E: topicsHtml && data.topics && data.topics.id ? "#" + data.topics.id : ""
+  };
+
   var deckHtml = [
-    renderCover(),
+    renderCover(partTargets),
     renderExecutiveSummary(),
-    renderPartDivider(partsMap.A),
-    sortedNews.map(renderNewsSlide).join(""),
-    renderPartDivider(partsMap.B),
+    newsHtml && partsMap.A ? renderPartDivider(partsMap.A) : "",
+    newsHtml,
+    trendsHtml && partsMap.B ? renderPartDivider(partsMap.B) : "",
     renderTrendClusterBar(visibleTrends),
-    visibleTrends.map(renderTrendSlide).join(""),
-    renderPartDivider(partCDef),
-    renderFundingOverview(),
-    (data.macro || []).map(renderMacroSlide).join(""),
-    renderDealsTableSlide("us", "美国 / 海外", true),
-    renderDealsTableSlide("china", "中国", false),
-    renderPartDivider(partsMap.D),
-    renderEmbodiedMap(),
-    renderEmbodiedCases(),
-    renderComputeMap(),
-    extraMapsHtml,
-    renderTopicsSlide()
+    trendsHtml,
+    partCHtml ? renderPartDivider(partCDef) : "",
+    partCHtml,
+    partDHtml && partsMap.D ? renderPartDivider(partsMap.D) : "",
+    partDHtml,
+    topicsHtml && partsMap.E ? renderPartDivider(partsMap.E) : "",
+    topicsHtml
   ].join("");
 
   document.getElementById("deck").innerHTML = deckHtml;
@@ -1170,7 +1325,7 @@
     });
   }
 
-  /* ==================== Dynamic Chronological Topbar Ticker (11-01 -> 11-27) ==================== */
+  /* ==================== Dynamic Chronological Topbar Ticker ==================== */
   function parseDateKey(str) {
     var s = String(str || "");
     var m = s.match(/(\d{1,2})-(\d{1,2})/);
@@ -1181,9 +1336,28 @@
     return 1199;
   }
 
+  var usDealsList = (data.funding && data.funding.us && data.funding.us.deals) || [];
+  var cnDealsList = (data.funding && data.funding.china && data.funding.china.deals) || [];
+  var legacyNovTicker = data.meta && data.meta.issueCode === "2026.11"
+    ? [
+        { sortKey: 1102.5, html: "11-02 · Marvell 全股票收购 Lumentum <b>$115B</b>" },
+        { sortKey: 1103.5, html: "11-03 · 美国中期选举民主党重掌参众两院，地方限制数据中心议案大胜" },
+        { sortKey: 1106.5, html: "11-06 · CoreWeave 债券收益率突破 <b>16%</b>" },
+        { sortKey: 1110.5, html: "11-10 · 美国 10 月核心 CPI 环比 <b>+0.3%</b>，核心 PCE 升至 <b>3.3%</b>" },
+        { sortKey: 1114.5, html: "11-14 · 美联储报告：<b>87%</b> 受访市场人士将 AI 列为首要风险" },
+        { sortKey: 1116, html: "11-16 · BIS 发布东南亚及远程算力管制新规" },
+        { sortKey: 1117.5, html: "11-17 · AMD 交割 World Labs <b>$8.2B</b> &amp; Taalas <b>$2.9B</b>" },
+        { sortKey: 1119, html: "11-19 · 远程算力使用限制正式生效" },
+        { sortKey: 1121, html: "11-21 · Apollo/高盛完成 SpaceX <b>$44B</b> GPU 债务定价" },
+        { sortKey: 1123.2, html: "11-23 · CrowdStrike 全股票收购 Zscaler <b>$43.9B</b>" },
+        { sortKey: 1123.5, html: "11-23 · 美实体清单新增 <b>7 家</b>东南亚企业" },
+        { sortKey: 1124.5, html: "11-24 · 黄仁勋复职英伟达 CEO，股价单日大涨 <b>31.5%</b>" }
+      ]
+    : [];
+
   var rawTickerItems = []
     .concat(
-      data.funding.us.deals.map(function (d) {
+      usDealsList.map(function (d) {
         return {
           sortKey: parseDateKey(d.date),
           html: d.date + " · " + d.company + " " + d.round + " <b>" + d.amount + "</b>"
@@ -1191,27 +1365,24 @@
       })
     )
     .concat(
-      data.funding.china.deals.map(function (d) {
+      cnDealsList.map(function (d) {
         return {
           sortKey: parseDateKey(d.date),
           html: d.date + " · " + d.company + " " + d.round + " <b>" + d.amount + "</b>"
         };
       })
     )
-    .concat([
-      { sortKey: 1102.5, html: "11-02 · Marvell 全股票收购 Lumentum <b>$115B</b>" },
-      { sortKey: 1103.5, html: "11-03 · 美国中期选举民主党重掌参众两院，地方限制数据中心议案大胜" },
-      { sortKey: 1106.5, html: "11-06 · CoreWeave 债券收益率突破 <b>16%</b>" },
-      { sortKey: 1110.5, html: "11-10 · 美国 10 月核心 CPI 环比 <b>+0.3%</b>，核心 PCE 升至 <b>3.3%</b>" },
-      { sortKey: 1114.5, html: "11-14 · 美联储报告：<b>87%</b> 受访市场人士将 AI 列为首要风险" },
-      { sortKey: 1116, html: "11-16 · BIS 发布东南亚及远程算力管制新规" },
-      { sortKey: 1117.5, html: "11-17 · AMD 交割 World Labs <b>$8.2B</b> &amp; Taalas <b>$2.9B</b>" },
-      { sortKey: 1119, html: "11-19 · 远程算力使用限制正式生效" },
-      { sortKey: 1121, html: "11-21 · Apollo/高盛完成 SpaceX <b>$44B</b> GPU 债务定价" },
-      { sortKey: 1123.2, html: "11-23 · CrowdStrike 全股票收购 Zscaler <b>$43.9B</b>" },
-      { sortKey: 1123.5, html: "11-23 · 美实体清单新增 <b>7 家</b>东南亚企业" },
-      { sortKey: 1124.5, html: "11-24 · 黄仁勋复职英伟达 CEO，股价单日大涨 <b>31.5%</b>" }
-    ]);
+    .concat(legacyNovTicker)
+    .concat((data.meta && data.meta.tickerItems) || []);
+
+  if (!rawTickerItems.length) {
+    visibleTrends.forEach(function (t, idx) {
+      rawTickerItems.push({
+        sortKey: parseDateKey(t.publishDate || "") || idx,
+        html: esc(t.code) + " · " + esc(t.org) + " · <b>" + esc(t.title) + "</b>"
+      });
+    });
+  }
 
   rawTickerItems.sort(function (a, b) {
     return a.sortKey - b.sortKey;
@@ -1565,6 +1736,30 @@
         });
       });
     }
+  }
+
+  /* ==================== Interactive Panorama Map Lens (D1) ==================== */
+  var panoLensWrap = document.getElementById("panoramaLens");
+  var panoBoard = document.getElementById("panoramaBoard");
+  if (panoLensWrap && panoBoard) {
+    var pLensBtns = [].slice.call(panoLensWrap.querySelectorAll(".lens-btn"));
+    var pChips = [].slice.call(panoBoard.querySelectorAll(".pano-chip"));
+    pLensBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mode = btn.getAttribute("data-plens");
+        pLensBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+        panoBoard.classList.toggle("lens-filter-active", mode !== "all");
+        pChips.forEach(function (ch) {
+          if (mode === "all") {
+            ch.classList.remove("dimmed", "match");
+          } else {
+            var hit = ch.getAttribute("data-" + mode) === "1";
+            ch.classList.toggle("match", hit);
+            ch.classList.toggle("dimmed", !hit);
+          }
+        });
+      });
+    });
   }
 
   /* ==================== Interactive B3 Value-Chain Hover Sync ==================== */
@@ -2001,7 +2196,7 @@
     var rowsHtml = fieldDefs
       .filter(function (row) { return row[1] || isPreviewMode; })
       .map(function (row) {
-        var val = row[1] ? esc(row[1]) : '<span class="preview-mini-slot">待补</span>';
+        var val = row[1] ? renderInline(row[1]) : '<span class="preview-mini-slot">待补</span>';
         return "<tr><td>" + esc(row[0]) + "</td><td>" + val + "</td></tr>";
       })
       .join("");
@@ -2012,6 +2207,10 @@
         '<div class="rr-subtitle">' + esc(d.date + " · " + d.round + " · " + d.amount + (d.valuation ? " · 估值 " + d.valuation : "")) + "</div>" +
         '<table class="case-table co-profile-table"><tbody>' + rowsHtml + "</tbody></table>" +
       "</div>";
+
+    if (typeof enhanceGlossaryTerms === "function") {
+      enhanceGlossaryTerms(coBody, ".co-profile-table");
+    }
 
     companyModal.classList.add("open");
     companyModal.setAttribute("aria-hidden", "false");
@@ -2352,8 +2551,12 @@
     ".china-bullets li",
     ".china-item p",
     ".syn-list li",
+    ".water-item p",
     ".macro-card p",
     ".macro-card li",
+    ".macro-block li",
+    ".co-profile-table td",
+    ".topic-thesis",
     ".topic-card p",
     ".topic-card li",
     ".rr-thesis",

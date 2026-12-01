@@ -871,6 +871,14 @@ h1, h2, h3, h4 {
   box-shadow: 5px 5px 0 var(--blue-bright);
 }
 
+.agenda-card.is-empty {
+  opacity: 0.48;
+  border-style: dashed;
+  border-color: var(--line-strong);
+  cursor: default;
+  pointer-events: none;
+}
+
 .agenda-top {
   display: flex;
   justify-content: space-between;
@@ -4444,4 +4452,242 @@ body.deck-ready .cover .agenda-card:hover {
 .gloss-popover.is-sheet .gloss-pop-close {
   font-size: 22px;
   padding: 4px 10px;
+}
+
+/* ==================== Part C Water-Temp Polish & Part D1 AI Panorama Map ==================== */
+.water-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.water-item p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+}
+.water-item.tone-hot { border-left-color: #1D4ED8; background: #F0F6FF; }
+.water-item.tone-cool { border-left-color: #64748B; background: #F8FAFC; }
+.water-item.tone-split { border-left-color: #0F296B; background: #F4F7FB; }
+
+/* D1 Panorama Map (AI Itself x AI + Real Industries) */
+.pano-board {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pano-band {
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-top: 2.5px solid var(--ink);
+  padding: 16px 18px 18px;
+}
+.pano-band.plus {
+  border-top-color: var(--blue);
+  background: #FAFCFF;
+}
+.pano-band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.pano-glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font: 800 11px/1 var(--font-mono);
+  border-radius: 2px;
+}
+.pano-glyph.teal {
+  background: var(--blue);
+  font-size: 15px;
+}
+.pano-band-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.pano-band-head small {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+.pano-core-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.pano-layer {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pano-layer-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.pano-num {
+  font: 800 12px/1 var(--font-mono);
+  color: var(--blue);
+}
+.pano-layer-head h4 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.pano-tag {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blue);
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+.pano-subs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pano-sub {
+  background: #FFFFFF;
+  border: 1px dashed var(--line-strong);
+  padding: 9px 10px;
+}
+.pano-sub-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.pano-sub-head b {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.pano-sub-head span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.pano-ind-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.pano-ind-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.pano-ind-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+}
+.pano-ind-head h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.pano-ind-head span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+}
+.pano-ind-sub-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.pano-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pano-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 3px 7px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: opacity 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+a.pano-chip:hover {
+  border-color: var(--blue);
+  background: #F8FAFC;
+}
+.pano-chip.hot {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+  color: var(--blue-deep);
+}
+.pano-co {
+  font-weight: 700;
+}
+.pano-note {
+  font: 600 10.5px/1 var(--font-mono);
+  color: var(--blue);
+}
+.pano-board.lens-filter-active .pano-chip.dimmed {
+  opacity: 0.22;
+}
+.pano-board.lens-filter-active .pano-chip.match {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px rgba(29, 78, 216, 0.2);
+}
+
+/* Part E Seminar Discussion Angles */
+.topic-angles {
+  margin: 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.topic-angles li {
+  font-size: 13px;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 1120px) {
+  .pano-core-grid { grid-template-columns: 1fr; }
+  .pano-ind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .pano-ind-grid { grid-template-columns: 1fr; }
+  .pano-band-head small { margin-left: 0; width: 100%; }
 }

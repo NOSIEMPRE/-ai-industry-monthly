@@ -43,7 +43,7 @@
       "file": "data/2026-11/part-c/overview.js",
       "cadence": "半月度滚动更新",
       "status": "ready",
-      "notes": "总览 KPI、海内外赛道分布图与四维趋势拆解"
+      "notes": "总览 KPI、四大赛道环比水温、中美资本风向对比与海内外赛道分布图"
     },
     {
       "part": "C",
@@ -52,7 +52,7 @@
       "file": "data/2026-11/part-c/macro.js",
       "cadence": "月度更新（遇重大宏观事件半月加更）",
       "status": "ready",
-      "notes": "合并利率资金面与北美政治电力审批为单页单栏纵深结构"
+      "notes": "以科研与创业者视角解析高利率与北美限电对算力成本、融资门槛与研发效率的传导"
     },
     {
       "part": "C",
@@ -61,7 +61,7 @@
       "file": "data/2026-11/part-c/deals-us.js",
       "cadence": "半月度滚动更新",
       "status": "ready",
-      "notes": "单笔 >=$100M 股权融资与 IPO，支持按赛道筛选与一手信源溯源"
+      "notes": "22 笔海外 ≥$100M 交易，全部内置「已有融资」/「从 0 到 1 新公司」深度背景档案抽屉"
     },
     {
       "part": "C",
@@ -70,25 +70,34 @@
       "file": "data/2026-11/part-c/deals-china.js",
       "cadence": "半月度滚动更新",
       "status": "ready",
-      "notes": "亿元级以上重点融资与上市进展，独立文件便于快速增补"
+      "notes": "9 项中国重点交易，全部内置深度背景档案抽屉"
+    },
+    {
+      "part": "D",
+      "id": "part-d-panorama",
+      "name": "D1 · AI 产业全景图谱（AI 本身 × AI＋实体产业）",
+      "file": "data/2026-11/part-d/panorama.js",
+      "cadence": "月度滚动映射",
+      "status": "ready",
+      "notes": "采用「赛道标杆 + 当月动态双轨收录」口径，完整映射 11 月新上市与新融资企业，支持交互视角筛选"
     },
     {
       "part": "D",
       "id": "part-d-embodied",
-      "name": "D1–D2 · 具身智能图谱与标杆案例",
+      "name": "D3–D4 · 具身智能中美演进与标杆案例",
       "file": "data/2026-11/part-d/embodied.js",
       "cadence": "月度 / 季度滚动更新",
-      "status": "pending-redesign",
-      "notes": "独立维护具身智能中美演进矩阵与标杆案例，后续可按需单独重塑"
+      "status": "ready",
+      "notes": "补齐收录口径与 11 月 Agility 上市、Genesis AI、Embo、Path Robotics 及国内核心部件动态"
     },
     {
       "part": "D",
       "id": "part-d-compute",
-      "name": "D3 · AI 算力全产业链图谱",
+      "name": "D2 · AI 算力全产业链图谱",
       "file": "data/2026-11/part-d/compute.js",
       "cadence": "月度 / 季度滚动更新",
-      "status": "pending-redesign",
-      "notes": "独立维护四层算力产业链图谱与可选 extraMaps，后续可单独重塑"
+      "status": "ready",
+      "notes": "按四段十三层底图维护，补齐收录口径与 11 月专用推理芯片、光互连并购与推理工厂动态"
     },
     {
       "part": "E",
@@ -96,8 +105,8 @@
       "name": "E1 · 本月重点研讨议题",
       "file": "data/2026-11/part-e/topics.js",
       "cadence": "月末定稿",
-      "status": "pending-redesign",
-      "notes": "收口全期核心分歧与研讨问题，后续随全期重塑同步升级"
+      "status": "ready",
+      "notes": "5 组面向在研科学家与已创业团队的圆桌研讨议题，附本月硬证据锚点与双向发问切口"
     }
   ]
 }

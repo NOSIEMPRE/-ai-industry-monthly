@@ -4691,3 +4691,108 @@ a.pano-chip:hover {
   .pano-ind-grid { grid-template-columns: 1fr; }
   .pano-band-head small { margin-left: 0; width: 100%; }
 }
+
+/* ==================== Monthly Issue Switcher Tabs (Topbar & Drawer) ==================== */
+.issue-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line-strong);
+  flex-shrink: 0;
+}
+.issue-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font: 600 11.5px/1 var(--font-mono);
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: background 0.16s ease, color 0.16s ease;
+  white-space: nowrap;
+}
+.issue-tab:hover {
+  color: var(--ink);
+  background: rgba(15, 23, 42, 0.06);
+}
+.issue-tab.active {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+.issue-tab-short { display: none; }
+
+.drawer-issue-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-subtle);
+}
+.drawer-issue-label {
+  font: 600 11.5px/1 var(--font-sans);
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+.issue-tabs.compact .issue-tab {
+  height: 24px;
+  padding: 0 9px;
+  font-size: 11px;
+}
+
+@media (max-width: 768px) {
+  .topbar .issue-tab-full { display: none; }
+  .topbar .issue-tab-short { display: inline; }
+  .topbar .issue-tab { padding: 0 8px; font-size: 11px; }
+}
+
+/* ==================== Cybersecurity Interactive Map Player Chips ==================== */
+.cyber-players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.cyber-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  background: #FFFFFF;
+  font: 600 11px/1.35 var(--font-sans);
+  color: var(--ink);
+}
+.cyber-chip.hot {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+  color: #1E40AF;
+}
+.cyber-chip.cn {
+  border-style: dashed;
+  border-color: #2563EB;
+}
+.cyber-chip-note {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue-bright);
+}
+.compute-inspector .gloss-term {
+  color: #E0F2FE;
+  border-bottom-color: rgba(147, 197, 253, 0.72);
+}
+.compute-inspector .gloss-term:hover,
+.compute-inspector .gloss-term.active {
+  background: rgba(59, 130, 246, 0.28);
+  color: #FFFFFF;
+}
+

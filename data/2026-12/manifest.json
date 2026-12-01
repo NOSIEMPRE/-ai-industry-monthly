@@ -1,0 +1,103 @@
+{
+  "issue": "2026-12",
+  "issueCode": "2026.12",
+  "title": "AI 产业月度研讨",
+  "cadence": "半月度滚动更新（上半月增补 + 月末定稿）",
+  "repository": "https://github.com/NOSIEMPRE/-ai-industry-monthly",
+  "liveUrl": "https://nosiempre.github.io/-ai-industry-monthly/",
+  "wordingSkill": ".agents/skills/monthly-report-wording/SKILL.md",
+  "schemaDoc": "SCHEMA.md",
+  "modules": [
+    {
+      "part": "00",
+      "id": "meta",
+      "name": "封面、核心研判与板块目录",
+      "file": "data/2026-12/meta.js",
+      "cadence": "月度定稿（随重大变化微调）",
+      "status": "in-progress",
+      "notes": "2026.12 期号与板块目录已建档，待内容积累后收敛本月核心研判"
+    },
+    {
+      "part": "A",
+      "id": "part-a-news",
+      "name": "本月重点新闻",
+      "file": "data/2026-12/part-a/news.js",
+      "cadence": "半月度滚动更新",
+      "status": "pending",
+      "notes": "待持续录入 12 月重大新闻事件"
+    },
+    {
+      "part": "B",
+      "id": "part-b-trends",
+      "name": "机构观点（B1）",
+      "file": "data/2026-12/part-b/trends.js",
+      "assetsDir": "assets/2026-12/reports/",
+      "cadence": "半月度滚动更新",
+      "status": "in-progress",
+      "notes": "已合入 B1 SemiAnalysis《Cybersecurity Monday》（完整中文编译、19 张原图、国内启示与外部讨论）"
+    },
+    {
+      "part": "C",
+      "id": "part-c-overview",
+      "name": "C1 · 全球 AI 投融资总览",
+      "file": "data/2026-12/part-c/overview.js",
+      "cadence": "半月度滚动更新",
+      "status": "pending",
+      "notes": "待录入 12 月投融资统计"
+    },
+    {
+      "part": "C",
+      "id": "part-c-macro",
+      "name": "C2 · 宏观环境与算力政策约束",
+      "file": "data/2026-12/part-c/macro.js",
+      "cadence": "月度更新",
+      "status": "pending",
+      "notes": "待录入 12 月宏观与政策变化"
+    },
+    {
+      "part": "C",
+      "id": "part-c-deals-us",
+      "name": "C3 · 美国与海外重点交易明细",
+      "file": "data/2026-12/part-c/deals-us.js",
+      "cadence": "半月度滚动更新",
+      "status": "pending",
+      "notes": "待录入 12 月海外重点交易"
+    },
+    {
+      "part": "C",
+      "id": "part-c-deals-china",
+      "name": "C4 · 中国重点交易明细",
+      "file": "data/2026-12/part-c/deals-china.js",
+      "cadence": "半月度滚动更新",
+      "status": "pending",
+      "notes": "待录入 12 月中国重点交易"
+    },
+    {
+      "part": "D",
+      "id": "part-d-embodied",
+      "name": "D1–D2 · 具身智能图谱与标杆案例",
+      "file": "data/2026-12/part-d/embodied.js",
+      "cadence": "月度 / 季度滚动更新",
+      "status": "pending",
+      "notes": "待按需刷新 12 月具身智能动态"
+    },
+    {
+      "part": "D",
+      "id": "part-d-compute",
+      "name": "D3 · AI 算力全产业链图谱",
+      "file": "data/2026-12/part-d/compute.js",
+      "cadence": "月度 / 季度滚动更新",
+      "status": "pending",
+      "notes": "待按需刷新 12 月算力图谱"
+    },
+    {
+      "part": "E",
+      "id": "part-e-topics",
+      "name": "E1 · 本月重点研讨议题",
+      "file": "data/2026-12/part-e/topics.js",
+      "cadence": "月末定稿",
+      "status": "pending",
+      "notes": "待月末收口"
+    }
+  ]
+}

@@ -256,5 +256,217 @@ window.MONTHLY_GLOSSARY = [
     category: "算力架构",
     aliases: ["超节点"],
     def: "通过高速全光或专用总线把数百至数千颗芯片互连成一个统一内存空间与调度域的系统级集群，用来弥补单卡制程差距并突破长程推理的显存带宽瓶颈。"
+  },
+
+  // 四、AI 安全、密码学与网络安全产业术语
+  {
+    id: "cve",
+    term: "通用漏洞披露（CVE）",
+    category: "漏洞与攻防",
+    aliases: ["CVE", "CVEs"],
+    def: "Common Vulnerabilities and Exposures，全球公开披露的软件与硬件安全漏洞统一编号标准，由美国国家漏洞数据库（NVD）等机构收录与评级（CVSS 最高 10 分，9.0 以上为严重漏洞）。"
+  },
+  {
+    id: "zero-day",
+    term: "零日漏洞（Zero-Day / 0-Day）",
+    category: "漏洞与攻防",
+    aliases: ["零日漏洞", "Zero-Day", "0-Day", "0day"],
+    def: "软件厂商尚未察觉、也还没有发布修复补丁的安全漏洞。一旦被攻击者提前发现并利用，防御方在补丁推出前几乎无从设防，是最具破坏力的攻击入口。"
+  },
+  {
+    id: "poc-exploit",
+    term: "概念验证（PoC）与漏洞利用（Exploit）",
+    category: "漏洞与攻防",
+    aliases: ["概念验证", "PoC", "漏洞利用", "Exploit"],
+    def: "PoC 是证明某个安全漏洞确实存在的小型测试代码；漏洞利用（Exploit）则是把漏洞进一步工程化、能稳定接管服务器或窃取数据的攻击程序。前沿 AI 大幅缩短了从 PoC 到武器化利用的周期。"
+  },
+  {
+    id: "supply-chain-attack",
+    term: "软件供应链攻击",
+    category: "漏洞与攻防",
+    aliases: ["供应链攻击", "软件包投毒"],
+    def: "攻击者不直接硬攻目标大企业，而是先污染其上游常用的开源代码包（如 PyPI 里的 LiteLLM）、软件更新渠道或第三方云服务商，借“合法更新”批量渗透下游成千上万家用户。"
+  },
+  {
+    id: "container-escape",
+    term: "容器逃逸与宿主机",
+    category: "云与基础设施安全",
+    aliases: ["容器逃逸", "宿主机", "虚拟机逃逸"],
+    def: "云计算把一台物理服务器（宿主机）切分成多个虚拟机或容器租给不同客户。容器或虚拟机逃逸指攻击者突破底层内核隔离墙，直接控制宿主机或窥探同一物理机上其他租户的数据。"
+  },
+  {
+    id: "memory-corruption",
+    term: "悬空指针与缓冲区溢出",
+    category: "漏洞与攻防",
+    aliases: ["悬空指针", "缓冲区溢出", "内存溢出"],
+    def: "两类经典的底层内存安全缺陷。悬空指针指程序释放内存后仍保留旧地址引用；缓冲区溢出指写入数据超出预留内存边界，攻击者借此覆写关键结构并劫持程序执行自己的代码。"
+  },
+  {
+    id: "ssh",
+    term: "SSH（安全外壳协议）",
+    category: "云与基础设施安全",
+    aliases: ["SSH", "OpenSSH"],
+    def: "Secure Shell，研发与运维人员远程登录和控制服务器所用的加密通道协议，通常以密钥对替代密码认证。一旦攻击者将自己的 SSH 公钥写入目标机器，就能随时远程接管服务器。"
+  },
+  {
+    id: "rsa",
+    term: "RSA 非对称加密与数字签名",
+    category: "密码学",
+    aliases: ["RSA", "RSA-2048", "RSA-896"],
+    def: "互联网最广泛使用的数字签名与身份核验算法，依赖超大整数分解的数学难度保证安全，支撑网站证书、软件代码签名、单点登录与银行卡芯片防伪。"
+  },
+  {
+    id: "ecc",
+    term: "椭圆曲线密码（ECC / X25519）",
+    category: "密码学",
+    aliases: ["椭圆曲线密码", "椭圆曲线", "X25519", "ECDSA", "Ed25519"],
+    def: "与 RSA 并列的经典公钥密码体系，基于离散对数数学难题，密钥更短、计算更快，目前承担着绝大部分互联网日常传输流量的实时加密保护。"
+  },
+  {
+    id: "lattice-crypto",
+    term: "格密码（Lattice Cryptography）",
+    category: "密码学",
+    aliases: ["格密码", "模格", "结构化模格"],
+    def: "基于高维几何“格”中寻找最短向量等数学难题构建的新一代密码体系，被认为能抵御未来量子计算攻击，也是 NIST 后量子标准 ML-KEM 与 ML-DSA 的数学底座。"
+  },
+  {
+    id: "pqc",
+    term: "后量子密码（PQC）",
+    category: "密码学",
+    aliases: ["后量子密码", "后量子算法", "ML-KEM", "ML-DSA", "PQC"],
+    def: "Post-Quantum Cryptography，面向未来大规模量子计算机时代设计的新一代公钥加密与签名标准（如 NIST 发布的 ML-KEM 密钥封装与 ML-DSA 数字签名），用于在现行古典密码失效前完成平滑替代。"
+  },
+  {
+    id: "crypto-agility",
+    term: "密码敏捷性（Crypto-Agility）",
+    category: "密码学",
+    aliases: ["密码敏捷性", "Crypto-Agility"],
+    def: "信息系统在不推倒重写业务代码的前提下，能够快速切换和升级底层加密算法（如从 RSA 平滑迁至后量子算法）的工程架构能力。"
+  },
+  {
+    id: "tls",
+    term: "TLS（传输层安全协议）",
+    category: "密码学",
+    aliases: ["TLS", "TLS 证书"],
+    def: "Transport Layer Security，浏览器网址栏“小锁”与 HTTPS 背后的加密协议，既负责给网页通信加密，也依靠数字证书验证对方服务器确实归属真实网站所有者。"
+  },
+  {
+    id: "dnssec-dkim",
+    term: "DNSSEC 与 DKIM",
+    category: "密码学",
+    aliases: ["DNSSEC", "DKIM"],
+    def: "互联网域名解析与电子邮件的防伪签名机制。DNSSEC 防止网址解析被劫持指向假服务器；DKIM 验证邮件确实来自合法发件域名，防止攻击者冒充他人发送钓鱼邮件。"
+  },
+  {
+    id: "openid-connect",
+    term: "OpenID Connect（OIDC）",
+    category: "身份安全",
+    aliases: ["OpenID Connect", "OIDC"],
+    def: "现代“使用 Google 或企业账号一键登录”背后的身份验证标准，由身份提供方签发加密令牌证明用户身份，无需向第三方网站暴露原始密码。"
+  },
+  {
+    id: "zdr",
+    term: "零数据留存（ZDR）",
+    category: "AI 安全",
+    aliases: ["零数据留存", "ZDR"],
+    def: "Zero Data Retention，模型或推理服务商向企业客户承诺不存储、不记录且不用于训练任何输入提示词与模型输出的数据隐私条款，但行业目前缺乏统一第三方审计标准。"
+  },
+  {
+    id: "tee",
+    term: "可信执行环境（TEE）",
+    category: "云与基础设施安全",
+    aliases: ["可信执行环境", "TEE"],
+    def: "Trusted Execution Environment，在芯片硬件层隔离出的安全加密计算区，理论上连云服务商管理员也无法窥探其中运行的数据与模型权重，常用于隐私推理托管。"
+  },
+  {
+    id: "canary-token",
+    term: "金丝雀探针（Canary Token）",
+    category: "漏洞与攻防",
+    aliases: ["金丝雀探针", "诱饵提示词"],
+    def: "故意埋入测试数据或系统中的假密钥、专属追踪网址。正常情况下无人会访问它，只要有人触发链接或调用假密钥，安全团队就能立刻锁定泄密环节与责任服务商。"
+  },
+  {
+    id: "abliterated",
+    term: "Abliterated 模型（去除拒答机制模型）",
+    category: "AI 安全",
+    aliases: ["abliterated", "去除拒答机制"],
+    def: "通过对开源模型权重做方向消融或定向微调，剥离其内置安全对齐与拒答护栏后的改版模型，常被攻击者用于低成本自动化漏洞扫描与渗透测试。"
+  },
+  {
+    id: "red-teaming",
+    term: "红队测试与渗透测试",
+    category: "漏洞与攻防",
+    aliases: ["红队测试", "渗透测试", "主动渗透测试"],
+    def: "模拟真实黑客对自家代码、云基础设施或大模型发起可控攻击演练，以提前暴露防线短板。AI 时代正从按年人工外包转向智能体 7×24 小时持续自动化测试。"
+  },
+  {
+    id: "change-management",
+    term: "变更管理与灰度回滚",
+    category: "运维安全",
+    aliases: ["变更管理", "灰度回滚"],
+    def: "企业推送软件补丁或调整网络配置时的测试、分批灰度上线与出错快速恢复流程。漏洞暴增需要高频打补丁时，变更管理失控本身极易引发大面积业务停服。"
+  },
+  {
+    id: "edr-xdr",
+    term: "EDR / XDR（终端与扩展检测响应）",
+    category: "网安产品",
+    aliases: ["EDR", "XDR"],
+    def: "EDR 是装在电脑和服务器上的智能安全哨兵，实时监控异常进程并自动隔离入侵；XDR 将监控视野从终端进一步扩展到网络、云与邮件全链路联动处置（代表：CrowdStrike、SentinelOne）。"
+  },
+  {
+    id: "zero-trust-sase",
+    term: "零信任与 SASE / SSE",
+    category: "网安产品",
+    aliases: ["零信任", "SASE", "SSE"],
+    def: "抛弃“进入公司内网即默认安全”的旧假设，对每次访问都持续核验身份与最小权限。SASE/SSE 将防火墙与安全访问网关搬到云端边缘交付，统一保护全球远程办公与多云访问（代表：Zscaler、Palo Alto、Cloudflare）。"
+  },
+  {
+    id: "cnapp",
+    term: "CNAPP（云原生应用保护平台）",
+    category: "网安产品",
+    aliases: ["CNAPP"],
+    def: "Cloud-Native Application Protection Platform，专为多云时代打造的一体化安全平台，常以无代理方式快速扫描云端配置错误、漏洞、权限过宽与代码风险，并梳理出最高危攻击路径（代表：Wiz）。"
+  },
+  {
+    id: "siem-soar-soc",
+    term: "SOC / SIEM / SOAR（安全运营中枢）",
+    category: "网安产品",
+    aliases: ["SOC", "SIEM", "SOAR", "AI SOC"],
+    def: "SOC 是企业网络安全指挥大厅；SIEM 负责汇总全网日志告警供调查取证；SOAR 负责把常规处置编排成自动化流程。AI 智能体正在大幅接管初级告警研判，形成新一代 AI SOC。"
+  },
+  {
+    id: "iam-pam-nhi",
+    term: "IAM / PAM 与非人类身份（NHI）",
+    category: "身份安全",
+    aliases: ["IAM", "PAM", "非人类身份", "NHI"],
+    def: "IAM 管理员工账号与单点登录权限，PAM 严控数据库与云根账号等高危特权。随着 AI 智能体和 API 密钥数量爆发，管理机器与智能体凭据的非人类身份（NHI）治理成为增长最快的新兴环节。"
+  },
+  {
+    id: "dspm",
+    term: "DSPM（数据安全态势管理）",
+    category: "网安产品",
+    aliases: ["DSPM"],
+    def: "Data Security Posture Management，自动盘点企业分散在多云、SaaS 与数据库里的敏感数据分布与访问权限，重点防止机密文件被错误暴露给企业大模型或外部 AI 智能体（代表：Cyera）。"
+  },
+  {
+    id: "ai-spm",
+    term: "AI-SPM 与大模型防火墙",
+    category: "AI 安全",
+    aliases: ["AI-SPM", "大模型防火墙", "提示词注入"],
+    def: "面向 AI 资产本身的“保护 AI”（Security for AI）安全体系，覆盖模型供应链漏洞扫描、运行时拦截提示词注入与越狱攻击，以及智能体工具调用权限管控（代表：HiddenLayer、Lakera、Protect AI）。"
+  },
+  {
+    id: "waf-ddos",
+    term: "WAF 与 DDoS 防护",
+    category: "网安产品",
+    aliases: ["WAF", "DDoS"],
+    def: "WAF（Web 应用防火墙）专门过滤针对网站和 API 接口的恶意注入与漏洞探测；DDoS 防护用于抵御海量僵尸流量挤垮服务器，通常由边缘云网络厂商一线承接（代表：Cloudflare、Akamai）。"
+  },
+  {
+    id: "mss",
+    term: "安全托管运营（MSS）",
+    category: "商业模式",
+    aliases: ["MSS", "安全托管运营"],
+    def: "Managed Security Services，企业将全天候安全监测、告警研判与应急响应按年订阅外包给专业安全厂商运营。引入安全大模型与智能体后，大幅降低人工值守成本，正成为国内网安向订阅制转型的重要抓手。"
   }
 ];

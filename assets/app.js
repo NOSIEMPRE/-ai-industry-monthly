@@ -1269,6 +1269,22 @@
       ? '<div class="inclusion-bar reveal d1"><span class="inclusion-label">收录口径</span><p>' + esc(cm.inclusionRule) + "</p></div>"
       : "";
 
+    var valueStripHtml = cm.valueHighlights && cm.valueHighlights.length
+      ? '<div class="value-anchor-grid reveal d1">' +
+          cm.valueHighlights
+            .map(function (vh) {
+              return (
+                '<div class="value-anchor-card">' +
+                  '<div class="va-label">' + esc(vh.label) + "</div>" +
+                  '<strong class="va-val">' + esc(vh.value) + "</strong>" +
+                  '<p class="va-note">' + esc(vh.note) + "</p>" +
+                "</div>"
+              );
+            })
+            .join("") +
+        "</div>"
+      : "";
+
     return (
       '<section class="screen" id="' + esc(cm.id) + '" data-chain-map="cybersecurity" data-nav-group="D 产业图谱" data-nav-code="' + esc(cm.code) + '" data-nav-title="' + esc(cm.navTitle || cm.title) + '">' +
         '<div class="wrap">' +
@@ -1278,6 +1294,7 @@
           "</div>" +
           '<h2 class="slide-title reveal"><span>' + esc(cm.title) + "</span></h2>" +
           renderVerdict(cm.thesis, "核心判断") +
+          valueStripHtml +
           ruleBarHtml +
           '<div class="mapping-board reveal d2" data-chain-stages>' + rowsHtml + "</div>" +
           '<div class="compute-inspector reveal d2" data-chain-inspector>' +
@@ -2757,6 +2774,7 @@
     ".inspector-text",
     ".migration-card p",
     ".inclusion-bar p",
+    ".va-note",
     ".rr-thesis",
     ".rr-section p",
     ".rr-section li",

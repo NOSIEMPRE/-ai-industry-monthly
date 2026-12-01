@@ -4796,3 +4796,42 @@ a.pano-chip:hover {
   color: #FFFFFF;
 }
 
+/* ==================== Part D Industry Value Anchor Strip ==================== */
+.value-anchor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.value-anchor-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-top: 2.5px solid var(--blue-bright);
+  border-radius: 2px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.va-label {
+  font: 600 11px/1.3 var(--font-sans);
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+.va-val {
+  font: 800 20px/1.2 var(--font-mono);
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.va-note {
+  margin: 2px 0 0;
+  font: 400 12px/1.48 var(--font-sans);
+  color: var(--ink-secondary);
+}
+@media (max-width: 1040px) {
+  .value-anchor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .value-anchor-grid { grid-template-columns: 1fr; }
+}
+

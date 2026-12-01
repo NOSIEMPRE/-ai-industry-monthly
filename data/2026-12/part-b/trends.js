@@ -6,7 +6,7 @@ window.MONTHLY_DATA.trends = [
     "cluster": "AI 安全与基础设施",
     "org": "SemiAnalysis · 2026.11",
     "publishDate": "2026-11-30",
-    "reportTitle": "Cybersecurity Monday: The COVID Moment Is Here · Jordan Nanos, Evan Cloutier, Sam Harshe & Dylan Patel",
+    "reportTitle": "Cybersecurity Monday: The COVID Moment Is Here · SemiAnalysis",
     "reportUrl": "https://semianalysis.com/p/cybersecurity-monday-the-covid-moment",
     "title": "Cybersecurity Monday（网络安全周一）",
     "quote": "模型能力跃升与开源低成本推理普及，正大幅拉低自动化漏洞挖掘与网络攻击门槛，使攻防格局进一步向攻击方倾斜。大量潜伏多年的软件老漏洞、供应链凭据泄露以及新兴 GPU 云的数据留存失守，正在将网络安全推向全行业集中暴露期，前沿模型实验室与大型企业均将网络防御视为下一阶段刚性投入，而快速打补丁并可控回滚的变更管理能力将成为真正分水岭。",
@@ -14,7 +14,7 @@ window.MONTHLY_DATA.trends = [
     "figures": [
       {
         "src": "assets/2026-12/reports/semianalysis-cybersecurity-monday/01-recent-news-meme.jpg",
-        "caption": "近期网络安全事件密集爆发梗图",
+        "caption": "近期密集爆发的网络安全事件",
         "sourceUrl": "https://semianalysis.com/p/cybersecurity-monday-the-covid-moment"
       },
       {
@@ -34,12 +34,12 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-12/reports/semianalysis-cybersecurity-monday/05-metr-investigation-cost.png",
-        "caption": "METR 调查报告摘录：日志复盘消耗约 40 万美元 API 额度",
+        "caption": "METR 调查复盘消耗约 40 万美元 API 额度",
         "sourceUrl": "https://semianalysis.com/p/cybersecurity-monday-the-covid-moment"
       },
       {
         "src": "assets/2026-12/reports/semianalysis-cybersecurity-monday/06-nvd-cve-growth-2026.jpg",
-        "caption": "2025 年以来美国国家漏洞数据库月度 CVE 披露量激增",
+        "caption": "2026 年美国国家漏洞数据库 CVE 披露量突破 10.7 万",
         "sourceUrl": "https://semianalysis.com/p/cybersecurity-monday-the-covid-moment"
       },
       {
@@ -69,12 +69,12 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-12/reports/semianalysis-cybersecurity-monday/12-openssh-musl-cve-comic.jpg",
-        "caption": "OpenSSH 与 musl 认证绕过漏洞十年演进漫画",
+        "caption": "OpenSSH 与 musl 认证绕过漏洞十年演进",
         "sourceUrl": "https://semianalysis.com/p/cybersecurity-monday-the-covid-moment"
       },
       {
         "src": "assets/2026-12/reports/semianalysis-cybersecurity-monday/13-pwnescape-memory-leak.jpg",
-        "caption": "PwnEscape 跨租户宿主机内存越界读取原理图",
+        "caption": "PwnEscape 跨租户宿主机内存越界读取原理",
         "sourceUrl": "https://semianalysis.com/p/cybersecurity-monday-the-covid-moment"
       },
       {
@@ -104,17 +104,17 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-12/reports/semianalysis-cybersecurity-monday/19-claude-opus-refusal-hf.jpg",
-        "caption": "Hugging Face 排查攻击时遭 Claude 拒答截图",
+        "caption": "Hugging Face 排查攻击时遭 Claude 拒答",
         "sourceUrl": "https://semianalysis.com/institutional/the-cost-of-an-agent-swarm-attack/"
       }
     ],
     "previewFigureIndices": [
       5,
-      6
+      14
     ],
     "sections": [
       {
-        "heading": "引言：网络安全的新冠时刻",
+        "heading": "网络安全的新冠时刻",
         "blocks": [
           {
             "type": "p",
@@ -235,7 +235,7 @@ window.MONTHLY_DATA.trends = [
           },
           {
             "type": "p",
-            "text": "本文发布之际，社交媒体正对预期披露内容议论纷纷。不论 11 月 30 日最终公布的结果只是带来局部不便还是一场剧变，网络能力曲线的上升趋势已经足够明确：数字密码体系面临重构只是几周或几个月的时间尺度，而非以年计。耐人寻味的是，OpenAI 近期发布的数学成果中完全未涉及密码学。前沿实验室手中还压着哪些因全社会缺乏修复能力而暂未公布的研究，外界无从得知，但冲击波抵达只是时间问题。"
+            "text": "报告发布之际，社交媒体正对预期披露内容议论纷纷。不论 11 月 30 日最终公布的结果只是带来局部不便还是一场剧变，网络能力曲线的上升趋势已经足够明确：数字密码体系面临重构只是几周或几个月的时间尺度，而非以年计。耐人寻味的是，OpenAI 近期发布的数学成果中完全未涉及密码学。前沿实验室手中还压着哪些因全社会缺乏修复能力而暂未公布的研究，外界无从得知，但冲击波抵达只是时间问题。"
           }
         ]
       },
@@ -523,7 +523,7 @@ window.MONTHLY_DATA.trends = [
           },
           {
             "type": "p",
-            "text": "三个月前 SemiAnalysis 点名批评 Neocloud 安全防护松懈后，行业气氛虽有所警觉，但实际安全姿态仍无实质改善。即便在本文成稿前，SemiAnalysis 仍在催促某家实测云商修复数月前就已报备的租户隔离基础配置错误，而多数厂商面对内核与驱动 CVE 预警的常规回复仍是“会排进路线图”。推动改变的紧迫感必须来自算力大客户，唯有实验室将首席安全官（CSO）带上采购谈判桌，才能倒逼 Neocloud 重塑运维流程。安全如今已不再是 ClusterMAX 评级的普通加分项，而是权重最高的核心指标。"
+            "text": "三个月前 SemiAnalysis 点名批评 Neocloud 安全防护松懈后，行业气氛虽有所警觉，但实际安全姿态仍无实质改善。即便在报告成稿前，SemiAnalysis 仍在催促某家实测云商修复数月前就已报备的租户隔离基础配置错误，而多数厂商面对内核与驱动 CVE 预警的常规回复仍是“会排进路线图”。推动改变的紧迫感必须来自算力大客户，唯有实验室将首席安全官（CSO）带上采购谈判桌，才能倒逼 Neocloud 重塑运维流程。安全如今已不再是 ClusterMAX 评级的普通加分项，而是权重最高的核心指标。"
           }
         ]
       },
@@ -545,7 +545,7 @@ window.MONTHLY_DATA.trends = [
         ]
       },
       {
-        "heading": "付费墙后深度测算：智能体集群攻击的真实成本",
+        "heading": "智能体集群攻击的真实成本",
         "blocks": [
           {
             "type": "p",

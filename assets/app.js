@@ -1212,10 +1212,11 @@
     if (nd.detailItems && nd.detailItems.length) {
       var rows = nd.detailItems
         .map(function (it) {
+          var tierDot = it.tier ? '<i class="tier-dot tier-' + esc(it.tier) + '"></i>' : "";
           var metaHtml = it.meta ? '<span class="inspector-meta">' + esc(it.meta) + "</span>" : "";
           return (
             '<li class="inspector-row">' +
-              '<span class="inspector-lead">' + esc(it.label) + metaHtml + "</span>" +
+              '<span class="inspector-lead">' + tierDot + esc(it.label) + metaHtml + "</span>" +
               '<span class="inspector-item-text">' + esc(it.text) + "</span>" +
             "</li>"
           );
@@ -1227,6 +1228,82 @@
       return '<ul class="inspector-list">' + rows + "</ul>" + footHtml;
     }
     return '<p class="inspector-text">' + esc(nd.detail || "") + "</p>";
+  }
+
+  function renderMapSpotlights(spotlights) {
+    if (!spotlights || !spotlights.length) return "";
+    var cards = spotlights
+      .map(function (sp) {
+        var bodyHtml = "";
+        if (sp.type === "compare" && sp.rows && sp.rows.length) {
+          var thead = (sp.columns || []).map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("");
+          var tbody = sp.rows
+            .map(function (r) {
+              return (
+                "<tr>" +
+                  '<td class="spot-dim">' + esc(r[0]) + "</td>" +
+                  "<td>" + esc(r[1]) + "</td>" +
+                  "<td>" + esc(r[2]) + "</td>" +
+                "</tr>"
+              );
+            })
+            .join("");
+          bodyHtml = '<div class="spot-table-wrap"><table class="spot-table"><thead><tr>' + thead + "</tr></thead><tbody>" + tbody + "</tbody></table></div>";
+        } else if (sp.type === "flow" && sp.steps && sp.steps.length) {
+          bodyHtml =
+            '<div class="spot-flow">' +
+              sp.steps
+                .map(function (st) {
+                  return (
+                    '<div class="spot-step">' +
+                      '<div class="spot-step-head"><span class="spot-step-num">' + esc(st.num) + "</span><strong>" + esc(st.title) + "</strong></div>" +
+                      "<p>" + esc(st.desc) + "</p>" +
+                    "</div>"
+                  );
+                })
+                .join("") +
+            "</div>";
+        } else if (sp.type === "cases" && sp.items && sp.items.length) {
+          bodyHtml =
+            '<div class="spot-cases">' +
+              sp.items
+                .map(function (it) {
+                  return (
+                    '<div class="spot-case">' +
+                      '<div class="spot-case-head"><strong>' + esc(it.name) + '</strong><span class="spot-case-meta">' + esc(it.meta) + "</span></div>" +
+                      '<p class="spot-case-desc">' + esc(it.desc) + "</p>" +
+                    "</div>"
+                  );
+                })
+                .join("") +
+            "</div>";
+        }
+
+        var takeawaysHtml = (sp.takeaways || [])
+          .map(function (tk) {
+            return (
+              '<div class="spot-takeaway">' +
+                '<span class="spot-takeaway-label">' + esc(tk.label) + "</span>" +
+                '<span class="spot-takeaway-text">' + esc(tk.text) + "</span>" +
+              "</div>"
+            );
+          })
+          .join("");
+
+        var spanClass = sp.type === "compare" ? " is-wide" : "";
+        return (
+          '<article class="spot-card' + spanClass + '">' +
+            '<div class="spot-head">' +
+              '<span class="spot-kicker">' + esc(sp.kicker) + "</span>" +
+              "<h3>" + esc(sp.title) + "</h3>" +
+            "</div>" +
+            bodyHtml +
+            (takeawaysHtml ? '<div class="spot-takeaways">' + takeawaysHtml + "</div>" : "") +
+          "</article>"
+        );
+      })
+      .join("");
+    return '<div class="spot-grid reveal d3">' + cards + "</div>";
   }
 
   function renderChainMapSlide(cm, mapKey) {
@@ -1250,9 +1327,12 @@
             };
             var playersHtml = (nd.players || [])
               .map(function (pl) {
-                var cls = "cyber-chip" + (pl.hot ? " hot" : "") + (pl.cn ? " cn" : "");
+                var tierCls = pl.tier ? " tier-" + esc(pl.tier) : "";
+                var cls = "cyber-chip" + tierCls + (pl.hot ? " hot" : "") + (pl.cn ? " cn" : "");
+                var dotHtml = pl.tier ? '<i class="chip-tier-dot"></i>' : "";
                 var lbl = esc(pl.name) + (pl.note ? ' <em class="cyber-chip-note">' + esc(pl.note) + "</em>" : "");
-                return '<span class="' + cls + '">' + lbl + "</span>";
+                var attrs = (pl.tier ? ' data-tier="' + esc(pl.tier) + '"' : "") + (pl.cn ? ' data-cn="1"' : "");
+                return '<span class="' + cls + '"' + attrs + ">" + dotHtml + lbl + "</span>";
               })
               .join("");
             var lenses = nd.lenses || [];
@@ -1289,11 +1369,23 @@
       })
       .join("");
 
+    var legendHtml = cm.legend && cm.legend.length
+      ? '<div class="tier-legend reveal d1">' +
+          cm.legend
+            .map(function (lg) {
+              return '<span class="tier-legend-item"><i class="tier-dot tier-' + esc(lg.tier) + '"></i>' + esc(lg.label) + "</span>";
+            })
+            .join("") +
+        "</div>"
+      : "";
+
     var migHtml = (cm.migration || [])
       .map(function (m) {
         return '<div class="migration-card"><b>' + esc(m.step) + "</b><p>" + esc(m.text) + "</p></div>";
       })
       .join("");
+
+    var spotlightsHtml = renderMapSpotlights(cm.spotlights);
 
     var ruleBarHtml = cm.inclusionRule
       ? '<div class="inclusion-bar reveal d1"><span class="inclusion-label">收录口径</span><p>' + esc(cm.inclusionRule) + "</p></div>"
@@ -1316,7 +1408,7 @@
       : "";
 
     return (
-      '<section class="screen" id="' + esc(cm.id) + '" data-chain-map="' + esc(mapKey || cm.id || "chain") + '" data-nav-group="D 产业图谱" data-nav-code="' + esc(cm.code) + '" data-nav-title="' + esc(cm.navTitle || cm.title) + '">' +
+      '<section class="screen" id="' + esc(cm.id) + '" data-chain-map="' + esc(mapKey || cm.id || "chain") + '"' + (cm.chipFilter ? ' data-chip-filter="1"' : "") + ' data-nav-group="D 产业图谱" data-nav-code="' + esc(cm.code) + '" data-nav-title="' + esc(cm.navTitle || cm.title) + '">' +
         '<div class="wrap">' +
           '<div class="lens-bar reveal">' +
             renderEyebrow(cm.code, cm.eyebrowTags || ["产业图谱"], "") +
@@ -1326,6 +1418,7 @@
           renderVerdict(cm.thesis, "核心判断") +
           valueStripHtml +
           ruleBarHtml +
+          legendHtml +
           '<div class="mapping-board reveal d2" data-chain-stages>' + rowsHtml + "</div>" +
           '<div class="compute-inspector reveal d2" data-chain-inspector>' +
             '<div class="inspector-left">' +
@@ -1334,8 +1427,74 @@
             "</div>" +
             '<div class="inspector-right"><span class="inspector-right-label">' + esc(cm.cashflowLabel || "预算与价值流向") + '</span><p class="inspector-right-val">' + esc(cm.cashflow) + "</p></div>" +
           "</div>" +
-          '<div class="migration-grid reveal d3">' + migHtml + "</div>" +
+          spotlightsHtml +
+          (migHtml ? '<div class="migration-grid reveal d3">' + migHtml + "</div>" : "") +
           renderSources(cm.sources, "事实来源", "fact") +
+        "</div>" +
+      "</section>"
+    );
+  }
+
+  function renderSecurityBigBetsSlide(bb) {
+    if (!bb || !bb.comparisonRows || !bb.bigBets) return "";
+    var compRowsHtml = bb.comparisonRows
+      .map(function (r) {
+        return (
+          "<tr>" +
+            '<td class="vc-track">' + esc(r.track) + "</td>" +
+            "<td>" + esc(r.us) + "</td>" +
+            "<td>" + esc(r.cn) + "</td>" +
+            '<td class="vc-status-cell"><span class="vc-status tone-' + esc(r.statusTone || "gap") + '">' + esc(r.status) + "</span></td>" +
+          "</tr>"
+        );
+      })
+      .join("");
+
+    var betsHtml = bb.bigBets
+      .map(function (b) {
+        var rowsHtml = (b.rows || [])
+          .map(function (rw) {
+            return (
+              '<li class="bb-row">' +
+                '<span class="bb-row-label">' + esc(rw.label) + "</span>" +
+                '<span class="bb-row-text">' + esc(rw.text) + "</span>" +
+              "</li>"
+            );
+          })
+          .join("");
+        return (
+          '<article class="bb-card">' +
+            '<div class="bb-card-head">' +
+              '<span class="bb-num">' + esc(b.num) + "</span>" +
+              '<span class="bb-tag">' + esc(b.tag) + "</span>" +
+            "</div>" +
+            '<h3 class="bb-title">' + esc(b.title) + "</h3>" +
+            '<ul class="bb-rows">' + rowsHtml + "</ul>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    return (
+      '<section class="screen" id="' + esc(bb.id) + '" data-nav-group="D 产业图谱" data-nav-code="' + esc(bb.code) + '" data-nav-title="' + esc(bb.navTitle || bb.title) + '">' +
+        '<div class="wrap">' +
+          renderEyebrow(bb.code, bb.eyebrowTags || ["专题研判"], "") +
+          '<h2 class="slide-title reveal"><span>' + esc(bb.title) + "</span></h2>" +
+          renderVerdict(bb.thesis, "核心判断") +
+          '<div class="vc-panel reveal d1">' +
+            '<div class="vc-panel-head">' + esc(bb.comparisonTitle || "中美布局对照") + "</div>" +
+            '<div class="vc-table-wrap">' +
+              '<table class="vc-table">' +
+                '<thead><tr><th>核心赛道</th><th>美国明星基金与独角兽（2025–2026）</th><th>国内现状与关键落差</th><th>差距判断</th></tr></thead>' +
+                "<tbody>" + compRowsHtml + "</tbody>" +
+              "</table>" +
+            "</div>" +
+          "</div>" +
+          '<div class="bb-section reveal d2">' +
+            '<div class="bb-section-head">' + esc(bb.bigBetsTitle || "战略中心四大产业 Big Bet") + "</div>" +
+            '<div class="bb-grid">' + betsHtml + "</div>" +
+          "</div>" +
+          renderSources(bb.sources, "事实来源", "fact") +
         "</div>" +
       "</section>"
     );
@@ -1464,10 +1623,11 @@
   var panoramaHtml = renderPanoramaMap();
   var cybersecurityHtml = renderChainMapSlide(data.maps && data.maps.cybersecurity, "cybersecurity");
   var aiSecMatrixHtml = renderChainMapSlide(data.maps && data.maps.aiSecurityMatrix, "aiSecurityMatrix");
+  var aiSecBigBetsHtml = renderSecurityBigBetsSlide(data.maps && data.maps.aiSecurityBigBets);
   var computeHtml = renderComputeMap();
   var embodiedHtml = renderEmbodiedMap();
   var embodiedCasesHtml = renderEmbodiedCases();
-  var partDHtml = panoramaHtml + cybersecurityHtml + aiSecMatrixHtml + computeHtml + embodiedHtml + embodiedCasesHtml + extraMapsHtml;
+  var partDHtml = panoramaHtml + cybersecurityHtml + aiSecMatrixHtml + aiSecBigBetsHtml + computeHtml + embodiedHtml + embodiedCasesHtml + extraMapsHtml;
   var topicsHtml = renderTopicsSlide();
 
   var firstCId = (data.funding && data.funding.overview && data.funding.overview.id)
@@ -1478,6 +1638,7 @@
   var firstDId = (data.maps && data.maps.panorama && data.maps.panorama.id)
     || (data.maps && data.maps.cybersecurity && data.maps.cybersecurity.id)
     || (data.maps && data.maps.aiSecurityMatrix && data.maps.aiSecurityMatrix.id)
+    || (data.maps && data.maps.aiSecurityBigBets && data.maps.aiSecurityBigBets.id)
     || (data.maps && data.maps.compute && data.maps.compute.id)
     || (data.maps && data.maps.embodied && data.maps.embodied.id)
     || (data.maps && data.maps.extraMaps && data.maps.extraMaps[0] && data.maps.extraMaps[0].id)
@@ -1963,15 +2124,35 @@
     });
 
     var lensWrap = mapSec.querySelector("[data-chain-lens]");
+    var isChipFilter = mapSec.getAttribute("data-chip-filter") === "1";
     if (lensWrap) {
       var lensBtns = [].slice.call(lensWrap.querySelectorAll(".lens-btn"));
+      var allChips = isChipFilter ? [].slice.call(stagesEl.querySelectorAll(".cyber-chip")) : [];
       lensBtns.forEach(function (lb) {
         lb.addEventListener("click", function () {
           var lens = lb.getAttribute("data-lens");
           lensBtns.forEach(function (b) { b.classList.toggle("active", b === lb); });
           if (lens === "all") {
-            stagesEl.classList.remove("lens-active", "china-lens");
+            stagesEl.classList.remove("lens-active", "china-lens", "chip-filter-active");
             nodeBtns.forEach(function (n) { n.classList.remove("dimmed", "highlighted"); });
+            allChips.forEach(function (ch) { ch.classList.remove("chip-match", "chip-dim"); });
+          } else if (isChipFilter) {
+            stagesEl.classList.add("lens-active", "chip-filter-active");
+            stagesEl.classList.toggle("china-lens", lens === "china");
+            nodeBtns.forEach(function (n) {
+              var chips = [].slice.call(n.querySelectorAll(".cyber-chip"));
+              var hitCount = 0;
+              chips.forEach(function (ch) {
+                var hit = lens === "china"
+                  ? ch.getAttribute("data-cn") === "1"
+                  : ch.getAttribute("data-tier") === lens;
+                ch.classList.toggle("chip-match", hit);
+                ch.classList.toggle("chip-dim", !hit);
+                if (hit) hitCount++;
+              });
+              n.classList.toggle("highlighted", hitCount > 0);
+              n.classList.toggle("dimmed", hitCount === 0);
+            });
           } else {
             stagesEl.classList.add("lens-active");
             stagesEl.classList.toggle("china-lens", lens === "china");
@@ -2813,6 +2994,12 @@
     ".migration-card p",
     ".inclusion-bar p",
     ".va-note",
+    ".spot-table td",
+    ".spot-takeaway-text",
+    ".spot-step p",
+    ".spot-case-desc",
+    ".vc-table td",
+    ".bb-row-text",
     ".rr-thesis",
     ".rr-section p",
     ".rr-section li",

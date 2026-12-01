@@ -5,234 +5,297 @@ window.MONTHLY_DATA.maps.cybersecurity = {
   id: "d1",
   code: "D1",
   navTitle: "网络安全与 AI 防御产业图谱",
-  eyebrowTags: ["网络安全与 AI 防御"],
+  eyebrowTags: ["产业图谱"],
   title: "网络安全与 AI 防御产业图谱",
-  thesis: "AI 大幅压低自动化漏洞挖掘与网络攻击成本，正推动网络安全从合规基线支出升级为生存刚需。行业供给加速向三大阵营集中：传统网安平台借大型并购补齐端网云与身份闭环，云巨头与前沿模型实验室携自有生态与专属防御白名单切入核心预算，独立 AI 原生初创则聚焦数据治理、零漏洞供应链与自主攻防新防线。",
+  thesis: "按基础防御底座、数据与 AI 运行时、自主攻防运营、抗量子与反社工四大行业主线梳理，传统超级平台正借百亿美元并购构筑全栈防线，云巨头与前沿模型实验室沿算力与模型能力向下渗透，独立 AI 原生独角兽则在数据态势、零漏洞供应链、自主红队与反社工等增量环跑出高估值壁垒。",
   valueHighlights: [
     {
-      label: "全球信息安全支出（2026E）",
+      label: "全球存量基本盘（2026E）",
       value: "$240B+",
-      note: "Gartner 预计同比增长约 12%，高毛利安全软件占比过半。IDC 预计中国市场突破 800 亿元。"
+      note: "Gartner 预计全球网安支出 2,400–2,475 亿美元（软件占过半），IDC 预计中国市场破 800 亿元"
     },
     {
-      label: "AI 实验室防御纯增量（2027E）",
+      label: "前沿实验室纯增量（2027E）",
       value: "$50B+",
-      note: "SemiAnalysis 测算，前沿模型实验室已与全球大企业签下多笔八至九位数美元年度防御大单。"
+      note: "SemiAnalysis 测算前沿模型防御商业化年化新增收入，大单已达八至九位数美元"
     },
     {
-      label: "集群攻击 vs 日志复盘成本",
+      label: "攻防成本剪刀差",
       value: "$12.3K vs $400K",
-      note: "700 智能体 21 小时自托管开源模型集群攻击成本，已远低于 METR 事后排查日志的 API 开支。"
+      note: "自托管 700 智能体攻击仅 1.23 万美元，METR 单次排查耗 40 万美元，全年 CVE 破 10.7 万"
     },
     {
-      label: "2026 平台并购估值锚点",
+      label: "2026 超级并购锚点",
       value: "$43.9B / $32B",
-      note: "CrowdStrike 拟全股收购 Zscaler（合并 ARR 达百亿美元级），Google 完成全现金收购 Wiz。"
+      note: "CrowdStrike 拟 439 亿并 Zscaler、Google 320 亿并 Wiz、Palo Alto 211 亿并 CyberArk"
     }
   ],
-  cashflowLabel: "预算与价值流向",
-  cashflow: "企业合规基线 + 净新增 AI 防御预算 → 传统超级平台（并购整合替代单品）、云巨头与模型实验室（高客单直供）",
+  chipFilter: true,
+  legend: [
+    { tier: "legacy", label: "传统网安平台" },
+    { tier: "bigtech", label: "大厂与模型实验室" },
+    { tier: "ainative", label: "独立 AI 原生初创" },
+    { tier: "cn", label: "中国玩家（虚线框）" }
+  ],
+  cashflowLabel: "预算与格局流向",
+  cashflow: "企业合规基线 + 净新增 AI 防御预算 → 传统平台并购整合替代单品、模型实验室直供高端防御、AI 原生独角兽切分增量控制面",
   lenses: [
     { key: "all", label: "全览视图" },
-    { key: "ma", label: "2026 并购整合" },
-    { key: "ai_native", label: "AI 增量防线" },
+    { key: "legacy", label: "传统网安平台" },
+    { key: "bigtech", label: "大厂与模型实验室" },
+    { key: "ainative", label: "独立 AI 原生初创" },
     { key: "china", label: "中国生态" }
   ],
   stages: [
     {
-      code: "阵营 01",
-      name: "传统网安平台（Legacy Players）",
+      code: "赛道 01",
+      name: "基础防御底座（网络、终端、多云与身份）",
       accent: "stage-a",
-      cols: 2,
+      cols: 3,
       nodes: [
         {
-          title: "海外纯网安超级平台",
-          sub: "端网云身份一体化 · 平台化并购收编",
-          tag: "市值 Top 5",
-          lenses: ["ma", "ai_native"],
+          title: "网络边界与边缘安全",
+          sub: "防火墙 · SASE · WAF · DDoS 清洗",
+          tag: "传统平台基本盘",
+          lenses: ["legacy", "bigtech", "china"],
           players: [
-            { name: "Palo Alto", note: "并CyberArk/Protect AI", hot: true },
-            { name: "CrowdStrike", note: "拟并Zscaler $43.9B", hot: true },
-            { name: "Cloudflare", note: "边缘/PQC" },
-            { name: "Fortinet", note: "网络防火墙" },
-            { name: "Check Point", note: "并Lakera $300M", hot: true }
+            { name: "Palo Alto", note: "$320B+", tier: "legacy", hot: true },
+            { name: "Cloudflare", note: "边缘/PQC", tier: "legacy", hot: true },
+            { name: "Fortinet", note: "ASIC", tier: "legacy" },
+            { name: "Check Point", tier: "legacy" },
+            { name: "Cisco", note: "并Splunk", tier: "bigtech" },
+            { name: "天融信", tier: "legacy", cn: true },
+            { name: "深信服", tier: "legacy", cn: true },
+            { name: "华为安全", tier: "bigtech", cn: true }
           ],
           detailItems: [
-            { label: "Palo Alto Networks", meta: "~$320B+", text: "完成 211 亿美元收购 CyberArk 补齐特权与机器身份，并购 Protect AI 构筑 Prisma AIRS，推出 Unit 42 Continuous Frontier AI Defense。" },
-            { label: "CrowdStrike", meta: "~$250B", text: "云原生终端 EDR 龙头，11 月宣布 439 亿美元全股收购零信任龙头 Zscaler，合并 ARR 达百亿美元级。" },
-            { label: "Cloudflare / Fortinet", meta: "边缘与网络", text: "Cloudflare 领跑边缘 WAF、TLS 与后量子迁移，Fortinet 凭自研 ASIC 守住混合网络防火墙基本盘。" },
-            { label: "Check Point", meta: "并Lakera", text: "3 亿美元收购 AI 运行时防护初创 Lakera，补齐大模型提示词与智能体应用防火墙。" }
+            { label: "传统平台", tier: "legacy", meta: "市值 Top 5 领衔", text: "Palo Alto（年收 $11.4B+）借多模块平台整合替代分散单品，Cloudflare 主导全球边缘 WAF 与混合 PQC TLS，Fortinet 靠自研 ASIC 稳守高性价比硬件墙，国内天融信与深信服主导政企与信创边界。" },
+            { label: "大厂生态", tier: "bigtech", meta: "网安与日志融合", text: "Cisco 将 Splunk 安全日志与网络硬件遥测深度打通，华为安全依托政企网络与自研硬件设施稳守关基边界。" },
+            { label: "格局趋势", meta: "硬件转云边订阅", text: "纯边界防火墙增速放缓，高毛利增长来自 SASE 云边融合与面向 AI 流量的应用层网关升级。" }
           ],
-          bizModel: "高毛利年度 SaaS 订阅叠加多模块交叉销售，以平台整合替代数十款割裂单品。"
+          bizModel: "海外以高毛利 SaaS 订阅 + 流量/席位收费为主，国内正从一次性硬件盒向信创一体机与云安全订阅过渡。"
         },
         {
-          title: "中国头部网安上市公司",
-          sub: "硬件网关基本盘 · 安全大模型 · MSS 托管运营",
-          tag: "营收第一梯队 Top 6",
-          lenses: ["china", "ai_native"],
+          title: "终端（EDR）与多云原生（CNAPP）",
+          sub: "轻量终端探针 · 无代理多云防护",
+          tag: "百亿并购主战场",
+          lenses: ["legacy", "bigtech", "china"],
           players: [
-            { name: "深信服", note: "安全GPT", cn: true },
-            { name: "奇安信", note: "大模型评估", cn: true },
-            { name: "启明星辰", note: "中移动/数据安全", cn: true },
-            { name: "天融信", note: "防火墙龙头", cn: true },
-            { name: "绿盟科技", note: "风云卫SecLLM", cn: true },
-            { name: "安恒信息", note: "恒脑/MSS", cn: true }
+            { name: "CrowdStrike", note: "拟并Zscaler", tier: "legacy", hot: true },
+            { name: "Google", note: "并Wiz/Mandiant", tier: "bigtech", hot: true },
+            { name: "Microsoft", note: "安全>$20B", tier: "bigtech", hot: true },
+            { name: "AWS Security", tier: "bigtech" },
+            { name: "奇安信", tier: "legacy", cn: true },
+            { name: "阿里云 / 腾讯云", tier: "bigtech", cn: true }
           ],
           detailItems: [
-            { label: "深信服 / 奇安信", meta: "AI 网关与评估", text: "深信服主推安全 GPT 与 GenAI 防泄密网关，奇安信聚焦政企全栈防护、API 安全卫士与大模型安全评估。" },
-            { label: "启明星辰 / 天融信", meta: "数据与信创", text: "启明星辰融入中国移动领跑运营商与政务大数据安全，天融信守住防火墙与信创硬件基本盘并延伸至 AI 安全。" },
-            { label: "绿盟科技 / 安恒信息", meta: "攻防与托管", text: "绿盟依托风云卫 SecLLM 发力自动化攻防演练，安恒借恒脑智能体推进非公有云数据治理与 MSS 安全托管运营。" }
+            { label: "传统平台", tier: "legacy", meta: "$43.9B 超级并购", text: "CrowdStrike 拟 439 亿美元全股收购零信任云网络龙头 Zscaler（合并 ARR 破百亿），打通终端到云网闭环，奇安信稳守国内政企与关基终端及全栈交付。" },
+            { label: "大厂生态", tier: "bigtech", meta: "云原生绑定 + $32B", text: "Microsoft 安全年收超 200 亿美元居全球第一，Google 320 亿美元全现金收购 Wiz 成为唯一通吃多云 CNAPP 的云巨头，阿里云与腾讯云承接国内上云底盘。" },
+            { label: "格局趋势", meta: "端云一体化收编", text: "独立单点云安全初创基本完成向超级平台与云巨头的整合，竞争重心转为多云资产可视化与跨云自动响应。" }
           ],
-          bizModel: "正从重人力、重硬件的项目交付，借安全大模型向订阅式 MSS 托管与合规评估转型。"
+          bizModel: "按受保护终端、云工作负载与账号席位收取年度订阅费，云厂商借生态捆绑具备极强获客成本优势。"
+        },
+        {
+          title: "身份认证与特权访问（IAM / NHI）",
+          sub: "人机统一权限 · 凭据轮换 · 防密钥失窃",
+          tag: "智能体核心瓶颈",
+          lenses: ["legacy", "bigtech", "ainative", "china"],
+          players: [
+            { name: "Palo Alto", note: "并CyberArk $21.1B", tier: "legacy", hot: true },
+            { name: "Microsoft Entra", tier: "bigtech" },
+            { name: "Cymphony", note: "红杉$30M", tier: "ainative", hot: true },
+            { name: "1Password / Vault", tier: "ainative" },
+            { name: "启明星辰", tier: "legacy", cn: true }
+          ],
+          detailItems: [
+            { label: "传统平台", tier: "legacy", meta: "$21.1B 补齐身份", text: "Palo Alto 211 亿美元收购 CyberArk 卡位特权访问与非人类身份（NHI），国内启明星辰依托中国移动深耕政务与运营商身份与审计。" },
+            { label: "大厂生态", tier: "bigtech", meta: "办公生态默认入口", text: "Microsoft Entra ID 绑定全球企业办公目录，正在将权限模型从人类员工扩展至 Copilot 与企业智能体。" },
+            { label: "AI 原生", tier: "ainative", meta: "人机统一权限图谱", text: "红杉领投 Cymphony 构建“人类 + 智能体”统一劳动力权限图谱，1Password 与 HashiCorp Vault 成为防 API 密钥泄露与防蒸馏核心基础设施。" }
+          ],
+          bizModel: "按活跃人类身份、非人类机器身份（NHI）数量与密钥调用频次分层订阅，客户迁移成本极高。"
         }
       ]
     },
     {
-      code: "阵营 02",
-      name: "大厂与前沿模型实验室（Big Tech & Frontier Lab Scope）",
+      code: "赛道 02",
+      name: "数据、软件供应链与 AI 运行时安全",
       accent: "stage-b",
       cols: 3,
       nodes: [
         {
-          title: "云与科技巨头安全版图",
-          sub: "云原生 CNAPP · 生态捆绑 · 威胁情报",
-          tag: "百亿级体量",
-          lenses: ["ma", "china"],
+          title: "多云数据态势与智能体治理（DSPM）",
+          sub: "RAG 敏感数据盘点 · 访问权限管控",
+          tag: "独角兽估值最高",
+          lenses: ["ainative", "legacy", "china"],
           players: [
-            { name: "Microsoft Security", note: "营收>$20B", hot: true },
-            { name: "Google", note: "并Wiz $32B/Mandiant", hot: true },
-            { name: "Cisco", note: "并Splunk", hot: true },
-            { name: "AWS Security" },
-            { name: "阿里 / 腾讯 / 华为安全", cn: true }
+            { name: "Cyera", note: "$12B-$20B/并Oasis", tier: "ainative", hot: true },
+            { name: "启明星辰", tier: "legacy", cn: true },
+            { name: "奇安信", tier: "legacy", cn: true },
+            { name: "安恒信息", tier: "legacy", cn: true }
           ],
           detailItems: [
-            { label: "Microsoft Security", meta: "年收>$20B", text: "全球单一最大安全业务，依托 Defender、Entra ID 身份与 Sentinel 日志在办公与云生态原生捆绑。" },
-            { label: "Google Cloud", meta: "并Wiz $32B", text: "3 月完成 320 亿美元全现金收购多云 CNAPP 龙头 Wiz，叠加 Mandiant 威胁情报通吃多云安全。" },
-            { label: "Cisco / AWS / 国内云厂", meta: "云网协同", text: "Cisco 整合 Splunk 强化安全运营，AWS 与阿里/腾讯/华为云依托公有云与信创底座承接云原生合规底盘。" }
+            { label: "AI 原生", tier: "ainative", meta: "估值 $12B–$20B", text: "Cyera 为全球估值最高的独立私募网安独角兽，累计融资超 20 亿美元并约 10 亿美元收购 Oasis Security，卡位企业接入 AI 智能体前必经的数据安检与权限治理。" },
+            { label: "传统平台", tier: "legacy", meta: "政企合规基本盘", text: "国内启明星辰、奇安信与安恒信息在数据库审计、数据脱敏与非公有云数据安全领域占优，正加速向大模型知识库防泄密延伸。" },
+            { label: "格局缺口", meta: "纯软件控制面稀缺", text: "面向多云 RAG 与自主智能体的动态数据最小权限纯软件控制面，国内尚未跑出独立高估值龙头。" }
           ],
-          bizModel: "云消耗捆绑订阅与生态级企业大协议，获客成本远低于独立安全厂商。"
+          bizModel: "按扫描数据体量与云环境节点收年度 SaaS 费用，是企业上线多智能体前最刚性的前置预算。"
         },
         {
-          title: "前沿闭源模型实验室",
-          sub: "受控白名单审计 · 机密计算 · 评测红队",
-          tag: "2027 预计 $50B+",
-          lenses: ["ma", "ai_native"],
+          title: "零 CVE 供应链与 AI 运行时护栏",
+          sub: "极简容器镜像 · 防提示词注入 · 工具沙箱",
+          tag: "单品加速被收编",
+          lenses: ["ainative", "legacy", "bigtech", "china"],
           players: [
-            { name: "Anthropic", note: "Glasswing/并Opaque", hot: true },
-            { name: "OpenAI", note: "Daybreak/并Promptfoo", hot: true },
-            { name: "Google DeepMind", note: "前沿安全研究" }
+            { name: "Chainguard", note: "$3.5B-$4B", tier: "ainative", hot: true },
+            { name: "HiddenLayer", note: "$156M", tier: "ainative" },
+            { name: "Palo Alto", note: "并Protect AI", tier: "legacy" },
+            { name: "Check Point", note: "并Lakera $300M", tier: "legacy" },
+            { name: "OpenAI", note: "并Promptfoo", tier: "bigtech", hot: true },
+            { name: "深信服", note: "GenAI网关", tier: "legacy", cn: true }
           ],
           detailItems: [
-            { label: "Anthropic", meta: "Glasswing", text: "推出 Project Glasswing（联合苹果/AWS/Google/微软/思科，以 Claude Mythos 排查关键零日），收购机密 AI 安全商 Opaque Systems，并发布格密码研究。" },
-            { label: "OpenAI", meta: "Daybreak", text: "推出 Daybreak（GPT-5.5/5.6-Cyber + Codex Security，10 亿美元一线防御额度），收购红队平台 Promptfoo，并与 Trail of Bits 洽谈收购。" },
-            { label: "Google DeepMind", meta: "前沿研究", text: "推动自动化代码安全研究与多智能体防御评测，协同 Google Cloud 与 Wiz 生态。" }
+            { label: "AI 原生", tier: "ainative", meta: "供应链壁垒高", text: "Chainguard（估值 $3.5B–$4B）以零 CVE 极简容器镜像与 Wolfi 开源底座切断 LiteLLM 类软件供应链投毒，HiddenLayer 保持独立专注模型运行时对抗防护。" },
+            { label: "传统平台", tier: "legacy", meta: "密集并购补齐", text: "Palo Alto 收购 Protect AI 构筑 Prisma AIRS，Check Point 3 亿美元收购 Lakera 补齐提示词防火墙，国内深信服推出 GenAI 访问网关防员工向外部模型泄密。" },
+            { label: "大厂生态", tier: "bigtech", meta: "原生评估闭环", text: "OpenAI 收购主流大模型红队与提示词评估平台 Promptfoo 并融入 Frontier 企业平台，直接内化模型评测与护栏能力。" }
           ],
-          bizModel: "直接与财富 500 强签下八至九位数美元年度防御大单，开辟纯增量 ARR 引擎。"
+          bizModel: "供应链镜像按企业研发规模与镜像包订阅，运行时提示词网关按 API 吞吐或网关节点打包进平台年费。"
         },
         {
-          title: "开源模型安全能力底座",
-          sub: "高性价比代码审计 · 私有化自托管 · 攻防双刃剑",
-          tag: "开源第一梯队",
-          lenses: ["ai_native", "china"],
+          title: "算力云隔离、机密计算与 ZDR 审计",
+          sub: "防宿主机逃逸 · TEE · 金丝雀探针核验",
+          tag: "信任链最薄弱环",
+          lenses: ["bigtech", "ainative", "china"],
           players: [
-            { name: "DeepSeek 4.1 Flash", note: "$0.88/任务", hot: true, cn: true },
-            { name: "智谱 GLM 5.3", note: "自托管$12K", hot: true, cn: true },
-            { name: "通义 Qwen 4 Max", cn: true },
-            { name: "Kimi K3.1 Pro", cn: true }
+            { name: "Anthropic", note: "并Opaque", tier: "bigtech", hot: true },
+            { name: "Dragos", note: "ZDR探针", tier: "ainative", hot: true },
+            { name: "OpenRouter", note: "持续核验", tier: "ainative" },
+            { name: "国内智算云", note: "隔离加固", tier: "bigtech", cn: true }
           ],
           detailItems: [
-            { label: "DeepSeek 4.1 Flash", meta: "$0.88/任务", text: "GDPx 网络安全得分 16.7% 且极速低成本，成为大规模老代码漏洞扫描的性价比标杆。" },
-            { label: "智谱 GLM 5.3", meta: "ExploitBench 12%", text: "漏洞利用成功率逼近受限 Claude Mythos Preview（14%），自托管 700 智能体 21 小时成本低至 1.23 万美元。" },
-            { label: "Qwen 4 Max / Kimi K3.1", meta: "GDPx 18.5%", text: "位居开源安全评测第一梯队，大幅压低企业私有化代码审计门槛，同时倒逼防御白名单与基线巡检普及。" }
+            { label: "大厂生态", tier: "bigtech", meta: "机密计算落子", text: "Anthropic 收购机密 AI 初创 Opaque Systems，将可信执行环境（TEE）纳入企业级隐私部署，应对多租户 GPU 宿主机隔离信任危机。" },
+            { label: "AI 原生", tier: "ainative", meta: "第三方探针审计", text: "Dragos 借 200 万条金丝雀诱饵揭穿多家推理商违背零数据留存（ZDR）承诺，OpenRouter 随即清退违规节点并上线持续探针核验。" },
+            { label: "国内落点", meta: "亟需认证标准", text: "PwnEscape 类跨租户逃逸将算力安全推至集群评级第一权重，国内智算云与出海推理服务亟需建立第三方隔离与 ZDR 认证体系。" }
           ],
-          bizModel: "低价 API 按量调用与企业私有化 GPU 集群自托管部署。"
+          bizModel: "高端加密推理按算力溢价计费，第三方 ZDR 探针与宿主机隔离评测正演化为独立审计与认证服务。"
         }
       ]
     },
     {
-      code: "阵营 03",
-      name: "独立 AI 原生初创与新实验室（AI-Native Startups & Neolabs）",
+      code: "赛道 03",
+      name: "自主攻防与智能安全运营（AI for Security）",
       accent: "stage-c",
-      cols: 3,
+      cols: 2,
       nodes: [
         {
-          title: "独立高估值独角兽",
-          sub: "DSPM · 行为邮件防御 · 零 CVE 开源供应链",
-          tag: "独立估值 Top 3",
-          lenses: ["ma", "ai_native"],
+          title: "前沿白名单漏洞审计与自主渗透",
+          sub: "机器速度挖洞 · 持续主动攻击面验证",
+          tag: "2027 预计 $50B+",
+          lenses: ["bigtech", "legacy", "ainative", "china"],
           players: [
-            { name: "Cyera", note: "$12B–$20B", hot: true },
-            { name: "Abnormal Security", note: "~$5.1B" },
-            { name: "Chainguard", note: "$3.5B–$4B" }
+            { name: "Anthropic", note: "Glasswing", tier: "bigtech", hot: true },
+            { name: "OpenAI", note: "Daybreak/洽Trail of Bits", tier: "bigtech", hot: true },
+            { name: "DeepSeek / 智谱 / 通义 / Kimi", note: "开源底座", tier: "bigtech", cn: true },
+            { name: "Palo Alto", note: "Unit 42", tier: "legacy" },
+            { name: "绿盟科技", note: "风云卫", tier: "legacy", cn: true },
+            { name: "XBOW", note: "$1B+独角兽", tier: "ainative", hot: true },
+            { name: "pwn.ai / Calif", tier: "ainative" }
           ],
           detailItems: [
-            { label: "Cyera", meta: "$12B–$20B", text: "累计融资超 20 亿美元并购 Oasis Security，主攻多云数据安全态势（DSPM）与 AI 智能体数据权限管控。" },
-            { label: "Abnormal Security", meta: "~$5.1B", text: "ARR 超 2 亿美元，以行为数据科学阻断 AI 生成的高仿真商务钓鱼与企业账号接管。" },
-            { label: "Chainguard", meta: "$3.5B–$4B", text: "提供零 CVE 极简容器镜像与 Wolfi 开源供应链底座，从源头阻断软件包漏洞与投毒。" }
+            { label: "大厂生态", tier: "bigtech", meta: "直签八九位数大单", text: "Anthropic 推 Project Glasswing（Claude Mythos），OpenAI 推 Daybreak 并洽购 Trail of Bits，中国 DeepSeek / GLM 5.3 / Qwen 4 / Kimi 开源模型稳居全球高性价比攻防底座第一梯队。" },
+            { label: "AI 原生", tier: "ainative", meta: "自主渗透新独角兽", text: "XBOW（估值 $1B+）用多智能体替代人工渗透外包，轻量化团队 pwn.ai 与 Calif 借前沿模型接连挖出 PwnEscape 与潜伏 14 年的 PHP2Shell。" },
+            { label: "传统平台", tier: "legacy", meta: "生态合作防御", text: "Palo Alto Unit 42 整合 OpenAI 与 Anthropic 模型推出持续前沿防御，绿盟科技以 SecLLM 风云卫发力自动化红队与漏洞挖掘。" }
           ],
-          bizModel: "按扫描数据体量、受保护邮箱或容器工作负载收取高毛利年度 SaaS 订阅。"
+          bizModel: "前沿实验室直接向大企业签八至九位数美元年度防御合约，独立自主渗透平台按资产面与扫描频次订阅。"
         },
         {
-          title: "自主攻防与防御模型 Neolab",
-          sub: "防御专用模型 · 自主 AI 渗透 · 人机权限图谱",
-          tag: "2026 独立新锐",
-          lenses: ["ai_native"],
+          title: "AI SOC 与安全托管运营（MSS）",
+          sub: "防御专用基础模型 · 告警自动分诊与闭环",
+          tag: "改写重人力毛利",
+          lenses: ["ainative", "legacy", "bigtech", "china"],
           players: [
-            { name: "XBOW", note: "$1B+ 独角兽", hot: true },
-            { name: "Corma", note: "$1B / 红杉NEA", hot: true },
-            { name: "Cymphony", note: "红杉$30M", hot: true },
-            { name: "HiddenLayer", note: "$156M融资" },
-            { name: "pwn.ai / Calif", note: "实战挖高危洞", hot: true }
+            { name: "Corma", note: "$1B/红杉NEA", tier: "ainative", hot: true },
+            { name: "Microsoft Sentinel", tier: "bigtech" },
+            { name: "CrowdStrike", note: "Charlotte AI", tier: "legacy" },
+            { name: "安恒信息", note: "恒脑MSS", tier: "legacy", cn: true, hot: true },
+            { name: "深信服", note: "安全GPT", tier: "legacy", cn: true }
           ],
           detailItems: [
-            { label: "XBOW", meta: "$1B+", text: "累计融资超 2.7 亿美元，以多智能体自主渗透测试替代低频人工外包并输出可验证利用证明。" },
-            { label: "Corma", meta: "$1B", text: "11 月获 NEA、红杉等 1.25 亿美元 A 轮，从零训练防御专用基础模型并编排自主安全智能体。" },
-            { label: "Cymphony / HiddenLayer", meta: "权限与运行时", text: "红杉领投 3,000 万美元的 Cymphony 管人机统一权限图谱，HiddenLayer 保持独立专注模型运行时对抗防护。" },
-            { label: "pwn.ai / Calif", meta: "前沿零日", text: "分别借助前沿模型挖出云宿主机逃逸 PwnEscape 与潜伏 14 年的 PHP2Shell。" }
+            { label: "AI 原生", tier: "ainative", meta: "$1B 新实验室", text: "Corma 获 NEA、红杉与 Khosla 重仓（A 轮 1.25 亿美元即达 10 亿美元估值），从零训练防御专用基础模型编排自主智能体接管日志研判与自动修复。" },
+            { label: "大厂与传统", tier: "legacy", meta: "存量客户提效", text: "Microsoft Sentinel 与 CrowdStrike Charlotte AI 面向存量企业自动分诊 80% 以上初级告警，压降一线分析员人力缺口。" },
+            { label: "国内破局", tier: "legacy", meta: "MSS 订阅转型", text: "安恒“恒脑”与深信服“安全 GPT”借智能体大幅压降安全托管值守人力，推动 MSS 成为国内网安厂跳出重人力低毛利困境的核心引擎。" }
           ],
-          bizModel: "按受测资产规模年度订阅或按有效高危漏洞验证结果计费。"
+          bizModel: "按托管日志量、告警闭环量或企业节点收高续费率年度托管费，AI 自动化将毛利率由传统外包拉向软件水平。"
+        }
+      ]
+    },
+    {
+      code: "赛道 04",
+      name: "新兴高增长专项（抗量子密码与面向人的防线）",
+      accent: "stage-d",
+      cols: 2,
+      nodes: [
+        {
+          title: "后量子密码（PQC）与量子通信（QKD）",
+          sub: "密码敏捷性编排 · 芯片 IP · 物理量子专网",
+          tag: "2026 热点拐点",
+          lenses: ["ainative", "legacy", "bigtech", "china"],
+          players: [
+            { name: "SandboxAQ", note: "$300M+", tier: "ainative", hot: true },
+            { name: "PQShield", note: "芯片IP", tier: "ainative" },
+            { name: "QuSecure", note: "敏捷编排", tier: "ainative" },
+            { name: "IBM", note: "Quantum Safe", tier: "bigtech" },
+            { name: "Cloudflare", note: "边缘TLS", tier: "legacy" },
+            { name: "国盾量子", note: "PQC+QKD", tier: "legacy", cn: true, hot: true },
+            { name: "三未信安", note: "抗量子芯片", tier: "legacy", cn: true },
+            { name: "电科网安", note: "关基替代", tier: "legacy", cn: true }
+          ],
+          detailItems: [
+            { label: "AI 原生与专精", tier: "ainative", meta: "纯软件与芯片 IP", text: "SandboxAQ 主攻超大型企业密码资产盘点与迁移，PQShield 卡位半导体芯片抗量子 IP 核，QuSecure 构建跨网络算法热插拔编排层。" },
+            { label: "大厂与平台", tier: "bigtech", meta: "基础设施预埋", text: "IBM Quantum Safe 提供全套迁移套件，Cloudflare 在全球边缘节点率先规模部署混合后量子 TLS。" },
+            { label: "中国国家队", tier: "legacy", meta: "PQC + QKD 双轨", text: "国盾量子推进物理 QKD 与算法 PQC 融合骨干网，三未信安覆盖抗量子商密芯片与密码机，电科网安“量铠”承接党政军与能源信创替换。" }
+          ],
+          bizModel: "海外以企业级密码敏捷性 SaaS 订阅 + 芯片 IP 授权为主，国内以商密信创硬件替换 + 金融/政务量子专网建设为主。"
         },
         {
-          title: "后量子密码、人因防线与算力审计",
-          sub: "PQC 迁移 · 反 AI 社工培训 · ZDR 探针审计",
-          tag: "高增长细分",
-          lenses: ["ai_native", "china"],
+          title: "面向人的防线：反社工、邮件与多模态鉴伪",
+          sub: "深度伪造语音/视频演练 · 品牌防冒充 · 实时鉴伪",
+          tag: "硅谷高复购蓝海",
+          lenses: ["ainative"],
           players: [
-            { name: "SandboxAQ / PQShield", note: "PQC领跑", hot: true },
-            { name: "Adaptive Security", note: "a16z+OAI $146M", hot: true },
-            { name: "Doppel", note: "$600M+估值", hot: true },
-            { name: "Dragos", note: "ZDR探针" },
-            { name: "国盾 / 三未 / 电科网安", cn: true }
+            { name: "Abnormal Security", note: "$5.1B", tier: "ainative", hot: true },
+            { name: "Adaptive Security", note: "a16z+OAI $146M", tier: "ainative", hot: true },
+            { name: "Doppel", note: "$600M+", tier: "ainative", hot: true },
+            { name: "Reality Defender", note: "KPMG入股", tier: "ainative" },
+            { name: "Hoxhunt", tier: "ainative" }
           ],
           detailItems: [
-            { label: "SandboxAQ / PQShield", meta: "海外 PQC", text: "领跑企业加密资产盘点、密码敏捷性迁移与芯片级后量子硬件 IP 核。" },
-            { label: "Adaptive / Doppel", meta: "反 AI 社工", text: "Adaptive Security（a16z 与 OpenAI 首笔网安投资，融超 1.46 亿美元）与 Doppel 切入深度伪造仿真培训与品牌防冒充。" },
-            { label: "Dragos", meta: "ZDR 审计", text: "以 200 万条金丝雀探针揭穿多家推理云违背零数据留存承诺，开辟第三方推理隐私审计。" },
-            { label: "国盾 / 三未 / 电科网安", meta: "国内抗量子", text: "国盾量子推进 QKD 加 PQC 双轨融合，三未信安与电科网安提供抗量子芯片与关基整机产品。" }
+            { label: "邮件与行为防线", tier: "ainative", meta: "$5.1B 独立龙头", text: "Abnormal Security（ARR 超 $200M）以行为数据科学阻断 AI 生成的高仿真商务钓鱼与账号接管，已成独立 AI 安全商业化标杆。" },
+            { label: "反社工与防冒充", tier: "ainative", meta: "a16z + OpenAI 重仓", text: "Adaptive Security 为 OpenAI Startup Fund 网安首投，用高仿真 CEO 语音与视频克隆演练员工防骗，Doppel（$600M+）跨社媒与暗网关停品牌仿冒。" },
+            { label: "实时多模态鉴伪", tier: "ainative", meta: "嵌入核身与会议", text: "Reality Defender 获 KPMG 战略入股，将音视频深度伪造实时检测嵌入金融核身、客服中心与政企会议，国内企业级 SaaS 仍处早期蓝海。" }
           ],
-          bizModel: "企业合规与培训按人头订阅、第三方安全审计认证，以及国家级抗量子软硬一体化采购。"
+          bizModel: "零底层 IT 改造、按企业员工人头或检测调用量收年度订阅费，直接承接刚性安全合规培训与金融反诈预算。"
         }
       ]
     }
   ],
   migration: [
     {
-      step: "格局 01 · 三大阵营边界改写，单点初创加速被巨头收编",
-      text: "面对自动化机器攻击，企业不愿再拼接数十家点状工具。Google 并 Wiz、Palo Alto 并 CyberArk 与 Protect AI、CrowdStrike 拟并 Zscaler、Check Point 并 Lakera，独立单品必须具备数据或自主攻防级绝对壁垒。"
+      step: "格局判断 01 · 三类玩家边界正在加速重构",
+      text: "传统平台靠百亿美元并购把单品压成平台模块，前沿模型实验室靠顶级漏洞挖掘能力跳过渠道直签财富 500 强，只有占据增量控制面的独立初创才能守住高估值。"
     },
     {
-      step: "格局 02 · 模型实验室既做上游底座，又直接切分终端大客户预算",
-      text: "Anthropic（Glasswing + Opaque Systems）与 OpenAI（Daybreak + Promptfoo）不再只卖通用 Token，而是直接承接财富 500 强高客单防御合约，与传统巨头形成竞合。"
+      step: "格局判断 02 · 开源安全底座的平权与双刃剑效应",
+      text: "中国开源模型已将大规模智能体自动化攻防门槛压低至万元级美元，既为本土孵化高性价比自主防御平台提供土壤，也倒逼全行业强制建立基础防御基线。"
     },
     {
-      step: "格局 03 · 价值重心从“发现漏洞”转向“可控补丁回滚与托管运营”",
-      text: "高性价比开源模型让扫描漏洞不再稀缺，真正的溢价能力转向低风险变更管理、多租户算力隔离审计与智能体驱动的 7×24 小时托管运营（MSS）。"
+      step: "格局判断 03 · 高溢价正从硬件合规迁移至软件控制面与人因防线",
+      text: "数据态势（DSPM）、零 CVE 供应链、自主攻防与反 AI 社工正在吃下最高估值溢价，国内网安厂能否借 AI 托管（MSS）和纯软件产品摆脱重人力交付是胜负手。"
     }
   ],
   sources: [
-    { label: "SemiAnalysis: Cybersecurity Monday", url: "https://semianalysis.com/p/cybersecurity-monday-the-covid-moment" },
-    { label: "Palo Alto Networks Newsroom", url: "https://www.paloaltonetworks.com/" },
-    { label: "CrowdStrike Newsroom", url: "https://www.crowdstrike.com/" },
-    { label: "CIRG Initial Assessment", url: "https://cirg.org/" }
+    { label: "SemiAnalysis: Cybersecurity Monday (2026-11-30)", url: "https://semianalysis.com/p/cybersecurity-monday-the-covid-moment" },
+    { label: "Gartner 2026 Global Information Security Forecast", url: "https://www.gartner.com/" },
+    { label: "CrowdStrike-Zscaler / Google-Wiz / PANW-CyberArk Filings", url: "https://www.sec.gov/" },
+    { label: "Cyera / Chainguard / XBOW / Corma / Adaptive Security", url: "https://www.crunchbase.com/" }
   ]
 };

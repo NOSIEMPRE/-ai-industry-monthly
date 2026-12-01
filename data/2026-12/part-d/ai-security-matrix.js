@@ -4,12 +4,12 @@ window.MONTHLY_DATA.maps = window.MONTHLY_DATA.maps || {};
 window.MONTHLY_DATA.maps.aiSecurityMatrix = {
   id: "d2",
   code: "D2",
-  navTitle: "AI 安全技术纵深与中美布局",
-  eyebrowTags: ["AI 安全双轴矩阵"],
-  title: "AI 安全技术纵深与中美布局对照",
-  thesis: "按「AI 安全（内生 / 应用与 AI4S / 延伸与 AI4SS）」与「AI for 安全」两大主线透视技术演进，美国一线基金正重仓防御专用模型、智能体数据治理、零漏洞供应链与反社工人类防线，而中国在开源攻防底座与量子通信硬件上具备先发优势，在纯软件控制面与可控补丁工程上仍存在显著发力窗口。",
-  cashflowLabel: "战略发力逻辑",
-  cashflow: "借中国开源低成本推理与量子/信创底座优势 → 卡位自主攻防托管、智能体数据控制面、密码敏捷性与多智能体认知防护",
+  navTitle: "AI 安全战略框架与三大热点",
+  eyebrowTags: ["专题研判 · 上"],
+  title: "AI 安全双轴战略框架与三大前沿热点",
+  thesis: "以「AI 安全（内生 / 应用与 AI4S / 延伸与 AI4SS）」与「AI for 安全」双轴透视技术演进，2026 年底产业最关键的三个增量拐点集中在后量子密码敏捷性、多智能体认知与意识形态对抗，以及面向“人的薄弱环”的反社工新赛道。",
+  cashflowLabel: "战略纵深主线",
+  cashflow: "商业化侧重应用控制面与自主攻防提效，国家与院所侧重密码敏捷性、AI4S 科研沙箱与 AI4SS 认知对抗",
   lenses: [
     { key: "all", label: "全览视图" },
     { key: "us_vc", label: "美国 VC 重仓" },
@@ -250,24 +250,56 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
       ]
     }
   ],
-  migration: [
+  spotlights: [
     {
-      step: "战略洞察 01 · 后量子竞争核心从“单一算法”转向“密码敏捷性”",
-      text: "Anthropic 格密码研究虽未击穿现行标准，但证明单一数学假设难以永久高枕无忧。能够支持算法热插拔的密码敏捷性编排平台，以及国内 PQC 加 QKD 双轨融合，才是高壁垒产业方向。"
+      kicker: "热点 01 · 后量子密码与量子加密",
+      title: "PQC vs QKD 路线对照与 Anthropic 格密码 Insight",
+      type: "compare",
+      columns: ["对比维度", "后量子密码（PQC）", "量子密钥分发（QKD）"],
+      rows: [
+        ["原理与部署", "抗量子数学难题，纯软件/固件与芯片 IP 升级，复用现有互联网", "单光子量子物理不可克隆，需专用量子收发设备与定制光纤/卫星链路"],
+        ["核心场景", "全网 TLS、代码签名、云平台、金融支付与物联网全量替换", "国家级政务专网、国防军工、金融核心城域与干线专线"],
+        ["2026 进度", "NIST FIPS 203/204/205 已定标，美 CNSA 2.0 强制 2027–2035 替换", "中国骨干网与卫星全球领先，商密信创与运营商专网加速融合"],
+        ["代表玩家", "SandboxAQ / PQShield / QuSecure / Cloudflare / IBM", "国盾量子（PQC+QKD 融合）/ 三未信安 / 电科网安"]
+      ],
+      takeaways: [
+        { label: "核心 Insight", text: "Anthropic 11 月 30 日格密码论文无近期实用威胁（CIRG 已确认），但打破“单算法永久安全”幻想，高溢价从卖算法转向密码敏捷性（算法热插拔编排）。" },
+        { label: "中国窗口", text: "欧美主攻纯软件 PQC，中国兼具商密信创替换周期与 QKD 骨干网，金融与关基推行 PQC + QKD 双轨融合具备独特工程落点。" }
+      ]
     },
     {
-      step: "战略洞察 02 · 多智能体把攻防外延推向认知域与人因薄弱环",
-      text: "攻击正同时向“极低成本机器挖洞”与“多智能体意识形态/社工操纵”两极演进。防御侧既要卡位企业级深度伪造鉴伪与反社工培训，也要在国家级延伸安全布局多智能体认知对抗。"
+      kicker: "热点 02 · AI4SS 延伸安全新战场",
+      title: "多智能体认知与意识形态对抗演进",
+      type: "flow",
+      steps: [
+        { num: "01", title: "情报侦察智能体", desc: "抓取社媒开源数据，定位特定群体焦虑点与文化裂痕" },
+        { num: "02", title: "多模态话术智能体", desc: "批量定制本地化文案、克隆语音与短视频，精准情绪共振" },
+        { num: "03", title: "协同分发智能体", desc: "模拟真实作息跨平台矩阵投放，撬动推荐算法放大传播" },
+        { num: "04", title: "反馈调优 + 认知投毒", desc: "监测舆论动态迭代话术，并借间接提示词污染内部知识库" }
+      ],
+      takeaways: [
+        { label: "防御架构升级", text: "传统单条违禁词审核已彻底失效，防御必须升级为「跨平台异常协同图谱溯源 + 实时多模态鉴伪 + 内部监督智能体沙箱（Supervisor Agents）」。" }
+      ]
     },
     {
-      step: "战略洞察 03 · 避开传统硬件红海，沿中国底座优势做四大 Big Bet",
-      text: "对照美国 VC 重仓地图，国内发力点不在重复造防火墙，而在于依托国产开源高性价比推理与信创/量子底座，攻坚自主红队加 MSS 订阅、智能体数据治理、抗量子敏捷底座与认知域鉴伪。"
+      kicker: "热点 03 · 硅谷低摩擦高复购新蓝海",
+      title: "面向人的 AI 防线与反社会工程学",
+      type: "cases",
+      items: [
+        { name: "Adaptive Security", meta: "a16z + OpenAI $146M+", desc: "OpenAI Startup Fund 网安首投，用高仿真 CEO 语音克隆与视频伪造演练员工防骗" },
+        { name: "Doppel", meta: "a16z / Bessemer $600M+", desc: "跨社交媒体、域名、电话与暗网自动识别并关停针对高管与品牌的 AI 仿冒欺诈" },
+        { name: "Reality Defender", meta: "KPMG 战略入股", desc: "实时多模态音视频深度伪造检测接口，直接嵌入金融核身、客服中心与政企会议" },
+        { name: "Cymphony", meta: "红杉领投 $30M", desc: "打通人类员工与 AI 智能体统一的劳动力权限图谱，堵住人机交界数据泄密缺口" }
+      ],
+      takeaways: [
+        { label: "商业闭环逻辑", text: "人类基础失误仍是最大损失源头，企业本就有刚性年度安全合规培训预算（参考 KnowBe4 46 亿美元私有化），零底层 IT 改造按人头订阅，国内企业级市场仍处蓝海。" }
+      ]
     }
   ],
   sources: [
     { label: "SemiAnalysis: Cybersecurity Monday", url: "https://semianalysis.com/p/cybersecurity-monday-the-covid-moment" },
     { label: "CIRG Lattice Cryptography Assessment", url: "https://cirg.org/" },
-    { label: "Adaptive Security / Doppel Funding", url: "https://www.adaptivesecurity.com/" },
-    { label: "SandboxAQ / NIST PQC", url: "https://www.sandboxaq.com/" }
+    { label: "Adaptive Security / Doppel / Cymphony Filings", url: "https://www.adaptivesecurity.com/" },
+    { label: "SandboxAQ / NIST PQC Standards", url: "https://www.sandboxaq.com/" }
   ]
 };

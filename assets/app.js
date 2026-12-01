@@ -1205,8 +1205,34 @@
     );
   }
 
+  var chainMapNodeRegistry = {};
+
+  function renderInspectorDetailHtml(nd) {
+    if (!nd) return "";
+    if (nd.detailItems && nd.detailItems.length) {
+      var rows = nd.detailItems
+        .map(function (it) {
+          var metaHtml = it.meta ? '<span class="inspector-meta">' + esc(it.meta) + "</span>" : "";
+          return (
+            '<li class="inspector-row">' +
+              '<span class="inspector-lead">' + esc(it.label) + metaHtml + "</span>" +
+              '<span class="inspector-item-text">' + esc(it.text) + "</span>" +
+            "</li>"
+          );
+        })
+        .join("");
+      var footHtml = nd.bizModel
+        ? '<div class="inspector-foot"><span class="inspector-foot-tag">商业模式</span><span class="inspector-item-text">' + esc(nd.bizModel) + "</span></div>"
+        : "";
+      return '<ul class="inspector-list">' + rows + "</ul>" + footHtml;
+    }
+    return '<p class="inspector-text">' + esc(nd.detail || "") + "</p>";
+  }
+
   function renderChainMapSlide(cm, mapKey) {
     if (!cm || !cm.stages || !cm.stages.length) return "";
+    var regKey = mapKey || cm.id || "chain";
+    chainMapNodeRegistry[regKey] = [];
     var firstNode = cm.stages[0].nodes[0];
     var nodeIdx = 0;
 
@@ -1217,6 +1243,11 @@
           .map(function (nd) {
             var isFirst = nodeIdx === 0;
             var currentIdx = nodeIdx++;
+            chainMapNodeRegistry[regKey][currentIdx] = {
+              stage: st.code + " · " + st.name,
+              title: nd.title,
+              node: nd
+            };
             var playersHtml = (nd.players || [])
               .map(function (pl) {
                 var cls = "cyber-chip" + (pl.hot ? " hot" : "") + (pl.cn ? " cn" : "");
@@ -1226,7 +1257,7 @@
               .join("");
             var lenses = nd.lenses || [];
             return (
-              '<button type="button" class="compute-node-btn cyber-node-btn ' + (isFirst ? "active" : "") + '" data-node-idx="' + currentIdx + '" data-lenses="' + lenses.join(",") + '" data-stage="' + esc(st.code) + " · " + esc(st.name) + '" data-title="' + esc(nd.title) + '" data-detail="' + esc(nd.detail) + '">' +
+              '<button type="button" class="compute-node-btn cyber-node-btn ' + (isFirst ? "active" : "") + '" data-node-idx="' + currentIdx + '" data-lenses="' + lenses.join(",") + '">' +
                 '<div class="cn-top"><span class="cn-title">' + esc(nd.title) + '</span><span class="cn-tag">' + esc(nd.tag) + "</span></div>" +
                 '<div class="cn-sub">' + esc(nd.sub) + "</div>" +
                 '<div class="cyber-players">' + playersHtml + "</div>" +
@@ -1299,9 +1330,9 @@
           '<div class="compute-inspector reveal d2" data-chain-inspector>' +
             '<div class="inspector-left">' +
               '<div class="inspector-kicker" data-inspector-kicker>' + esc(cm.stages[0].code) + " · " + esc(cm.stages[0].name) + " / " + esc(firstNode.title) + "</div>" +
-              '<p class="inspector-text" data-inspector-text>' + esc(firstNode.detail) + "</p>" +
+              '<div class="inspector-body" data-inspector-body>' + renderInspectorDetailHtml(firstNode) + "</div>" +
             "</div>" +
-            '<div style="font:600 11.5px/1.5 var(--font-mono);color:#93C5FD;max-width:300px">' + esc(cm.cashflowLabel || "预算与价值流向：") + '<br><span style="color:#FFFFFF">' + esc(cm.cashflow) + "</span></div>" +
+            '<div class="inspector-right"><span class="inspector-right-label">' + esc(cm.cashflowLabel || "预算与价值流向") + '</span><p class="inspector-right-val">' + esc(cm.cashflow) + "</p></div>" +
           "</div>" +
           '<div class="migration-grid reveal d3">' + migHtml + "</div>" +
           renderSources(cm.sources, "事实来源", "fact") +
@@ -1902,21 +1933,26 @@
     }
   }
 
-  /* ==================== Generic Interactive Chain Maps (e.g., Cybersecurity D1) ==================== */
+  /* ==================== Generic Interactive Chain Maps (e.g., Cybersecurity D1 & D2) ==================== */
   document.querySelectorAll("[data-chain-map]").forEach(function (mapSec) {
+    var mapKey = mapSec.getAttribute("data-chain-map");
     var stagesEl = mapSec.querySelector("[data-chain-stages]");
     var kickerEl = mapSec.querySelector("[data-inspector-kicker]");
-    var textEl = mapSec.querySelector("[data-inspector-text]");
+    var bodyEl = mapSec.querySelector("[data-inspector-body]");
     var inspectorEl = mapSec.querySelector("[data-chain-inspector]");
-    if (!stagesEl || !kickerEl || !textEl || !inspectorEl) return;
+    if (!stagesEl || !kickerEl || !bodyEl || !inspectorEl) return;
 
     var nodeBtns = [].slice.call(stagesEl.querySelectorAll(".compute-node-btn"));
     nodeBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         nodeBtns.forEach(function (b) { b.classList.remove("active"); });
         btn.classList.add("active");
-        kickerEl.textContent = btn.getAttribute("data-stage") + " / " + btn.getAttribute("data-title");
-        textEl.textContent = btn.getAttribute("data-detail");
+        var nIdx = parseInt(btn.getAttribute("data-node-idx"), 10);
+        var entry = chainMapNodeRegistry[mapKey] && chainMapNodeRegistry[mapKey][nIdx];
+        if (entry) {
+          kickerEl.textContent = entry.stage + " / " + entry.title;
+          bodyEl.innerHTML = renderInspectorDetailHtml(entry.node);
+        }
         if (typeof enhanceGlossaryTerms === "function") {
           enhanceGlossaryTerms(inspectorEl);
         }
@@ -2773,6 +2809,7 @@
     ".topic-card p",
     ".topic-card li",
     ".inspector-text",
+    ".inspector-item-text",
     ".migration-card p",
     ".inclusion-bar p",
     ".va-note",

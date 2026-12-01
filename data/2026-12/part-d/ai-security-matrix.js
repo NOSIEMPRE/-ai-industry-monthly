@@ -4,12 +4,11 @@ window.MONTHLY_DATA.maps = window.MONTHLY_DATA.maps || {};
 window.MONTHLY_DATA.maps.aiSecurityMatrix = {
   id: "d2",
   code: "D2",
-  navTitle: "AI 安全双轴全景与中美布局",
+  navTitle: "AI 安全技术纵深与中美布局",
   eyebrowTags: ["AI 安全双轴矩阵"],
   title: "AI 安全技术纵深与中美布局对照",
   thesis: "按「AI 安全（内生 / 应用与 AI4S / 延伸与 AI4SS）」与「AI for 安全」两大主线透视技术演进，美国一线基金正重仓防御专用模型、智能体数据治理、零漏洞供应链与反社工人类防线，而中国在开源攻防底座与量子通信硬件上具备先发优势，在纯软件控制面与可控补丁工程上仍存在显著发力窗口。",
-  inclusionRule: "横跨「保护 AI（内生 / 应用与 AI4S / 延伸与 AI4SS）」与「AI 赋能安全（AI for Security）」两大总维度，对照美国明星 VC 重仓方向、国内追赶缺口与国家战略刚需。",
-  cashflowLabel: "战略发力逻辑：",
+  cashflowLabel: "战略发力逻辑",
   cashflow: "借中国开源低成本推理与量子/信创底座优势 → 卡位自主攻防托管、智能体数据控制面、密码敏捷性与多智能体认知防护",
   lenses: [
     { key: "all", label: "全览视图" },
@@ -35,7 +34,11 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
             { name: "DeepSeek / 智谱", cn: true },
             { name: "奇安信", note: "大模型评估", cn: true }
           ],
-          detail: "技术本质：防止前沿模型权重被盗、被低成本蒸馏复刻，以及被绕过安全护栏输出高危内容。商业与格局：闭源前沿厂商通过加密思维链与 API 风控抬高反蒸馏壁垒，直接推高黑市 API 密钥溢价。国内大模型在开源生态领跑的同时，亟需面向政企与关基建立受控白名单与统一安全评测标准。"
+          detailItems: [
+            { label: "技术本质", text: "防止前沿模型权重失窃、被低成本蒸馏复刻，以及被绕过对齐护栏输出高危内容。" },
+            { label: "格局动向", text: "闭源厂商加密思维链与严控 API 风控，直接推高黑市老账户 API 密钥溢价。" },
+            { label: "国内落点", text: "国产模型在开源领跑的同时，需面向政企与关基建设受控防御白名单与统一评测基准。" }
+          ]
         },
         {
           title: "算力云隔离、TEE 与 ZDR 审计",
@@ -48,7 +51,11 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
             { name: "OpenRouter", note: "持续探针" },
             { name: "国内智算云", cn: true }
           ],
-          detail: "技术本质：保障多租户 GPU 集群宿主机内核隔离（防范 PwnEscape 类跨租户内存读取），通过机密计算（TEE）与持续金丝雀探针核验推理服务商零数据留存（ZDR）承诺。中美落差：海外已出现 Anthropic 收购 Opaque Systems 与 Dragos 第三方探针审计，国内出海推理云与本土智算中心亟需完善可验证的第三方隔离与零留存审计标准。"
+          detailItems: [
+            { label: "技术本质", text: "加固多租户 GPU 宿主机内核隔离（防 PwnEscape 类跨租户逃逸），并以 TEE 与金丝雀探针验证 ZDR 承诺。" },
+            { label: "中美落差", text: "海外已落地 Anthropic 收购 Opaque Systems 与 Dragos 第三方探针审计，算力安全升至集群评级第一权重。" },
+            { label: "国内落点", text: "出海推理云与本土智算中心亟需建立可验证的第三方隔离与零留存认证标准。" }
+          ]
         },
         {
           title: "后量子密码（PQC）与量子融合",
@@ -59,9 +66,13 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
             { name: "SandboxAQ", note: "超$300M融资", hot: true },
             { name: "PQShield / QuSecure", note: "芯片IP/编排" },
             { name: "Cloudflare / IBM" },
-            { name: "国盾量子 / 三未信安 / 电科网安", hot: true, cn: true }
+            { name: "国盾 / 三未 / 电科网安", hot: true, cn: true }
           ],
-          detail: "技术本质：区分软件可平滑升级的后量子数学算法（PQC）与依赖专网硬件的量子密钥分发（QKD）。Anthropic 11 月底格密码研究虽未对现行标准构成近期实用威胁，但打破了单路线一劳永逸的幻想，将产业高溢价环节推向「密码敏捷性（算法热插拔）」。中国兼具信创商密替换周期与全球领先的 QKD 骨干网，适合推行 PQC 加 QKD 双轨融合。"
+          detailItems: [
+            { label: "路线区分", text: "后量子密码（PQC）靠数学算法支持全网软件平滑升级，量子密钥分发（QKD）靠物理光量子保障高敏专网。" },
+            { label: "核心洞察", text: "Anthropic 格密码研究虽无近期实用威胁，但打破单一算法永久安全幻想，将溢价推向密码敏捷性（算法热插拔）。" },
+            { label: "中国优势", text: "兼具商用密码信创替换周期与全球领先 QKD 骨干网，适合在金融与关基推行 PQC 加 QKD 双轨融合。" }
+          ]
         }
       ]
     },
@@ -82,7 +93,11 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
             { name: "CyberArk", note: "PANW并购" },
             { name: "启明星辰 / 安恒", cn: true }
           ],
-          detail: "技术本质：在企业部署 RAG 与自主智能体前，自动盘点多云与办公系统中的敏感数据分布，并统一管控人类员工与海量机器/智能体非人类身份（NHI）的最小访问权限。中美落差：美国 Cyera 估值冲向 120 至 200 亿美元，红杉加注 Cymphony，而国内面向多云智能体动态权限隔离的纯软件控制面仍处早期。"
+          detailItems: [
+            { label: "技术本质", text: "在企业部署 RAG 与多智能体前自动盘点多云敏感数据分布，统一管控人类与非人类身份（NHI）最小权限。" },
+            { label: "中美落差", text: "美国 Cyera 估值冲向 120 至 200 亿美元，红杉加注 Cymphony，而国内多云智能体动态权限纯软件控制面仍处早期。" },
+            { label: "产业机会", text: "卡位国内政企与金融机构大规模上线智能体前夜的数据不出域与权限治理刚需。" }
+          ]
         },
         {
           title: "运行时提示词护栏与零 CVE 供应链",
@@ -95,7 +110,11 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
             { name: "HiddenLayer" },
             { name: "深信服 / 奇安信", cn: true }
           ],
-          detail: "技术本质：在应用运行时毫秒级拦截提示词注入与智能体工具越权调用，并从源头构建零 CVE 极简容器镜像以切断 LiteLLM 类开源软件供应链投毒。格局演进：Protect AI 已被 Palo Alto 收购、Lakera 已被 Check Point 收购，独立软件供应链独角兽 Chainguard 估值达 35 至 40 亿美元，国内仍缺乏同类开发者级零漏洞供应链底座。"
+          detailItems: [
+            { label: "技术本质", text: "应用运行时毫秒级拦截提示词注入与工具越权调用，并以零 CVE 极简容器镜像切断 LiteLLM 类软件供应链投毒。" },
+            { label: "格局动向", text: "Protect AI 与 Lakera 已被巨头收编，独立软件供应链独角兽 Chainguard 估值达 35 至 40 亿美元。" },
+            { label: "国内落点", text: "国内仍缺乏开发者级零漏洞开源供应链底座，深信服与奇安信正把 GenAI 网关纳入政企标配。" }
+          ]
         },
         {
           title: "AI4S 科研设施与高危科学领域安全",
@@ -107,7 +126,11 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
             { name: "自主实验室权限沙箱" },
             { name: "科学数据分级隔离", cn: true }
           ],
-          detail: "技术本质：随着 AI 设计的蛋白质实验成功率大幅跃升且多智能体接入自动化干湿实验平台，AI4S 场景面临合成生物/化学高危红线越界、核心科学数据集外泄与实验设备越权操控三重风险。产业机会：科研院所与大型药企、材料企业需要原生的科学数据隔离网关、防篡改自动验证环境与生物安全前置筛查组件。"
+          detailItems: [
+            { label: "技术本质", text: "AI 蛋白设计与自主干湿实验平台提速，带来生物化学高危红线越界、科研数据泄露与实验设备越权三重风险。" },
+            { label: "防御重点", text: "构建科学数据隔离网关、防篡改自动验证环境以及面向合成生物/材料实验的前置安全筛查。" },
+            { label: "院所优势", text: "传统商业网安缺乏跨学科科学语境，科研院所与大药企联合定义 AI4S 安全标准具备天然护城河。" }
+          ]
         }
       ]
     },
@@ -127,12 +150,16 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
             { name: "监督智能体沙箱" },
             { name: "知识库防认知投毒", cn: true }
           ],
-          detail: "技术本质：网络攻击正从“攻破服务器”向认知域与意识形态操纵延伸。多智能体集群通过“情报侦察 → 多模态叙事定制 → 矩阵分发 → 实时情绪反馈调优”闭环放大社会极化，并借间接提示词注入污染公开知识库劫持机构内部智能体。防御必须升级为跨平台协同行为溯源、多模态鉴伪与监督智能体（Supervisor Agents）架构。"
+          detailItems: [
+            { label: "攻击演进", text: "从单点黑客入侵升级为“情报侦察 → 多模态话术定制 → 矩阵分发 → 情绪反馈调优”的多智能体认知战闭环。" },
+            { label: "混合威胁", text: "通过间接提示词注入污染公开网页与知识库，无声劫持机构内部检索智能体放大偏见或虚假信息。" },
+            { label: "防御架构", text: "传统单条内容审核失效，须升级为跨平台协同行为图谱溯源、实时鉴伪与监督智能体沙箱。" }
+          ]
         },
         {
           title: "人的防线：AI 社工培训与实时鉴伪",
           sub: "高仿真语音/视频演练 · 品牌防冒充 · 多模态鉴伪",
-          tag: "另类高逻辑赛道",
+          tag: "高复购新蓝海",
           lenses: ["us_vc", "cn_gap"],
           players: [
             { name: "Adaptive Security", note: "a16z+OAI $146M", hot: true },
@@ -140,7 +167,11 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
             { name: "Hoxhunt" },
             { name: "Reality Defender", note: "KPMG入股" }
           ],
-          detail: "技术本质：即便攻防进入智能体时代，最大损失事故仍常始于人类被高仿真语音克隆、深度伪造视频或精准钓鱼击穿。商业逻辑：直接替代过时的年度合规录播课，上线快、按人头订阅，OpenAI Startup Fund 与 a16z 联合押注 Adaptive Security（累计融超 1.46 亿美元），KPMG 战略入股 Reality Defender。国内企业级反社工培训与实时会议/金融鉴伪 SaaS 尚属蓝海。"
+          detailItems: [
+            { label: "技术本质", text: "以 AI 生成高仿真语音克隆、深度伪造视频与钓鱼演练加固“人的薄弱环”，并在通信/会议中实时鉴伪。" },
+            { label: "资本验证", text: "OpenAI Startup Fund 与 a16z 联合重仓 Adaptive Security（融超 1.46 亿美元），KPMG 战略入股 Reality Defender。" },
+            { label: "国内缺口", text: "直接切入企业合规培训与金融反诈预算、上线摩擦极低，国内企业级反社工 SaaS 仍处蓝海。" }
+          ]
         },
         {
           title: "关键基础设施安全与可控变更管理",
@@ -152,7 +183,11 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
             { name: "网络配置故障隔离" },
             { name: "信创关基应急演练", cn: true }
           ],
-          detail: "技术本质：面对年超十万个 CVE 的高频修补压力，NSA 因仓促打 PHP2Shell 补丁导致绝密网宕机近四天，FAA 因单台路由器误配置引发全美停飞。当漏洞发现不再稀缺，能否为能源、通信、金融与政务关键基础设施提供可验证补丁、严格故障隔离与秒级安全回滚，成为决定国家基建韧性的核心能力。"
+          detailItems: [
+            { label: "现实教训", text: "NSA 因仓促推送 PHP2Shell 补丁致绝密网宕机近四天，FAA 因单台路由器误配置引发全美停飞。" },
+            { label: "核心门槛", text: "年超十万 CVE 下漏洞发现不再稀缺，能做到自动生成可验证补丁、严格故障隔离与秒级回滚才是真壁垒。" },
+            { label: "产业落点", text: "能源电网、金融核心网与通信骨干网的高确定性变更编排与信创应急演练。" }
+          ]
         }
       ]
     },
@@ -172,7 +207,11 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
             { name: "CrowdStrike / Microsoft" },
             { name: "安恒恒脑 / 深信服安全GPT", cn: true }
           ],
-          detail: "技术本质：用防御专用基础模型与多智能体自动接管安全运营中心（SOC）80% 以上初级告警分诊、日志关联与一键封禁。商业价值：海外 Corma 成立即获 10 亿美元独角兽估值。国内安恒、深信服、启明星辰借安全大模型重构 MSS 托管运营，是打破国内网安重人力低毛利魔咒的最现实抓手。"
+          detailItems: [
+            { label: "技术本质", text: "用防御专用基础模型与多智能体自动接管安全运营中心（SOC）80% 以上初级告警分诊、溯源与一键封禁。" },
+            { label: "商业价值", text: "海外 Corma 成立即获 10 亿美元独角兽估值，验证 AI 自主运营的极高资本认可度。" },
+            { label: "国内破局", text: "安恒、深信服借安全大模型重构 MSS 托管运营，是打破国内网安重人力低毛利魔咒的最现实路径。" }
+          ]
         },
         {
           title: "前沿白名单审计与自主 AI 渗透测试",
@@ -186,7 +225,11 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
             { name: "XBOW", note: "$1B+独角兽", hot: true },
             { name: "绿盟风云卫", cn: true }
           ],
-          detail: "技术本质：以多智能体 7×24 小时模拟真实黑客扫描核心源码、API 与云配置，并输出真实可利用证明。商业价值：Anthropic 与 OpenAI 直签大企业八至九位数美元防御大单，XBOW 晋级 10 亿美元独角兽，Palo Alto 推出整合前沿模型的持续主动防御订阅。国内依托高性价比开源模型底座，具备孵化自主红队与补丁闭环新平台的绝佳土壤。"
+          detailItems: [
+            { label: "技术本质", text: "多智能体 7×24 小时模拟真实黑客扫描核心源码、API 与云配置，直接输出可利用攻击路径验证。" },
+            { label: "商业价值", text: "Anthropic 与 OpenAI 直签大企业八至九位数美元防御大单，XBOW 晋级 10 亿美元独角兽。" },
+            { label: "国内发力", text: "依托国产高性价比开源模型，孵化“自主红队 + 沙箱补丁验证”平台兼具国内替代与出海潜力。" }
+          ]
         },
         {
           title: "AI 辅助密码分析与形式化安全验证",
@@ -198,7 +241,11 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
             { name: "Lean 4 形式化验证" },
             { name: "芯片与内核安全验证", cn: true }
           ],
-          detail: "技术本质：结合前沿推理模型与形式化验证工具（如 Lean 4），在数学密码分析、操作系统内核与芯片硬件设计阶段提前发现并数学证明消除底层安全缺陷。战略意义：代表国家科研院所最难被商业公司替代的长期底座能力，直接关系基础软件、密码标准与国产芯片的源头安全。"
+          detailItems: [
+            { label: "技术本质", text: "结合前沿推理模型与形式化验证工具（Lean 4），在密码算法、操作系统内核与芯片设计阶段数学证明消除缺陷。" },
+            { label: "战略意义", text: "代表科研院所最难被商业公司替代的源头安全能力，直接关系基础软件、国密标准与芯片底层可信度。" },
+            { label: "布局建议", text: "建设面向编译器、密码协议与国产芯片架构的高保真形式化自动验证环境。" }
+          ]
         }
       ]
     }

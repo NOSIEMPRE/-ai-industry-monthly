@@ -1523,17 +1523,17 @@
           renderEyebrow(bb.code, bb.eyebrowTags || ["专题研判"], "") +
           '<h2 class="slide-title reveal"><span>' + esc(bb.title) + "</span></h2>" +
           renderVerdict(bb.thesis, "核心判断") +
-          '<div class="vc-panel reveal d1">' +
-            '<div class="vc-panel-head">' + esc(bb.comparisonTitle || "中美布局对照") + "</div>" +
+          '<div class="card vc-panel reveal d1">' +
+            '<div class="card-head"><h3>' + esc(bb.comparisonTitle || "中美布局对照") + "</h3>" + (bb.comparisonSub ? "<small>" + esc(bb.comparisonSub) + "</small>" : "") + "</div>" +
             '<div class="vc-table-wrap">' +
               '<table class="vc-table">' +
-                '<thead><tr><th>核心赛道</th><th>美国明星基金与独角兽（2025–2026）</th><th>国内现状与关键落差</th><th>差距判断</th></tr></thead>' +
+                '<thead><tr><th>核心赛道</th><th>美国明星基金与独角兽</th><th>国内现状与落差</th><th>判断</th></tr></thead>' +
                 "<tbody>" + compRowsHtml + "</tbody>" +
               "</table>" +
             "</div>" +
           "</div>" +
           '<div class="bb-section reveal d2">' +
-            '<div class="bb-section-head">' + esc(bb.bigBetsTitle || "战略中心四大产业 Big Bet") + "</div>" +
+            '<div class="bb-section-bar"><h3>' + esc(bb.bigBetsTitle || "四大产业 Big Bet") + "</h3>" + (bb.bigBetsSub ? "<small>" + esc(bb.bigBetsSub) + "</small>" : "") + "</div>" +
             '<div class="bb-grid">' + betsHtml + "</div>" +
           "</div>" +
           renderSources(bb.sources, "事实来源", "fact") +

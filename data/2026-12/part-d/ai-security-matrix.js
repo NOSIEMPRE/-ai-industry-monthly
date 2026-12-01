@@ -7,7 +7,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
   navTitle: "AI 安全框架与前沿热点",
   eyebrowTags: ["专题研判 · 上"],
   title: "AI 安全框架与前沿热点",
-  thesis: "先看 2026 年底三大前沿拐点（**抗量子密码平滑升级**、**多智能体认知对抗**、**面向人的反社工防线**），再沿「AI 安全（内生 / 应用与 AI4S / 延伸与 AI4SS）× AI for 安全」双轴框架定位全量赛道与代表机构。",
+  thesis: "AI 安全的风险边界正同时向底层与社会域外溢：**密码防护从单一算法替换转向可热切换的密码敏捷性**，**网络攻击从系统入侵升级为多智能体认知操纵与高仿真社工欺骗**，商业产品聚焦企业权限与自主攻防，科研院所则在形式化验证、科研沙箱与认知对抗具备代差优势。",
   spotlightsPosition: "top",
   matrixHeading: "AI 安全 × AI for 安全 · 双轴分类框架与代表机构",
   lenses: [

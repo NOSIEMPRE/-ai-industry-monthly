@@ -5,55 +5,144 @@ window.MONTHLY_DATA.maps.aiSecurityBigBets = {
   id: "d3",
   code: "D3",
   navTitle: "中美对照与四大 Big Bet",
-  eyebrowTags: ["专题研判 · 下"],
+  eyebrowTags: ["专题研判 · 中美对照"],
   title: "中美布局对照与四大产业 Big Bet",
   thesis: "美国一线基金重仓的是**高毛利独立软件与防御专用模型**，中国网安的破局点不在重复造防火墙硬件，而在于把**国产低成本开源模型、商用密码信创周期与多模态科研积累**转化为替代人头外包、卡位上线验收的标准化产品。",
-  comparisonTitle: "中美一线资本与产业布局对照",
-  comparisonSub: "美国 Sequoia / a16z / Cyberstarts / NEA 2025–2026 代表标的 vs 国内现状",
-  comparisonRows: [
-    {
-      track: "防御基模与自主攻防",
-      us: "**Corma**（$1B，NEA / 红杉）、**XBOW**（$1B+，DFJ）",
-      cn: "传统网安厂在旧产品外挂安全大模型为主，**缺独立高估值攻防团队**，自动补丁与灰度回滚弱",
-      status: "缺独立龙头",
-      statusTone: "alert"
-    },
-    {
-      track: "智能体数据与权限（DSPM / NHI）",
-      us: "**Cyera**（$12B–$20B）、**Cymphony**（红杉）、PANW 并 CyberArk",
-      cn: "偏重静态数据库审计，面向**多云知识库与智能体动态最小权限**的纯软件产品尚处早期",
-      status: "纯软件早期",
-      statusTone: "alert"
-    },
-    {
-      track: "供应链与抗量子迁移（PQC）",
-      us: "**Chainguard**（$3.5B–$4B）、**SandboxAQ**（$300M+）、PQShield",
-      cn: "国盾、三未、电科网安在**芯片与 QKD 专网领先**，但**软件级加密盘点热切换与零 CVE 底座**薄弱",
-      status: "硬强软弱",
-      statusTone: "neutral"
-    },
-    {
-      track: "反社工培训与实时鉴伪",
-      us: "**Adaptive Security**（$146M+）、**Doppel**（$600M+）、Reality Defender",
-      cn: "瑞莱智慧已落地深度伪造鉴伪，但**企业级 AI 社工仿真培训与高管防伪冒 SaaS** 仍处蓝海",
-      status: "企业级蓝海",
-      statusTone: "accent"
-    },
-    {
-      track: "模型直供防御与智算云审计",
-      us: "**Anthropic**（Glasswing / Opaque）、**OpenAI**（Daybreak / Promptfoo）、Dragos",
-      cn: "**DeepSeek / GLM / Qwen / Kimi 攻防性价比居全球第一梯队**，但白名单通道与智算云 ZDR 认证待建",
-      status: "底座领先",
-      statusTone: "accent"
-    }
+  lenses: [
+    { key: "all", label: "全览对照" },
+    { key: "gap", label: "国内空白与追赶" },
+    { key: "lead", label: "中国底座优势" }
   ],
+  matrix: {
+    tracks: [
+      { key: "t1", code: "01 自主攻防", label: "防御基模与红队", lens: "gap" },
+      { key: "t2", code: "02 智能体数据", label: "DSPM 与 NHI", lens: "gap" },
+      { key: "t3", code: "03 供应链与抗量子", label: "零CVE与PQC", lens: "lead" },
+      { key: "t4", code: "04 人因与鉴伪", label: "反社工与防冒充", lens: "gap" },
+      { key: "t5", code: "05 模型与算力", label: "直供防御与ZDR", lens: "lead" }
+    ],
+    regions: [
+      {
+        name: "美国",
+        accent: true,
+        cells: [
+          {
+            lens: "gap",
+            heading: "独立 Neolab 破十亿美元",
+            text: "红杉、NEA 重仓从零训练防御基模与全自主 AI 红队，替代人工运维与渗透。",
+            companies: [
+              { name: "Corma $1B", hot: true },
+              { name: "XBOW $1B+", hot: true }
+            ]
+          },
+          {
+            lens: "gap",
+            heading: "百亿美元独立数据控制层",
+            text: "Cyera 领跑多云敏感数据盘点与智能体权限收口，传统巨头百亿并购身份龙头。",
+            companies: [
+              { name: "Cyera $12B+", hot: true },
+              { name: "Cymphony" },
+              { name: "CyberArk" }
+            ]
+          },
+          {
+            lens: "lead",
+            heading: "纯软件供应链与算法热切换",
+            text: "零漏洞极简容器底座与企业级抗量子密码盘点编排跑出高估值独立软件。",
+            companies: [
+              { name: "Chainguard $3.5B+", hot: true },
+              { name: "SandboxAQ" },
+              { name: "PQShield" }
+            ]
+          },
+          {
+            lens: "gap",
+            heading: "高复购企业级反社工 SaaS",
+            text: "OpenAI 基金与 a16z 重仓高仿真语音/视频演练与跨渠道品牌防冒充。",
+            companies: [
+              { name: "Adaptive $146M", hot: true },
+              { name: "Doppel $600M+" },
+              { name: "Reality Defender" }
+            ]
+          },
+          {
+            lens: "lead",
+            heading: "闭源白名单直供 + 探针审计",
+            text: "前沿实验室直签千万至上亿防御年约，第三方金丝雀探针重塑推理云信任标准。",
+            companies: [
+              { name: "Anthropic", hot: true },
+              { name: "OpenAI", hot: true },
+              { name: "Dragos" }
+            ]
+          }
+        ]
+      },
+      {
+        name: "中国",
+        accent: false,
+        cells: [
+          {
+            lens: "gap",
+            heading: "传统厂外挂模型，缺独立龙头",
+            text: "头部网安厂借安全大模型提效 MSS 托管，但缺高估值独立攻防团队与自动补丁工程。",
+            companies: [
+              { name: "安恒恒脑" },
+              { name: "绿盟风云卫" },
+              { name: "墨云科技", hot: true }
+            ]
+          },
+          {
+            lens: "gap",
+            heading: "偏重静态合规，动态权限早期",
+            text: "数据库审计与等保基础扎实，但面向多云知识库与多智能体的纯软件权限网关早期。",
+            companies: [
+              { name: "启明星辰" },
+              { name: "奇安信" },
+              { name: "瑞莱智慧", hot: true }
+            ]
+          },
+          {
+            lens: "lead",
+            heading: "硬件与 QKD 领先，软件编排待补",
+            text: "商用密码芯片与量子通信骨干网居全球前列，但缺软件级算法热切换与零 CVE 底座。",
+            companies: [
+              { name: "国盾量子", hot: true },
+              { name: "三未信安", hot: true },
+              { name: "电科网安" }
+            ]
+          },
+          {
+            lens: "gap",
+            heading: "鉴伪已落地，企业反社工蓝海",
+            text: "反诈集中在运营商与公安通信侧，实时音视频鉴伪已跑出标杆，企业仿真培训仍空白。",
+            companies: [
+              { name: "瑞莱 DeepReal", hot: true },
+              { name: "企业级 SaaS 蓝海" }
+            ]
+          },
+          {
+            lens: "lead",
+            heading: "开源攻防第一梯队，标准待建",
+            text: "国产开源模型攻防性价比领跑全球，但面向关键企业的白名单通道与智算云 ZDR 认证待建。",
+            companies: [
+              { name: "DeepSeek / GLM", hot: true },
+              { name: "Qwen / Kimi", hot: true },
+              { name: "国内智算云" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
   bigBetsTitle: "可落地的四大产业 Big Bet",
-  bigBetsSub: "按产品形态、付费场景、竞争壁垒与落地路径逐项拆解",
+  bigBetsSub: "点击任意卡片展开产品形态、付费场景、竞争壁垒与落地路径",
   bigBets: [
     {
       num: "01",
+      lens: "gap",
       title: "开源模型驱动的「自主渗透 + 自动修补验证」托管平台",
       tag: "对标 XBOW + Corma",
+      summary: "以国产高性价比开源底座替代政企与金融每年数百万至上千万元的护网外包与驻场运维人力。",
       rows: [
         { label: "产品形态", text: "基于 DeepSeek / GLM / Qwen 做攻防强化学习后训练，输出**可复现漏洞利用脚本 + 通过单测的最小补丁 PR**，并自动处置安全运营中心（SOC）80% 以上低危告警。" },
         { label: "付费场景", text: "直接替代金融、运营商与互联网中大厂每年数百万至上千万元的**“护网外包红队 + 7×24 驻场运维”预算**，将传统安全外包约 30% 毛利率提升至 70% 以上软件订阅水平。" },
@@ -63,8 +152,10 @@ window.MONTHLY_DATA.maps.aiSecurityBigBets = {
     },
     {
       num: "02",
+      lens: "gap",
       title: "企业与科研智能体「数据与工具权限防火墙（DSPM + NHI）」",
       tag: "对标 Cyera + Cymphony",
+      summary: "无代理旁路扫描密级数据并签发任务级最小权限 Token，卡位大模型投产前夜合规验收刚需。",
       rows: [
         { label: "产品形态", text: "无代理旁路部署的**智能体上线安检与权限网关**：自动盘点飞书、钉钉与内网数据库密级资产，按任务签发**用完即毁的最小权限 Token**，并在 AI4S 生物/化学场景内置高危序列拦截规则。" },
         { label: "付费场景", text: "切入央国企、头部金融机构、三甲医院与大药企的**“大模型投产前安全合规验收”刚性预算**，解决智能体越权泄密风险是核心业务获批上线的前置条件。" },
@@ -74,8 +165,10 @@ window.MONTHLY_DATA.maps.aiSecurityBigBets = {
     },
     {
       num: "03",
+      lens: "lead",
       title: "「密码资产盘点 + 抗量子热切换」软件与智算云安全认证",
       tag: "对标 SandboxAQ + Dragos",
+      summary: "避开商密硬件红海，用上游软件编排协同国产芯片与 QKD 骨干网，并建立智算云 ZDR 评测标准。",
       rows: [
         { label: "产品形态", text: "避开硬件密码机红海，聚焦两类高毛利软件工具：一是**全网加密资产扫描与算法热切换编排软件**（不停机从老 RSA 平滑切至国密/PQC，高敏专线对接 QKD），二是**智算云金丝雀探针与宿主机隔离自动评测工具**。" },
         { label: "付费场景", text: "前者承接银行、电网与运营商 **2027–2030 商密信创与抗量子升级专项预算**，后者由出海模型团队、金融算力采购方及智算云采购作为**第三方零留存（ZDR）可信认证**。" },
@@ -85,8 +178,10 @@ window.MONTHLY_DATA.maps.aiSecurityBigBets = {
     },
     {
       num: "04",
+      lens: "gap",
       title: "多智能体认知溯源 + 实时音视频鉴伪与反社工演练",
       tag: "对标 Graphika + Adaptive",
+      summary: "以金融大额视频核身防换脸与高管防仿冒演练切入商业现金流，同步反哺国家级认知对抗底座。",
       rows: [
         { label: "产品形态", text: "同一多模态底层能力、双端产品落地：国家级与政企侧为**跨平台异常协同图谱溯源与知识库防认知投毒沙箱**，商业侧为**毫秒级音视频换脸/变声鉴伪 API** 与 **AI 模拟高管语音/邮件防骗演练 SaaS**。" },
         { label: "付费场景", text: "G 端承接国家级认知域安保、重大活动防伪与反诈预算，B 端切入**银行远程视频核身风控、跨境品牌防仿冒与大企业年度安全合规培训预算**（零 IT 改造按人头订阅）。" },

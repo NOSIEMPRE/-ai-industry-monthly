@@ -1477,63 +1477,98 @@
     );
   }
 
-  function renderSecurityBigBetsSlide(bb) {
-    if (!bb || !bb.comparisonRows || !bb.bigBets) return "";
-    var compRowsHtml = bb.comparisonRows
-      .map(function (r) {
+  function renderCollapsibleCard(item, idx, extraAttrs) {
+    var isOpen = idx === 0;
+    var rowsHtml = (item.rows || [])
+      .map(function (rw) {
         return (
-          "<tr>" +
-            '<td class="vc-track">' + esc(r.track) + "</td>" +
-            "<td>" + renderInline(r.us) + "</td>" +
-            "<td>" + renderInline(r.cn) + "</td>" +
-            '<td class="vc-status-cell"><span class="vc-status tone-' + esc(r.statusTone || "gap") + '">' + esc(r.status) + "</span></td>" +
-          "</tr>"
+          '<li class="bb-row">' +
+            '<span class="bb-row-label">' + esc(rw.label) + "</span>" +
+            '<span class="bb-row-text">' + renderInline(rw.text) + "</span>" +
+          "</li>"
         );
+      })
+      .join("");
+    return (
+      '<article class="bb-card acc-card' + (isOpen ? " is-open" : "") + '"' + (extraAttrs || "") + ">" +
+        '<button type="button" class="acc-trigger" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
+          '<div class="bb-card-head">' +
+            '<span class="bb-num">' + esc(item.num) + "</span>" +
+            '<div class="acc-head-right">' +
+              '<span class="bb-tag">' + esc(item.tag) + "</span>" +
+              '<span class="acc-chevron" aria-hidden="true">▾</span>' +
+            "</div>" +
+          "</div>" +
+          '<h3 class="bb-title">' + esc(item.title) + "</h3>" +
+          (item.summary ? '<p class="acc-summary">' + renderInline(item.summary) + "</p>" : "") +
+        "</button>" +
+        '<div class="acc-body"><div class="acc-body-inner"><ul class="bb-rows">' + rowsHtml + "</ul></div></div>" +
+      "</article>"
+    );
+  }
+
+  function renderSecurityBigBetsSlide(bb) {
+    if (!bb || !bb.matrix || !bb.bigBets) return "";
+    var mx = bb.matrix;
+    var lensHtml = (bb.lenses || [])
+      .map(function (ln, idx) {
+        return '<button type="button" class="lens-btn' + (idx === 0 ? " active" : "") + '" data-d3-lens="' + esc(ln.key) + '">' + esc(ln.label) + "</button>";
+      })
+      .join("");
+
+    var heads =
+      '<div class="matrix-hd">地区</div>' +
+      mx.tracks
+        .map(function (t) {
+          return '<div class="matrix-hd" data-lens-item="' + esc(t.lens) + '">' + esc(t.code) + "<em>" + esc(t.label) + "</em></div>";
+        })
+        .join("");
+
+    var body = mx.regions
+      .map(function (reg, rIdx) {
+        var lastClass = rIdx === mx.regions.length - 1 ? " last-row" : "";
+        var labelCell = '<div class="matrix-region ' + (reg.accent ? "us" : "") + lastClass + '">' + esc(reg.name) + "</div>";
+        var cells = reg.cells
+          .map(function (c) {
+            var chips = (c.companies || [])
+              .map(function (co) {
+                return '<span class="co-chip ' + (co.hot ? "hot" : "") + '">' + esc(co.name) + "</span>";
+              })
+              .join("");
+            return (
+              '<div class="matrix-cell' + lastClass + '" data-lens-item="' + esc(c.lens) + '">' +
+                "<b>" + esc(c.heading) + "</b>" +
+                "<div>" + renderInline(c.text) + "</div>" +
+                '<div class="chip-group">' + chips + "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+        return labelCell + cells;
       })
       .join("");
 
     var betsHtml = bb.bigBets
-      .map(function (b) {
-        var rowsHtml = (b.rows || [])
-          .map(function (rw) {
-            return (
-              '<li class="bb-row">' +
-                '<span class="bb-row-label">' + esc(rw.label) + "</span>" +
-                '<span class="bb-row-text">' + renderInline(rw.text) + "</span>" +
-              "</li>"
-            );
-          })
-          .join("");
-        return (
-          '<article class="bb-card">' +
-            '<div class="bb-card-head">' +
-              '<span class="bb-num">' + esc(b.num) + "</span>" +
-              '<span class="bb-tag">' + esc(b.tag) + "</span>" +
-            "</div>" +
-            '<h3 class="bb-title">' + esc(b.title) + "</h3>" +
-            '<ul class="bb-rows">' + rowsHtml + "</ul>" +
-          "</article>"
-        );
+      .map(function (b, idx) {
+        return renderCollapsibleCard(b, idx, ' data-lens-item="' + esc(b.lens || "all") + '"');
       })
       .join("");
 
     return (
-      '<section class="screen" id="' + esc(bb.id) + '" data-nav-group="D 产业图谱" data-nav-code="' + esc(bb.code) + '" data-nav-title="' + esc(bb.navTitle || bb.title) + '">' +
+      '<section class="screen" id="' + esc(bb.id) + '" data-d3-slide="1" data-nav-group="D 产业图谱" data-nav-code="' + esc(bb.code) + '" data-nav-title="' + esc(bb.navTitle || bb.title) + '">' +
         '<div class="wrap">' +
-          renderEyebrow(bb.code, bb.eyebrowTags || ["专题研判"], "") +
+          '<div class="lens-bar reveal">' +
+            renderEyebrow(bb.code, bb.eyebrowTags || ["专题研判"], "") +
+            (lensHtml ? '<div class="lens-pills" data-d3-lens-bar role="group" aria-label="中美对比筛选">' + lensHtml + "</div>" : "") +
+          "</div>" +
           '<h2 class="slide-title reveal"><span>' + esc(bb.title) + "</span></h2>" +
           renderVerdict(bb.thesis, "核心判断") +
-          '<div class="card vc-panel reveal d1">' +
-            '<div class="card-head"><h3>' + esc(bb.comparisonTitle || "中美布局对照") + "</h3>" + (bb.comparisonSub ? "<small>" + esc(bb.comparisonSub) + "</small>" : "") + "</div>" +
-            '<div class="vc-table-wrap">' +
-              '<table class="vc-table">' +
-                '<thead><tr><th>核心赛道</th><th>美国明星基金与独角兽</th><th>国内现状与落差</th><th>判断</th></tr></thead>' +
-                "<tbody>" + compRowsHtml + "</tbody>" +
-              "</table>" +
+          '<div class="matrix-wrap reveal d1" data-d3-matrix><div class="matrix-grid cols-5">' + heads + body + "</div></div>" +
+          '<div class="bb-section reveal d2" data-acc-group>' +
+            '<div class="bb-section-bar">' +
+              '<div><h3>' + esc(bb.bigBetsTitle || "四大产业 Big Bet") + "</h3>" + (bb.bigBetsSub ? "<small>" + esc(bb.bigBetsSub) + "</small>" : "") + "</div>" +
+              '<button type="button" class="acc-all-btn" data-acc-toggle-all>展开全部</button>' +
             "</div>" +
-          "</div>" +
-          '<div class="bb-section reveal d2">' +
-            '<div class="bb-section-bar"><h3>' + esc(bb.bigBetsTitle || "四大产业 Big Bet") + "</h3>" + (bb.bigBetsSub ? "<small>" + esc(bb.bigBetsSub) + "</small>" : "") + "</div>" +
             '<div class="bb-grid">' + betsHtml + "</div>" +
           "</div>" +
           renderSources(bb.sources, "事实来源", "fact") +
@@ -1543,63 +1578,61 @@
   }
 
   function renderSecurityProgramsSlide(pg) {
-    if (!pg || !pg.labRows || !pg.nationalCards) return "";
-    var labRowsHtml = pg.labRows
-      .map(function (r) {
+    if (!pg || !pg.labPrograms || !pg.nationalCards) return "";
+    var lensHtml = (pg.lenses || [])
+      .map(function (ln, idx) {
+        return '<button type="button" class="lens-btn' + (idx === 0 ? " active" : "") + '" data-d4-lens="' + esc(ln.key) + '">' + esc(ln.label) + "</button>";
+      })
+      .join("");
+
+    var firstProg = pg.labPrograms[0];
+    var progCardsHtml = pg.labPrograms
+      .map(function (pr, idx) {
+        var chipsHtml = (pr.chips || [])
+          .map(function (ch) {
+            return '<span class="cyber-chip' + (ch.hot ? " hot" : "") + '">' + esc(ch.name) + "</span>";
+          })
+          .join("");
         return (
-          "<tr>" +
-            '<td class="vc-track">' + esc(r.program) + (r.launched ? '<div class="prog-sub">' + esc(r.launched) + "</div>" : "") + "</td>" +
-            "<td>" + renderInline(r.model) + "</td>" +
-            "<td>" + renderInline(r.access) + "</td>" +
-            "<td>" + renderInline(r.partners) + "</td>" +
-            '<td class="vc-status-cell"><span class="vc-status tone-' + esc(r.statusTone || "neutral") + '">' + esc(r.status) + "</span></td>" +
-          "</tr>"
+          '<button type="button" class="compute-node-btn prog-node-btn' + (idx === 0 ? " active" : "") + '" data-prog-idx="' + idx + '">' +
+            '<div class="cn-top"><span class="cn-title">' + esc(pr.name) + '</span><span class="cn-tag">' + esc(pr.launched) + " · " + esc(pr.tag) + "</span></div>" +
+            '<div class="cn-sub">' + esc(pr.sub) + "</div>" +
+            '<div class="cyber-players">' + chipsHtml + "</div>" +
+          "</button>"
         );
       })
       .join("");
 
     var cardsHtml = pg.nationalCards
-      .map(function (c) {
-        var rowsHtml = (c.rows || [])
-          .map(function (rw) {
-            return (
-              '<li class="bb-row">' +
-                '<span class="bb-row-label">' + esc(rw.label) + "</span>" +
-                '<span class="bb-row-text">' + renderInline(rw.text) + "</span>" +
-              "</li>"
-            );
-          })
-          .join("");
-        return (
-          '<article class="bb-card">' +
-            '<div class="bb-card-head">' +
-              '<span class="bb-num">' + esc(c.num) + "</span>" +
-              '<span class="bb-tag">' + esc(c.tag) + "</span>" +
-            "</div>" +
-            '<h3 class="bb-title">' + esc(c.title) + "</h3>" +
-            '<ul class="bb-rows">' + rowsHtml + "</ul>" +
-          "</article>"
-        );
+      .map(function (c, idx) {
+        return renderCollapsibleCard(c, idx, "");
       })
       .join("");
 
     return (
-      '<section class="screen" id="' + esc(pg.id) + '" data-nav-group="D 产业图谱" data-nav-code="' + esc(pg.code) + '" data-nav-title="' + esc(pg.navTitle || pg.title) + '">' +
+      '<section class="screen" id="' + esc(pg.id) + '" data-d4-slide="1" data-nav-group="D 产业图谱" data-nav-code="' + esc(pg.code) + '" data-nav-title="' + esc(pg.navTitle || pg.title) + '">' +
         '<div class="wrap">' +
-          renderEyebrow(pg.code, pg.eyebrowTags || ["专题研判"], "") +
+          '<div class="lens-bar reveal">' +
+            renderEyebrow(pg.code, pg.eyebrowTags || ["专题研判"], "") +
+            (lensHtml ? '<div class="lens-pills" data-d4-lens-bar role="group" aria-label="安全计划筛选">' + lensHtml + "</div>" : "") +
+          "</div>" +
           '<h2 class="slide-title reveal"><span>' + esc(pg.title) + "</span></h2>" +
           renderVerdict(pg.thesis, "核心判断") +
-          '<div class="card vc-panel reveal d1">' +
-            '<div class="card-head"><h3>' + esc(pg.labsTitle || "前沿模型实验室专属防御计划") + "</h3>" + (pg.labsSub ? "<small>" + esc(pg.labsSub) + "</small>" : "") + "</div>" +
-            '<div class="vc-table-wrap">' +
-              '<table class="vc-table">' +
-                '<thead><tr><th>实验室与计划</th><th>底层模型与工具</th><th>准入与分层机制</th><th>核心伙伴与商业化</th><th>定位</th></tr></thead>' +
-                "<tbody>" + labRowsHtml + "</tbody>" +
-              "</table>" +
+          '<div class="prog-block reveal d1" data-d4-block="labs">' +
+            '<div class="bb-section-bar"><div><h3>' + esc(pg.labsTitle || "前沿实验室专属防御计划") + "</h3>" + (pg.labsSub ? "<small>" + esc(pg.labsSub) + "</small>" : "") + "</div></div>" +
+            '<div class="prog-selector-grid">' + progCardsHtml + "</div>" +
+            '<div class="compute-inspector is-full" data-prog-inspector>' +
+              '<div class="inspector-left">' +
+                '<div class="inspector-kicker" data-prog-kicker>' + esc(firstProg.name) + " · " + esc(firstProg.launched) + " / " + esc(firstProg.tag) + "</div>" +
+                '<div class="inspector-body" data-prog-body>' + renderInspectorDetailHtml(firstProg) + "</div>" +
+              "</div>" +
             "</div>" +
           "</div>" +
-          '<div class="bb-section reveal d2">' +
-            '<div class="bb-section-bar"><h3>' + esc(pg.nationalTitle || "国家级安全攻防计划与治理机制") + "</h3>" + (pg.nationalSub ? "<small>" + esc(pg.nationalSub) + "</small>" : "") + "</div>" +
+          '<div class="bb-section reveal d2" data-d4-block="national" data-acc-group>' +
+            '<div class="bb-section-bar">' +
+              '<div><h3>' + esc(pg.nationalTitle || "国家级安全攻防计划与治理机制") + "</h3>" + (pg.nationalSub ? "<small>" + esc(pg.nationalSub) + "</small>" : "") + "</div>" +
+              '<button type="button" class="acc-all-btn" data-acc-toggle-all>展开全部</button>' +
+            "</div>" +
             '<div class="bb-grid">' + cardsHtml + "</div>" +
           "</div>" +
           renderSources(pg.sources, "事实来源", "fact") +
@@ -2439,6 +2472,103 @@
     modal.setAttribute("aria-hidden", "false");
   }
 
+  /* ==================== Interactive Collapsible Accordion Cards (D3 / D4) ==================== */
+  document.querySelectorAll("[data-acc-group]").forEach(function (group) {
+    var cards = [].slice.call(group.querySelectorAll(".acc-card"));
+    var allBtn = group.querySelector("[data-acc-toggle-all]");
+
+    function syncAllBtn() {
+      if (!allBtn || !cards.length) return;
+      var allOpen = cards.every(function (c) { return c.classList.contains("is-open"); });
+      allBtn.textContent = allOpen ? "收起全部" : "展开全部";
+    }
+
+    cards.forEach(function (card) {
+      var trig = card.querySelector(".acc-trigger");
+      if (!trig) return;
+      trig.addEventListener("click", function () {
+        var open = card.classList.toggle("is-open");
+        trig.setAttribute("aria-expanded", open ? "true" : "false");
+        syncAllBtn();
+      });
+    });
+
+    if (allBtn) {
+      syncAllBtn();
+      allBtn.addEventListener("click", function () {
+        var allOpen = cards.every(function (c) { return c.classList.contains("is-open"); });
+        var next = !allOpen;
+        cards.forEach(function (c) {
+          c.classList.toggle("is-open", next);
+          var t = c.querySelector(".acc-trigger");
+          if (t) t.setAttribute("aria-expanded", next ? "true" : "false");
+        });
+        syncAllBtn();
+      });
+    }
+  });
+
+  /* ==================== Interactive D3 US-China Lens Filter ==================== */
+  document.querySelectorAll("[data-d3-slide]").forEach(function (sec) {
+    var btns = [].slice.call(sec.querySelectorAll("[data-d3-lens]"));
+    var items = [].slice.call(sec.querySelectorAll("[data-lens-item]"));
+    btns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var lens = btn.getAttribute("data-d3-lens");
+        btns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+        items.forEach(function (el) {
+          if (lens === "all") {
+            el.classList.remove("lens-dim", "lens-hit");
+          } else {
+            var hit = el.getAttribute("data-lens-item") === lens;
+            el.classList.toggle("lens-hit", hit);
+            el.classList.toggle("lens-dim", !hit);
+          }
+        });
+      });
+    });
+  });
+
+  /* ==================== Interactive D4 Frontier Lab Selector & View Filter ==================== */
+  document.querySelectorAll("[data-d4-slide]").forEach(function (sec) {
+    var progData = data.maps && data.maps.aiSecurityPrograms && data.maps.aiSecurityPrograms.labPrograms;
+    var progBtns = [].slice.call(sec.querySelectorAll("[data-prog-idx]"));
+    var inspectorEl = sec.querySelector("[data-prog-inspector]");
+    var kickerEl = sec.querySelector("[data-prog-kicker]");
+    var bodyEl = sec.querySelector("[data-prog-body]");
+    if (progData && progBtns.length && inspectorEl && kickerEl && bodyEl) {
+      progBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = parseInt(btn.getAttribute("data-prog-idx"), 10);
+          var pr = progData[idx];
+          if (!pr) return;
+          progBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          kickerEl.textContent = pr.name + " · " + pr.launched + " / " + pr.tag;
+          bodyEl.innerHTML = renderInspectorDetailHtml(pr);
+          if (typeof enhanceGlossaryTerms === "function") {
+            enhanceGlossaryTerms(inspectorEl);
+          }
+          inspectorEl.classList.remove("inspector-swap");
+          void inspectorEl.offsetWidth;
+          inspectorEl.classList.add("inspector-swap");
+        });
+      });
+    }
+
+    var viewBtns = [].slice.call(sec.querySelectorAll("[data-d4-lens]"));
+    var blocks = [].slice.call(sec.querySelectorAll("[data-d4-block]"));
+    viewBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mode = btn.getAttribute("data-d4-lens");
+        viewBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+        blocks.forEach(function (blk) {
+          var kind = blk.getAttribute("data-d4-block");
+          blk.style.display = (mode === "all" || mode === kind) ? "" : "none";
+        });
+      });
+    });
+  });
+
   /* ==================== Interactive Panorama Map Lens (D1) ==================== */
   var panoLensWrap = document.getElementById("panoramaLens");
   var panoBoard = document.getElementById("panoramaBoard");
@@ -3271,6 +3401,8 @@
     ".spot-case-desc",
     ".vc-table td",
     ".bb-row-text",
+    ".acc-summary",
+    ".matrix-cell > div",
     ".cp-row-text",
     ".rr-thesis",
     ".rr-section p",

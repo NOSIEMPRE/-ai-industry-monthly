@@ -11,7 +11,7 @@ window.MONTHLY_DATA.topics = {
       title: "依托国产开源底座的自主攻防与 AI 托管运营（MSS）",
       thesis: "中国开源模型在安全攻防性价比上已居**全球第一梯队**，用**自主红队与可控补丁回滚**重塑低毛利人工安全运营，是国内商业化确定性最高的 Big Bet。",
       desc: "面对海外 Anthropic Glasswing 与 Corma 抢占大企业防御预算，国内应如何组合**国产开源模型、沙箱补丁验证与 MSS 订阅**，跑出独立高估值 AI 原生安全平台？",
-      refs: ["b1", "d1", "d2", "d3"]
+      refs: ["b1", "d1", "d2", "d3", "d4"]
     },
     {
       num: "02",
@@ -39,7 +39,7 @@ window.MONTHLY_DATA.topics = {
       title: "人因防线（AI 反社工培训）与算力云 ZDR 第三方审计",
       thesis: "Adaptive Security 获 OpenAI 与 a16z 重仓、Dragos 探针引发 OpenRouter 清退推理商，证明**“人的薄弱环”与“算力云信任链”**正诞生低摩擦、高刚性的新细分市场。",
       desc: "国内出海大模型与本土智算中心应如何建立可验证的**宿主机隔离与零数据留存（ZDR）认证标准**，并在政企高管防仿冒与反社工演练领域抢先卡位？",
-      refs: ["b1", "d1", "d2", "d3"]
+      refs: ["b1", "d1", "d2", "d3", "d4"]
     }
   ]
 };

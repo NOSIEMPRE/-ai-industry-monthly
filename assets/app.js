@@ -1542,6 +1542,72 @@
     );
   }
 
+  function renderSecurityProgramsSlide(pg) {
+    if (!pg || !pg.labRows || !pg.nationalCards) return "";
+    var labRowsHtml = pg.labRows
+      .map(function (r) {
+        return (
+          "<tr>" +
+            '<td class="vc-track">' + esc(r.program) + (r.launched ? '<div class="prog-sub">' + esc(r.launched) + "</div>" : "") + "</td>" +
+            "<td>" + renderInline(r.model) + "</td>" +
+            "<td>" + renderInline(r.access) + "</td>" +
+            "<td>" + renderInline(r.partners) + "</td>" +
+            '<td class="vc-status-cell"><span class="vc-status tone-' + esc(r.statusTone || "neutral") + '">' + esc(r.status) + "</span></td>" +
+          "</tr>"
+        );
+      })
+      .join("");
+
+    var cardsHtml = pg.nationalCards
+      .map(function (c) {
+        var rowsHtml = (c.rows || [])
+          .map(function (rw) {
+            return (
+              '<li class="bb-row">' +
+                '<span class="bb-row-label">' + esc(rw.label) + "</span>" +
+                '<span class="bb-row-text">' + renderInline(rw.text) + "</span>" +
+              "</li>"
+            );
+          })
+          .join("");
+        return (
+          '<article class="bb-card">' +
+            '<div class="bb-card-head">' +
+              '<span class="bb-num">' + esc(c.num) + "</span>" +
+              '<span class="bb-tag">' + esc(c.tag) + "</span>" +
+            "</div>" +
+            '<h3 class="bb-title">' + esc(c.title) + "</h3>" +
+            '<ul class="bb-rows">' + rowsHtml + "</ul>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    return (
+      '<section class="screen" id="' + esc(pg.id) + '" data-nav-group="D 产业图谱" data-nav-code="' + esc(pg.code) + '" data-nav-title="' + esc(pg.navTitle || pg.title) + '">' +
+        '<div class="wrap">' +
+          renderEyebrow(pg.code, pg.eyebrowTags || ["专题研判"], "") +
+          '<h2 class="slide-title reveal"><span>' + esc(pg.title) + "</span></h2>" +
+          renderVerdict(pg.thesis, "核心判断") +
+          '<div class="card vc-panel reveal d1">' +
+            '<div class="card-head"><h3>' + esc(pg.labsTitle || "前沿模型实验室专属防御计划") + "</h3>" + (pg.labsSub ? "<small>" + esc(pg.labsSub) + "</small>" : "") + "</div>" +
+            '<div class="vc-table-wrap">' +
+              '<table class="vc-table">' +
+                '<thead><tr><th>实验室与计划</th><th>底层模型与工具</th><th>准入与分层机制</th><th>核心伙伴与商业化</th><th>定位</th></tr></thead>' +
+                "<tbody>" + labRowsHtml + "</tbody>" +
+              "</table>" +
+            "</div>" +
+          "</div>" +
+          '<div class="bb-section reveal d2">' +
+            '<div class="bb-section-bar"><h3>' + esc(pg.nationalTitle || "国家级安全攻防计划与治理机制") + "</h3>" + (pg.nationalSub ? "<small>" + esc(pg.nationalSub) + "</small>" : "") + "</div>" +
+            '<div class="bb-grid">' + cardsHtml + "</div>" +
+          "</div>" +
+          renderSources(pg.sources, "事实来源", "fact") +
+        "</div>" +
+      "</section>"
+    );
+  }
+
   function renderExtraSectorMap(mapItem) {
     if (!isAllowedItem(mapItem)) return "";
     var ruleHtml = mapItem.inclusionRule
@@ -1666,10 +1732,11 @@
   var cybersecurityHtml = renderChainMapSlide(data.maps && data.maps.cybersecurity, "cybersecurity");
   var aiSecMatrixHtml = renderChainMapSlide(data.maps && data.maps.aiSecurityMatrix, "aiSecurityMatrix");
   var aiSecBigBetsHtml = renderSecurityBigBetsSlide(data.maps && data.maps.aiSecurityBigBets);
+  var aiSecProgramsHtml = renderSecurityProgramsSlide(data.maps && data.maps.aiSecurityPrograms);
   var computeHtml = renderComputeMap();
   var embodiedHtml = renderEmbodiedMap();
   var embodiedCasesHtml = renderEmbodiedCases();
-  var partDHtml = panoramaHtml + cybersecurityHtml + aiSecMatrixHtml + aiSecBigBetsHtml + computeHtml + embodiedHtml + embodiedCasesHtml + extraMapsHtml;
+  var partDHtml = panoramaHtml + cybersecurityHtml + aiSecMatrixHtml + aiSecBigBetsHtml + aiSecProgramsHtml + computeHtml + embodiedHtml + embodiedCasesHtml + extraMapsHtml;
   var topicsHtml = renderTopicsSlide();
 
   var firstCId = (data.funding && data.funding.overview && data.funding.overview.id)

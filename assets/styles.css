@@ -5269,6 +5269,11 @@ a.pano-chip:hover {
   font-weight: 700;
   color: var(--ink);
 }
+.prog-sub {
+  margin-top: 3px;
+  font: 600 11px/1.2 var(--font-mono);
+  color: var(--ink-muted);
+}
 .vc-status-cell {
   width: 98px;
   white-space: nowrap;

@@ -4,9 +4,9 @@ window.MONTHLY_DATA.maps = window.MONTHLY_DATA.maps || {};
 window.MONTHLY_DATA.maps.cybersecurity = {
   id: "d1",
   code: "D1",
-  navTitle: "网络安全与 AI 防御产业图谱",
+  navTitle: "AI 网络安全产业图谱",
   eyebrowTags: ["产业图谱"],
-  title: "网络安全与 AI 防御产业图谱",
+  title: "AI 网络安全产业图谱",
   thesis: "按基础防御底座、数据与 AI 运行时、自主攻防运营、抗量子与反社工四大行业主线梳理，传统超级平台正借百亿美元并购构筑全栈防线，云巨头与前沿模型实验室沿算力与模型能力向下渗透，独立 AI 原生独角兽则在数据态势、零漏洞供应链、自主红队与反社工等增量环跑出高估值壁垒。",
   valueHighlights: [
     {
@@ -49,7 +49,7 @@ window.MONTHLY_DATA.maps.cybersecurity = {
   stages: [
     {
       code: "赛道 01",
-      name: "基础防御底座（网络、终端、多云与身份）",
+      name: "基础防御底座",
       accent: "stage-a",
       cols: 3,
       nodes: [
@@ -118,12 +118,12 @@ window.MONTHLY_DATA.maps.cybersecurity = {
     },
     {
       code: "赛道 02",
-      name: "数据、软件供应链与 AI 运行时安全",
+      name: "数据与 AI 运行时",
       accent: "stage-b",
       cols: 3,
       nodes: [
         {
-          title: "多云数据态势与智能体治理（DSPM）",
+          title: "数据态势与智能体治理（DSPM）",
           sub: "RAG 敏感数据盘点 · 访问权限管控",
           tag: "独角兽估值最高",
           lenses: ["ainative", "legacy", "china"],
@@ -182,12 +182,12 @@ window.MONTHLY_DATA.maps.cybersecurity = {
     },
     {
       code: "赛道 03",
-      name: "自主攻防与智能安全运营（AI for Security）",
+      name: "自主攻防与运营",
       accent: "stage-c",
       cols: 2,
       nodes: [
         {
-          title: "前沿白名单漏洞审计与自主渗透",
+          title: "白名单漏洞审计与自主渗透",
           sub: "机器速度挖洞 · 持续主动攻击面验证",
           tag: "2027 预计 $50B+",
           lenses: ["bigtech", "legacy", "ainative", "china"],
@@ -230,12 +230,12 @@ window.MONTHLY_DATA.maps.cybersecurity = {
     },
     {
       code: "赛道 04",
-      name: "新兴高增长专项（抗量子密码与面向人的防线）",
+      name: "抗量子与人因防线",
       accent: "stage-d",
       cols: 2,
       nodes: [
         {
-          title: "后量子密码（PQC）与量子通信（QKD）",
+          title: "后量子密码（PQC）与量子通信",
           sub: "密码敏捷性编排 · 芯片 IP · 物理量子专网",
           tag: "2026 热点拐点",
           lenses: ["ainative", "legacy", "bigtech", "china"],
@@ -257,7 +257,7 @@ window.MONTHLY_DATA.maps.cybersecurity = {
           bizModel: "海外以企业级密码敏捷性 SaaS 订阅 + 芯片 IP 授权为主，国内以商密信创硬件替换 + 金融/政务量子专网建设为主。"
         },
         {
-          title: "面向人的防线：反社工、邮件与多模态鉴伪",
+          title: "反社工、邮件与多模态鉴伪",
           sub: "深度伪造语音/视频演练 · 品牌防冒充 · 实时鉴伪",
           tag: "硅谷高复购蓝海",
           lenses: ["ainative"],

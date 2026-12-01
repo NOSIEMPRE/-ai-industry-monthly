@@ -4,9 +4,9 @@ window.MONTHLY_DATA.maps = window.MONTHLY_DATA.maps || {};
 window.MONTHLY_DATA.maps.aiSecurityMatrix = {
   id: "d2",
   code: "D2",
-  navTitle: "AI 安全战略框架与三大热点",
+  navTitle: "AI 安全框架与前沿热点",
   eyebrowTags: ["专题研判 · 上"],
-  title: "AI 安全双轴战略框架与三大前沿热点",
+  title: "AI 安全框架与前沿热点",
   thesis: "以「AI 安全（内生 / 应用与 AI4S / 延伸与 AI4SS）」与「AI for 安全」双轴透视技术演进，2026 年底产业最关键的三个增量拐点集中在后量子密码敏捷性、多智能体认知与意识形态对抗，以及面向“人的薄弱环”的反社工新赛道。",
   cashflowLabel: "战略纵深主线",
   cashflow: "商业化侧重应用控制面与自主攻防提效，国家与院所侧重密码敏捷性、AI4S 科研沙箱与 AI4SS 认知对抗",
@@ -19,7 +19,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
   stages: [
     {
       code: "AI 安全 · 内生",
-      name: "内生安全（模型、算力与密码底座）",
+      name: "内生安全",
       accent: "stage-a",
       cols: 3,
       nodes: [
@@ -78,7 +78,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
     },
     {
       code: "AI 安全 · 应用",
-      name: "应用安全（企业智能体与 AI4S 场景）",
+      name: "应用安全（含 AI4S）",
       accent: "stage-b",
       cols: 3,
       nodes: [
@@ -117,7 +117,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
           ]
         },
         {
-          title: "AI4S 科研设施与高危科学领域安全",
+          title: "AI4S 科研设施安全",
           sub: "生物化学红线 · 科研数据不出域 · 自主实验沙箱",
           tag: "院所核心场景",
           lenses: ["national", "cn_gap"],
@@ -136,7 +136,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
     },
     {
       code: "AI 安全 · 延伸",
-      name: "延伸安全（AI4SS 国家与社会安全）",
+      name: "延伸安全（AI4SS）",
       accent: "stage-c",
       cols: 3,
       nodes: [
@@ -157,7 +157,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
           ]
         },
         {
-          title: "人的防线：AI 社工培训与实时鉴伪",
+          title: "反社工培训与实时鉴伪",
           sub: "高仿真语音/视频演练 · 品牌防冒充 · 多模态鉴伪",
           tag: "高复购新蓝海",
           lenses: ["us_vc", "cn_gap"],
@@ -174,7 +174,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
           ]
         },
         {
-          title: "关键基础设施安全与可控变更管理",
+          title: "关基防护与可控变更",
           sub: "能源/航空/金融防瘫 · 自动化灰度回滚",
           tag: "防止次生停服",
           lenses: ["national", "cn_gap"],
@@ -193,7 +193,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
     },
     {
       code: "AI for 安全",
-      name: "以 AI 重构传统网安与自主攻防（AI for Security）",
+      name: "自主攻防与运营",
       accent: "stage-d",
       cols: 3,
       nodes: [
@@ -214,7 +214,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
           ]
         },
         {
-          title: "前沿白名单审计与自主 AI 渗透测试",
+          title: "白名单审计与自主渗透",
           sub: "机器速度挖洞 · 持续主动攻击面验证",
           tag: "2027 预计 $50B+",
           lenses: ["us_vc", "cn_gap"],
@@ -232,7 +232,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
           ]
         },
         {
-          title: "AI 辅助密码分析与形式化安全验证",
+          title: "AI 密码分析与形式化验证",
           sub: "数学证明辅助 · Lean 4 验证 · 底层代码免疫",
           tag: "前沿科研制高点",
           lenses: ["national"],
@@ -253,7 +253,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
   spotlights: [
     {
       kicker: "热点 01 · 后量子密码与量子加密",
-      title: "PQC vs QKD 路线对照与 Anthropic 格密码 Insight",
+      title: "PQC vs QKD 与格密码洞察",
       type: "compare",
       columns: ["对比维度", "后量子密码（PQC）", "量子密钥分发（QKD）"],
       rows: [
@@ -268,8 +268,8 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
       ]
     },
     {
-      kicker: "热点 02 · AI4SS 延伸安全新战场",
-      title: "多智能体认知与意识形态对抗演进",
+      kicker: "热点 02 · AI4SS 延伸安全",
+      title: "多智能体认知与意识形态对抗",
       type: "flow",
       steps: [
         { num: "01", title: "情报侦察智能体", desc: "抓取社媒开源数据，定位特定群体焦虑点与文化裂痕" },
@@ -282,8 +282,8 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
       ]
     },
     {
-      kicker: "热点 03 · 硅谷低摩擦高复购新蓝海",
-      title: "面向人的 AI 防线与反社会工程学",
+      kicker: "热点 03 · 面向人的反社工赛道",
+      title: "反 AI 社工防线与资本标杆",
       type: "cases",
       items: [
         { name: "Adaptive Security", meta: "a16z + OpenAI $146M+", desc: "OpenAI Startup Fund 网安首投，用高仿真 CEO 语音克隆与视频伪造演练员工防骗" },

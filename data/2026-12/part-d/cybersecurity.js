@@ -10,24 +10,24 @@ window.MONTHLY_DATA.maps.cybersecurity = {
   thesis: "按基础防御底座、数据与 AI 运行时、自主攻防运营、抗量子与反社工四大行业主线梳理，传统超级平台正借百亿美元并购构筑全栈防线，云巨头与前沿模型实验室沿算力与模型能力向下渗透，独立 AI 原生独角兽则在数据态势、零漏洞供应链、自主红队与反社工等增量环跑出高估值壁垒。",
   valueHighlights: [
     {
-      label: "全球存量基本盘（2026E）",
+      label: "全球网安市场规模（2026E）",
       value: "$240B+",
-      note: "Gartner 预计全球网安支出 2,400–2,475 亿美元（软件占过半），IDC 预计中国市场破 800 亿元"
+      note: "Gartner 预计全球安全支出 2,400–2,475 亿美元（软件占过半），IDC 预计中国市场破 800 亿元人民币"
     },
     {
-      label: "前沿实验室纯增量（2027E）",
+      label: "模型实验室防御新增收入（2027E）",
       value: "$50B+",
-      note: "SemiAnalysis 测算前沿模型防御商业化年化新增收入，大单已达八至九位数美元"
+      note: "SemiAnalysis 测算前沿模型防御商业化年化新增收入，大企业单笔年约已达千万至上亿美元"
     },
     {
-      label: "攻防成本剪刀差",
+      label: "AI 攻击 vs 事后排查成本",
       value: "$12.3K vs $400K",
-      note: "自托管 700 智能体攻击仅 1.23 万美元，METR 单次排查耗 40 万美元，全年 CVE 破 10.7 万"
+      note: "自建算力跑 700 个 AI 智能体攻击仅花 1.23 万美元，安全机构事后排查单次耗 40 万美元，全年漏洞破 10.7 万个"
     },
     {
-      label: "2026 超级并购锚点",
+      label: "2026 头部并购规模",
       value: "$43.9B / $32B",
-      note: "CrowdStrike 拟 439 亿并 Zscaler、Google 320 亿并 Wiz、Palo Alto 211 亿并 CyberArk"
+      note: "CrowdStrike 拟 439 亿美元收购 Zscaler，Google 320 亿美元收购 Wiz，Palo Alto 211 亿美元收购 CyberArk"
     }
   ],
   chipFilter: true,
@@ -38,7 +38,7 @@ window.MONTHLY_DATA.maps.cybersecurity = {
     { tier: "cn", label: "中国玩家（虚线框）" }
   ],
   cashflowLabel: "预算与格局流向",
-  cashflow: "企业合规基线 + 净新增 AI 防御预算 → 传统平台并购整合替代单品、模型实验室直供高端防御、AI 原生独角兽切分增量控制面",
+  cashflow: "企业合规预算 + 新增 AI 防御预算 → 传统平台靠并购整合单品、模型实验室直供高端防御、AI 原生独角兽切分数据与权限等增量软件",
   lenses: [
     { key: "all", label: "全览视图" },
     { key: "legacy", label: "传统网安平台" },
@@ -69,9 +69,9 @@ window.MONTHLY_DATA.maps.cybersecurity = {
             { name: "华为安全", tier: "bigtech", cn: true }
           ],
           detailItems: [
-            { label: "传统平台", tier: "legacy", meta: "市值 Top 5 领衔", text: "Palo Alto（年收 $11.4B+）借多模块平台整合替代分散单品，Cloudflare 主导全球边缘 WAF 与混合 PQC TLS，Fortinet 靠自研 ASIC 稳守高性价比硬件墙，国内天融信与深信服主导政企与信创边界。" },
-            { label: "大厂生态", tier: "bigtech", meta: "网安与日志融合", text: "Cisco 将 Splunk 安全日志与网络硬件遥测深度打通，华为安全依托政企网络与自研硬件设施稳守关基边界。" },
-            { label: "格局趋势", meta: "硬件转云边订阅", text: "纯边界防火墙增速放缓，高毛利增长来自 SASE 云边融合与面向 AI 流量的应用层网关升级。" }
+            { label: "传统平台", tier: "legacy", meta: "市值 Top 5 领衔", text: "Palo Alto（年收 $11.4B+）借多模块平台整合替代分散单品，Cloudflare 主导全球边缘防火墙与抗量子加密，Fortinet 靠自研芯片稳守高性价比硬件墙，国内天融信与深信服主导政企与信创边界。" },
+            { label: "大厂生态", tier: "bigtech", meta: "网络与日志整合", text: "Cisco 将 Splunk 安全日志运营与网络硬件数据深度打通，华为安全依托政企网络与自研硬件稳守关键基础设施边界。" },
+            { label: "格局趋势", meta: "从硬件转向云订阅", text: "纯边界防火墙增速放缓，高毛利增长来自云边融合组网（SASE）与面向 AI 流量的应用层网关升级。" }
           ],
           bizModel: "海外以高毛利 SaaS 订阅 + 流量/席位收费为主，国内正从一次性硬件盒向信创一体机与云安全订阅过渡。"
         },
@@ -136,7 +136,7 @@ window.MONTHLY_DATA.maps.cybersecurity = {
           detailItems: [
             { label: "AI 原生", tier: "ainative", meta: "估值 $12B–$20B", text: "Cyera 为全球估值最高的独立私募网安独角兽，累计融资超 20 亿美元并约 10 亿美元收购 Oasis Security，卡位企业接入 AI 智能体前必经的数据安检与权限治理。" },
             { label: "传统平台", tier: "legacy", meta: "政企合规基本盘", text: "国内启明星辰、奇安信与安恒信息在数据库审计、数据脱敏与非公有云数据安全领域占优，正加速向大模型知识库防泄密延伸。" },
-            { label: "格局缺口", meta: "纯软件控制面稀缺", text: "面向多云 RAG 与自主智能体的动态数据最小权限纯软件控制面，国内尚未跑出独立高估值龙头。" }
+            { label: "格局缺口", meta: "纯软件管控稀缺", text: "面向多云知识库（RAG）与自主智能体的动态最小权限管控软件，国内尚未跑出独立高估值龙头。" }
           ],
           bizModel: "按扫描数据体量与云环境节点收年度 SaaS 费用，是企业上线多智能体前最刚性的前置预算。"
         },
@@ -281,15 +281,15 @@ window.MONTHLY_DATA.maps.cybersecurity = {
   migration: [
     {
       step: "格局判断 01 · 三类玩家边界正在加速重构",
-      text: "传统平台靠百亿美元并购把单品压成平台模块，前沿模型实验室靠顶级漏洞挖掘能力跳过渠道直签财富 500 强，只有占据增量控制面的独立初创才能守住高估值。"
+      text: "传统平台靠百亿美元并购把单品压成平台模块，前沿模型实验室靠顶级漏洞挖掘能力跳过渠道直签财富 500 强，只有占据数据权限与自主攻防等增量软件层的独立初创才能守住高估值。"
     },
     {
       step: "格局判断 02 · 开源安全底座的平权与双刃剑效应",
       text: "中国开源模型已将大规模智能体自动化攻防门槛压低至万元级美元，既为本土孵化高性价比自主防御平台提供土壤，也倒逼全行业强制建立基础防御基线。"
     },
     {
-      step: "格局判断 03 · 高溢价正从硬件合规迁移至软件控制面与人因防线",
-      text: "数据态势（DSPM）、零 CVE 供应链、自主攻防与反 AI 社工正在吃下最高估值溢价，国内网安厂能否借 AI 托管（MSS）和纯软件产品摆脱重人力交付是胜负手。"
+      step: "格局判断 03 · 高溢价正从硬件合规迁移至增量安全软件与人因防线",
+      text: "数据安全态势（DSPM）、零漏洞供应链、自主攻防与反 AI 社工正在吃下最高估值溢价，国内网安厂能否借 AI 托管运营（MSS）和纯软件产品摆脱重人力交付是胜负手。"
     }
   ],
   sources: [

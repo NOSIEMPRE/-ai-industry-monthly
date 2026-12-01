@@ -20,7 +20,7 @@ window.MONTHLY_DATA.maps.aiSecurityBigBets = {
     {
       track: "智能体数据治理（DSPM）与非人类身份",
       us: "Cyera（$12B–$20B，Cyberstarts / 高盛）、Cymphony（红杉，人机权限图谱）、Palo Alto 并 CyberArk",
-      cn: "偏重等保合规与数据库审计，面向多云 RAG 与多智能体动态最小权限的纯软件控制面仍处早期",
+      cn: "偏重等保合规与数据库审计，面向多云知识库（RAG）与多智能体动态最小权限的管控软件仍处早期",
       status: "纯软件早期",
       statusTone: "gap"
     },
@@ -64,7 +64,7 @@ window.MONTHLY_DATA.maps.aiSecurityBigBets = {
       tag: "政企 + 科研刚需",
       rows: [
         { label: "对标验证", text: "美国 Cyera 估值达 120–200 亿美元，印证企业大规模部署多智能体前必须先解决“数据谁能看、工具谁能调”。" },
-        { label: "核心卡位", text: "打造纯软件形态的多云敏感数据盘点、人机统一最小权限控制面，以及面向 AI4S 生物/材料自主实验室的防越权沙箱。" },
+        { label: "核心卡位", text: "打造纯软件形态的多云敏感数据盘点、人机统一最小权限管控软件，以及面向 AI4S 生物/材料自主实验室的防越权沙箱。" },
         { label: "落地路径", text: "卡位国内政企、金融机构与大型科研院所上线多智能体前夜的数据不出域与红线合规刚需。" }
       ]
     },

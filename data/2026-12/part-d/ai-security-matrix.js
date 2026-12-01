@@ -7,9 +7,9 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
   navTitle: "AI 安全框架与前沿热点",
   eyebrowTags: ["专题研判 · 上"],
   title: "AI 安全框架与前沿热点",
-  thesis: "以「AI 安全（内生 / 应用与 AI4S / 延伸与 AI4SS）」与「AI for 安全」双轴透视技术演进，2026 年底产业最关键的三个增量拐点集中在后量子密码敏捷性、多智能体认知与意识形态对抗，以及面向“人的薄弱环”的反社工新赛道。",
-  cashflowLabel: "战略纵深主线",
-  cashflow: "商业化侧重应用控制面与自主攻防提效，国家与院所侧重密码敏捷性、AI4S 科研沙箱与 AI4SS 认知对抗",
+  thesis: "以「AI 安全（内生 / 应用与 AI4S / 延伸与 AI4SS）」与「AI for 安全」双轴透视技术演进，2026 年底产业最关键的三个增量拐点集中在抗量子算法热切换（密码敏捷性）、多智能体认知与意识形态对抗，以及面向“人的薄弱环”的反社工新赛道。",
+  cashflowLabel: "核心演进方向",
+  cashflow: "商业化侧重企业数据权限管控与自主攻防提效，国家与科研院所侧重抗量子平滑升级、AI4S 科研沙箱与 AI4SS 认知对抗",
   lenses: [
     { key: "all", label: "全览视图" },
     { key: "us_vc", label: "美国 VC 重仓" },
@@ -18,7 +18,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
   ],
   stages: [
     {
-      code: "AI 安全 · 内生",
+      code: "AI 安全 01",
       name: "内生安全",
       accent: "stage-a",
       cols: 3,
@@ -77,7 +77,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
       ]
     },
     {
-      code: "AI 安全 · 应用",
+      code: "AI 安全 02",
       name: "应用安全（含 AI4S）",
       accent: "stage-b",
       cols: 3,
@@ -95,7 +95,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
           ],
           detailItems: [
             { label: "技术本质", text: "在企业部署 RAG 与多智能体前自动盘点多云敏感数据分布，统一管控人类与非人类身份（NHI）最小权限。" },
-            { label: "中美落差", text: "美国 Cyera 估值冲向 120 至 200 亿美元，红杉加注 Cymphony，而国内多云智能体动态权限纯软件控制面仍处早期。" },
+            { label: "中美落差", text: "美国 Cyera 估值冲向 120 至 200 亿美元，红杉加注 Cymphony，而国内面向多云智能体的动态权限管控软件仍处早期。" },
             { label: "产业机会", text: "卡位国内政企与金融机构大规模上线智能体前夜的数据不出域与权限治理刚需。" }
           ]
         },
@@ -135,7 +135,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
       ]
     },
     {
-      code: "AI 安全 · 延伸",
+      code: "AI 安全 03",
       name: "延伸安全（AI4SS）",
       accent: "stage-c",
       cols: 3,

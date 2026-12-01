@@ -1210,22 +1210,25 @@
   function renderInspectorDetailHtml(nd) {
     if (!nd) return "";
     if (nd.detailItems && nd.detailItems.length) {
+      var hasTier = nd.detailItems.some(function (it) { return !!it.tier; });
       var rows = nd.detailItems
         .map(function (it) {
-          var tierDot = it.tier ? '<i class="tier-dot tier-' + esc(it.tier) + '"></i>' : "";
+          var tierDot = hasTier
+            ? '<i class="tier-dot tier-' + esc(it.tier || "neutral") + '"></i>'
+            : "";
           var metaHtml = it.meta ? '<span class="inspector-meta">' + esc(it.meta) + "</span>" : "";
           return (
             '<li class="inspector-row">' +
-              '<span class="inspector-lead">' + tierDot + esc(it.label) + metaHtml + "</span>" +
-              '<span class="inspector-item-text">' + esc(it.text) + "</span>" +
+              '<span class="inspector-lead">' + tierDot + "<span>" + esc(it.label) + "</span></span>" +
+              '<span class="inspector-item-text">' + metaHtml + esc(it.text) + "</span>" +
             "</li>"
           );
         })
         .join("");
       var footHtml = nd.bizModel
-        ? '<div class="inspector-foot"><span class="inspector-foot-tag">商业模式</span><span class="inspector-item-text">' + esc(nd.bizModel) + "</span></div>"
+        ? '<div class="inspector-foot' + (hasTier ? " has-tier" : "") + '"><span class="inspector-foot-tag">商业模式</span><span class="inspector-item-text">' + esc(nd.bizModel) + "</span></div>"
         : "";
-      return '<ul class="inspector-list">' + rows + "</ul>" + footHtml;
+      return '<ul class="inspector-list' + (hasTier ? " has-tier" : "") + '">' + rows + "</ul>" + footHtml;
     }
     return '<p class="inspector-text">' + esc(nd.detail || "") + "</p>";
   }

@@ -11,6 +11,61 @@
   var isPreviewMode = urlParams.get("preview") === "1" || window.MONTHLY_PREVIEW_MODE === true;
   var isInternalMode = urlParams.get("internal") === "1" || window.MONTHLY_INTERNAL_MODE === true;
 
+  /* ==================== Dynamic Issue Chrome & Monthly Sub-Tabs ==================== */
+  (function syncIssueChrome() {
+    var issueCode = (data.meta && data.meta.issueCode) || "";
+    var activeIssueId = window.MONTHLY_ACTIVE_ISSUE || (issueCode ? issueCode.replace(".", "-") : "");
+    if (issueCode) {
+      document.title = ((data.meta && data.meta.title) || "AI 产业月度研讨") + " · " + issueCode;
+      var brandSpan = document.querySelector(".brand-pill span:last-child");
+      if (brandSpan) brandSpan.textContent = ((data.meta && data.meta.title) || "AI 产业月度研讨") + " · " + issueCode;
+      var drawerHeadTitle = document.querySelector(".drawer-head-title");
+      if (drawerHeadTitle) drawerHeadTitle.textContent = "INDEX · " + issueCode;
+    }
+
+    var issues = window.MONTHLY_ISSUES;
+    if (!issues || issues.length < 2) return;
+
+    function buildIssueHref(issueId) {
+      var nextParams = new URLSearchParams(window.location.search || "");
+      nextParams.set("issue", issueId);
+      var basePath = window.MONTHLY_TAB_BASE || "";
+      return basePath + "?" + nextParams.toString();
+    }
+
+    var tabsHtml = issues
+      .map(function (iss) {
+        var isActive = iss.id === activeIssueId || iss.code === issueCode;
+        return (
+          '<a class="issue-tab' + (isActive ? " active" : "") + '" href="' + esc(buildIssueHref(iss.id)) + '" aria-current="' + (isActive ? "page" : "false") + '">' +
+            '<span class="issue-tab-full">' + esc(iss.code) + "</span>" +
+            '<span class="issue-tab-short">' + esc(iss.label || iss.code) + "</span>" +
+          "</a>"
+        );
+      })
+      .join("");
+
+    var brandPill = document.querySelector(".brand-pill");
+    if (brandPill && brandPill.parentNode && !document.getElementById("issueTabs")) {
+      var navEl = document.createElement("nav");
+      navEl.id = "issueTabs";
+      navEl.className = "issue-tabs";
+      navEl.setAttribute("aria-label", "切换月度期号");
+      navEl.innerHTML = tabsHtml;
+      brandPill.parentNode.insertBefore(navEl, brandPill.nextSibling);
+    }
+
+    var sideDrawerEl = document.getElementById("sideDrawer");
+    var drawerBodyEl = document.getElementById("drawerBody");
+    if (sideDrawerEl && drawerBodyEl && !document.getElementById("drawerIssueTabs")) {
+      var drawerTabs = document.createElement("div");
+      drawerTabs.id = "drawerIssueTabs";
+      drawerTabs.className = "drawer-issue-tabs";
+      drawerTabs.innerHTML = '<span class="drawer-issue-label">期号切换</span><div class="issue-tabs compact">' + tabsHtml + "</div>";
+      sideDrawerEl.insertBefore(drawerTabs, drawerBodyEl);
+    }
+  })();
+
   function isAllowedItem(item) {
     if (!item) return false;
     if (item.example === true && !isPreviewMode) return false;
@@ -1150,6 +1205,95 @@
     );
   }
 
+  function renderCybersecurityMap() {
+    var cm = data.maps && data.maps.cybersecurity;
+    if (!cm || !cm.stages || !cm.stages.length) return "";
+    var firstNode = cm.stages[0].nodes[0];
+    var nodeIdx = 0;
+
+    var rowsHtml = cm.stages
+      .map(function (st) {
+        var colsClass = "cols-" + (st.cols || st.nodes.length);
+        var nodesHtml = st.nodes
+          .map(function (nd) {
+            var isFirst = nodeIdx === 0;
+            var currentIdx = nodeIdx++;
+            var playersHtml = (nd.players || [])
+              .map(function (pl) {
+                var cls = "cyber-chip" + (pl.hot ? " hot" : "") + (pl.cn ? " cn" : "");
+                var lbl = esc(pl.name) + (pl.note ? ' <em class="cyber-chip-note">' + esc(pl.note) + "</em>" : "");
+                return '<span class="' + cls + '">' + lbl + "</span>";
+              })
+              .join("");
+            var lenses = nd.lenses || [];
+            return (
+              '<button type="button" class="compute-node-btn cyber-node-btn ' + (isFirst ? "active" : "") + '" data-node-idx="' + currentIdx + '" data-lenses="' + lenses.join(",") + '" data-stage="' + esc(st.code) + " · " + esc(st.name) + '" data-title="' + esc(nd.title) + '" data-detail="' + esc(nd.detail) + '">' +
+                '<div class="cn-top"><span class="cn-title">' + esc(nd.title) + '</span><span class="cn-tag">' + esc(nd.tag) + "</span></div>" +
+                '<div class="cn-sub">' + esc(nd.sub) + "</div>" +
+                '<div class="cyber-players">' + playersHtml + "</div>" +
+              "</button>"
+            );
+          })
+          .join("");
+
+        return (
+          '<div class="mapping-row">' +
+            '<div class="mapping-rail ' + esc(st.accent) + '">' +
+              '<span class="rail-code">' + esc(st.code) + "</span>" +
+              "<h4>" + esc(st.name) + "</h4>" +
+            "</div>" +
+            '<div class="mapping-cells ' + colsClass + '">' + nodesHtml + "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+
+    var lensHtml = (cm.lenses || [
+      { key: "all", label: "全览视图" },
+      { key: "ai_growth", label: "AI 增量高地" },
+      { key: "fragile", label: "高危薄弱环" },
+      { key: "china", label: "中国生态" }
+    ])
+      .map(function (ln, idx) {
+        return '<button type="button" class="lens-btn' + (idx === 0 ? " active" : "") + '" data-lens="' + esc(ln.key) + '">' + esc(ln.label) + "</button>";
+      })
+      .join("");
+
+    var migHtml = (cm.migration || [])
+      .map(function (m) {
+        return '<div class="migration-card"><b>' + esc(m.step) + "</b><p>" + esc(m.text) + "</p></div>";
+      })
+      .join("");
+
+    var ruleBarHtml = cm.inclusionRule
+      ? '<div class="inclusion-bar reveal d1"><span class="inclusion-label">收录口径</span><p>' + esc(cm.inclusionRule) + "</p></div>"
+      : "";
+
+    return (
+      '<section class="screen" id="' + esc(cm.id) + '" data-chain-map="cybersecurity" data-nav-group="D 产业图谱" data-nav-code="' + esc(cm.code) + '" data-nav-title="' + esc(cm.navTitle || cm.title) + '">' +
+        '<div class="wrap">' +
+          '<div class="lens-bar reveal">' +
+            renderEyebrow(cm.code, cm.eyebrowTags || ["网络安全图谱", "点击环节拆解"], "") +
+            '<div class="lens-pills" data-chain-lens role="group" aria-label="图谱分析视角">' + lensHtml + "</div>" +
+          "</div>" +
+          '<h2 class="slide-title reveal"><span>' + esc(cm.title) + "</span></h2>" +
+          renderVerdict(cm.thesis, "核心判断") +
+          ruleBarHtml +
+          '<div class="mapping-board reveal d2" data-chain-stages>' + rowsHtml + "</div>" +
+          '<div class="compute-inspector reveal d2" data-chain-inspector>' +
+            '<div class="inspector-left">' +
+              '<div class="inspector-kicker" data-inspector-kicker>' + esc(cm.stages[0].code) + " · " + esc(cm.stages[0].name) + " / " + esc(firstNode.title) + "</div>" +
+              '<p class="inspector-text" data-inspector-text>' + esc(firstNode.detail) + "</p>" +
+            "</div>" +
+            '<div style="font:600 11.5px/1.5 var(--font-mono);color:#93C5FD;max-width:300px">' + esc(cm.cashflowLabel || "预算与价值流向：") + '<br><span style="color:#FFFFFF">' + esc(cm.cashflow) + "</span></div>" +
+          "</div>" +
+          '<div class="migration-grid reveal d3">' + migHtml + "</div>" +
+          renderSources(cm.sources, "事实来源", "fact") +
+        "</div>" +
+      "</section>"
+    );
+  }
+
   function renderExtraSectorMap(mapItem) {
     if (!isAllowedItem(mapItem)) return "";
     var ruleHtml = mapItem.inclusionRule
@@ -1271,10 +1415,11 @@
   var dealsChinaHtml = renderDealsTableSlide("china", "中国", false);
   var partCHtml = fundingOverviewHtml + macroHtml + dealsUsHtml + dealsChinaHtml;
   var panoramaHtml = renderPanoramaMap();
+  var cybersecurityHtml = renderCybersecurityMap();
   var computeHtml = renderComputeMap();
   var embodiedHtml = renderEmbodiedMap();
   var embodiedCasesHtml = renderEmbodiedCases();
-  var partDHtml = panoramaHtml + computeHtml + embodiedHtml + embodiedCasesHtml + extraMapsHtml;
+  var partDHtml = panoramaHtml + cybersecurityHtml + computeHtml + embodiedHtml + embodiedCasesHtml + extraMapsHtml;
   var topicsHtml = renderTopicsSlide();
 
   var firstCId = (data.funding && data.funding.overview && data.funding.overview.id)
@@ -1283,6 +1428,7 @@
     || (data.funding && data.funding.china && data.funding.china.deals && data.funding.china.deals.length && data.funding.china.id)
     || "";
   var firstDId = (data.maps && data.maps.panorama && data.maps.panorama.id)
+    || (data.maps && data.maps.cybersecurity && data.maps.cybersecurity.id)
     || (data.maps && data.maps.compute && data.maps.compute.id)
     || (data.maps && data.maps.embodied && data.maps.embodied.id)
     || (data.maps && data.maps.extraMaps && data.maps.extraMaps[0] && data.maps.extraMaps[0].id)
@@ -1737,6 +1883,55 @@
       });
     }
   }
+
+  /* ==================== Generic Interactive Chain Maps (e.g., Cybersecurity D1) ==================== */
+  document.querySelectorAll("[data-chain-map]").forEach(function (mapSec) {
+    var stagesEl = mapSec.querySelector("[data-chain-stages]");
+    var kickerEl = mapSec.querySelector("[data-inspector-kicker]");
+    var textEl = mapSec.querySelector("[data-inspector-text]");
+    var inspectorEl = mapSec.querySelector("[data-chain-inspector]");
+    if (!stagesEl || !kickerEl || !textEl || !inspectorEl) return;
+
+    var nodeBtns = [].slice.call(stagesEl.querySelectorAll(".compute-node-btn"));
+    nodeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        nodeBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        kickerEl.textContent = btn.getAttribute("data-stage") + " / " + btn.getAttribute("data-title");
+        textEl.textContent = btn.getAttribute("data-detail");
+        if (typeof enhanceGlossaryTerms === "function") {
+          enhanceGlossaryTerms(inspectorEl);
+        }
+        inspectorEl.classList.remove("inspector-swap");
+        void inspectorEl.offsetWidth;
+        inspectorEl.classList.add("inspector-swap");
+      });
+    });
+
+    var lensWrap = mapSec.querySelector("[data-chain-lens]");
+    if (lensWrap) {
+      var lensBtns = [].slice.call(lensWrap.querySelectorAll(".lens-btn"));
+      lensBtns.forEach(function (lb) {
+        lb.addEventListener("click", function () {
+          var lens = lb.getAttribute("data-lens");
+          lensBtns.forEach(function (b) { b.classList.toggle("active", b === lb); });
+          if (lens === "all") {
+            stagesEl.classList.remove("lens-active", "china-lens");
+            nodeBtns.forEach(function (n) { n.classList.remove("dimmed", "highlighted"); });
+          } else {
+            stagesEl.classList.add("lens-active");
+            stagesEl.classList.toggle("china-lens", lens === "china");
+            nodeBtns.forEach(function (n) {
+              var tags = (n.getAttribute("data-lenses") || "").split(",");
+              var hit = tags.indexOf(lens) !== -1;
+              n.classList.toggle("highlighted", hit);
+              n.classList.toggle("dimmed", !hit);
+            });
+          }
+        });
+      });
+    }
+  });
 
   /* ==================== Interactive Panorama Map Lens (D1) ==================== */
   var panoLensWrap = document.getElementById("panoramaLens");
@@ -2559,6 +2754,9 @@
     ".topic-thesis",
     ".topic-card p",
     ".topic-card li",
+    ".inspector-text",
+    ".migration-card p",
+    ".inclusion-bar p",
     ".rr-thesis",
     ".rr-section p",
     ".rr-section li",

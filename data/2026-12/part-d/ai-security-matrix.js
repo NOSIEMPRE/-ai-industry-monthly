@@ -13,22 +13,22 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
     {
       label: "全球网安市场规模（2026E）",
       value: "$240B+",
-      note: "Gartner 预计全球安全支出 **2,400–2,475 亿美元**（软件占过半），IDC 预计中国市场破 **800 亿元人民币**"
+      note: "Gartner 测算软件支出占比过半，同期中国市场规模突破 800 亿元人民币（IDC）"
     },
     {
       label: "模型实验室防御新增收入（2027E）",
       value: "$50B+",
-      note: "SemiAnalysis 测算前沿模型防御商业化年化新增收入，大企业单笔年约已达**千万至上亿美元**"
+      note: "SemiAnalysis 预测闭源实验室防御商业化年化增量，大企业单笔年约达千万至上亿美元"
     },
     {
-      label: "AI 攻击 vs 复盘成本（Hugging Face 案例）",
+      label: "AI 攻击 vs 复盘成本",
       value: "$12.3K vs $400K",
-      note: "SemiAnalysis 测算，开源模型自建算力复现 700 智能体攻击仅花 **1.23 万美元**，评估机构 METR 事后翻查日志复盘耗 **40 万美元**"
+      note: "Hugging Face 遭 700 个开源模型智能体攻击的算力开销，对比 METR 事后人工翻查日志复盘成本"
     },
     {
-      label: "2026 头部并购规模",
-      value: "$43.9B / $32B",
-      note: "CrowdStrike 拟 **439 亿美元**收购 Zscaler，Google **320 亿美元**收购 Wiz，Palo Alto **211 亿美元**收购 CyberArk"
+      label: "2026 年三大并购合计",
+      value: "$97B",
+      note: "CrowdStrike 拟收购 Zscaler（$43.9B）、Google 收购 Wiz（$32B）与 Palo Alto 收购 CyberArk（$21.1B）"
     }
   ],
   industryPrimer: [
@@ -177,11 +177,11 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
     }
   ],
   spotlightsTitle: "三个值得关注的增量产业方向",
-  spotlightsSub: "紧扣商业逻辑与国内外机会（具体触发事件见 A1–A3）",
+  spotlightsSub: "聚焦商业逻辑与国内外产业机会",
   spotlightsCards: [
     {
       num: "01",
-      tag: "关联 A3 · 基础设施升级",
+      tag: "基础设施升级",
       title: "抗量子加密升级：纯软件全网替换（PQC）vs 物理专网（QKD）",
       summary: "两条完全不同的产业路线：欧美押注全网纯软件平滑替换与算法热切换编排，中国兼具信创周期与物理量子骨干网。",
       rows: [
@@ -201,7 +201,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
     },
     {
       num: "03",
-      tag: "关联 A1 · 低摩擦商业蓝海",
+      tag: "高复购商业蓝海",
       title: "面向人的反社工防线：OpenAI 基金与 a16z 重仓的隐形现金牛",
       summary: "人类失误仍是企业最大安全缺口，AI 仿真钓鱼演练与防冒充无需改造底层 IT，直接切入刚性合规培训预算。",
       rows: [

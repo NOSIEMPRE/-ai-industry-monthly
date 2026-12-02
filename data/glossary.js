@@ -615,5 +615,33 @@ window.MONTHLY_GLOSSARY = [
     category: "商业模式",
     aliases: ["ARR"],
     def: "Annual Recurring Revenue，衡量订阅制软件公司每年可稳定续费的合同收入规模。海外网安龙头凭借高留存 ARR 享有高估值，而国内网安正通过 AI 托管运营（MSS）从一次性硬件交付向 ARR 订阅转型。"
+  },
+  {
+    id: "mfa",
+    term: "MFA（多因素认证）",
+    category: "身份安全",
+    aliases: ["MFA"],
+    def: "Multi-Factor Authentication，指除密码外还需手机验证码、硬件密钥或生物识别等二次核验手段，是企业防御账号被盗与调用高权限 AI 安全接口（如 Daybreak Red）的基础准入门槛。"
+  },
+  {
+    id: "fde",
+    term: "FDE（前线部署工程师）",
+    category: "商业模式",
+    aliases: ["FDE"],
+    def: "Forward Deployed Engineer，最早由 Palantir 跑通的企业级交付模式，指大模型或软件厂商直接派驻资深工程师进入银行、能源等大客户现场，帮其打通内部系统并把复杂 AI 能力跑成真实业务闭环。"
+  },
+  {
+    id: "uk-aisi",
+    term: "UK AISI（英国 AI 安全研究所）",
+    category: "行业标准",
+    aliases: ["UK AISI", "AISI"],
+    def: "UK AI Security Institute（2025 年初由 AI Safety Institute 更名），英国政府负责前沿大模型上线前国家安全评测的权威机构，重点围绕自主网络攻防（如 Zero Energy 靶场）与生化风险开展独立红队测试。"
+  },
+  {
+    id: "ncsc",
+    term: "NCSC（英国国家网络安全中心）",
+    category: "行业标准",
+    aliases: ["NCSC"],
+    def: "National Cyber Security Centre，英国政府负责保护本国关键基础设施与企业网络安全的核心官方机构，与 UK AISI 联合构建高仿真企业网络靶场并向行业发布威胁预警。"
   }
 ];

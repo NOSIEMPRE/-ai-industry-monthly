@@ -125,11 +125,11 @@ window.MONTHLY_DATA.companyProfiles = {
     name: "OpenAI（安全与防御布局）",
     tier: "bigtech",
     region: "海外",
-    headline: "GPT-6.2 Cyber 登陆 AWS Bedrock · Daybreak 计划 · $25M 补贴",
-    basics: "前沿通用大模型龙头。2026 年 5 月发布防御计划 **Daybreak**，12 月 2 日在 AWS re:Invent 联手亚马逊推出新一代 **GPT-6.2 Cyber**，并收购测试平台 Promptfoo、洽购 Trail of Bits。",
-    product: "Daybreak 分红蓝双线登陆 Amazon Bedrock（Red 线开放 GPT-6 / 6.2 Cyber 做授权红队渗透，Blue 线开放 GPT-6 Sol/Luna 做代码审查），并打通 **AWS Continuum** 与 Codex 实现验洞补丁闭环。",
+    headline: "GPT-6.2 Cyber 登陆 AWS Bedrock · Daybreak 红蓝双轨 · $25M 补贴",
+    basics: "前沿通用大模型龙头。2026 年 5 月发布防御计划 **Daybreak**，12 月 2 日在 AWS re:Invent 联手亚马逊推出标准化网安专用变体 **GPT-6.2 Cyber**，并收购测试平台 Promptfoo、洽购 Trail of Bits。",
+    product: "Daybreak 采用红蓝双轨登陆 Amazon Bedrock：**Blue 线**跑放宽防守拒答的通用线模型（GPT-6 Sol/Luna）做代码审查，**Red 线**经严格核验开放专用模型 GPT-6 / 6.2 Cyber（非公开通用版，亦非单客私定）做授权渗透，并打通 **AWS Continuum** 与 Codex 实现验洞补丁闭环。",
     commercial: "摩根大通已率先在 Bedrock 上开展红队演练，OpenAI 另出资最高 **2,500 万美元** AWS 额度定向补贴医疗、金融、能源等七大关键行业（每家上限 5 万美元），并联合 AWS 派驻前线工程师（FDE）。",
-    aiAngle: "旗下 OpenAI Startup Fund 还领投了反社工初创 Adaptive Security，正从“顶配安全模型 + 云渠道补贴 + 驻场交付 + 生态投资”四路全线进军网安。"
+    aiAngle: "旗下 OpenAI Startup Fund 还领投了反社工初创 Adaptive Security，正从标准化安全专用模型、云渠道补贴、驻场交付与生态投资四路全线切入网安。"
   },
   "Cyera": {
     name: "Cyera",

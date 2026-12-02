@@ -1330,13 +1330,18 @@ h1, h2, h3, h4 {
 .tl-item {
   position: relative;
   display: grid;
-  grid-template-columns: 70px 1fr;
-  gap: 10px;
-  padding: 7px 0 8px;
+  grid-template-columns: 92px 1fr;
+  gap: 14px;
+  padding: 9px 0 10px;
   border-bottom: 1px dashed var(--line);
   font-size: 13.8px;
-  line-height: 1.58;
+  line-height: 1.6;
   color: var(--ink-secondary);
+}
+
+.tl-item > div {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .tl-item:first-child {
@@ -1425,12 +1430,27 @@ h1, h2, h3, h4 {
 .sources-row {
   margin-top: auto;
   padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px 12px;
+  font: 500 12px/1.5 var(--font-mono);
+  color: var(--muted);
+}
+
+.sources-row .src-badge,
+.sources-row .src-plain-label {
+  flex: none;
+  margin-top: 2px;
+}
+
+.sources-links {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
-  font: 500 12.5px/1.5 var(--font-mono);
-  color: var(--muted);
+  gap: 6px 14px;
 }
 
 .sources-row a {
@@ -1438,7 +1458,9 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: 3px;
   color: var(--blue);
-  border-bottom: 1px solid rgba(29, 78, 216, 0.25);
+  border-bottom: 1px solid rgba(29, 78, 216, 0.22);
+  padding-bottom: 1px;
+  white-space: nowrap;
 }
 
 .sources-row a:hover {
@@ -1454,6 +1476,7 @@ h1, h2, h3, h4 {
 .eyebrow .sources-row {
   margin-top: 0;
   padding-top: 0;
+  border-top: 0;
 }
 
 /* ========================= Part B: Trends (Horizontal Core Thesis + SVG Chart + China Strip) ========================= */
@@ -3431,21 +3454,53 @@ body.deck-ready .cover .agenda-card:hover {
   justify-content: center;
 }
 .debate-dim {
-  padding: 12px 14px;
-  background: var(--surface-soft);
-  border-left: 2.5px solid var(--ink);
+  padding: 13px 15px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-left: 2.5px solid var(--blue-bright);
+  border-radius: 2px;
+}
+.debate-dim-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.debate-dim-num {
+  flex: none;
+  font: 700 11px/1 var(--font-mono);
+  color: var(--blue-bright);
+  letter-spacing: 0.04em;
 }
 .debate-dim b {
   display: block;
-  font-size: 13.5px;
+  font-size: 13.8px;
+  font-weight: 800;
+  line-height: 1.4;
   color: var(--ink);
-  margin-bottom: 4px;
+  margin-bottom: 0;
+}
+.debate-dim > b {
+  margin-bottom: 5px;
 }
 .debate-dim p {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.56;
+  font-size: 13.4px;
+  line-height: 1.58;
   color: var(--ink-secondary);
+}
+.debate-dim-points {
+  gap: 5px;
+}
+.debate-dim-points li {
+  font-size: 13.3px;
+  line-height: 1.56;
+  padding-left: 13px;
+}
+.debate-dim-points li::before {
+  top: 0.62em;
+  width: 4px;
+  height: 4px;
 }
 .debate-camp {
   padding: 14px 16px;
@@ -5800,4 +5855,136 @@ a.pano-chip:hover {
   .cp-dialog { padding: 16px 16px 18px; }
   .cp-row { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* ==================== Part A Structured Visual Summary Strip ==================== */
+.news-visual-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nvs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nvs-bar h3 {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.nvs-bar h3::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--blue-bright);
+  flex: none;
+}
+.nvs-grid {
+  display: grid;
+  gap: 12px;
+  align-items: stretch;
+}
+.nvs-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.nvs-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nvs-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--ink);
+  border-radius: 2px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.nvs-card.is-accent {
+  background: #F6F9FF;
+  border-color: var(--blue-tint);
+  border-top: 2.5px solid var(--blue-bright);
+}
+.nvs-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nvs-kicker {
+  font: 700 11px/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--blue-bright);
+}
+.nvs-badge {
+  font: 600 10.5px/1.2 var(--font-mono);
+  color: var(--ink-secondary);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  padding: 2px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.nvs-card.is-accent .nvs-badge {
+  background: #FFFFFF;
+  border-color: var(--blue-tint);
+  color: var(--blue-deep);
+}
+.nvs-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+.nvs-rows {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.nvs-row {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 13px;
+  line-height: 1.54;
+}
+.nvs-row-label {
+  font: 700 11.5px/1.4 var(--font-sans);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.nvs-row-text {
+  color: var(--ink-secondary);
+  min-width: 0;
+}
+@media (max-width: 960px) {
+  .nvs-grid.cols-3,
+  .nvs-grid.cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .sources-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sources-row a {
+    white-space: normal;
+  }
+}
+
 

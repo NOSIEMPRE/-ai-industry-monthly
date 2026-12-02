@@ -91,14 +91,14 @@
       .map(function (s) {
         return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + "</a>";
       })
-      .join('<span aria-hidden="true">·</span>');
+      .join("");
     var cls = "sources-row" + (kind === "fact" ? " src-fact" : (kind === "comment" ? " src-comment" : ""));
     var badge = kind === "fact"
       ? '<span class="src-badge fact">' + esc(prefix || "事实来源") + "</span>"
       : (kind === "comment"
           ? '<span class="src-badge comment">' + esc(prefix || "评论来源") + "</span>"
-          : "<span>" + esc(prefix || "来源：") + "</span>");
-    return '<div class="' + cls + '">' + badge + links + "</div>";
+          : '<span class="src-plain-label">' + esc(prefix || "来源：") + "</span>");
+    return '<div class="' + cls + '">' + badge + '<div class="sources-links">' + links + "</div></div>";
   }
 
   var CMT_TYPE_LABELS = {
@@ -217,12 +217,23 @@
       .map(function (st) {
         var head = esc(st.role || "观点") + (st.speaker ? " · " + esc(st.speaker) : "");
         var link = st.url ? ' <a class="fig-src-link" href="' + esc(st.url) + '" target="_blank" rel="noopener noreferrer">出处 ↗</a>' : "";
-        return '<div class="debate-dim"><b>' + head + link + "</b><p>" + esc(st.text || st.detail || "") + "</p></div>";
+        return '<div class="debate-dim"><b>' + head + link + "</b><p>" + renderInline(st.text || st.detail || "") + "</p></div>";
       })
       .join("");
     var dimsHtml = (chain.dimensions || [])
-      .map(function (d) {
-        return '<div class="debate-dim"><b>' + esc(d.label) + "</b><p>" + esc(d.detail) + "</p></div>";
+      .map(function (d, idx) {
+        var numStr = d.num || ("0" + (idx + 1));
+        var headHtml =
+          '<div class="debate-dim-head">' +
+            '<span class="debate-dim-num">' + esc(numStr) + "</span>" +
+            '<b>' + esc(d.label) + "</b>" +
+          "</div>";
+        var bodyHtml = d.points && d.points.length
+          ? '<ul class="clean-list debate-dim-points">' +
+              d.points.map(function (pt) { return "<li>" + renderInline(pt) + "</li>"; }).join("") +
+            "</ul>"
+          : (d.detail ? "<p>" + renderInline(d.detail) + "</p>" : "");
+        return '<div class="debate-dim">' + headHtml + bodyHtml + "</div>";
       })
       .join("");
     var campsHtml = (chain.camps || [])
@@ -237,6 +248,41 @@
         (stepsHtml ? '<div class="debate-dims">' + stepsHtml + "</div>" : "") +
         (dimsHtml ? '<div class="debate-dims">' + dimsHtml + "</div>" : "") +
         (campsHtml ? '<div class="two-col">' + campsHtml + "</div>" : "") +
+      "</div>"
+    );
+  }
+
+  function renderNewsVisualSummary(vs) {
+    if (!vs || !vs.cards || !vs.cards.length) return "";
+    var colsCls = "cols-" + Math.min(Math.max(vs.cols || vs.cards.length, 2), 3);
+    var cardsHtml = vs.cards
+      .map(function (c) {
+        var rowsHtml = (c.rows || [])
+          .map(function (rw) {
+            return (
+              '<li class="nvs-row">' +
+                '<span class="nvs-row-label">' + esc(rw.label) + "</span>" +
+                '<span class="nvs-row-text">' + renderInline(rw.text) + "</span>" +
+              "</li>"
+            );
+          })
+          .join("");
+        return (
+          '<div class="nvs-card' + (c.accent ? " is-accent" : "") + '">' +
+            '<div class="nvs-card-top">' +
+              (c.kicker ? '<span class="nvs-kicker">' + esc(c.kicker) + "</span>" : "") +
+              (c.badge ? '<span class="nvs-badge">' + esc(c.badge) + "</span>" : "") +
+            "</div>" +
+            '<h4 class="nvs-title">' + esc(c.title) + "</h4>" +
+            (rowsHtml ? '<ul class="nvs-rows">' + rowsHtml + "</ul>" : "") +
+          "</div>"
+        );
+      })
+      .join("");
+    return (
+      '<div class="news-visual-strip reveal d2">' +
+        (vs.title ? '<div class="nvs-bar"><h3>' + esc(vs.title) + "</h3></div>" : "") +
+        '<div class="nvs-grid ' + colsCls + '">' + cardsHtml + "</div>" +
       "</div>"
     );
   }
@@ -584,6 +630,8 @@
       visualHtml = '<div class="chart-card reveal d2"><div class="orig-fig-grid">' + item.figures.map(renderFigureCard).join("") + "</div></div>";
     } else if (item.chartType && charts[item.chartType]) {
       visualHtml = '<div class="chart-card reveal d2"><div class="chart-box">' + charts[item.chartType]() + "</div></div>";
+    } else if (item.visualSummary) {
+      visualHtml = renderNewsVisualSummary(item.visualSummary);
     }
 
     var tlHtml = (item.timeline || [])
@@ -633,7 +681,7 @@
 
     var detailHtml =
       (item.background
-        ? '<div class="news-bg-strip"><span class="news-bg-label">背景</span><p>' + esc(item.background) + "</p></div>"
+        ? '<div class="news-bg-strip"><span class="news-bg-label">背景</span><p>' + renderInline(item.background) + "</p></div>"
         : "") +
       bodyGridHtml +
       extraDebateHtml +
@@ -1529,7 +1577,7 @@
               })
               .join("") +
           "</div>" +
-          (cm.enableProfiles ? '<span class="tier-legend-hint">点击公司标签查看商业化调研档案</span>' : "") +
+          (cm.enableProfiles ? '<span class="tier-legend-hint">点击企业查看档案</span>' : "") +
         "</div>"
       : "";
 

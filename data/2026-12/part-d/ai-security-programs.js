@@ -14,7 +14,7 @@ window.MONTHLY_DATA.maps.aiSecurityPrograms = {
     { key: "national", label: "国家级机制" }
   ],
   labsTitle: "三大前沿实验室专属防御计划",
-  labsSub: "点击切换查看底层模型、准入分层与商业化机制",
+  labsSub: "",
   labPrograms: [
     {
       name: "Anthropic · Project Glasswing",
@@ -45,9 +45,9 @@ window.MONTHLY_DATA.maps.aiSecurityPrograms = {
         { name: "并 Promptfoo / 洽 Trail of Bits" }
       ],
       detailItems: [
-        { label: "模型与工具", text: "12 月 2 日在 AWS re:Invent 推出效率更高的 **GPT-6.2 Cyber**（即将登陆 Bedrock 并开放核验申请），与 **Codex Security** 及 **AWS Continuum** 打通真实路径验洞与自动补丁测试。" },
-        { label: "准入机制", text: "通过 **Trusted Access for Cyber** 分级核验：Daybreak Red（GPT-6 / 6.2 Cyber）限核验机构做授权红队渗透，Daybreak Blue（GPT-6 Sol/Luna）面向日常代码审查与防守核验。" },
-        { label: "伙伴与商业", text: "摩根大通已率先在 Bedrock 上用于红队渗透，OpenAI 另出资最高 **2,500 万美元** AWS 额度补贴七大关键行业（每家上限 5 万美元），联合 AWS 派驻前线工程师（FDE），并购 **Promptfoo**、洽购 **Trail of Bits**。" },
+        { label: "模型与工具", text: "基于同期旗舰架构微调的标准化网安专用变体 **GPT-6 / 6.2 Cyber**（非公开通用版，亦非单一客户私定），12 月 2 日联手 AWS 打通 **Codex Security** 与 **AWS Continuum** 自动验洞补丁闭环。" },
+        { label: "准入机制", text: "**Project Daybreak** 分红蓝双轨交付：Daybreak Blue 跑放宽防守拒答的通用线模型（GPT-6 Sol/Luna）做日常代码审计，Daybreak Red 经严格核验开放专用版 GPT-6 / 6.2 Cyber 做授权红队渗透。" },
+        { label: "伙伴与商业", text: "双线登陆 **Amazon Bedrock**，摩根大通率先用于红队渗透，OpenAI 另出资最高 **2,500 万美元** AWS 额度补贴七大关键行业（每家上限 5 万美元），联合 AWS 派驻前线工程师（FDE），并购 **Promptfoo**、洽购 **Trail of Bits**。" },
         { label: "战略意义", text: "借全球最大公有云渠道 + 补贴 + FDE 驻场，率先跑通模型实验室直接切入关键基础设施常态化防御的规模化路径。" }
       ]
     },
@@ -70,7 +70,7 @@ window.MONTHLY_DATA.maps.aiSecurityPrograms = {
     }
   ],
   nationalTitle: "国家级安全攻防计划与治理机制",
-  nationalSub: "点击卡片展开核心机制、落地成果与国内补位建议",
+  nationalSub: "",
   nationalCards: [
     {
       num: "01",

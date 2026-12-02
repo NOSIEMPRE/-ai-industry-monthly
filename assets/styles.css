@@ -5016,6 +5016,14 @@ a.pano-chip:hover {
   align-items: center;
   gap: 8px;
 }
+.map-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px 14px;
+  margin: 4px 0 -6px;
+}
 .lens-divider {
   display: inline-block;
   width: 1px;

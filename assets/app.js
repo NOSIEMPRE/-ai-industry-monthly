@@ -1462,17 +1462,19 @@
         "</div>"
       : "";
 
+    var filterBarHtml = lensHtml
+      ? '<div class="map-filter-bar reveal d2"><div class="lens-pills" data-chain-lens role="group" aria-label="视角筛选">' + lensHtml + "</div></div>"
+      : "";
+
     return (
       '<section class="screen" id="' + esc(cm.id) + '" data-chain-map="' + esc(regKey) + '" data-nav-group="D 产业图谱" data-nav-code="' + esc(cm.code) + '" data-nav-title="' + esc(cm.navTitle || cm.title) + '">' +
         '<div class="wrap">' +
-          '<div class="lens-bar reveal">' +
-            renderEyebrow(cm.code, cm.eyebrowTags || ["产业框架"], "") +
-            (lensHtml ? '<div class="lens-pills" data-chain-lens role="group" aria-label="视角筛选">' + lensHtml + "</div>" : "") +
-          "</div>" +
+          renderEyebrow(cm.code, cm.eyebrowTags || ["产业框架"], "") +
           '<h2 class="slide-title reveal"><span>' + esc(cm.title) + "</span></h2>" +
           renderVerdict(cm.thesis, "核心判断") +
           valueStripHtml +
           primerStripHtml +
+          filterBarHtml +
           '<div class="two-pillar-board reveal d2" data-chain-stages>' + pillarsHtml + "</div>" +
           '<div class="compute-inspector is-full reveal d2" data-chain-inspector>' +
             '<div class="inspector-left">' +
@@ -1647,16 +1649,14 @@
         regionHtml +
       "</div>";
 
-    var topBarHtml = spotlightsOnTop
-      ? '<div class="lens-bar reveal">' + renderEyebrow(cm.code, cm.eyebrowTags || ["产业图谱"], "") + "</div>"
-      : '<div class="lens-bar reveal">' + renderEyebrow(cm.code, cm.eyebrowTags || ["产业图谱"], "") + lensControlsHtml + "</div>";
+    var topBarHtml = renderEyebrow(cm.code, cm.eyebrowTags || ["产业图谱"], "");
 
     var matrixBarHtml = spotlightsOnTop
       ? '<div class="matrix-section-bar reveal d2">' +
           '<h3 class="matrix-section-title">' + esc(cm.matrixHeading || "全景分类框架") + "</h3>" +
           lensControlsHtml +
         "</div>"
-      : "";
+      : '<div class="map-filter-bar reveal d2">' + lensControlsHtml + "</div>";
 
     var inspectorRightHtml = cm.cashflow
       ? '<div class="inspector-right"><span class="inspector-right-label">' + esc(cm.cashflowLabel || "预算与价值流向") + '</span><p class="inspector-right-val">' + esc(cm.cashflow) + "</p></div>"
@@ -1766,15 +1766,17 @@
       })
       .join("");
 
+    var d3FilterHtml = lensHtml
+      ? '<div class="map-filter-bar reveal d1"><div class="lens-pills" data-d3-lens-bar role="group" aria-label="中美对比筛选">' + lensHtml + "</div></div>"
+      : "";
+
     return (
       '<section class="screen" id="' + esc(bb.id) + '" data-d3-slide="1" data-nav-group="D 产业图谱" data-nav-code="' + esc(bb.code) + '" data-nav-title="' + esc(bb.navTitle || bb.title) + '">' +
         '<div class="wrap">' +
-          '<div class="lens-bar reveal">' +
-            renderEyebrow(bb.code, bb.eyebrowTags || ["专题研判"], "") +
-            (lensHtml ? '<div class="lens-pills" data-d3-lens-bar role="group" aria-label="中美对比筛选">' + lensHtml + "</div>" : "") +
-          "</div>" +
+          renderEyebrow(bb.code, bb.eyebrowTags || ["专题研判"], "") +
           '<h2 class="slide-title reveal"><span>' + esc(bb.title) + "</span></h2>" +
           renderVerdict(bb.thesis, "核心判断") +
+          d3FilterHtml +
           '<div class="matrix-wrap reveal d1" data-d3-matrix><div class="matrix-grid cols-5">' + heads + body + "</div></div>" +
           '<div class="bb-section reveal d2" data-acc-group>' +
             '<div class="bb-section-bar">' +
@@ -1824,21 +1826,25 @@
       })
       .join("");
 
+    var d4FilterHtml = lensHtml
+      ? '<div class="map-filter-bar reveal d1"><div class="lens-pills" data-d4-lens-bar role="group" aria-label="安全计划筛选">' + lensHtml + "</div></div>"
+      : "";
+
+    var firstProgKicker = esc(firstProg.name) + (firstProg.launched ? " · " + esc(firstProg.launched) : "") + (firstProg.tag ? " / " + esc(firstProg.tag) : "");
+
     return (
       '<section class="screen" id="' + esc(pg.id) + '" data-d4-slide="1" data-nav-group="D 产业图谱" data-nav-code="' + esc(pg.code) + '" data-nav-title="' + esc(pg.navTitle || pg.title) + '">' +
         '<div class="wrap">' +
-          '<div class="lens-bar reveal">' +
-            renderEyebrow(pg.code, pg.eyebrowTags || ["专题研判"], "") +
-            (lensHtml ? '<div class="lens-pills" data-d4-lens-bar role="group" aria-label="安全计划筛选">' + lensHtml + "</div>" : "") +
-          "</div>" +
+          renderEyebrow(pg.code, pg.eyebrowTags || ["专题研判"], "") +
           '<h2 class="slide-title reveal"><span>' + esc(pg.title) + "</span></h2>" +
           renderVerdict(pg.thesis, "核心判断") +
+          d4FilterHtml +
           '<div class="prog-block reveal d1" data-d4-block="labs">' +
             '<div class="bb-section-bar"><div><h3>' + esc(pg.labsTitle || "前沿实验室专属防御计划") + "</h3>" + (pg.labsSub ? "<small>" + esc(pg.labsSub) + "</small>" : "") + "</div></div>" +
             '<div class="prog-selector-grid">' + progCardsHtml + "</div>" +
             '<div class="compute-inspector is-full" data-prog-inspector>' +
               '<div class="inspector-left">' +
-                '<div class="inspector-kicker" data-prog-kicker>' + esc(firstProg.name) + " · " + esc(firstProg.launched) + " / " + esc(firstProg.tag) + "</div>" +
+                '<div class="inspector-kicker" data-prog-kicker>' + firstProgKicker + "</div>" +
                 '<div class="inspector-body" data-prog-body>' + renderInspectorDetailHtml(firstProg) + "</div>" +
               "</div>" +
             "</div>" +
@@ -2770,7 +2776,7 @@
           var pr = progData[idx];
           if (!pr) return;
           progBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
-          kickerEl.textContent = pr.name + " · " + pr.launched + " / " + pr.tag;
+          kickerEl.textContent = pr.name + (pr.launched ? " · " + pr.launched : "") + (pr.tag ? " / " + pr.tag : "");
           bodyEl.innerHTML = renderInspectorDetailHtml(pr);
           if (typeof enhanceGlossaryTerms === "function") {
             enhanceGlossaryTerms(inspectorEl);

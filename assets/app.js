@@ -591,7 +591,7 @@
         return (
           '<div class="tl-item ' + (t.hot ? "hot" : "") + '">' +
             "<time>" + esc(t.time) + "</time>" +
-            "<div>" + esc(t.text) + "</div>" +
+            "<div>" + renderInline(t.text) + "</div>" +
           "</div>"
         );
       })
@@ -1309,8 +1309,107 @@
     return '<div class="spot-grid reveal d3">' + cards + "</div>";
   }
 
+  function renderTwoPillarSlide(cm, mapKey) {
+    var regKey = mapKey || cm.id || "twoPillar";
+    chainMapNodeRegistry[regKey] = [];
+    var firstPillar = cm.pillars[0];
+    var firstNode = firstPillar.nodes[0];
+    var nodeIdx = 0;
+
+    var pillarsHtml = cm.pillars
+      .map(function (pil) {
+        var nodesHtml = (pil.nodes || [])
+          .map(function (nd) {
+            var isFirst = nodeIdx === 0;
+            var currentIdx = nodeIdx++;
+            chainMapNodeRegistry[regKey][currentIdx] = {
+              stage: pil.code + " · " + pil.title,
+              title: nd.title,
+              node: nd
+            };
+            var playersHtml = (nd.players || [])
+              .map(function (pl) {
+                var cls = "cyber-chip" + (pl.hot ? " hot" : "") + (pl.cn ? " cn" : "");
+                var lbl = esc(pl.name) + (pl.note ? ' <em class="cyber-chip-note">' + esc(pl.note) + "</em>" : "");
+                return '<span class="' + cls + '">' + lbl + "</span>";
+              })
+              .join("");
+            var lenses = nd.lenses || [];
+            return (
+              '<button type="button" class="compute-node-btn pillar-node-btn' + (isFirst ? " active" : "") + '" data-node-idx="' + currentIdx + '" data-lenses="' + lenses.join(",") + '">' +
+                '<div class="pillar-node-top">' +
+                  (nd.step ? '<span class="pillar-step">' + esc(nd.step) + "</span>" : "") +
+                  '<span class="cn-title">' + esc(nd.title) + "</span>" +
+                "</div>" +
+                '<div class="cn-sub">' + esc(nd.sub) + "</div>" +
+                '<div class="cyber-players">' + playersHtml + "</div>" +
+              "</button>"
+            );
+          })
+          .join("");
+
+        return (
+          '<div class="pillar-col ' + esc(pil.accent || "") + '">' +
+            '<div class="pillar-head">' +
+              '<span class="pillar-code">' + esc(pil.code) + "</span>" +
+              '<h3>' + esc(pil.title) + "</h3>" +
+              (pil.sub ? "<p>" + esc(pil.sub) + "</p>" : "") +
+            "</div>" +
+            '<div class="pillar-stack">' + nodesHtml + "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+
+    var lensHtml = (cm.lenses || [])
+      .map(function (ln, idx) {
+        return '<button type="button" class="lens-btn' + (idx === 0 ? " active" : "") + '" data-lens="' + esc(ln.key) + '">' + esc(ln.label) + "</button>";
+      })
+      .join("");
+
+    var spotCardsHtml = (cm.spotlightsCards || [])
+      .map(function (sc, idx) {
+        return renderCollapsibleCard(sc, idx, "");
+      })
+      .join("");
+
+    return (
+      '<section class="screen" id="' + esc(cm.id) + '" data-chain-map="' + esc(regKey) + '" data-nav-group="D 产业图谱" data-nav-code="' + esc(cm.code) + '" data-nav-title="' + esc(cm.navTitle || cm.title) + '">' +
+        '<div class="wrap">' +
+          '<div class="lens-bar reveal">' +
+            renderEyebrow(cm.code, cm.eyebrowTags || ["产业框架"], "") +
+            (lensHtml ? '<div class="lens-pills" data-chain-lens role="group" aria-label="视角筛选">' + lensHtml + "</div>" : "") +
+          "</div>" +
+          '<h2 class="slide-title reveal"><span>' + esc(cm.title) + "</span></h2>" +
+          renderVerdict(cm.thesis, "核心判断") +
+          '<div class="two-pillar-board reveal d1" data-chain-stages>' + pillarsHtml + "</div>" +
+          '<div class="compute-inspector is-full reveal d2" data-chain-inspector>' +
+            '<div class="inspector-left">' +
+              '<div class="inspector-kicker" data-inspector-kicker>' + esc(firstPillar.code) + " · " + esc(firstPillar.title) + " / " + esc(firstNode.title) + "</div>" +
+              '<div class="inspector-body" data-inspector-body>' + renderInspectorDetailHtml(firstNode) + "</div>" +
+            "</div>" +
+          "</div>" +
+          (spotCardsHtml
+            ? '<div class="bb-section reveal d2" data-acc-group>' +
+                '<div class="bb-section-bar">' +
+                  '<div><h3>' + esc(cm.spotlightsTitle || "增量产业方向") + "</h3>" + (cm.spotlightsSub ? "<small>" + esc(cm.spotlightsSub) + "</small>" : "") + "</div>" +
+                  '<button type="button" class="acc-all-btn" data-acc-toggle-all>展开全部</button>' +
+                "</div>" +
+                '<div class="bb-grid cols-3">' + spotCardsHtml + "</div>" +
+              "</div>"
+            : "") +
+          renderSources(cm.sources, "事实来源", "fact") +
+        "</div>" +
+      "</section>"
+    );
+  }
+
   function renderChainMapSlide(cm, mapKey) {
-    if (!cm || !cm.stages || !cm.stages.length) return "";
+    if (!cm) return "";
+    if (cm.layout === "twoPillar" && cm.pillars && cm.pillars.length) {
+      return renderTwoPillarSlide(cm, mapKey);
+    }
+    if (!cm.stages || !cm.stages.length) return "";
     var regKey = mapKey || cm.id || "chain";
     chainMapNodeRegistry[regKey] = [];
     var firstNode = cm.stages[0].nodes[0];
@@ -1347,7 +1446,7 @@
             var lenses = nd.lenses || [];
             return (
               '<button type="button" class="compute-node-btn cyber-node-btn ' + (isFirst ? "active" : "") + '" data-node-idx="' + currentIdx + '" data-lenses="' + lenses.join(",") + '">' +
-                '<div class="cn-top"><span class="cn-title">' + esc(nd.title) + '</span><span class="cn-tag">' + esc(nd.tag) + "</span></div>" +
+                '<div class="cn-top"><span class="cn-title">' + esc(nd.title) + "</span>" + (nd.tag ? '<span class="cn-tag">' + esc(nd.tag) + "</span>" : "") + "</div>" +
                 '<div class="cn-sub">' + esc(nd.sub) + "</div>" +
                 '<div class="cyber-players">' + playersHtml + "</div>" +
               "</button>"
@@ -3419,7 +3518,7 @@
     if (!scopes.length) scopes = [rootEl];
 
     scopes.forEach(function (scope) {
-      var seenIds = {};
+      var seenTerms = {};
       var proseNodes = Array.prototype.slice.call(scope.querySelectorAll(GLOSS_PROSE_SELECTOR));
       if (scope.matches && scope.matches(GLOSS_PROSE_SELECTOR)) proseNodes.unshift(scope);
 
@@ -3441,14 +3540,15 @@
           var m;
           while ((m = glossaryRegex.exec(txt)) !== null) {
             var matchedStr = m[0];
-            var entry = glossaryAliasMap[matchedStr.toLowerCase()];
-            if (!entry || seenIds[entry.id]) continue;
+            var termKey = matchedStr.toLowerCase();
+            var entry = glossaryAliasMap[termKey];
+            if (!entry || seenTerms[termKey]) continue;
             if (isAsciiAlias(matchedStr)) {
               var prevCh = m.index > 0 ? txt.charAt(m.index - 1) : "";
               var nextCh = m.index + matchedStr.length < txt.length ? txt.charAt(m.index + matchedStr.length) : "";
               if (isAsciiWordChar(prevCh) || isAsciiWordChar(nextCh)) continue;
             }
-            seenIds[entry.id] = true;
+            seenTerms[termKey] = true;
             matches.push({ start: m.index, end: m.index + matchedStr.length, text: matchedStr, entry: entry });
           }
 

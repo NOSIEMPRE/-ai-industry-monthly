@@ -278,7 +278,7 @@ window.MONTHLY_GLOSSARY = [
     term: "概念验证（PoC）与漏洞利用（Exploit）",
     category: "漏洞与攻防",
     aliases: ["概念验证", "PoC", "漏洞利用", "Exploit"],
-    def: "PoC 是证明某个安全漏洞确实存在的小型测试代码；漏洞利用（Exploit）则是把漏洞进一步工程化、能稳定接管服务器或窃取数据的攻击程序。前沿 AI 大幅缩短了从 PoC 到武器化利用的周期。"
+    def: "PoC 是证明某个安全漏洞确实存在的小型测试代码，漏洞利用（Exploit）则是把漏洞进一步工程化、能稳定接管服务器或窃取数据的攻击程序。前沿 AI 大幅缩短了从 PoC 到武器化利用的周期。"
   },
   {
     id: "supply-chain-attack",
@@ -299,7 +299,7 @@ window.MONTHLY_GLOSSARY = [
     term: "悬空指针与缓冲区溢出",
     category: "漏洞与攻防",
     aliases: ["悬空指针", "缓冲区溢出", "内存溢出"],
-    def: "两类经典的底层内存安全缺陷。悬空指针指程序释放内存后仍保留旧地址引用；缓冲区溢出指写入数据超出预留内存边界，攻击者借此覆写关键结构并劫持程序执行自己的代码。"
+    def: "两类经典的底层内存安全缺陷。悬空指针指程序释放内存后仍保留旧地址引用，缓冲区溢出指写入数据超出预留内存边界，攻击者借此覆写关键结构并劫持程序执行自己的代码。"
   },
   {
     id: "ssh",
@@ -355,7 +355,7 @@ window.MONTHLY_GLOSSARY = [
     term: "NIST 与 CNSA 2.0",
     category: "行业标准",
     aliases: ["NIST", "CNSA", "CNSA 2.0", "FIPS"],
-    def: "NIST 为美国国家标准与技术研究院，负责制定全球通行的加密与 AI 安全国际标准（FIPS 系列）；CNSA 2.0 是美国国家安全局（NSA）发布的强制抗量子替换时间表，要求政府与国防系统在 2027 至 2035 年间全面完成加密升级。"
+    def: "NIST 为美国国家标准与技术研究院，负责制定全球通行的加密与 AI 安全国际标准（FIPS 系列），CNSA 2.0 是美国国家安全局（NSA）发布的强制抗量子替换时间表，要求政府与国防系统在 2027 至 2035 年间全面完成加密升级。"
   },
   {
     id: "nvd",
@@ -383,7 +383,7 @@ window.MONTHLY_GLOSSARY = [
     term: "DNSSEC 与 DKIM",
     category: "密码学",
     aliases: ["DNSSEC", "DKIM"],
-    def: "互联网域名解析与电子邮件的防伪签名机制。DNSSEC 防止网址解析被劫持指向假服务器；DKIM 验证邮件确实来自合法发件域名，防止攻击者冒充他人发送钓鱼邮件。"
+    def: "互联网域名解析与电子邮件的防伪签名机制。DNSSEC 防止网址解析被劫持指向假服务器，DKIM 验证邮件确实来自合法发件域名，防止攻击者冒充他人发送钓鱼邮件。"
   },
   {
     id: "openid-connect",
@@ -439,7 +439,7 @@ window.MONTHLY_GLOSSARY = [
     term: "EDR / XDR（终端与扩展检测响应）",
     category: "网安产品",
     aliases: ["EDR", "XDR"],
-    def: "EDR 是装在电脑和服务器上的智能安全哨兵，实时监控异常进程并自动隔离入侵；XDR 将监控视野从终端进一步扩展到网络、云与邮件全链路联动处置（代表：CrowdStrike、SentinelOne）。"
+    def: "EDR 是装在电脑和服务器上的智能安全哨兵，实时监控异常进程并自动隔离入侵，XDR 将监控视野从终端进一步扩展到网络、云与邮件全链路联动处置（代表：CrowdStrike、SentinelOne）。"
   },
   {
     id: "zero-trust",
@@ -474,14 +474,14 @@ window.MONTHLY_GLOSSARY = [
     term: "SIEM 与 SOAR（日志运营与自动响应）",
     category: "网安产品",
     aliases: ["SIEM", "SOAR"],
-    def: "SIEM 负责把全公司电脑、云端与网络设备的海量安全日志集中汇聚检索（代表：Splunk、Microsoft Sentinel）；SOAR 负责把常规处置步骤编排成自动封禁剧本，减少人工重复操作。"
+    def: "SIEM 负责把全公司电脑、云端与网络设备的海量安全日志集中汇聚检索（代表：Splunk、Microsoft Sentinel），SOAR 负责把常规处置步骤编排成自动封禁剧本，减少人工重复操作。"
   },
   {
     id: "iam-pam",
     term: "IAM 与 PAM（身份与特权访问管理）",
     category: "身份安全",
     aliases: ["IAM", "PAM", "SSO"],
-    def: "IAM 管理企业员工账号与单点登录（SSO）权限；PAM 专门严管数据库管理员、云根账号等最高危“万能钥匙”权限（代表：CyberArk，2026 年被 Palo Alto 以 211 亿美元收购）。"
+    def: "IAM 管理企业员工账号与单点登录（SSO）权限，PAM 专门严管数据库管理员、云根账号等最高危“万能钥匙”权限（代表：CyberArk，2026 年被 Palo Alto 以 211 亿美元收购）。"
   },
   {
     id: "nhi",
@@ -572,7 +572,7 @@ window.MONTHLY_GLOSSARY = [
     term: "BAS 与护网行动（HVV）",
     category: "漏洞与攻防",
     aliases: ["BAS", "HVV", "护网"],
-    def: "BAS（入侵与攻击模拟）指自动化持续模拟黑客攻击路径以检验防线水位；护网行动（HVV）是国内每年面向金融、能源、政务等重点单位开展的国家级实兵红蓝网络攻防演练，也是国内政企安全预算的重要风向标。"
+    def: "BAS（入侵与攻击模拟）指自动化持续模拟黑客攻击路径以检验防线水位，护网行动（HVV）是国内每年面向金融、能源、政务等重点单位开展的国家级实兵红蓝网络攻防演练，也是国内政企安全预算的重要风向标。"
   },
   {
     id: "cbrn",
@@ -607,7 +607,7 @@ window.MONTHLY_GLOSSARY = [
     term: "DLP 与 RAG（防泄密与知识库检索）",
     category: "网安产品",
     aliases: ["DLP", "RAG"],
-    def: "DLP（数据防泄漏）指传统拦截员工外发机密文档的安全软件；RAG（检索增强生成）指企业把内部文档建成知识库供大模型实时查询回答，AI 时代需防范智能体通过 RAG 越权读取高密级资料。"
+    def: "DLP（数据防泄漏）指传统拦截员工外发机密文档的安全软件，RAG（检索增强生成）指企业把内部文档建成知识库供大模型实时查询回答，AI 时代需防范智能体通过 RAG 越权读取高密级资料。"
   },
   {
     id: "arr-saas",

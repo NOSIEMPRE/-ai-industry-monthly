@@ -4,223 +4,90 @@ window.MONTHLY_DATA.maps = window.MONTHLY_DATA.maps || {};
 window.MONTHLY_DATA.maps.aiSecurityMatrix = {
   id: "d2",
   code: "D2",
-  navTitle: "AI 安全框架与前沿热点",
-  eyebrowTags: ["专题研判 · 上"],
-  title: "AI 安全框架与前沿热点",
-  thesis: "AI 安全的风险边界正同时向底层与社会域外溢：**密码防护从单一算法替换转向可热切换的密码敏捷性**，**网络攻击从系统入侵升级为多智能体认知操纵与高仿真社工欺骗**，商业产品聚焦企业权限与自主攻防，科研院所则在形式化验证、科研沙箱与认知对抗具备代差优势。",
-  spotlightsPosition: "top",
-  matrixHeading: "AI 安全 × AI for 安全 · 双轴分类框架与代表机构",
+  layout: "twoPillar",
+  navTitle: "AI 安全产业版图与增量方向",
+  eyebrowTags: ["产业框架"],
+  title: "AI 安全产业版图与增量方向",
+  thesis: "AI 正在从两条主线重塑网络安全产业：**一条是“保护 AI 与社会”**（从模型与算力底座，一路延伸到企业智能体与社会认知安全），**另一条是“用 AI 重构传统网安”**（用自动化攻防与托管运营替代高人力外包）。商业化机会集中在企业权限管控与运营提效，国家级与院所机会集中在科研沙箱、抗量子升级与认知对抗。",
   lenses: [
     { key: "all", label: "全览视图" },
-    { key: "us_vc", label: "美国 VC 重仓" },
-    { key: "cn_gap", label: "国内追赶缺口" },
-    { key: "national", label: "国家战略刚需" }
+    { key: "commercial", label: "商业化高增长" },
+    { key: "national", label: "国家与院所刚需" }
   ],
-  stages: [
+  pillars: [
     {
-      code: "AI 安全 01",
-      name: "内生安全",
-      accent: "stage-a",
-      cols: 3,
+      code: "主线一",
+      title: "保护 AI 与社会（AI 安全 / Security for AI）",
+      sub: "由内到外三层防线：底座安全 → 企业与科研应用 → 社会与国家延伸",
+      accent: "pillar-left",
       nodes: [
         {
-          title: "模型权重、对齐护栏与反蒸馏",
-          sub: "思维链加密 · 权重防窃取 · 越狱防线",
-          tag: "前沿实验室核心",
-          lenses: ["national"],
+          step: "第 1 层",
+          title: "模型、算力与加密底座安全",
+          sub: "防止模型失窃与蒸馏、多租户算力云串号泄密、以及提前应对未来量子解密风险",
+          lenses: ["commercial", "national"],
           players: [
-            { name: "Anthropic", note: "思维链加密" },
-            { name: "OpenAI", note: "并Promptfoo", hot: true },
-            { name: "DeepSeek / 智谱", cn: true },
-            { name: "奇安信", note: "大模型评估", cn: true }
+            { name: "Anthropic", note: "并Opaque", hot: true },
+            { name: "OpenAI", note: "并Promptfoo" },
+            { name: "Dragos / OpenRouter", note: "ZDR核验" },
+            { name: "SandboxAQ", note: "抗量子迁移" },
+            { name: "国盾 / 三未 / 电科网安", cn: true }
           ],
           detailItems: [
-            { label: "技术本质", text: "防止前沿模型权重失窃、被低成本蒸馏复刻，以及被绕过对齐护栏输出高危内容。" },
-            { label: "格局动向", text: "闭源厂商加密思维链与严控 API 风控，直接推高黑市老账户 API 密钥溢价。" },
-            { label: "国内落点", text: "国产模型在开源领跑的同时，需面向政企与关基建设受控防御白名单与统一评测基准。" }
+            { label: "产业痛点", text: "企业把核心业务和数据放进大模型与第三方算力云时，最担心三件事：**敏感提示词被算力商偷偷留存、多租户服务器隔离被击穿，以及长期机密数据面临未来量子解密风险**。" },
+            { label: "代表玩家", text: "海外由 Anthropic（收购机密计算 Opaque Systems）、Dragos/OpenRouter（零留存探针核验）及 SandboxAQ（企业加密升级软件）领跑，国内由国盾量子、三未信安与电科网安主导商密硬件与量子专网。" },
+            { label: "产业价值", text: "算力隐私与抗量子升级正从“可选项”变成金融、政务与大企业采购云算力的**硬性准入门槛**。" }
           ]
         },
         {
-          title: "算力云隔离、TEE 与 ZDR 审计",
-          sub: "宿主机内核加固 · 机密计算 · 金丝雀探针",
-          tag: "信任链最薄弱环",
-          lenses: ["cn_gap", "national"],
-          players: [
-            { name: "Opaque Systems", note: "Anthropic并购", hot: true },
-            { name: "Dragos", note: "ZDR探针", hot: true },
-            { name: "OpenRouter", note: "持续探针" },
-            { name: "国内智算云", cn: true }
-          ],
-          detailItems: [
-            { label: "技术本质", text: "加固多租户 GPU 宿主机内核隔离（防 PwnEscape 类跨租户逃逸），并以 TEE 与金丝雀探针验证 ZDR 承诺。" },
-            { label: "中美落差", text: "海外已落地 Anthropic 收购 Opaque Systems 与 Dragos 第三方探针审计，算力安全升至集群评级第一权重。" },
-            { label: "国内落点", text: "出海推理云与本土智算中心亟需建立可验证的第三方隔离与零留存认证标准。" }
-          ]
-        },
-        {
-          title: "后量子密码（PQC）与量子融合",
-          sub: "密码敏捷性 · ML-KEM/DSA · PQC+QKD",
-          tag: "2026 热点拐点",
-          lenses: ["us_vc", "national"],
-          players: [
-            { name: "SandboxAQ", note: "超$300M融资", hot: true },
-            { name: "PQShield / QuSecure", note: "芯片IP/编排" },
-            { name: "Cloudflare / IBM" },
-            { name: "国盾 / 三未 / 电科网安", hot: true, cn: true }
-          ],
-          detailItems: [
-            { label: "路线区分", text: "后量子密码（PQC）靠数学算法支持全网软件平滑升级，量子密钥分发（QKD）靠物理光量子保障高敏专网。" },
-            { label: "核心洞察", text: "Anthropic 抗量子格密码（Lattice）研究虽无近期实用威胁，但打破单一数学假设永久安全幻想，将溢价推向算法热切换（密码敏捷性）。" },
-            { label: "中国优势", text: "兼具商用密码信创替换周期与全球领先 QKD 骨干网，适合在金融与关基推行 PQC 加 QKD 双轨融合。" }
-          ]
-        }
-      ]
-    },
-    {
-      code: "AI 安全 02",
-      name: "应用安全（含 AI4S）",
-      accent: "stage-b",
-      cols: 3,
-      nodes: [
-        {
-          title: "智能体权限（NHI）与数据态势（DSPM）",
-          sub: "敏感数据盘点 · 人机统一权限图谱 · 防越权",
-          tag: "美 VC 最高估值",
-          lenses: ["us_vc", "cn_gap"],
+          step: "第 2 层",
+          title: "企业智能体与科研应用安全（含 AI4S）",
+          sub: "管住企业办公智能体与生物/材料科研平台的数据读取与工具调用边界",
+          lenses: ["commercial", "national"],
           players: [
             { name: "Cyera", note: "$12B-$20B", hot: true },
-            { name: "Cymphony", note: "红杉$30M", hot: true },
-            { name: "CyberArk", note: "PANW并购" },
-            { name: "启明星辰 / 安恒", cn: true }
-          ],
-          detailItems: [
-            { label: "技术本质", text: "在企业部署 RAG 与多智能体前自动盘点多云敏感数据分布，统一管控人类与非人类身份（NHI）最小权限。" },
-            { label: "中美落差", text: "美国 Cyera 估值冲向 120 至 **200 亿美元**，红杉加注 Cymphony，而国内面向多云智能体的动态权限管控软件仍处早期。" },
-            { label: "产业机会", text: "卡位国内政企与金融机构大规模上线智能体前夜的数据不出域与权限治理刚需。" }
-          ]
-        },
-        {
-          title: "运行时提示词护栏与零 CVE 供应链",
-          sub: "提示词注入拦截 · 工具沙箱 · 开源包防投毒",
-          tag: "平台并购焦点",
-          lenses: ["us_vc", "cn_gap"],
-          players: [
             { name: "Chainguard", note: "$3.5B-$4B", hot: true },
-            { name: "Protect AI / Lakera", note: "已被巨头并购" },
-            { name: "HiddenLayer" },
-            { name: "深信服 / 奇安信", cn: true }
+            { name: "Cymphony", note: "红杉$30M" },
+            { name: "SecureBio / IBBIS", note: "生物科研安全" },
+            { name: "瑞莱智慧 RealAI", cn: true }
           ],
           detailItems: [
-            { label: "技术本质", text: "应用运行时毫秒级拦截提示词注入与工具越权调用，并以零 CVE 极简容器镜像切断 LiteLLM 类软件供应链投毒。" },
-            { label: "格局动向", text: "Protect AI 与 Lakera 已被巨头收编，独立软件供应链独角兽 Chainguard 估值达 35 至 **40 亿美元**。" },
-            { label: "国内落点", text: "国内仍缺乏开发者级零漏洞开源供应链底座，深信服与奇安信正把 GenAI 网关纳入政企标配。" }
+            { label: "产业痛点", text: "企业上线内部知识库（RAG）与自动干活的 AI 智能体时，**最怕智能体越权读取机密财报、误操作内部系统，或因上游开源组件被投毒导致整套业务沦陷**，科研实验室还面临生物化学高危红线（CBRN）风险。" },
+            { label: "代表玩家", text: "美国 Cyera 凭敏感数据盘点估值冲向 **120–200 亿美元**，Chainguard 凭干净软件供应链估值 **35–40 亿美元**，SecureBio 与 IBBIS 专注生物科研安全评测，国内瑞莱智慧以大模型防火墙切入政企场景。" },
+            { label: "产业价值", text: "这是目前**一级市场估值天花板最高**的独立软件板块，企业不补齐数据与权限安检，合规部门就不会批准 AI 智能体大规模投产。" }
           ]
         },
         {
-          title: "AI4S 科研设施安全",
-          sub: "生物化学红线 · 基因合成筛查 · 自主实验沙箱",
-          tag: "院所核心场景",
-          lenses: ["national", "cn_gap"],
+          step: "第 3 层",
+          title: "社会与国家延伸安全（AI4SS）",
+          sub: "应对多智能体舆论操纵、高仿真语音视频诈骗与关键基础设施停服风险",
+          lenses: ["national", "commercial"],
           players: [
-            { name: "SecureBio", note: "ABC-Bench", hot: true },
-            { name: "IBBIS", note: "基因合成筛查", hot: true },
-            { name: "Twist Bioscience", note: "DNA安全筛查" },
-            { name: "Anthropic", note: "CBRN红线评测" }
+            { name: "Adaptive Security", note: "a16z+OAI", hot: true },
+            { name: "Doppel", note: "$600M+" },
+            { name: "Graphika", note: "舆论图谱" },
+            { name: "Dragos / Claroty", note: "能源工控" },
+            { name: "瑞莱智慧 RealAI", note: "实时鉴伪", cn: true }
           ],
           detailItems: [
-            { label: "技术本质", text: "AI 蛋白设计与自主干湿实验平台提速，带来生物化学高危红线越界、科研数据泄露与实验设备越权三重风险。" },
-            { label: "代表实践", text: "SecureBio 推出智能体生物风险评测基准 **ABC-Bench**，IBBIS 联合 Twist Bioscience 推动全球基因合成订单合规自动筛查，Anthropic 持续强化 CBRN 红线评测。" },
-            { label: "院所优势", text: "传统商业网安缺乏跨学科科学语境，国内科研院所与大药企联合定义 AI4S 科研沙箱与安全标准具备天然护城河。" }
+            { label: "产业痛点", text: "AI 安全风险已跳出机房，外溢至**高仿真音视频诈骗、多智能体协同舆论操纵，以及电力/航空/金融等关键基础设施因频繁补丁或误操作导致的次生瘫痪**。" },
+            { label: "代表玩家", text: "海外 Adaptive Security 与 Doppel 重仓企业反社工与防冒充，Graphika 专注跨平台舆论协同溯源，Dragos 与 Claroty 守卫能源工控，国内瑞莱智慧率先落地实时音视频鉴伪。" },
+            { label: "产业价值", text: "兼具**国家级延伸安全（AI4SS）刚需**与**金融反诈、企业合规培训的高复购商业闭环**，传统网安厂商缺乏多模态能力，为 AI 原生与科研团队留出显著空间。" }
           ]
         }
       ]
     },
     {
-      code: "AI 安全 03",
-      name: "延伸安全（AI4SS）",
-      accent: "stage-c",
-      cols: 3,
+      code: "主线二",
+      title: "用 AI 重构网安产业（AI for 安全 / AI for Security）",
+      sub: "用 AI 自动化替代传统网络安全最耗人力的三大商业环节",
+      accent: "pillar-right",
       nodes: [
         {
-          title: "多智能体认知与意识形态对抗",
-          sub: "四角色协同舆论操纵 · 间接提示词认知投毒",
-          tag: "国家级新战场",
-          lenses: ["national"],
-          players: [
-            { name: "Graphika", note: "协同图谱溯源", hot: true },
-            { name: "Logically", note: "虚假信息监测" },
-            { name: "NewsGuard", note: "可信度核验" },
-            { name: "瑞莱智慧 RealAI", note: "DeepReal鉴伪", cn: true, hot: true }
-          ],
-          detailItems: [
-            { label: "攻击演进", text: "从单点黑客入侵升级为“情报侦察 → 多模态话术定制 → 矩阵分发 → 情绪反馈调优”的多智能体认知战闭环，并借间接提示词污染内部知识库。" },
-            { label: "代表机构", text: "海外 Graphika 与 Logically 主攻跨平台异常协同行为图谱溯源与信息战监测，国内瑞莱智慧 RealAI 在多模态深度伪造实时鉴伪领域率先落地。" },
-            { label: "防御架构", text: "传统单条违禁词审核已失效，须升级为跨平台协同行为图谱溯源、实时鉴伪与监督智能体沙箱。" }
-          ]
-        },
-        {
-          title: "反社工培训与实时鉴伪",
-          sub: "高仿真语音/视频演练 · 品牌防冒充 · 多模态鉴伪",
-          tag: "高复购新蓝海",
-          lenses: ["us_vc", "cn_gap"],
-          players: [
-            { name: "Adaptive Security", note: "a16z+OAI $146M", hot: true },
-            { name: "Doppel", note: "$600M+估值", hot: true },
-            { name: "Reality Defender", note: "KPMG入股" },
-            { name: "瑞莱智慧 RealAI", note: "实时通话鉴伪", cn: true }
-          ],
-          detailItems: [
-            { label: "技术本质", text: "以 AI 生成高仿真语音克隆、深度伪造视频与钓鱼演练加固“人的薄弱环”，并在通信与会议中实时鉴伪。" },
-            { label: "资本验证", text: "OpenAI Startup Fund 与 a16z 联合重仓 Adaptive Security（融超 **1.46 亿美元**），KPMG 战略入股 Reality Defender，国内瑞莱智慧推出实时视频通话鉴伪。" },
-            { label: "国内缺口", text: "直接切入企业合规培训与金融反诈预算、上线摩擦极低，国内企业级反社工仿真培训 SaaS 仍处蓝海。" }
-          ]
-        },
-        {
-          title: "关基防护与可控变更",
-          sub: "能源/航空/金融防瘫 · 自动化灰度回滚",
-          tag: "防止次生停服",
-          lenses: ["national", "cn_gap"],
-          players: [
-            { name: "Dragos", note: "工控/能源龙头", hot: true },
-            { name: "Claroty", note: "OT/医疗关基" },
-            { name: "Nozomi Networks", note: "工业物联网" },
-            { name: "奇安信", note: "国内关基防护", cn: true }
-          ],
-          detailItems: [
-            { label: "现实教训", text: "NSA 因仓促推送 PHP2Shell 补丁致绝密网宕机近四天，FAA 因单台路由器误配置引发全美停飞。" },
-            { label: "代表玩家", text: "海外 Dragos、Claroty 与 Nozomi Networks 主导能源、电力与工控（OT）关键基础设施防护，国内由奇安信、电科网安等承接能源金融信创关基防线。" },
-            { label: "核心门槛", text: "年超十万 CVE 下漏洞发现不再稀缺，能做到自动生成可验证补丁、严格故障隔离与秒级回滚才是真壁垒。" }
-          ]
-        }
-      ]
-    },
-    {
-      code: "AI for 安全",
-      name: "自主攻防与运营",
-      accent: "stage-d",
-      cols: 3,
-      nodes: [
-        {
-          title: "AI SOC 与安全托管运营（MSS）",
-          sub: "防御专用基础模型 · 告警自动分诊与闭环",
-          tag: "改写人效毛利",
-          lenses: ["us_vc", "cn_gap"],
-          players: [
-            { name: "Corma", note: "$1B / 红杉NEA", hot: true },
-            { name: "CrowdStrike / Microsoft" },
-            { name: "安恒恒脑 / 深信服安全GPT", cn: true }
-          ],
-          detailItems: [
-            { label: "技术本质", text: "用防御专用基础模型与多智能体自动接管安全运营中心（SOC）80% 以上初级告警分诊、溯源与一键封禁。" },
-            { label: "商业价值", text: "海外 Corma 成立即获 **10 亿美元**独角兽估值，验证 AI 自主运营的极高资本认可度。" },
-            { label: "国内破局", text: "安恒、深信服借安全大模型重构 MSS 托管运营，是打破国内网安重人力低毛利魔咒的最现实路径。" }
-          ]
-        },
-        {
-          title: "白名单审计与自主渗透",
-          sub: "机器速度挖洞 · 持续主动攻击面验证",
-          tag: "2027 预计 $50B+",
-          lenses: ["us_vc", "cn_gap"],
+          step: "环节 1",
+          title: "自动化漏洞审计与渗透测试",
+          sub: "用 AI 7×24 模拟黑客持续查洞，替代低频昂贵的人工渗透外包",
+          lenses: ["commercial"],
           players: [
             { name: "Anthropic Glasswing", hot: true },
             { name: "OpenAI Daybreak", hot: true },
@@ -228,81 +95,85 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
             { name: "绿盟风云卫 / 墨云科技", cn: true }
           ],
           detailItems: [
-            { label: "技术本质", text: "多智能体 7×24 小时模拟真实黑客扫描核心源码、API 与云配置，直接输出可利用攻击路径验证。" },
-            { label: "商业价值", text: "Anthropic 与 OpenAI 直签大企业**千万至上亿美元**年度防御大单，XBOW 晋级 **10 亿美元**独角兽。" },
-            { label: "国内发力", text: "绿盟与墨云科技已落地自动化红队探索，依托国产高性价比开源模型孵化“自主红队 + 沙箱补丁验证”平台兼具替代与出海潜力。" }
+            { label: "产业痛点", text: "全球公开软件漏洞年破十万、AI 发起攻击的成本已压至万元级，传统企业**一年花重金请人工红队查一两次漏洞的模式彻底跟不上节奏**。" },
+            { label: "代表玩家", text: "前沿实验室（Anthropic Glasswing、OpenAI Daybreak）开始直签财富 500 强**千万至上亿美元**年度防御大单，独立独角兽 XBOW 估值破十亿美元，国内绿盟与墨云科技正在探索自动化红队。" },
+            { label: "产业价值", text: "SemiAnalysis 测算仅前沿模型防御商业化在 2027 年即可新增 **500 亿美元以上**收入，是整个网安行业增速最快的纯增量池。" }
           ]
         },
         {
-          title: "AI 密码分析与形式化验证",
-          sub: "抗量子格密码分析 · Lean 4 证明 · 内核免疫",
-          tag: "前沿科研制高点",
-          lenses: ["national"],
+          step: "环节 2",
+          title: "智能化安全运营托管（AI SOC / MSS）",
+          sub: "用防御专用模型自动分诊 80% 告警，把重人力外包改造成高毛利订阅",
+          lenses: ["commercial"],
           players: [
-            { name: "Anthropic", note: "抗量子格密码", hot: true },
-            { name: "Google DeepMind", note: "AlphaProof", hot: true },
-            { name: "Harmonic AI", note: "Lean 4验证" },
-            { name: "Lean FRO", note: "开源验证底座" }
+            { name: "Corma", note: "$1B / 红杉NEA", hot: true },
+            { name: "CrowdStrike / Microsoft" },
+            { name: "安恒恒脑", note: "MSS标杆", cn: true, hot: true },
+            { name: "深信服安全GPT", cn: true }
           ],
           detailItems: [
-            { label: "技术本质", text: "结合前沿推理模型与形式化验证（Lean 4），在密码算法、操作系统内核与芯片设计阶段用数学证明彻底消除缺陷。" },
-            { label: "代表进展", text: "DeepMind **AlphaProof Code** 已实现对 Signal 加密协议等生产代码的自动形式化验证，Anthropic 与 AWS 利用 Lean 验证芯片汇编与云授权策略，Harmonic AI 主攻神经符号验证。" },
-            { label: "布局建议", text: "代表科研院所最难被商业公司替代的源头安全能力，建议建设面向编译器、国密协议与国产芯片的高保真形式化验证环境。" }
+            { label: "产业痛点", text: "传统安全运营中心（SOC）每天淹没在海量误报里，企业招不起也留不住足够多的 7×24 值守专家，**国内网安公司更因此长期困在重人力、低毛利的交付泥潭**。" },
+            { label: "代表玩家", text: "以色列新星 Corma 从零训练防御专用基础模型，A 轮即获 **10 亿美元**估值，国内安恒“恒脑”与深信服“安全 GPT”正借 AI 大幅压缩托管值守人力。" },
+            { label: "产业价值", text: "直接改写网安行业的商业模型，把传统 30% 毛利的人头外包服务升级为 **70% 以上毛利的年度订阅服务**。" }
+          ]
+        },
+        {
+          step: "环节 3",
+          title: "软件与芯片源头缺陷验证",
+          sub: "在代码、加密协议与芯片出厂前用 AI 辅助做数学级严格排错",
+          lenses: ["national"],
+          players: [
+            { name: "Google DeepMind", note: "AlphaProof", hot: true },
+            { name: "Anthropic", note: "抗量子研究" },
+            { name: "Harmonic AI", note: "形式化验证" },
+            { name: "国内顶尖高校与院所", cn: true }
+          ],
+          detailItems: [
+            { label: "产业痛点", text: "AI 编程让全球代码产出暴增，靠事后“出洞再打补丁”已难以为继，操作系统内核、加密协议与芯片底层需要**在出厂前从源头消除高危缺陷**。" },
+            { label: "代表玩家", text: "Google DeepMind 已用 AI 自动完成真实加密通信协议的形式化验证，Anthropic 与 AWS 用来校验云授权策略与芯片指令，Harmonic AI 切入神经符号数学验证。" },
+            { label: "产业价值", text: "代表商业网安公司最难替代的**源头底层能力**，直接服务基础软件、国密标准与国产芯片自主可控，是国家级科研院所的天然制高点。" }
           ]
         }
       ]
     }
   ],
-  spotlights: [
+  spotlightsTitle: "三个值得关注的增量产业方向",
+  spotlightsSub: "紧扣商业逻辑与国内外机会（具体触发事件见 A1–A3）",
+  spotlightsCards: [
     {
-      kicker: "热点 01 · 抗量子密码与量子通信",
-      title: "PQC vs QKD 与 Anthropic 抗量子格密码（Lattice）洞察",
-      type: "compare",
-      columns: ["对比维度", "后量子密码（PQC，含格密码 Lattice）", "量子密钥分发（QKD，物理量子通信）"],
+      num: "01",
+      tag: "关联 A3 · 基础设施升级",
+      title: "抗量子加密升级：纯软件全网替换（PQC）vs 物理专网（QKD）",
+      summary: "两条完全不同的产业路线：欧美押注全网纯软件平滑替换与算法热切换编排，中国兼具信创周期与物理量子骨干网。",
       rows: [
-        ["原理与部署", "基于**“格密码（Lattice）”**等连量子计算机也难求解的数学难题，**纯软件/固件与芯片 IP 升级**，直接复用现有互联网", "基于**单光子量子物理不可克隆原理**，需专用量子收发设备与定制光纤或卫星骨干链路"],
-        ["核心场景", "**全网 TLS 证书**、代码签名、云平台、金融支付与物联网全量替换", "**国家级政务专网**、国防军工、金融核心城域与干线专线"],
-        ["2026 进度", "NIST FIPS 203/204/205（主力即模格密码 ML-KEM/DSA）已定标，美 CNSA 2.0 强制 **2027–2035 替换**", "**中国骨干网与卫星全球领先**，商密信创与运营商专网加速融合"],
-        ["代表玩家", "SandboxAQ / PQShield / QuSecure / Cloudflare / IBM", "**国盾量子（PQC+QKD 融合）** / 三未信安 / 电科网安"]
-      ],
-      takeaways: [
-        { label: "概念厘清", text: "“格密码（Lattice）”**并非物理量子通信**，而是目前全球主流抗量子数学加密（PQC）的底层数学路线。Anthropic 11 月 30 日论文推进了该方向量子算法理论边界，CIRG 确认对现行加密与 NIST 标准**无近期实用威胁**。" },
-        { label: "产业 Insight", text: "该研究打破了“单一数学算法永久安全”的幻想，高溢价从卖算法转向支持算法热切换的**“密码敏捷性”软件**，中国兼具商密信创周期与 QKD 骨干网，适合推行 **PQC + QKD 双轨融合**。" }
+        { label: "路线区分", text: "**后量子密码（PQC）**靠抗量子数学算法纯软件升级，直接覆盖全网网站、云平台与金融支付，**量子密钥分发（QKD）**靠物理光量子与专用光纤/卫星链路，服务政务、国防与金融核心专线。" },
+        { label: "产业机会", text: "Anthropic 研究打破“换一次算法管永久”的幻想，高毛利软件机会转向**帮大企业不停机热切换加密标准的编排平台**（如 SandboxAQ、QuSecure），国内国盾量子、三未信安与电科网安适合在金融与关基推行 **PQC + QKD 双轨融合**。" }
       ]
     },
     {
-      kicker: "热点 02 · AI4SS 延伸安全",
-      title: "多智能体认知与意识形态对抗",
-      type: "flow",
-      steps: [
-        { num: "01", title: "情报侦察智能体", desc: "抓取社媒开源数据，定位特定群体**焦虑点与文化裂痕**" },
-        { num: "02", title: "多模态话术智能体", desc: "批量定制本地化文案、**克隆语音与短视频**，精准情绪共振" },
-        { num: "03", title: "协同分发智能体", desc: "模拟真实作息跨平台矩阵投放，**撬动推荐算法放大传播**" },
-        { num: "04", title: "反馈调优 + 认知投毒", desc: "监测舆论动态迭代话术，并借**间接提示词污染内部知识库**" }
-      ],
-      takeaways: [
-        { label: "防御架构升级", text: "传统单条违禁词审核已彻底失效，防御必须升级为**「跨平台异常协同图谱溯源 + 实时多模态鉴伪 + 内部监督智能体沙箱」**。" }
+      num: "02",
+      tag: "AI4SS 国家级刚需",
+      title: "多智能体认知与舆论对抗：攻击外溢至社会信任与知识库",
+      summary: "网络攻击正从“偷数据勒索钱”升级为多智能体协同舆论操纵与知识库认知投毒，传统单条内容审核已经失效。",
+      rows: [
+        { label: "威胁变化", text: "攻击方已能组织**侦察画像 → 多模态定制话术 → 跨平台矩阵分发 → 实时反馈调优**的自动化协同集群，并借外部网页污染企业与机构内部检索智能体的知识库。" },
+        { label: "产业机会", text: "传统敏感词过滤彻底过时，预算正向**跨平台异常协同图谱溯源（如 Graphika）、实时音视频鉴伪（如瑞莱智慧）与内部智能体监督沙箱**迁移。" }
       ]
     },
     {
-      kicker: "热点 03 · 面向人的反社工赛道",
-      title: "反 AI 社工防线与资本标杆",
-      type: "cases",
-      items: [
-        { name: "Adaptive Security", meta: "a16z + OpenAI $146M+", desc: "**OpenAI Startup Fund 网安首投**，用高仿真 CEO 语音克隆与视频伪造演练员工防骗" },
-        { name: "Doppel", meta: "a16z / Bessemer $600M+", desc: "跨社交媒体、域名、电话与暗网自动识别并关停针对高管与品牌的 **AI 仿冒欺诈**" },
-        { name: "Reality Defender", meta: "KPMG 战略入股", desc: "实时多模态音视频深度伪造检测接口，直接嵌入**金融核身、客服中心与政企会议**" },
-        { name: "Cymphony", meta: "红杉领投 $30M", desc: "打通人类员工与 AI 智能体统一的**劳动力权限图谱**，堵住人机交界数据泄密缺口" }
-      ],
-      takeaways: [
-        { label: "商业闭环逻辑", text: "**人类基础失误仍是最大损失源头**，企业本就有刚性年度安全合规培训预算（参考 KnowBe4 46 亿美元私有化），**零底层 IT 改造按人头订阅**，国内企业级市场仍处蓝海。" }
+      num: "03",
+      tag: "关联 A1 · 低摩擦商业蓝海",
+      title: "面向人的反社工防线：OpenAI 基金与 a16z 重仓的隐形现金牛",
+      summary: "人类失误仍是企业最大安全缺口，AI 仿真钓鱼演练与防冒充无需改造底层 IT，直接切入刚性合规培训预算。",
+      rows: [
+        { label: "资本验证", text: "**Adaptive Security**（OpenAI Startup Fund 网安首投 + a16z 融超 1.46 亿美元）用高仿真高管克隆语音/视频演练员工防骗，**Doppel**（估值超 6 亿美元）跨社媒与暗网关停品牌仿冒，**Reality Defender** 获毕马威入股嵌入金融核身。" },
+        { label: "产业机会", text: "欧美大企业原本就有强制安全培训预算（老牌龙头 KnowBe4 曾以 46 亿美元私有化），按人头收年费、上线零摩擦，而**国内企业级反社工仿真演练 SaaS 目前仍是一片蓝海**。" }
       ]
     }
   ],
   sources: [
     { label: "SemiAnalysis: Cybersecurity Monday", url: "https://semianalysis.com/p/cybersecurity-monday-the-covid-moment" },
-    { label: "CIRG Lattice Cryptography Assessment", url: "https://cirg.org/" },
-    { label: "Adaptive Security / Doppel / Cymphony Filings", url: "https://www.adaptivesecurity.com/" },
-    { label: "SandboxAQ / NIST PQC Standards", url: "https://www.sandboxaq.com/" }
+    { label: "CIRG / Cloudflare PQC Assessments (2026-11-30)", url: "https://cirg.org/" },
+    { label: "Adaptive Security / Doppel / Cyera / Chainguard", url: "https://www.crunchbase.com/" }
   ]
 };

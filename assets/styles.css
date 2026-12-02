@@ -5466,6 +5466,104 @@ a.pano-chip:hover {
   }
 }
 
+/* ==================== D2 Two-Pillar Industry Framework Board ==================== */
+.two-pillar-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.pillar-col {
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pillar-col.pillar-left {
+  border-top: 3px solid var(--blue-bright);
+}
+.pillar-col.pillar-right {
+  border-top: 3px solid var(--ink);
+}
+.pillar-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.pillar-code {
+  font: 700 11px/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--blue-bright);
+}
+.pillar-col.pillar-right .pillar-code {
+  color: var(--ink-muted);
+}
+.pillar-head h3 {
+  margin: 0;
+  font: 800 15.5px/1.35 var(--font-sans);
+  color: var(--ink);
+}
+.pillar-head p {
+  margin: 0;
+  font: 400 12.2px/1.45 var(--font-sans);
+  color: var(--ink-muted);
+}
+.pillar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.pillar-node-btn {
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  border: 1px solid var(--line-strong);
+  background: #FAFBFD;
+}
+.pillar-node-btn.active {
+  background: #F4F8FF;
+  border-color: var(--blue-bright);
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.16);
+}
+.pillar-node-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.pillar-step {
+  flex: none;
+  font: 700 10.5px/1.2 var(--font-mono);
+  color: var(--blue-deep);
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+.pillar-col.pillar-right .pillar-step {
+  color: var(--ink);
+  background: var(--bg-soft);
+  border-color: var(--line-strong);
+}
+.bb-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1040px) {
+  .bb-grid.cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .two-pillar-board {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 900px) {
   .spot-grid,
   .bb-grid {

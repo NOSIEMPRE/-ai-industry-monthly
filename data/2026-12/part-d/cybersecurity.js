@@ -53,8 +53,7 @@ window.MONTHLY_DATA.maps.cybersecurity = {
       nodes: [
         {
           title: "网络边界与边缘安全",
-          sub: "防火墙 · SASE · WAF · DDoS 清洗",
-          tag: "传统平台基本盘",
+          sub: "防火墙 · 云安全访问（SASE）· 抗流量攻击",
           lenses: ["legacy", "bigtech", "china"],
           players: [
             { name: "Palo Alto", note: "$320B+", tier: "legacy", hot: true },
@@ -75,8 +74,7 @@ window.MONTHLY_DATA.maps.cybersecurity = {
         },
         {
           title: "终端（EDR）与多云原生（CNAPP）",
-          sub: "轻量终端探针 · 无代理多云防护",
-          tag: "百亿并购主战场",
+          sub: "电脑与服务器防护 · 多云资产风险扫描",
           lenses: ["legacy", "bigtech", "china"],
           players: [
             { name: "CrowdStrike", note: "拟并Zscaler", tier: "legacy", hot: true },
@@ -95,8 +93,7 @@ window.MONTHLY_DATA.maps.cybersecurity = {
         },
         {
           title: "身份认证与特权访问（IAM / NHI）",
-          sub: "人机统一权限 · 凭据轮换 · 防密钥失窃",
-          tag: "智能体核心瓶颈",
+          sub: "员工与智能体统一权限 · API 密钥保管",
           lenses: ["legacy", "bigtech", "ainative", "china"],
           players: [
             { name: "Palo Alto", note: "并CyberArk $21.1B", tier: "legacy", hot: true },
@@ -122,8 +119,7 @@ window.MONTHLY_DATA.maps.cybersecurity = {
       nodes: [
         {
           title: "数据态势与智能体治理（DSPM）",
-          sub: "RAG 敏感数据盘点 · 访问权限管控",
-          tag: "独角兽估值最高",
+          sub: "敏感数据自动盘点 · 智能体读取权限管控",
           lenses: ["ainative", "legacy", "china"],
           players: [
             { name: "Cyera", note: "$12B-$20B/并Oasis", tier: "ainative", hot: true },
@@ -140,8 +136,7 @@ window.MONTHLY_DATA.maps.cybersecurity = {
         },
         {
           title: "零 CVE 供应链与 AI 运行时护栏",
-          sub: "极简容器镜像 · 防提示词注入 · 工具沙箱",
-          tag: "单品加速被收编",
+          sub: "开源软件供应链防投毒 · 大模型运行时护栏",
           lenses: ["ainative", "legacy", "bigtech", "china"],
           players: [
             { name: "Chainguard", note: "$3.5B-$4B", tier: "ainative", hot: true },
@@ -161,8 +156,7 @@ window.MONTHLY_DATA.maps.cybersecurity = {
         },
         {
           title: "算力云隔离、机密计算与 ZDR 审计",
-          sub: "防宿主机逃逸 · TEE · 金丝雀探针核验",
-          tag: "信任链最薄弱环",
+          sub: "多租户算力隔离 · 机密计算 · 零留存核验",
           lenses: ["bigtech", "ainative", "china"],
           players: [
             { name: "Anthropic", note: "并Opaque", tier: "bigtech", hot: true },
@@ -188,7 +182,6 @@ window.MONTHLY_DATA.maps.cybersecurity = {
         {
           title: "白名单漏洞审计与自主渗透",
           sub: "机器速度挖洞 · 持续主动攻击面验证",
-          tag: "2027 预计 $50B+",
           lenses: ["bigtech", "legacy", "ainative", "china"],
           players: [
             { name: "Anthropic", note: "Glasswing", tier: "bigtech", hot: true },
@@ -210,7 +203,6 @@ window.MONTHLY_DATA.maps.cybersecurity = {
         {
           title: "AI SOC 与安全托管运营（MSS）",
           sub: "防御专用基础模型 · 告警自动分诊与闭环",
-          tag: "改写重人力毛利",
           lenses: ["ainative", "legacy", "bigtech", "china"],
           players: [
             { name: "Corma", note: "$1B/红杉NEA", tier: "ainative", hot: true },
@@ -236,8 +228,7 @@ window.MONTHLY_DATA.maps.cybersecurity = {
       nodes: [
         {
           title: "后量子密码（PQC）与量子通信",
-          sub: "密码敏捷性编排 · 芯片 IP · 物理量子专网",
-          tag: "2026 热点拐点",
+          sub: "加密平滑升级软件 · 抗量子芯片 · 物理量子专网",
           lenses: ["ainative", "legacy", "bigtech", "china"],
           players: [
             { name: "SandboxAQ", note: "$300M+", tier: "ainative", hot: true },
@@ -259,7 +250,6 @@ window.MONTHLY_DATA.maps.cybersecurity = {
         {
           title: "反社工、邮件与多模态鉴伪",
           sub: "深度伪造语音/视频演练 · 品牌防冒充 · 实时鉴伪",
-          tag: "硅谷高复购蓝海",
           lenses: ["ainative", "china"],
           players: [
             { name: "Abnormal Security", note: "$5.1B", tier: "ainative", hot: true },

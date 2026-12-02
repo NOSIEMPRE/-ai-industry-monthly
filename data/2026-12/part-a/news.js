@@ -56,8 +56,8 @@ window.MONTHLY_DATA.news = [
     ]
   },
   {
-    id: "a2",
-    code: "A2",
+    id: "a3",
+    code: "A3",
     firstDate: "2026-11-30",
     tags: ["抗量子加密", "基础设施升级"],
     title: "Anthropic 公布抗量子加密研究，引爆全球企业加密平滑升级讨论",
@@ -109,8 +109,8 @@ window.MONTHLY_DATA.news = [
     ]
   },
   {
-    id: "a3",
-    code: "A3",
+    id: "a2",
+    code: "A2",
     firstDate: "2026-11-22",
     tags: ["算力云隐私", "实验室白名单"],
     title: "推理云“零数据留存”承诺失守，前沿实验室加速转向专属安全白名单",

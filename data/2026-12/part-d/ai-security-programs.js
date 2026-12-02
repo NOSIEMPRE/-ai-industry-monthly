@@ -35,20 +35,20 @@ window.MONTHLY_DATA.maps.aiSecurityPrograms = {
     },
     {
       name: "OpenAI · Daybreak",
-      launched: "2026.05",
-      tag: "分级白名单",
-      sub: "GPT-5.5/5.6-Cyber · Codex Security · Blue/Red 分层",
+      launched: "2026.05 / 12.02 升级",
+      tag: "分级白名单 + 云渠道",
+      sub: "GPT-6 / 6.2 Cyber · 登陆 AWS Bedrock · $25M 补贴",
       chips: [
-        { name: "GPT-5.6-Cyber", hot: true },
-        { name: "$1B 防御额度", hot: true },
-        { name: "并 Promptfoo" },
-        { name: "洽 Trail of Bits" }
+        { name: "GPT-6.2 Cyber", hot: true },
+        { name: "AWS Bedrock / $25M", hot: true },
+        { name: "摩根大通标杆" },
+        { name: "并 Promptfoo / 洽 Trail of Bits" }
       ],
       detailItems: [
-        { label: "模型与工具", text: "围绕网安特化模型 **GPT-5.5/5.6-Cyber** 与 **Codex Security** 智能体框架，打通威胁建模、持续代码扫描与自动补丁验证。" },
-        { label: "准入机制", text: "建立 **Trusted Access for Cyber** 分级核验体系：Daybreak Blue 面向广泛防御任务，Daybreak Red 仅限核验机构开展高危红队渗透。" },
-        { label: "伙伴与商业", text: "承诺投入 **10 亿美元模型额度**扶持关键基础设施一线防御者，将收购的 **Promptfoo** 并入企业平台，并洽购 DARPA AIxCC 亚军 **Trail of Bits**。" },
-        { label: "战略意义", text: "以“分级准入 + 生态并购”搭建从红队测试、安全评测到企业级持续防御的完整工具链。" }
+        { label: "模型与工具", text: "12 月 2 日在 AWS re:Invent 推出效率更高的 **GPT-6.2 Cyber**（即将登陆 Bedrock 并开放核验申请），与 **Codex Security** 及 **AWS Continuum** 打通真实路径验洞与自动补丁测试。" },
+        { label: "准入机制", text: "通过 **Trusted Access for Cyber** 分级核验：Daybreak Red（GPT-6 / 6.2 Cyber）限核验机构做授权红队渗透，Daybreak Blue（GPT-6 Sol/Luna）面向日常代码审查与防守核验。" },
+        { label: "伙伴与商业", text: "摩根大通已率先在 Bedrock 上用于红队渗透，OpenAI 另出资最高 **2,500 万美元** AWS 额度补贴七大关键行业（每家上限 5 万美元），联合 AWS 派驻前线工程师（FDE），并购 **Promptfoo**、洽购 **Trail of Bits**。" },
+        { label: "战略意义", text: "借全球最大公有云渠道 + 补贴 + FDE 驻场，率先跑通模型实验室直接切入关键基础设施常态化防御的规模化路径。" }
       ]
     },
     {

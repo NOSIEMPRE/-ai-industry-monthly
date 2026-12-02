@@ -161,5 +161,75 @@ window.MONTHLY_DATA.news = [
         ]
       }
     ]
+  },
+  {
+    id: "a4",
+    code: "A4",
+    firstDate: "2026-12-02",
+    tags: ["OpenAI", "网安大模型", "云安生态"],
+    title: "OpenAI 联手 AWS 推出 GPT-6.2 Cyber，同日英国 AISI 披露两代 Astra 全破最难网络靶场",
+    why: "前沿模型的网络攻防能力在半年内完成从“全军覆没”到“几小时低成本通关”的代际跨越。OpenAI 不再只卖安全接口，而是借 Amazon Bedrock 云渠道、定向补贴与联合驻场工程师，正式把模型实验室推进银行、医疗与能源等关键基础设施的常态化防御体系。",
+    background: "12 月 2 日（北京时间），OpenAI 在 AWS re:Invent 大会上宣布扩大与亚马逊云科技合作，推出新一代网安专用模型 GPT-6.2 Cyber 及最高 2,500 万美元关键行业防御额度。数小时前，英国 AI 安全研究所（UK AISI）同步发布最难企业网络靶场 Zero Energy 的独立测评报告，两件事合力印证了 AI 自主攻防能力的加速拐点。",
+    timeline: [
+      { time: "2026-04", text: "英国 AISI 早期网络靶场 The Last Ones 首次被 Claude Mythos Preview 攻破，在此之前所有公开模型均未能通关。", hot: false },
+      { time: "2026-07", text: "英国 AISI 联合英国国家网络安全中心（NCSC）建成无预设漏洞路径的高难度企业仿真靶场 Zero Energy。OpenAI 当月发布的 **GPT-5.6 Sol** 在 12 次测试中全部失败（中位耗资 251 美元）。", hot: false },
+      { time: "2026-09", text: "OpenAI 发布 **GPT-6 Astra** 并首次自评触及网络安全最高档「Critical」阈值，AISI 后续评测显示其在 11 次完整运行中全部攻破 Zero Energy（中位用时 **42.6 小时**，成本 **429 美元**）。", hot: false },
+      { time: "2026-11 中旬", text: "**GPT-6.2 Astra** 接受 AISI 独立测评（测试时关闭部署护栏）：12 次运行 **100% 攻破**，中位用时压缩至 **15.4 小时**（提速近 3 倍）、中位成本降至 **168 美元**，最快一局仅用 **5 小时 18 分钟、成本约 50 美元**。", hot: true },
+      { time: "2026-12-02", text: "英国 AISI 与 NCSC 正式发布评测报告，确认两代 Astra 在无现成工具下能够自主开展原创安全研究并编写攻击工具，警告企业漏洞修复窗口正从“按天”压缩至“几小时”。", hot: true },
+      { time: "2026-12-02", text: "OpenAI 在 AWS re:Invent 宣布在 **Amazon Bedrock** 开放 Daybreak Red（GPT-6 Cyber）与 Blue（GPT-6 Sol/Luna），剧透效率更高的 **GPT-6.2 Cyber** 即将上线并开放核验申请，摩根大通已率先用于红队渗透，OpenAI 同步出资最高 **2,500 万美元**补贴七大关键行业（每家上限 5 万美元），打通 **AWS Continuum** 自动验洞补丁并派驻联合前线工程师（FDE）。", hot: true }
+    ],
+    factSources: [
+      { label: "OpenAI × AWS re:Invent 官方公告 (2026-12-02)", url: "https://openai.com/index/openai-aws-reinvent-2026" },
+      { label: "英国 AISI Zero Energy 测评报告 (2026-12-02)", url: "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date" },
+      { label: "英国 NCSC 副 CTO 预警长文 (2026-12-02)", url: "https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response" },
+      { label: "AI 前沿动态追踪 (s33 / s42)", url: "https://ai-daily.ihainan.me/2026-12-02.html#s33" },
+      { label: "新智元报道汇总", url: "https://mp.weixin.qq.com/s/dFcANuE45GPGLjaV2H1gzw" }
+    ],
+    debateChain: {
+      title: "从能力红线到商业卡位：GPT-6.2 Cyber 释放的三大产业信号",
+      dimensions: [
+        { label: "单代模型即跨过“自主实战”临界点", detail: "同样是无预设路径的多层隔离企业内网，7 月的 GPT-5.6 全部失败，11 月的 GPT-6.2 Astra 在关闭护栏下 12 战全胜且最快仅花 5 小时与 50 美元。英国 AISI 明确指出，这是单机断网下的能力下限，且开源模型通常仅落后闭源 4 至 6 个月，2027 年开放生态大概率出现同级能力。" },
+        { label: "前沿实验室借顶级云通道切入企业防御主战场", detail: "OpenAI 把 Daybreak 红蓝双线搬上 Amazon Bedrock，并用 2,500 万美元补贴换取与医疗、金融、能源、通信、交通、水务和食品七大行业安全团队做联合工作坊与 FDE 驻场，本质上是用“云渠道 + 补贴 + 工程嵌入”加速锁定财富 500 强级长期安全预算（摩根大通已成首批标杆）。" },
+        { label: "从“帮发现漏洞”升级为“云端验洞 + 自动补丁闭环”", detail: "将 AWS Continuum 与 Daybreak / Codex 打通，先结合真实云网络路径排出真正可被击穿的高危漏洞，再直接交由编码智能体改代码、测补丁，标志着 AI 安全产品正从告警提示走向端到端自动修补交付。" }
+      ]
+    },
+    commentaries: [
+      {
+        type: "report",
+        author: "英国 AI 安全研究所（UK AISI）",
+        date: "2026-12-02",
+        title: "模型首次在靶场自主开展原创安全研究，但须区分关护栏测试与公开部署",
+        url: "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+        stance: "neutral",
+        points: [
+          "AISI 指出，两代 Astra 面对无预设漏洞的隔离网络能够自己提假设、做实验并现场编写工具，印证其已达到 OpenAI **「Critical」最高危网络能力阈值**。",
+          "报告同时客观提示局限：评测刻意关闭了部署护栏、靶场无实时安全值守且存在一处配置失误让模型开局接触到内网入口，因此**不代表普通公众调用商用 API 就能直接复现**。"
+        ]
+      },
+      {
+        type: "blog",
+        author: "Peter Haigh（英国国家网络安全中心 NCSC 副 CTO）",
+        date: "2026-12-02",
+        title: "防御窗口正被压缩到以小时计，开源追赶让时间倒计时加速",
+        url: "https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response",
+        stance: "bear",
+        points: [
+          "Peter Haigh 警告，对照企业当前的常规防护水位，前沿模型自主攻破现实企业网络已具有高度现实可能性，**漏洞修补节奏不能再按天拖延，必须压缩至几小时内**。",
+          "叠加 AISI 追踪到开源模型仅落后闭源 **4 至 6 个月**，2027 年低门槛高强度自主攻击扩散前，关键基础设施必须尽早引入 AI 自动化防御。"
+        ]
+      },
+      {
+        type: "report",
+        author: "OpenAI × AWS 联合商业落地",
+        date: "2026-12-02",
+        title: "用 2,500 万美元补贴与 FDE 驻场，打通云原生 AI 防御商业闭环",
+        url: "https://openai.com/index/openai-aws-reinvent-2026",
+        stance: "bull",
+        points: [
+          "OpenAI 披露其模型登陆 Amazon Bedrock 不足半年即成为该平台增速最快的提供方，此次把 **Daybreak 红蓝双线**与 **GPT-6.2 Cyber** 搬上 Bedrock，直接触达 AWS 庞大政企存量客户。",
+          "通过**双审工作坊 + 每家 5 万美元额度 + AWS/OpenAI 联合前线工程师（FDE）驻场**，双方正将高门槛的前沿模型防御包装成大企业可直接落地的云原生方案。"
+        ]
+      }
+    ]
   }
 ];

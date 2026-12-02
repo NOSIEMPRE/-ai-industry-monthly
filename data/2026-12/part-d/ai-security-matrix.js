@@ -185,7 +185,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
   spotlightsCards: [
     {
       num: "01",
-      tag: "基础设施升级",
+      tag: "",
       title: "抗量子加密升级：纯软件全网替换（PQC）vs 物理专网（QKD）",
       summary: "两条完全不同的产业路线：欧美押注全网纯软件平滑替换与算法热切换编排，中国兼具信创周期与物理量子骨干网。",
       rows: [
@@ -195,7 +195,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
     },
     {
       num: "02",
-      tag: "AI4SS 国家级刚需",
+      tag: "",
       title: "多智能体认知与舆论对抗：攻击外溢至社会信任与知识库",
       summary: "网络攻击正从窃取数据与勒索赎金，升级为多智能体协同舆论操纵与知识库认知投毒，传统单条内容审核已经失效。",
       rows: [
@@ -205,7 +205,7 @@ window.MONTHLY_DATA.maps.aiSecurityMatrix = {
     },
     {
       num: "03",
-      tag: "高复购商业蓝海",
+      tag: "",
       title: "面向人的反社工防线：OpenAI 基金与 a16z 重仓的高复购蓝海",
       summary: "人类失误仍是企业最大安全缺口，AI 仿真钓鱼演练与防冒充无需改造底层 IT，直接切入刚性合规培训预算。",
       rows: [

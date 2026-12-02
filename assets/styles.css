@@ -8,9 +8,12 @@
   --bg-grid: rgba(10, 15, 28, 0.045);
   --surface: #FFFFFF;
   --surface-soft: #F3F6FA;
+  --bg-soft: #F3F6FA;
+  --bg-subtle: #F8FAFC;
   --ink: #0A0F1C;
   --ink-secondary: #334155;
   --muted: #64748B;
+  --ink-muted: #64748B;
   --line: #E2E7F0;
   --line-strong: #C5CEDE;
   --blue: #1D4ED8;
@@ -30,6 +33,7 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --font-display: "Inter", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: "Noto Sans SC", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-sans: "Noto Sans SC", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
   color-scheme: light;
 }
@@ -5599,7 +5603,8 @@ a.pano-chip:hover {
 }
 .bb-title {
   margin: 0;
-  font: 800 14.8px/1.36 var(--font-sans);
+  font: 800 15.5px/1.38 var(--font-display);
+  letter-spacing: -0.015em;
   color: var(--ink);
 }
 .bb-rows {

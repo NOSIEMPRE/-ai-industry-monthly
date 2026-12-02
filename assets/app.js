@@ -1707,7 +1707,7 @@
           '<div class="bb-card-head">' +
             '<span class="bb-num">' + esc(item.num) + "</span>" +
             '<div class="acc-head-right">' +
-              '<span class="bb-tag">' + esc(item.tag) + "</span>" +
+              (item.tag ? '<span class="bb-tag">' + esc(item.tag) + "</span>" : "") +
               '<span class="acc-toggle-pill"><span class="acc-toggle-text">展开</span><span class="acc-chevron" aria-hidden="true">▾</span></span>' +
             "</div>" +
           "</div>" +
@@ -1805,10 +1805,13 @@
             return '<span class="cyber-chip' + (ch.hot ? " hot" : "") + '">' + esc(ch.name) + "</span>";
           })
           .join("");
+        var metaTag = pr.launched
+          ? (pr.tag ? esc(pr.launched) + " · " + esc(pr.tag) : esc(pr.launched))
+          : (pr.tag ? esc(pr.tag) : "");
         return (
           '<button type="button" class="compute-node-btn prog-node-btn' + (idx === 0 ? " active" : "") + '" data-prog-idx="' + idx + '">' +
-            '<div class="cn-top"><span class="cn-title">' + esc(pr.name) + '</span><span class="cn-tag">' + esc(pr.launched) + " · " + esc(pr.tag) + "</span></div>" +
-            '<div class="cn-sub">' + esc(pr.sub) + "</div>" +
+            '<div class="cn-top"><span class="cn-title">' + esc(pr.name) + "</span>" + (metaTag ? '<span class="cn-tag">' + metaTag + "</span>" : "") + "</div>" +
+            (pr.sub ? '<div class="cn-sub">' + esc(pr.sub) + "</div>" : "") +
             '<div class="cyber-players">' + chipsHtml + "</div>" +
           "</button>"
         );

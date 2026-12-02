@@ -19,12 +19,12 @@ window.MONTHLY_DATA.maps.aiSecurityPrograms = {
     {
       name: "Anthropic · Project Glasswing",
       launched: "2026.04",
-      tag: "闭源直供标杆",
-      sub: "受限未公开 Claude Mythos · 跨行业白名单邀请",
+      tag: "",
+      sub: "跨行业白名单邀请制，直签大企业年度防御合约",
       chips: [
         { name: "Claude Mythos", hot: true },
         { name: "AWS GovCloud" },
-        { name: "并 Opaque Systems" }
+        { name: "Opaque Systems" }
       ],
       detailItems: [
         { label: "模型与工具", text: "采用受限未公开发布的前沿模型 **Claude Mythos** 开展零日漏洞深度审计，并结合收购的 **Opaque Systems** 提供可信执行环境（TEE）机密推理。" },
@@ -35,31 +35,30 @@ window.MONTHLY_DATA.maps.aiSecurityPrograms = {
     },
     {
       name: "OpenAI · Daybreak",
-      launched: "2026.05 / 12.02 升级",
-      tag: "分级白名单 + 云渠道",
-      sub: "GPT-6 / 6.2 Cyber · 登陆 AWS Bedrock · $25M 补贴",
+      launched: "2026.05 / 12.02",
+      tag: "",
+      sub: "分级红蓝白名单，借公有云渠道与补贴切入关键行业",
       chips: [
         { name: "GPT-6.2 Cyber", hot: true },
-        { name: "AWS Bedrock / $25M", hot: true },
-        { name: "摩根大通标杆" },
-        { name: "并 Promptfoo / 洽 Trail of Bits" }
+        { name: "Amazon Bedrock", hot: true },
+        { name: "Promptfoo" }
       ],
       detailItems: [
         { label: "模型与工具", text: "基于同期旗舰架构微调的标准化网安专用变体 **GPT-6 / 6.2 Cyber**（非公开通用版，亦非单一客户私定），12 月 2 日联手 AWS 打通 **Codex Security** 与 **AWS Continuum** 自动验洞补丁闭环。" },
         { label: "准入机制", text: "**Project Daybreak** 分红蓝双轨交付：Daybreak Blue 跑放宽防守拒答的通用线模型（GPT-6 Sol/Luna）做日常代码审计，Daybreak Red 经严格核验开放专用版 GPT-6 / 6.2 Cyber 做授权红队渗透。" },
         { label: "伙伴与商业", text: "双线登陆 **Amazon Bedrock**，摩根大通率先用于红队渗透，OpenAI 另出资最高 **2,500 万美元** AWS 额度补贴七大关键行业（每家上限 5 万美元），联合 AWS 派驻前线工程师（FDE），并购 **Promptfoo**、洽购 **Trail of Bits**。" },
-        { label: "战略意义", text: "借全球最大公有云渠道 + 补贴 + FDE 驻场，率先跑通模型实验室直接切入关键基础设施常态化防御的规模化路径。" }
+        { label: "战略意义", text: "借全球最大公有云渠道、定向补贴与 FDE 驻场，率先跑通模型实验室直接切入关键基础设施常态化防御的规模化路径。" }
       ]
     },
     {
       name: "Google DeepMind · Fairwind",
       launched: "2026 年底",
-      tag: "云安一体闭环",
-      sub: "特化 Gemini · CodeMender 自动修补 · Big Sleep 挖洞",
+      tag: "",
+      sub: "定向邀请关基团队，联动多云安全与威胁情报闭环",
       chips: [
         { name: "CodeMender", hot: true },
         { name: "Big Sleep" },
-        { name: "联动 Wiz / Mandiant" }
+        { name: "Wiz / Mandiant" }
       ],
       detailItems: [
         { label: "模型与工具", text: "整合网安特化 **Gemini 模型**、自动发现测试并安全修补漏洞的 **CodeMender** 智能体，以及源自 Project Zero 体系的 **Big Sleep** 漏洞发现系统。" },
@@ -75,7 +74,7 @@ window.MONTHLY_DATA.maps.aiSecurityPrograms = {
     {
       num: "01",
       title: "美国 DARPA AIxCC（AI 网络挑战赛）",
-      tag: "$29.5M · 自主攻防开源",
+      tag: "",
       summary: "2,950 万美元悬赏全自主漏洞发现与修补系统（CRS），决赛开源方案直接催化 OpenAI 洽购亚军。",
       rows: [
         { label: "核心机制", text: "历时两年、总奖金 **2,950 万美元**，要求参赛团队打造全自主**网络推理系统（CRS）**，在无人工干预下自动发现并修补关键开源基础设施漏洞。" },
@@ -85,7 +84,7 @@ window.MONTHLY_DATA.maps.aiSecurityPrograms = {
     {
       num: "02",
       title: "美国 NIST CAISI 与英国 UK AISI",
-      tag: "国家级前置红队闸口",
+      tag: "",
       summary: "英国更名为 AI Security Institute，美英监管从泛伦理对齐转向国家级网络攻击与生化红队评测。",
       rows: [
         { label: "机制演进", text: "英国于 2025 年初正式将 AI 安全研究所更名为 **AI Security Institute（UK AISI）**，与美国商务部旗下 **NIST CAISI** 协同，对前沿模型上线前执行自主网络攻击与生化（CBRN）强制红队评测。" },
@@ -95,7 +94,7 @@ window.MONTHLY_DATA.maps.aiSecurityPrograms = {
     {
       num: "03",
       title: "攻防错位：通用护栏反噬一线防御者",
-      tag: "白名单兴起的直接动因",
+      tag: "",
       summary: "Hugging Face 遭攻击排查日志反遭 Claude 通用护栏拒答，倒逼公开严控加核验放宽成为行业共识。",
       rows: [
         { label: "现实案例", text: "Hugging Face 遭 700 个智能体攻击并急需用 Claude Opus 4.8 排查日志时，反遭通用安全护栏 **API 拒答**，SemiAnalysis 团队加固集群隔离时亦屡屡碰壁。" },
@@ -105,11 +104,11 @@ window.MONTHLY_DATA.maps.aiSecurityPrograms = {
     {
       num: "04",
       title: "中国现状与机制补位建议",
-      tag: "TC260 / CNCERT / 开源白名单",
+      tag: "",
       summary: "国产开源模型攻防已达第一梯队，亟需建立分级防御白名单与常态化自主修补众测平台。",
       rows: [
         { label: "现状落差", text: "国内 **TC260** 与监管体系已建起大模型合规与内容安全基准，但国产开源模型（DeepSeek / GLM / Qwen / Kimi）攻防能力进入全球第一梯队的同时，**缺乏国家级受信任防御者白名单与类 AIxCC 自主修补众测机制**。" },
-        { label: "落地路径", text: "建议由国家级科研院所牵头，联合头部模型实验室与金融/能源/电信关键基础设施单位，建立**分级身份核验防御白名单（对标 Daybreak Blue/Red）**与国产基础软件常态化自主漏洞修补演练平台。" }
+        { label: "落地路径", text: "建议由国家级科研院所牵头，联合头部模型实验室与金融、能源、电信关键基础设施单位，建立**分级身份核验防御白名单（对标 Daybreak Blue/Red）**与国产基础软件常态化自主漏洞修补演练平台。" }
       ]
     }
   ],

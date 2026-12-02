@@ -5372,22 +5372,35 @@ a.pano-chip:hover {
   align-items: center;
   gap: 8px;
 }
-.acc-chevron {
+.acc-toggle-pill {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
+  gap: 4px;
+  padding: 2px 7px 2px 8px;
+  border-radius: 999px;
   background: var(--bg-soft);
+  border: 1px solid var(--line);
+  font: 600 11px/1.2 var(--font-sans);
   color: var(--ink-secondary);
-  font-size: 12px;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, color 0.18s ease;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.acc-card:hover .acc-toggle-pill {
+  border-color: #93C5FD;
+  color: var(--blue-deep);
+}
+.acc-card.is-open .acc-toggle-pill {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: var(--blue-bright);
+}
+.acc-chevron {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .acc-card.is-open .acc-chevron {
   transform: rotate(180deg);
-  background: #EFF6FF;
-  color: var(--blue-bright);
 }
 .acc-summary {
   margin: 0;
@@ -5397,13 +5410,20 @@ a.pano-chip:hover {
 .acc-body {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .acc-card.is-open .acc-body {
   grid-template-rows: 1fr;
 }
 .acc-body-inner {
   overflow: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.acc-card.is-open .acc-body-inner {
+  opacity: 1;
+  transform: translateY(0);
 }
 .acc-card .bb-rows {
   padding: 12px 17px 16px;
@@ -5466,7 +5486,44 @@ a.pano-chip:hover {
   }
 }
 
-/* ==================== D2 Two-Pillar Industry Framework Board ==================== */
+/* ==================== D1 Industry Primer Strip & D2 Two-Pillar Board ==================== */
+.primer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.primer-card {
+  background: #FAFBFD;
+  border: 1px solid var(--line-strong);
+  border-left: 2.5px solid var(--ink);
+  border-radius: 2px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.primer-kicker {
+  font: 700 10.5px/1.2 var(--font-mono);
+  color: var(--blue-bright);
+  letter-spacing: 0.02em;
+}
+.primer-card h4 {
+  margin: 0;
+  font: 800 13.6px/1.36 var(--font-sans);
+  color: var(--ink);
+}
+.primer-card p {
+  margin: 0;
+  font: 400 12.4px/1.55 var(--font-sans);
+  color: var(--ink-secondary);
+}
+@media (max-width: 960px) {
+  .primer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .two-pillar-board {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

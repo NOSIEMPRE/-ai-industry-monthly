@@ -2,13 +2,52 @@ window.MONTHLY_DATA = window.MONTHLY_DATA || {};
 window.MONTHLY_DATA.maps = window.MONTHLY_DATA.maps || {};
 
 window.MONTHLY_DATA.maps.aiSecurityMatrix = {
-  id: "d2",
-  code: "D2",
+  id: "d1",
+  code: "D1",
   layout: "twoPillar",
-  navTitle: "AI 安全产业版图与增量方向",
-  eyebrowTags: ["产业框架"],
-  title: "AI 安全产业版图与增量方向",
+  navTitle: "网安产业解读与核心框架",
+  eyebrowTags: ["产业背景与框架"],
+  title: "AI 网络安全产业解读与核心框架",
   thesis: "AI 正在从两条主线重塑网络安全产业：**一条是“保护 AI 与社会”**（从模型与算力底座，一路延伸到企业智能体与社会认知安全），**另一条是“用 AI 重构传统网安”**（用自动化攻防与托管运营替代高人力外包）。商业化机会集中在企业权限管控与运营提效，国家级与院所机会集中在科研沙箱、抗量子升级与认知对抗。",
+  valueHighlights: [
+    {
+      label: "全球网安市场规模（2026E）",
+      value: "$240B+",
+      note: "Gartner 预计全球安全支出 **2,400–2,475 亿美元**（软件占过半），IDC 预计中国市场破 **800 亿元人民币**"
+    },
+    {
+      label: "模型实验室防御新增收入（2027E）",
+      value: "$50B+",
+      note: "SemiAnalysis 测算前沿模型防御商业化年化新增收入，大企业单笔年约已达**千万至上亿美元**"
+    },
+    {
+      label: "AI 攻击 vs 复盘成本（Hugging Face 案例）",
+      value: "$12.3K vs $400K",
+      note: "SemiAnalysis 测算，开源模型自建算力复现 700 智能体攻击仅花 **1.23 万美元**，评估机构 METR 事后翻查日志复盘耗 **40 万美元**"
+    },
+    {
+      label: "2026 头部并购规模",
+      value: "$43.9B / $32B",
+      note: "CrowdStrike 拟 **439 亿美元**收购 Zscaler，Google **320 亿美元**收购 Wiz，Palo Alto **211 亿美元**收购 CyberArk"
+    }
+  ],
+  industryPrimer: [
+    {
+      kicker: "产业解读 01 · 盈利模式",
+      title: "海外靠高毛利软件订阅，国内正摆脱重人力与硬件盒",
+      text: "海外网安龙头以**高留存年度订阅（ARR）**为主，靠平台捆绑撑起千亿美元市值，而国内过去偏重一次性硬件设备与驻场项目交付，引入 **AI 托管运营（MSS）**与纯软件产品是拉升盈利质量的核心拐点。"
+    },
+    {
+      kicker: "产业解读 02 · 预算迁移",
+      title: "安全从“合规固定成本”升级为“业务连续性刚需”",
+      text: "AI 把自动化漏洞挖掘与攻击成本压低一个数量级，企业新增安全预算不再流向传统边界防火墙，而是集中涌向**智能体数据权限、零漏洞供应链、自主攻防与反社工**四大增量软件环节。"
+    },
+    {
+      kicker: "产业解读 03 · 格局分化",
+      title: "传统平台收编、大模型直供、独立初创抢占增量层",
+      text: "**传统超级平台**借百亿美元并购把分散单品压成模块，**云巨头与前沿模型实验室**沿云底座和顶配模型向下直供高端防御，**独立 AI 原生初创**唯有切入传统巨头尚未做透的增量层才能守住高估值。"
+    }
+  ],
   lenses: [
     { key: "all", label: "全览视图" },
     { key: "commercial", label: "商业化高增长" },

@@ -2,34 +2,12 @@ window.MONTHLY_DATA = window.MONTHLY_DATA || {};
 window.MONTHLY_DATA.maps = window.MONTHLY_DATA.maps || {};
 
 window.MONTHLY_DATA.maps.cybersecurity = {
-  id: "d1",
-  code: "D1",
+  id: "d2",
+  code: "D2",
   navTitle: "AI 网络安全产业图谱",
-  eyebrowTags: ["产业图谱"],
+  eyebrowTags: ["产业图谱 · Mapping"],
   title: "AI 网络安全产业图谱",
   thesis: "AI 攻防把网络安全从合规成本推向生存刚需：**传统超级平台正借巨额并购把单品压成全栈模块**，**云巨头与前沿模型实验室沿算力与模型能力向下渗透**，独立初创唯有占据数据权限、零漏洞供应链与自主攻防等增量软件层才能守住高估值。",
-  valueHighlights: [
-    {
-      label: "全球网安市场规模（2026E）",
-      value: "$240B+",
-      note: "Gartner 预计全球安全支出 **2,400–2,475 亿美元**（软件占过半），IDC 预计中国市场破 **800 亿元人民币**"
-    },
-    {
-      label: "模型实验室防御新增收入（2027E）",
-      value: "$50B+",
-      note: "SemiAnalysis 测算前沿模型防御商业化年化新增收入，大企业单笔年约已达**千万至上亿美元**"
-    },
-    {
-      label: "AI 攻击 vs 复盘成本（Hugging Face 案例）",
-      value: "$12.3K vs $400K",
-      note: "SemiAnalysis 测算，开源模型自建算力复现 700 智能体攻击仅花 **1.23 万美元**，评估机构 METR 事后翻查日志复盘耗 **40 万美元**"
-    },
-    {
-      label: "2026 头部并购规模",
-      value: "$43.9B / $32B",
-      note: "CrowdStrike 拟 **439 亿美元**收购 Zscaler，Google **320 亿美元**收购 Wiz，Palo Alto **211 亿美元**收购 CyberArk"
-    }
-  ],
   chipFilter: true,
   regionFilter: true,
   enableProfiles: true,

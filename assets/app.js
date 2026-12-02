@@ -1373,6 +1373,38 @@
       })
       .join("");
 
+    var valueStripHtml = cm.valueHighlights && cm.valueHighlights.length
+      ? '<div class="value-anchor-grid reveal d1">' +
+          cm.valueHighlights
+            .map(function (vh) {
+              return (
+                '<div class="value-anchor-card">' +
+                  '<div class="va-label">' + esc(vh.label) + "</div>" +
+                  '<strong class="va-val">' + esc(vh.value) + "</strong>" +
+                  '<p class="va-note">' + renderInline(vh.note) + "</p>" +
+                "</div>"
+              );
+            })
+            .join("") +
+        "</div>"
+      : "";
+
+    var primerStripHtml = cm.industryPrimer && cm.industryPrimer.length
+      ? '<div class="primer-grid reveal d1">' +
+          cm.industryPrimer
+            .map(function (pr) {
+              return (
+                '<div class="primer-card">' +
+                  '<span class="primer-kicker">' + esc(pr.kicker) + "</span>" +
+                  '<h4>' + esc(pr.title) + "</h4>" +
+                  "<p>" + renderInline(pr.text) + "</p>" +
+                "</div>"
+              );
+            })
+            .join("") +
+        "</div>"
+      : "";
+
     return (
       '<section class="screen" id="' + esc(cm.id) + '" data-chain-map="' + esc(regKey) + '" data-nav-group="D 产业图谱" data-nav-code="' + esc(cm.code) + '" data-nav-title="' + esc(cm.navTitle || cm.title) + '">' +
         '<div class="wrap">' +
@@ -1382,7 +1414,9 @@
           "</div>" +
           '<h2 class="slide-title reveal"><span>' + esc(cm.title) + "</span></h2>" +
           renderVerdict(cm.thesis, "核心判断") +
-          '<div class="two-pillar-board reveal d1" data-chain-stages>' + pillarsHtml + "</div>" +
+          valueStripHtml +
+          primerStripHtml +
+          '<div class="two-pillar-board reveal d2" data-chain-stages>' + pillarsHtml + "</div>" +
           '<div class="compute-inspector is-full reveal d2" data-chain-inspector>' +
             '<div class="inspector-left">' +
               '<div class="inspector-kicker" data-inspector-kicker>' + esc(firstPillar.code) + " · " + esc(firstPillar.title) + " / " + esc(firstNode.title) + "</div>" +
@@ -1577,7 +1611,7 @@
   }
 
   function renderCollapsibleCard(item, idx, extraAttrs) {
-    var isOpen = idx === 0;
+    var isOpen = false;
     var rowsHtml = (item.rows || [])
       .map(function (rw) {
         return (
@@ -1589,13 +1623,13 @@
       })
       .join("");
     return (
-      '<article class="bb-card acc-card' + (isOpen ? " is-open" : "") + '"' + (extraAttrs || "") + ">" +
-        '<button type="button" class="acc-trigger" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
+      '<article class="bb-card acc-card"' + (extraAttrs || "") + ">" +
+        '<button type="button" class="acc-trigger" aria-expanded="false">' +
           '<div class="bb-card-head">' +
             '<span class="bb-num">' + esc(item.num) + "</span>" +
             '<div class="acc-head-right">' +
               '<span class="bb-tag">' + esc(item.tag) + "</span>" +
-              '<span class="acc-chevron" aria-hidden="true">▾</span>' +
+              '<span class="acc-toggle-pill"><span class="acc-toggle-text">展开</span><span class="acc-chevron" aria-hidden="true">▾</span></span>' +
             "</div>" +
           "</div>" +
           '<h3 class="bb-title">' + esc(item.title) + "</h3>" +
@@ -1861,14 +1895,14 @@
   var dealsChinaHtml = renderDealsTableSlide("china", "中国", false);
   var partCHtml = fundingOverviewHtml + macroHtml + dealsUsHtml + dealsChinaHtml;
   var panoramaHtml = renderPanoramaMap();
-  var cybersecurityHtml = renderChainMapSlide(data.maps && data.maps.cybersecurity, "cybersecurity");
   var aiSecMatrixHtml = renderChainMapSlide(data.maps && data.maps.aiSecurityMatrix, "aiSecurityMatrix");
-  var aiSecBigBetsHtml = renderSecurityBigBetsSlide(data.maps && data.maps.aiSecurityBigBets);
+  var cybersecurityHtml = renderChainMapSlide(data.maps && data.maps.cybersecurity, "cybersecurity");
   var aiSecProgramsHtml = renderSecurityProgramsSlide(data.maps && data.maps.aiSecurityPrograms);
+  var aiSecBigBetsHtml = renderSecurityBigBetsSlide(data.maps && data.maps.aiSecurityBigBets);
   var computeHtml = renderComputeMap();
   var embodiedHtml = renderEmbodiedMap();
   var embodiedCasesHtml = renderEmbodiedCases();
-  var partDHtml = panoramaHtml + cybersecurityHtml + aiSecMatrixHtml + aiSecBigBetsHtml + aiSecProgramsHtml + computeHtml + embodiedHtml + embodiedCasesHtml + extraMapsHtml;
+  var partDHtml = panoramaHtml + aiSecMatrixHtml + cybersecurityHtml + aiSecProgramsHtml + aiSecBigBetsHtml + computeHtml + embodiedHtml + embodiedCasesHtml + extraMapsHtml;
   var topicsHtml = renderTopicsSlide();
 
   var firstCId = (data.funding && data.funding.overview && data.funding.overview.id)
@@ -1877,8 +1911,9 @@
     || (data.funding && data.funding.china && data.funding.china.deals && data.funding.china.deals.length && data.funding.china.id)
     || "";
   var firstDId = (data.maps && data.maps.panorama && data.maps.panorama.id)
-    || (data.maps && data.maps.cybersecurity && data.maps.cybersecurity.id)
     || (data.maps && data.maps.aiSecurityMatrix && data.maps.aiSecurityMatrix.id)
+    || (data.maps && data.maps.cybersecurity && data.maps.cybersecurity.id)
+    || (data.maps && data.maps.aiSecurityPrograms && data.maps.aiSecurityPrograms.id)
     || (data.maps && data.maps.aiSecurityBigBets && data.maps.aiSecurityBigBets.id)
     || (data.maps && data.maps.compute && data.maps.compute.id)
     || (data.maps && data.maps.embodied && data.maps.embodied.id)
@@ -2582,12 +2617,20 @@
       allBtn.textContent = allOpen ? "收起全部" : "展开全部";
     }
 
+    function syncCardState(card, open) {
+      card.classList.toggle("is-open", open);
+      var t = card.querySelector(".acc-trigger");
+      if (t) t.setAttribute("aria-expanded", open ? "true" : "false");
+      var txt = card.querySelector(".acc-toggle-text");
+      if (txt) txt.textContent = open ? "收起" : "展开";
+    }
+
     cards.forEach(function (card) {
       var trig = card.querySelector(".acc-trigger");
       if (!trig) return;
       trig.addEventListener("click", function () {
-        var open = card.classList.toggle("is-open");
-        trig.setAttribute("aria-expanded", open ? "true" : "false");
+        var next = !card.classList.contains("is-open");
+        syncCardState(card, next);
         syncAllBtn();
       });
     });
@@ -2597,11 +2640,7 @@
       allBtn.addEventListener("click", function () {
         var allOpen = cards.every(function (c) { return c.classList.contains("is-open"); });
         var next = !allOpen;
-        cards.forEach(function (c) {
-          c.classList.toggle("is-open", next);
-          var t = c.querySelector(".acc-trigger");
-          if (t) t.setAttribute("aria-expanded", next ? "true" : "false");
-        });
+        cards.forEach(function (c) { syncCardState(c, next); });
         syncAllBtn();
       });
     }
@@ -3494,6 +3533,7 @@
     ".migration-card p",
     ".inclusion-bar p",
     ".va-note",
+    ".primer-card p",
     ".spot-table td",
     ".spot-takeaway-text",
     ".spot-step p",

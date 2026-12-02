@@ -2,8 +2,8 @@ window.MONTHLY_DATA = window.MONTHLY_DATA || {};
 window.MONTHLY_DATA.maps = window.MONTHLY_DATA.maps || {};
 
 window.MONTHLY_DATA.maps.aiSecurityBigBets = {
-  id: "d3",
-  code: "D3",
+  id: "d4",
+  code: "D4",
   navTitle: "中美对照与四大 Big Bet",
   eyebrowTags: ["专题研判 · 中美对照"],
   title: "中美布局对照与四大产业 Big Bet",

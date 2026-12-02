@@ -2,8 +2,8 @@ window.MONTHLY_DATA = window.MONTHLY_DATA || {};
 window.MONTHLY_DATA.maps = window.MONTHLY_DATA.maps || {};
 
 window.MONTHLY_DATA.maps.aiSecurityPrograms = {
-  id: "d4",
-  code: "D4",
+  id: "d3",
+  code: "D3",
   navTitle: "前沿实验室与国家级安全计划",
   eyebrowTags: ["专题研判 · 专属计划"],
   title: "前沿实验室与国家级安全计划",

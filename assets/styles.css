@@ -4759,11 +4759,12 @@ a.pano-chip:hover {
 .issue-tabs {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 999px;
-  background: var(--bg-soft);
-  border: 1px solid var(--line-strong);
+  gap: 0;
+  padding: 0;
+  border-radius: 2px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--ink);
+  overflow: hidden;
   flex-shrink: 0;
 }
 .issue-tab {
@@ -4772,16 +4773,20 @@ a.pano-chip:hover {
   justify-content: center;
   height: 24px;
   padding: 0 10px;
-  border-radius: 999px;
-  font: 600 11.5px/1 var(--font-mono);
+  border-radius: 0;
+  border-right: 1px solid var(--line-strong);
+  font: 700 11.5px/1 var(--font-mono);
   color: var(--ink-muted);
   text-decoration: none;
-  transition: background 0.16s ease, color 0.16s ease;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease);
   white-space: nowrap;
 }
+.issue-tab:last-child {
+  border-right: 0;
+}
 .issue-tab:hover {
-  color: var(--ink);
-  background: rgba(15, 23, 42, 0.06);
+  color: var(--blue-bright);
+  background: var(--blue-soft);
 }
 .issue-tab.active {
   background: var(--ink);

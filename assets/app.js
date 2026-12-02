@@ -15,16 +15,21 @@
   (function syncIssueChrome() {
     var issueCode = (data.meta && data.meta.issueCode) || "";
     var activeIssueId = window.MONTHLY_ACTIVE_ISSUE || (issueCode ? issueCode.replace(".", "-") : "");
+    var issues = window.MONTHLY_ISSUES;
+    var hasIssueTabs = Boolean(issues && issues.length >= 2);
     if (issueCode) {
       document.title = ((data.meta && data.meta.title) || "AI 产业月度研讨") + " · " + issueCode;
       var brandSpan = document.querySelector(".brand-pill span:last-child");
-      if (brandSpan) brandSpan.textContent = ((data.meta && data.meta.title) || "AI 产业月度研讨") + " · " + issueCode;
+      if (brandSpan) {
+        brandSpan.textContent = hasIssueTabs
+          ? ((data.meta && data.meta.title) || "AI 产业月度研讨")
+          : (((data.meta && data.meta.title) || "AI 产业月度研讨") + " · " + issueCode);
+      }
       var drawerHeadTitle = document.querySelector(".drawer-head-title");
       if (drawerHeadTitle) drawerHeadTitle.textContent = "INDEX · " + issueCode;
     }
 
-    var issues = window.MONTHLY_ISSUES;
-    if (!issues || issues.length < 2) return;
+    if (!hasIssueTabs) return;
 
     function buildIssueHref(issueId) {
       var nextParams = new URLSearchParams(window.location.search || "");

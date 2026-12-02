@@ -74,7 +74,7 @@ window.MONTHLY_DATA.news = [
         {
           label: "对国内网安盈利模式的启示",
           points: [
-            "海外龙头靠高留存软件订阅（ARR）撑起千亿美元市值，国内仍偏重硬件盒与驻场项目交付。",
+            "海外龙头靠高留存软件订阅（ARR）撑起千亿美元市值，国内仍偏重一次性硬件设备与驻场项目交付。",
             "借助 **AI 安全托管运营（MSS）**与纯软件产品转型是拉升毛利的关键。"
           ]
         }
@@ -144,7 +144,7 @@ window.MONTHLY_DATA.news = [
       { time: "2026-04", text: "Anthropic 推出 **Project Glasswing**（受限模型 Claude Mythos），随后 OpenAI 推出 **Daybreak**，均将高阶漏洞能力锁入核验白名单。", hot: false },
       { time: "2026-07", text: "Hugging Face 遭约 700 个 AI 智能体持续攻击 21 小时，事后调用商用前沿模型排查日志反遭通用护栏**接口拒答**。", hot: false },
       { time: "2026-11-22", text: "工控安全公司 **Dragos** 借 200 万条诱饵提示词实测多家推理商违背零留存承诺，OpenRouter 随即清退 **3 家服务商、125 个端点**并上线持续探针核验。", hot: true },
-      { time: "2026-11", text: "Google DeepMind 推出定向邀请安全计划 **Fairwind**，叠加 Anthropic 收购机密计算初创 Opaque Systems，三大实验室完成专属防御卡位。", hot: true }
+      { time: "2026-11", text: "Google DeepMind 推出定向邀请安全计划 **Fairwind**，叠加 Anthropic 收购机密计算初创 Opaque Systems，三大实验室全部完成专属防御布局。", hot: true }
     ],
     factSources: [
       { label: "OpenRouter ZDR 核验公告", url: "https://openrouter.ai/announcements" },
@@ -386,7 +386,7 @@ window.MONTHLY_DATA.news = [
           ]
         },
         {
-          label: "产品形态从告警提示升级为“验洞 + 自动补丁”闭环",
+          label: "产品形态从告警提示升级为验洞与自动补丁闭环",
           points: [
             "**AWS Continuum** 先按真实云网络路径排出可被击穿的高危漏洞，再交由 Daybreak 与 Codex 自动改代码、测补丁。",
             "企业安全软件的付费重心正从买扫描报告转向买**端到端自动修补交付**。"

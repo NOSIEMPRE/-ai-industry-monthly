@@ -188,6 +188,66 @@ window.BRAND_LOGOS = (function () {
     Feishu: 1
   };
 
+  /* Crisp 16x16 blue-slate vector brand marks for 2026.12 Cybersecurity & AI Mapping */
+  var cyberIcons = {
+    "Palo Alto": '<path d="M3 14L8 4l3 3-5 10z" fill="#0044FF"/><path d="M9 13l5-10 3 3-5 10z" fill="#0A0F1C"/>',
+    "CrowdStrike": '<path d="M2 13c3-6 8-9 16-9-4 3-6 6-7 10-2-2-5-2-9-1z" fill="#0044FF"/><path d="M9 14l4-4 3 3-5 3z" fill="#0A0F1C"/>',
+    "Cloudflare": '<path d="M4 14h11.5a3 3 0 0 0 .3-6 4.5 4.5 0 0 0-8.6-1A3.2 3.2 0 0 0 4 14z" fill="none" stroke="#0044FF" stroke-width="1.8" stroke-linejoin="round"/><path d="M2 14h3" stroke="#0A0F1C" stroke-width="1.8" stroke-linecap="round"/>',
+    "Fortinet": '<rect x="3" y="3" width="4" height="4" fill="#0A0F1C"/><rect x="8.5" y="3" width="4" height="4" fill="#0044FF"/><rect x="14" y="3" width="3" height="4" fill="#0A0F1C"/><rect x="3" y="8.5" width="4" height="4" fill="#0044FF"/><rect x="14" y="8.5" width="3" height="4" fill="#0044FF"/><rect x="3" y="14" width="4" height="3" fill="#0A0F1C"/><rect x="8.5" y="14" width="4" height="3" fill="#0044FF"/><rect x="14" y="14" width="3" height="3" fill="#0A0F1C"/>',
+    "Check Point": '<path d="M10 2.5L16.5 5v5c0 4-2.8 6.6-6.5 7.8C6.3 16.6 3.5 14 3.5 10V5z" fill="none" stroke="#0A0F1C" stroke-width="1.7"/><circle cx="10" cy="10" r="2.6" fill="#0044FF"/>',
+    "Cisco": '<path d="M3 12V9m3.5 5V6M10 15V5m3.5 9V6M17 12V9" stroke="#0044FF" stroke-width="1.9" stroke-linecap="round"/>',
+    "Google": '<circle cx="10" cy="10" r="6.5" fill="none" stroke="#0044FF" stroke-width="2.1"/><path d="M10 10h6.5" stroke="#0044FF" stroke-width="2.1"/>',
+    "Microsoft": '<rect x="3" y="3" width="6" height="6" fill="#0044FF"/><rect x="11" y="3" width="6" height="6" fill="#60A5FA"/><rect x="3" y="11" width="6" height="6" fill="#93C5FD"/><rect x="11" y="11" width="6" height="6" fill="#0A0F1C"/>',
+    "Microsoft Entra": '<polygon points="10,2.5 17,15.5 3,15.5" fill="none" stroke="#0044FF" stroke-width="1.8" stroke-linejoin="round"/><polygon points="10,7.5 13.2,14 6.8,14" fill="#0A0F1C"/>',
+    "Microsoft Sentinel": '<path d="M10 2.5L16.5 5.5v4.8c0 3.7-2.6 6.2-6.5 7.4-3.9-1.2-6.5-3.7-6.5-7.4V5.5z" fill="#EFF6FF" stroke="#0044FF" stroke-width="1.7"/><path d="M7 10l2.2 2.2L13.5 8" fill="none" stroke="#0A0F1C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    "AWS Security": '<path d="M4 13.5c3.5 2.6 8.5 2.6 12-.4" fill="none" stroke="#0044FF" stroke-width="2" stroke-linecap="round"/><path d="M6 10.5L10 4l4 6.5" fill="none" stroke="#0A0F1C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    "OpenAI": '<circle cx="10" cy="10" r="6.8" fill="none" stroke="#0A0F1C" stroke-width="1.6" stroke-dasharray="4.2 2.2"/><circle cx="10" cy="10" r="2.7" fill="#0044FF"/>',
+    "Anthropic": '<path d="M3.5 15.5L8.2 4.5h2l4.7 11h-2.3l-3.4-8.1-3.4 8.1z" fill="#0A0F1C"/><path d="M13 4.5h2.2l3.3 11h-2.2z" fill="#0044FF"/>',
+    "IBM": '<path d="M3 5.5h14M3 8.5h14M3 11.5h14M3 14.5h14" stroke="#0044FF" stroke-width="1.7" stroke-linecap="round"/>',
+    "Cyera": '<polygon points="10,2.5 17,6.5 17,13.5 10,17.5 3,13.5 3,6.5" fill="none" stroke="#0A0F1C" stroke-width="1.7"/><circle cx="10" cy="10" r="2.8" fill="#0044FF"/>',
+    "Chainguard": '<rect x="3.5" y="7" width="7.5" height="6" rx="3" fill="none" stroke="#0A0F1C" stroke-width="1.8"/><rect x="9" y="7" width="7.5" height="6" rx="3" fill="none" stroke="#0044FF" stroke-width="1.8"/>',
+    "HiddenLayer": '<path d="M3 7l7-3.5L17 7l-7 3.5z" fill="#0044FF"/><path d="M3 11l7 3.5 7-3.5M3 14.5L10 18l7-3.5" fill="none" stroke="#0A0F1C" stroke-width="1.6" stroke-linejoin="round"/>',
+    "Cymphony": '<circle cx="6.5" cy="7" r="2.5" fill="#0044FF"/><circle cx="13.5" cy="7" r="2.5" fill="#0A0F1C"/><circle cx="10" cy="14" r="2.5" fill="#0044FF"/><path d="M8.5 8l1.5 3.8M11.5 8L10 11.8" stroke="#64748B" stroke-width="1.4"/>',
+    "1Password / Vault": '<circle cx="10" cy="10" r="6.5" fill="none" stroke="#0044FF" stroke-width="1.9"/><rect x="8.8" y="6.8" width="2.4" height="6.4" rx="1" fill="#0A0F1C"/>',
+    "Dragos": '<polygon points="10,2.5 16.5,6.2 16.5,13.8 10,17.5 3.5,13.8 3.5,6.2" fill="#0A0F1C"/><path d="M7.5 7.5h3.5a2.5 2.5 0 0 1 0 5H7.5z" fill="none" stroke="#60A5FA" stroke-width="1.6"/>',
+    "OpenRouter": '<circle cx="5" cy="10" r="2.2" fill="#0A0F1C"/><circle cx="15" cy="5.5" r="2.2" fill="#0044FF"/><circle cx="15" cy="14.5" r="2.2" fill="#0044FF"/><path d="M7 9.2l6-3M7 10.8l6 3" stroke="#0044FF" stroke-width="1.5"/>',
+    "XBOW": '<path d="M4 16L16 4M10 4h6v6" fill="none" stroke="#0044FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 4l12 12" stroke="#0A0F1C" stroke-width="1.7" stroke-linecap="round"/>',
+    "Corma": '<path d="M14.5 6.2A6.2 6.2 0 1 0 14.5 13.8" fill="none" stroke="#0A0F1C" stroke-width="2.1" stroke-linecap="round"/><circle cx="13.5" cy="10" r="2.3" fill="#0044FF"/>',
+    "pwn.ai / Calif": '<rect x="3" y="4" width="14" height="12" rx="1.5" fill="#0A0F1C"/><path d="M6 8.5l2.5 2L6 12.5M10.5 12.5H14" fill="none" stroke="#60A5FA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    "SandboxAQ": '<rect x="3.5" y="3.5" width="13" height="13" fill="none" stroke="#0A0F1C" stroke-width="1.7"/><circle cx="10" cy="10" r="3" fill="#0044FF"/><path d="M3.5 10h3.5M13 10h3.5M10 3.5V7M10 13v3.5" stroke="#0044FF" stroke-width="1.3"/>',
+    "PQShield": '<path d="M10 2.5L16.5 5v5c0 4-2.8 6.6-6.5 7.8C6.3 16.6 3.5 14 3.5 10V5z" fill="#0A0F1C"/><path d="M7 9.5h6M10 6.5v6" stroke="#60A5FA" stroke-width="1.7" stroke-linecap="round"/>',
+    "QuSecure": '<circle cx="10" cy="10" r="6" fill="none" stroke="#0044FF" stroke-width="1.9"/><path d="M12.5 12.5L16.5 16.5" stroke="#0A0F1C" stroke-width="2.1" stroke-linecap="round"/>',
+    "Abnormal Security": '<polygon points="10,3 16.8,16 3.2,16" fill="none" stroke="#0A0F1C" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="12" r="2" fill="#0044FF"/>',
+    "Adaptive Security": '<circle cx="10" cy="10" r="6.5" fill="none" stroke="#0A0F1C" stroke-width="1.6"/><circle cx="10" cy="10" r="3.4" fill="none" stroke="#0044FF" stroke-width="1.6"/><circle cx="10" cy="10" r="1.2" fill="#0044FF"/>',
+    "Doppel": '<rect x="3.5" y="4.5" width="8.5" height="8.5" fill="none" stroke="#0A0F1C" stroke-width="1.7"/><rect x="8" y="7" width="8.5" height="8.5" fill="#EFF6FF" stroke="#0044FF" stroke-width="1.7"/>',
+    "Reality Defender": '<path d="M2.5 10s3-4.8 7.5-4.8 7.5 4.8 7.5 4.8-3 4.8-7.5 4.8S2.5 10 2.5 10z" fill="none" stroke="#0A0F1C" stroke-width="1.7"/><circle cx="10" cy="10" r="2.4" fill="#0044FF"/>',
+    "Hoxhunt": '<path d="M4.5 4.5v11M15.5 4.5v11M4.5 10h11" stroke="#0044FF" stroke-width="2.1" stroke-linecap="round"/>',
+    "SecureBio / IBBIS": '<path d="M6 3.5c0 4 8 4 8 8s-8 4-8 5M14 3.5c0 4-8 4-8 8s8 4 8 5" fill="none" stroke="#0044FF" stroke-width="1.7" stroke-linecap="round"/>',
+    "Graphika": '<circle cx="5" cy="5.5" r="2" fill="#0044FF"/><circle cx="15" cy="6.5" r="2" fill="#0A0F1C"/><circle cx="10" cy="15" r="2" fill="#0044FF"/><path d="M6.8 6l6.4.5M6 7.2l3.2 6.2M14 8.2l-3.2 5.2" stroke="#64748B" stroke-width="1.3"/>',
+    "Harmonic AI": '<path d="M3 13l3.5-6 3.5 6 3.5-6 3.5 6" fill="none" stroke="#0044FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+    "天融信": '<path d="M3.5 5.5h13M10 5.5v10.5M6 10h8" stroke="#0044FF" stroke-width="2" stroke-linecap="round"/>',
+    "深信服": '<path d="M4 13.5c2-4.5 4.5-6.5 6-6.5s4 2 6 6.5" fill="none" stroke="#0044FF" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="13.5" r="2.2" fill="#0A0F1C"/>',
+    "华为安全": '<path d="M10 13.5L6.5 4.5c1.5-.5 2.8-.2 3.5 1.5zM10 13.5l3.5-9c-1.5-.5-2.8-.2-3.5 1.5zM10 13.5L3.5 8.8c.6-1.3 1.7-2 3.2-1.7zM10 13.5l6.5-4.7c-.6-1.3-1.7-2-3.2-1.7z" fill="#0044FF"/>',
+    "奇安信": '<path d="M10 2.5L16.5 5.5v4.5c0 4-2.7 6.5-6.5 7.5-3.8-1-6.5-3.5-6.5-7.5V5.5z" fill="none" stroke="#0044FF" stroke-width="1.8"/><path d="M7.5 10.2h5M10 7.7v5" stroke="#0A0F1C" stroke-width="1.8" stroke-linecap="round"/>',
+    "阿里云 / 腾讯云": '<path d="M4 13.5c0-2.6 2.1-4.5 4.8-4.5 2.1 0 3.9 1.2 4.4 3h1.3a2.4 2.4 0 0 1 0 4.8H6.5A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="#0044FF" stroke-width="1.8"/>',
+    "启明星辰": '<polygon points="10,2.5 11.9,7.8 17.5,7.8 13,11.2 14.7,16.5 10,13.2 5.3,16.5 7,11.2 2.5,7.8 8.1,7.8" fill="#0044FF"/>',
+    "安恒信息": '<rect x="3.5" y="3.5" width="13" height="13" rx="2" fill="none" stroke="#0A0F1C" stroke-width="1.7"/><path d="M7 13l3-6 3 6M8.2 11h3.6" fill="none" stroke="#0044FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+    "瑞莱智慧 RealAI": '<rect x="3.5" y="4" width="6" height="12" fill="#0A0F1C"/><polygon points="11,4 16.8,10 11,16" fill="#0044FF"/>',
+    "国内智算云": '<rect x="3.5" y="4" width="13" height="3.5" fill="#0A0F1C"/><rect x="3.5" y="8.8" width="13" height="3.5" fill="#0044FF"/><rect x="3.5" y="13.6" width="13" height="2.6" fill="#93C5FD"/>',
+    "DeepSeek / 智谱 / 通义 / Kimi": '<circle cx="10" cy="10" r="6.2" fill="#0044FF"/><path d="M6.8 11c1.6-2.5 4.8-2.5 6.4 0" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>',
+    "绿盟科技": '<path d="M4.5 14.5L10 4l5.5 10.5z" fill="none" stroke="#0044FF" stroke-width="1.9" stroke-linejoin="round"/><rect x="8.5" y="10.5" width="3" height="3.5" fill="#0A0F1C"/>',
+    "墨云科技": '<rect x="3.5" y="3.5" width="13" height="13" fill="#0A0F1C"/><circle cx="10" cy="10" r="3.2" fill="#0044FF"/>',
+    "国盾量子": '<circle cx="10" cy="10" r="2.2" fill="#0044FF"/><ellipse cx="10" cy="10" rx="7" ry="3.2" fill="none" stroke="#0A0F1C" stroke-width="1.4"/><ellipse cx="10" cy="10" rx="3.2" ry="7" fill="none" stroke="#0044FF" stroke-width="1.4"/>',
+    "三未信安": '<rect x="4.5" y="4.5" width="11" height="11" fill="none" stroke="#0A0F1C" stroke-width="1.7"/><rect x="7.5" y="7.5" width="5" height="5" fill="#0044FF"/><path d="M7.5 2.5v2M12.5 2.5v2M7.5 15.5v2M12.5 15.5v2" stroke="#0044FF" stroke-width="1.4"/>',
+    "电科网安": '<path d="M10 2.5L16.5 5.5v4.5c0 4-2.7 6.5-6.5 7.5-3.8-1-6.5-3.5-6.5-7.5V5.5z" fill="#0A0F1C"/><path d="M10.5 6L7.5 10.5h2.6L9.2 14.2l3.3-4.7h-2.5z" fill="#60A5FA"/>',
+    "国内高校与院所": '<polygon points="10,3 17,7 10,11 3,7" fill="#0044FF"/><path d="M5.5 9v4.5c0 1.4 2 2.5 4.5 2.5s4.5-1.1 4.5-2.5V9" fill="none" stroke="#0A0F1C" stroke-width="1.6"/>'
+  };
+
+  function renderMark(name) {
+    var inner = cyberIcons[name] || '<rect x="4" y="4" width="12" height="12" fill="none" stroke="#0044FF" stroke-width="1.8"/><rect x="7.5" y="7.5" width="5" height="5" fill="#0A0F1C"/>';
+    return '<svg viewBox="0 0 20 20" class="cyber-logo-mark" aria-hidden="true">' + inner + "</svg>";
+  }
+
   function render(key, fallbackLabel) {
     var cnAttr = chinaKeys[key] ? ' data-cn="1"' : "";
     if (marks[key]) {
@@ -196,5 +256,5 @@ window.BRAND_LOGOS = (function () {
     return '<span class="logo-badge text-only"' + cnAttr + ">" + (fallbackLabel || key) + "</span>";
   }
 
-  return { render: render };
+  return { render: render, renderMark: renderMark };
 })();

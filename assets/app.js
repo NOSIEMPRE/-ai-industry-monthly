@@ -1363,6 +1363,8 @@
     var firstPillar = cm.pillars[0];
     var firstNode = firstPillar.nodes[0];
     var nodeIdx = 0;
+    var logosLib = window.BRAND_LOGOS || { renderMark: function () { return ""; } };
+    var profilesMap = data.companyProfiles || null;
 
     var pillarsHtml = cm.pillars
       .map(function (pil) {
@@ -1377,9 +1379,16 @@
             };
             var playersHtml = (nd.players || [])
               .map(function (pl) {
-                var cls = "cyber-chip" + (pl.hot ? " hot" : "") + (pl.cn ? " cn" : "");
-                var lbl = esc(pl.name) + (pl.note ? ' <em class="cyber-chip-note">' + esc(pl.note) + "</em>" : "");
-                return '<span class="' + cls + '">' + lbl + "</span>";
+                var tierCls = pl.tier ? " tier-" + esc(pl.tier) : "";
+                var pKey = pl.profileKey || pl.name;
+                var hasProf = !!(profilesMap && profilesMap[pKey]);
+                var cls = "cyber-chip logo-tile" + tierCls + (pl.cn ? " cn" : "") + (hasProf ? " has-profile" : "");
+                var markHtml = logosLib.renderMark ? logosLib.renderMark(pl.name) : "";
+                var attrs =
+                  (pl.tier ? ' data-tier="' + esc(pl.tier) + '"' : "") +
+                  (pl.cn ? ' data-cn="1"' : "") +
+                  (hasProf ? ' data-profile-key="' + esc(pKey) + '" data-sector-idx="' + currentIdx + '" role="button" tabindex="0" title="点击查看企业档案"' : "");
+                return '<span class="' + cls + '"' + attrs + ">" + markHtml + '<span class="cyber-logo-name">' + esc(pl.name) + "</span></span>";
               })
               .join("");
             var lenses = nd.lenses || [];
@@ -1390,7 +1399,7 @@
                   '<span class="cn-title">' + esc(nd.title) + "</span>" +
                 "</div>" +
                 '<div class="cn-sub">' + esc(nd.sub) + "</div>" +
-                '<div class="cyber-players">' + playersHtml + "</div>" +
+                '<div class="cyber-players logo-tile-wall">' + playersHtml + "</div>" +
               "</button>"
             );
           })
@@ -1496,6 +1505,12 @@
     chainMapNodeRegistry[regKey] = [];
     var firstNode = cm.stages[0].nodes[0];
     var nodeIdx = 0;
+    var logosLib = window.BRAND_LOGOS || { renderMark: function () { return ""; } };
+    var TIER_ORDER = [
+      { key: "legacy", short: "传统平台" },
+      { key: "bigtech", short: "大厂·模型" },
+      { key: "ainative", short: "AI 原生" }
+    ];
 
     var rowsHtml = cm.stages
       .map(function (st) {
@@ -1510,27 +1525,43 @@
               node: nd
             };
             var profilesMap = (cm.enableProfiles && data.companyProfiles) ? data.companyProfiles : null;
-            var playersHtml = (nd.players || [])
-              .map(function (pl) {
-                var tierCls = pl.tier ? " tier-" + esc(pl.tier) : "";
-                var pKey = pl.profileKey || pl.name;
-                var hasProf = !!(profilesMap && profilesMap[pKey]);
-                var cls = "cyber-chip" + tierCls + (pl.hot ? " hot" : "") + (pl.cn ? " cn" : "") + (hasProf ? " has-profile" : "");
-                var dotHtml = pl.tier ? '<i class="chip-tier-dot"></i>' : "";
-                var lbl = esc(pl.name) + (pl.note ? ' <em class="cyber-chip-note">' + esc(pl.note) + "</em>" : "");
-                var attrs =
-                  (pl.tier ? ' data-tier="' + esc(pl.tier) + '"' : "") +
-                  (pl.cn ? ' data-cn="1"' : "") +
-                  (hasProf ? ' data-profile-key="' + esc(pKey) + '" data-sector-idx="' + currentIdx + '" role="button" tabindex="0" title="点击查看公司商业化档案"' : "");
-                return '<span class="' + cls + '"' + attrs + ">" + dotHtml + lbl + "</span>";
-              })
-              .join("");
+            var renderPlayerChip = function (pl) {
+              var tierCls = pl.tier ? " tier-" + esc(pl.tier) : "";
+              var pKey = pl.profileKey || pl.name;
+              var hasProf = !!(profilesMap && profilesMap[pKey]);
+              var cls = "cyber-chip logo-tile" + tierCls + (pl.cn ? " cn" : "") + (hasProf ? " has-profile" : "");
+              var markHtml = logosLib.renderMark ? logosLib.renderMark(pl.name) : "";
+              var attrs =
+                (pl.tier ? ' data-tier="' + esc(pl.tier) + '"' : "") +
+                (pl.cn ? ' data-cn="1"' : "") +
+                (hasProf ? ' data-profile-key="' + esc(pKey) + '" data-sector-idx="' + currentIdx + '" role="button" tabindex="0" title="点击查看企业档案"' : "");
+              return '<span class="' + cls + '"' + attrs + ">" + markHtml + '<span class="cyber-logo-name">' + esc(pl.name) + "</span></span>";
+            };
+
+            var playersBlockHtml = "";
+            if (cm.groupByTier) {
+              var tierRowsHtml = TIER_ORDER
+                .map(function (tDef) {
+                  var matched = (nd.players || []).filter(function (pl) { return pl.tier === tDef.key; });
+                  if (!matched.length) return "";
+                  return (
+                    '<div class="tier-row tier-row-' + esc(tDef.key) + '" data-row-tier="' + esc(tDef.key) + '">' +
+                      '<span class="tier-row-label">' + esc(tDef.short) + "</span>" +
+                      '<div class="tier-row-chips">' + matched.map(renderPlayerChip).join("") + "</div>" +
+                    "</div>"
+                  );
+                })
+                .join("");
+              playersBlockHtml = '<div class="tier-rows">' + tierRowsHtml + "</div>";
+            } else {
+              playersBlockHtml = '<div class="cyber-players logo-tile-wall">' + (nd.players || []).map(renderPlayerChip).join("") + "</div>";
+            }
             var lenses = nd.lenses || [];
             return (
               '<button type="button" class="compute-node-btn cyber-node-btn ' + (isFirst ? "active" : "") + '" data-node-idx="' + currentIdx + '" data-lenses="' + lenses.join(",") + '">' +
                 '<div class="cn-top"><span class="cn-title">' + esc(nd.title) + "</span>" + (nd.tag ? '<span class="cn-tag">' + esc(nd.tag) + "</span>" : "") + "</div>" +
                 '<div class="cn-sub">' + esc(nd.sub) + "</div>" +
-                '<div class="cyber-players">' + playersHtml + "</div>" +
+                playersBlockHtml +
               "</button>"
             );
           })
@@ -2462,7 +2493,10 @@
           var isFiltering = activeLens !== "all" || activeRegion !== "all";
           if (!isFiltering) {
             stagesEl.classList.remove("lens-active", "china-lens", "chip-filter-active");
-            nodeBtns.forEach(function (n) { n.classList.remove("dimmed", "highlighted"); });
+            nodeBtns.forEach(function (n) {
+              n.classList.remove("dimmed", "highlighted");
+              [].slice.call(n.querySelectorAll(".tier-row")).forEach(function (rw) { rw.classList.remove("row-dim"); });
+            });
             allChips.forEach(function (ch) { ch.classList.remove("chip-match", "chip-dim"); });
           } else {
             stagesEl.classList.add("lens-active", "chip-filter-active");
@@ -2482,6 +2516,10 @@
                 ch.classList.toggle("chip-match", hit);
                 ch.classList.toggle("chip-dim", !hit);
                 if (hit) hitCount++;
+              });
+              [].slice.call(n.querySelectorAll(".tier-row")).forEach(function (rw) {
+                var rowHits = rw.querySelectorAll(".cyber-chip.chip-match").length;
+                rw.classList.toggle("row-dim", rowHits === 0);
               });
               n.classList.toggle("highlighted", hitCount > 0);
               n.classList.toggle("dimmed", hitCount === 0);

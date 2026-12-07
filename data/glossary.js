@@ -643,5 +643,54 @@ window.MONTHLY_GLOSSARY = [
     category: "行业标准",
     aliases: ["NCSC"],
     def: "National Cyber Security Centre，英国政府负责保护本国关键基础设施与企业网络安全的核心官方机构，与 UK AISI 联合构建高仿真企业网络靶场并向行业发布威胁预警。"
+  },
+  {
+    id: "cnsa-2",
+    term: "CNSA 2.0（美国商用国家安全算法套件 2.0）",
+    category: "抗量子密码",
+    aliases: ["CNSA 2.0"],
+    def: "Commercial National Security Algorithm Suite 2.0，美国国家安全局（NSA）面向国家安全系统发布的抗量子密码算法采购与迁移强制规范，覆盖固件签名、软件验证与加密通信。"
+  },
+  {
+    id: "oncd-cisa",
+    term: "ONCD 与 CISA（美国联邦网络治理机构）",
+    category: "行业标准",
+    aliases: ["ONCD", "CISA"],
+    def: "ONCD 为白宫国家网络主任办公室，统筹联邦网络安全战略；CISA 为美国网络安全与基础设施安全局，负责保护关键基础设施并面向全行业发布漏洞告警与合规指引。"
+  },
+  {
+    id: "bis-ifr",
+    term: "BIS IFR（美国商务部临时最终规则）",
+    category: "出口管制",
+    aliases: ["BIS IFR", "临时最终规则", "IFR"],
+    def: "美国商务部工业与安全局（BIS）无需等待漫长征求意见期即可直接生效的出口管制行政法规。2026 年 11 月 19 日发布的 IFR 首次将海外云端远程访问算力纳入出口管制。"
+  },
+  {
+    id: "rasa-match",
+    term: "RASA 与 MATCH 法案",
+    category: "出口管制",
+    aliases: ["RASA", "MATCH"],
+    def: "美国国会推进的两项芯片管制立法：RASA（远程访问安全法案）旨在将远程云算力管制写入制定法，MATCH 法案则拟扩大对华 DUV 光刻与三维集成晶圆厂设备禁令并要求盟国对齐。"
+  },
+  {
+    id: "afd-pd",
+    term: "AFD 与 P/D 分离（推理架构解耦）",
+    category: "算力架构",
+    aliases: ["AFD", "分离式推理"],
+    def: "预填充/解码（P/D）分离将吃算力的首字预填充与吃显存带宽的逐字解码拆分到不同芯片集群执行；AFD（注意力-FFN 分离）进一步把长上下文注意力层留在 HBM 芯片、将无状态专家层放到高带宽 SRAM 芯片。"
+  },
+  {
+    id: "npo-efa",
+    term: "NPO 与 EFA（近封装光学与弹性互联）",
+    category: "算力架构",
+    aliases: ["NPO", "EFA"],
+    def: "NPO（近封装光学）将光学引擎紧贴芯片封装放置，突破铜缆传输距离瓶颈实现跨多机架高速互连；EFA（Elastic Fabric Adapter）是 AWS 自研的低延迟跨节点网络接口架构。"
+  },
+  {
+    id: "rsi-ai",
+    term: "RSI（递归自我改进）",
+    category: "AI 战略安全",
+    aliases: ["RSI", "递归自我改进"],
+    def: "Recursive Self-Improvement，指用当前一代 AI 模型去设计算法、优化算子乃至自主研发下一代更强 AI 模型的迭代循环。前沿安全治理关注如何通过等待期与人为审查防止失控加速。"
   }
 ];

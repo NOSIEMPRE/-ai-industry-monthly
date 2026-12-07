@@ -144,7 +144,7 @@ window.MONTHLY_DATA.maps.cybersecurity = {
             { name: "OpenRouter", tier: "ainative" }
           ],
           detailItems: [
-            { label: "大厂生态", tier: "bigtech", meta: "机密计算落子", text: "Anthropic 收购机密 AI 初创 Opaque Systems，将可信执行环境（TEE）纳入企业级隐私部署，应对多租户 GPU 宿主机隔离信任危机。" },
+            { label: "大厂生态", tier: "bigtech", meta: "机密计算落子", text: "Anthropic 通过技术授权加收购式招聘引入机密 AI 团队 Opaque Systems，将可信执行环境（TEE）纳入企业级隐私部署，应对多租户 GPU 宿主机隔离信任危机。" },
             { label: "AI 原生", tier: "ainative", meta: "第三方探针审计", text: "Dragos 借 200 万条金丝雀诱饵揭穿多家推理商违背零数据留存（ZDR）承诺，OpenRouter 随即清退违规节点并上线持续探针核验。" },
             { label: "国内落点", meta: "亟需认证标准", text: "PwnEscape 类跨租户逃逸将算力安全推至集群评级第一权重，国内智算云与出海推理服务亟需建立第三方隔离与 ZDR 认证体系。" }
           ],
@@ -188,10 +188,11 @@ window.MONTHLY_DATA.maps.cybersecurity = {
             { name: "安恒信息", tier: "legacy", cn: true },
             { name: "深信服", tier: "legacy", cn: true },
             { name: "Microsoft Sentinel", tier: "bigtech" },
-            { name: "Corma", tier: "ainative" }
+            { name: "Corma", tier: "ainative" },
+            { name: "Method Security", tier: "ainative" }
           ],
           detailItems: [
-            { label: "AI 原生", tier: "ainative", meta: "$1B 新实验室", text: "Corma 获 NEA、红杉与 Khosla 重仓（A 轮 **1.25 亿美元**即达 **10 亿美元**估值），从零训练防御专用基础模型编排自主智能体接管日志研判与自动修复。" },
+            { label: "AI 原生", tier: "ainative", meta: "十亿美元新锐集群", text: "Corma 获 NEA、红杉与 Khosla 领投 **1.25 亿美元** A 轮达 **10 亿美元**估值，从零训练防御专用基础模型。美国政府网战与 Palantir 背景团队 **Method Security** 于 12 月获 **1.4 亿美元** B 轮，估值冲至 **14 亿美元**。" },
             { label: "大厂与传统", tier: "legacy", meta: "存量客户提效", text: "Microsoft Sentinel 与 CrowdStrike Charlotte AI 面向存量企业自动分诊 80% 以上初级告警，压降一线分析员人力缺口。" },
             { label: "国内破局", tier: "legacy", meta: "MSS 订阅转型", text: "安恒**恒脑**与深信服**安全 GPT** 借智能体大幅压降安全托管值守人力，推动 MSS 成为国内网安厂摆脱人力密集型低毛利结构的核心引擎。" }
           ],

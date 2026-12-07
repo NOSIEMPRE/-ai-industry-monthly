@@ -116,7 +116,7 @@ window.MONTHLY_DATA.companyProfiles = {
     "tier": "bigtech",
     "region": "海外",
     "headline": "2026 年中总 ARR 破 $65B · 安全直签千万至上亿年约",
-    "basics": "2021 年成立于旧金山的前沿大模型实验室，以 AI 安全与对齐起家。2026 年 4 月推出 **Project Glasswing**，并收购机密 AI 计算初创 Opaque Systems。",
+    "basics": "2021 年成立于旧金山的前沿大模型实验室，以 AI 安全与对齐起家。2026 年 4 月推出 **Project Glasswing**，10 月通过技术授权加收购式招聘引入机密 AI 团队 Opaque Systems（公司随即停运，属授权加人才并入结构）。",
     "product": "依托受限旗舰模型 Claude Mythos 面向受信任伙伴（苹果、AWS、谷歌、微软、思科等）以机器速度扫描开源与关键软件零日漏洞，并借 Opaque Systems 强化可信执行环境（TEE）隐私推理。",
     "commercial": "2025 全年确认营收约 **46 亿美元**（年末 ARR 90 亿美元），2026 年中总 ARR 冲破 **650 亿美元**（年耗百万美元企业客户超 **1,000 家**）。安全防御侧已直签财富 500 强**千万至上亿美元**年度合约。",
     "aiAngle": "率先验证前沿模型本身即顶级网安防御产品的新商业模式，同时在 2026 年 11 月底公布抗量子格密码前沿研究，推动全球密码敏捷性提速。"
@@ -180,6 +180,16 @@ window.MONTHLY_DATA.companyProfiles = {
     "product": "不同于在通用大模型外包壳，Corma 从零训练面向网络防御的专用基础模型，编排自主安全智能体接管安全运营中心（SOC）的日志溯源、告警分诊与自动闭环修复。",
     "commercial": "累计融资 **1.85 亿美元**（2026 年 11 月 A 轮 **1.25 亿美元**跨入 **10 亿美元**独角兽）。尚未公开精确 ARR，但财富 500 强客户爆发式接入已推动其上线后算力容量扩容 **24 倍**。",
     "aiAngle": "代表硅谷一线 VC 在 2026 年底的最新押注共识：防御侧需要原生训练的安全专用基础模型新实验室（Neolab）来匹敌机器速度攻击。"
+  },
+  "Method Security": {
+    "name": "Method Security",
+    "tier": "ainative",
+    "region": "海外",
+    "headline": "估值 $1.4B · B 轮 $140M · 累计融资 $166M",
+    "basics": "由具备美国政府网络作战、Palantir 与 Shield AI 背景的 Sam Jones、Sean Hacker 与 Daniel Kelly 联合创立，代表脱离传统以色列 8200 管线的新一代自主网络防御团队。",
+    "product": "面向国防、关键基础设施与大型企业构建 AI 自主安全运营与实时攻击面治理平台，以自主智能体持续映射内网资产并自动阻断异常入侵路径。",
+    "commercial": "尚未公开披露具体 ARR。累计融资 **1.66 亿美元**，2026 年 12 月 3 日宣布由 Elad Gil 与 Thrive Capital 领投 **1.4 亿美元 B 轮**，估值达 **14 亿美元**，a16z、General Catalyst 与黑石等机构参投。",
+    "aiAngle": "印证 AI 时代网安创业人才入口正由传统以色列情报小圈子向美国政府网战运营与 Palantir 系工程背景拓宽。"
   },
   "Cymphony": {
     "name": "Cymphony",

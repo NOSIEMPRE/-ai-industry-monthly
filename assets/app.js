@@ -782,8 +782,8 @@
     } else if (item.contentType === "podcast-index" && item.episodes && item.episodes.length) {
       visualHtml = '<div class="reveal d2">' + renderPodcastIndex(item.episodes, item.code) + "</div>";
     } else if (item.contentType === "memo") {
-      // No-image longform memo (e.g., Startup Research 中国LLM讨论纪要) — clean typography, never fake a chart
-      visualHtml = "";
+      // No-image longform memo — clean typography or structured summary cards, never fake a chart
+      visualHtml = item.visualSummary ? renderNewsVisualSummary(item.visualSummary) : "";
     } else if (item.chartType && charts[item.chartType]) {
       visualHtml =
         '<div class="chart-card reveal d2">' +
@@ -1775,6 +1775,8 @@
       ? '<div class="map-filter-bar reveal d1"><div class="lens-pills" data-d3-lens-bar role="group" aria-label="中美对比筛选">' + lensHtml + "</div></div>"
       : "";
 
+    var founderHtml = bb.founderInsight ? renderNewsVisualSummary(bb.founderInsight) : "";
+
     return (
       '<section class="screen" id="' + esc(bb.id) + '" data-d3-slide="1" data-nav-group="D 产业图谱" data-nav-code="' + esc(bb.code) + '" data-nav-title="' + esc(bb.navTitle || bb.title) + '">' +
         '<div class="wrap">' +
@@ -1790,6 +1792,7 @@
             "</div>" +
             '<div class="bb-grid">' + betsHtml + "</div>" +
           "</div>" +
+          founderHtml +
           renderSources(bb.sources, "事实来源", "fact") +
         "</div>" +
       "</section>"

@@ -213,6 +213,7 @@ window.BRAND_LOGOS = (function () {
     "OpenRouter": '<circle cx="5" cy="10" r="2.2" fill="#0A0F1C"/><circle cx="15" cy="5.5" r="2.2" fill="#0044FF"/><circle cx="15" cy="14.5" r="2.2" fill="#0044FF"/><path d="M7 9.2l6-3M7 10.8l6 3" stroke="#0044FF" stroke-width="1.5"/>',
     "XBOW": '<path d="M4 16L16 4M10 4h6v6" fill="none" stroke="#0044FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 4l12 12" stroke="#0A0F1C" stroke-width="1.7" stroke-linecap="round"/>',
     "Corma": '<path d="M14.5 6.2A6.2 6.2 0 1 0 14.5 13.8" fill="none" stroke="#0A0F1C" stroke-width="2.1" stroke-linecap="round"/><circle cx="13.5" cy="10" r="2.3" fill="#0044FF"/>',
+    "Method Security": '<path d="M3.5 15.5V4.5l6.5 6.5 6.5-6.5v11" fill="none" stroke="#0A0F1C" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="14" r="2" fill="#0044FF"/>',
     "pwn.ai / Calif": '<rect x="3" y="4" width="14" height="12" rx="1.5" fill="#0A0F1C"/><path d="M6 8.5l2.5 2L6 12.5M10.5 12.5H14" fill="none" stroke="#60A5FA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
     "SandboxAQ": '<rect x="3.5" y="3.5" width="13" height="13" fill="none" stroke="#0A0F1C" stroke-width="1.7"/><circle cx="10" cy="10" r="3" fill="#0044FF"/><path d="M3.5 10h3.5M13 10h3.5M10 3.5V7M10 13v3.5" stroke="#0044FF" stroke-width="1.3"/>',
     "PQShield": '<path d="M10 2.5L16.5 5v5c0 4-2.8 6.6-6.5 7.8C6.3 16.6 3.5 14 3.5 10V5z" fill="#0A0F1C"/><path d="M7 9.5h6M10 6.5v6" stroke="#60A5FA" stroke-width="1.7" stroke-linecap="round"/>',

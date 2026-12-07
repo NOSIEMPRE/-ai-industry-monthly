@@ -209,74 +209,77 @@ window.MONTHLY_DATA.news = [
     code: "A3",
     firstDate: "2026-11-30",
     tags: ["抗量子加密", "基础设施升级"],
-    title: "Anthropic 公布抗量子格密码理论研究",
-    why: "这项研究并未让现行加密明天失效，却打破了换一套新算法就能一劳永逸的行业幻想。真正迎来产业红利的不是单一算法本身，而是帮银行、云平台与政府不停机热切换加密标准的软件编排与国产抗量子替代周期。",
+    title: "Anthropic 格密码研究与 NSA 加速抗量子迁移",
+    why: "Anthropic 理论论文虽未令现行加密立即失效，紧随其后的美国三机构联合声明与九大科技巨头联署已将后量子密码升级推入实质提速阶段。产业红利正集中流向全网密码资产盘点、固件硬件信任根替换以及不停机热切换编排软件。",
     visualSummary: {
-      title: "跳出数学细节：三点厘清概念与产业影响",
+      title: "跳出数学细节：三点厘清概念、官方定性与产业重心",
       cols: 3,
       cards: [
         {
           kicker: "概念厘清",
           badge: "PQC ≠ QKD",
-          title: "研究对象是软件数学加密（PQC）",
+          title: "对象为软件数学加密（PQC）",
           rows: [
             { label: "技术路线", text: "格密码属于纯软件可部署的**后量子密码（PQC）**主流数学路线" },
-            { label: "不要混淆", text: "与依赖光纤/卫星链路的物理**量子密钥分发（QKD）**完全不同" }
+            { label: "物理区分", text: "与依赖光纤和卫星链路的物理**量子密钥分发（QKD）**完全独立" }
           ]
         },
         {
-          kicker: "现实风险",
-          badge: "短期安全无虞",
-          title: "现行网站证书与签名未受实用威胁",
+          kicker: "官方定性",
+          badge: "短期可控 · 立即提速",
+          title: "美三机构与九大巨头同步发声",
+          accent: true,
           rows: [
-            { label: "权威核验", text: "CIRG 与 Cloudflare 当日确认现有 RSA、椭圆曲线及 NIST 新标准均无近期破解风险" },
-            { label: "研究性质", text: "属于需要天文级算力的远期理论探索，但印证 **AI 正在加速密码学分析节奏**" }
+            { label: "安全边界", text: "ONCD、NSA 与 CISA 联合确认前沿模型发现**未构成即时广泛威胁**，2030–2035 迁移截止期不变" },
+            { label: "紧急行动", text: "NSA 要求立即实施 **CNSA 2.0** 并优先处理固件签名，九大科技巨头同日联署提速" }
           ]
         },
         {
           kicker: "商业重心",
           badge: "密码敏捷性",
-          title: "从买单一算法转向不停机热切换编排",
-          accent: true,
+          title: "从买单一算法转向热切换编排",
           rows: [
-            { label: "欧美机会", text: "企业加密升级动辄十年，**密码资产盘点与热切换编排软件**（SandboxAQ、QuSecure）成刚需" },
-            { label: "中国窗口", text: "兼具商密信创替代与全球领先 QKD 骨干网，金融政务具备 **PQC + QKD 融合**先发优势" }
+            { label: "欧美机会", text: "大型企业加密换代动辄十年，**密码盘点与热切换编排软件**（SandboxAQ、QuSecure）成刚需" },
+            { label: "中国窗口", text: "兼具商密信创周期与全球领先 QKD 骨干网，金融政务具备 **PQC + QKD 融合**先发优势" }
           ]
         }
       ]
     },
-    background: "11 月 30 日 Anthropic 发布四篇借助 AI 推进抗量子格密码分析的理论论文，多家密码学与云安全权威机构当日评估澄清。",
+    background: "11 月 30 日 Anthropic 发布四篇借助 AI 推进格密码分析的理论论文，12 月 2 日 NSA、ONCD、CISA 与九大科技巨头相继发布抗量子密码加速迁移声明。",
     timeline: [
-      { time: "2024–2026", text: "美国标准局（NIST）正式定标首批**后量子密码（PQC）**国际标准，要求美国政府关键系统在 2027 至 2035 年间分阶段淘汰老旧加密。", hot: false },
-      { time: "2026-11-30", text: "Anthropic 公布四篇借助 AI 推进抗量子格密码量子算法分析的论文，首次展示 AI 在前沿密码理论探索中的实质贡献。", hot: true },
-      { time: "2026-11-30", text: "密码学事件审查小组（CIRG）与 Cloudflare 当日发表评估，确认现行加密标准与 NIST 抗量子标准**均无近期实用破解威胁**。", hot: true }
+      { time: "2024–2026", text: "美国标准局（NIST）定标首批**后量子密码（PQC）**标准，明确关键系统在 2027 至 2035 年间分阶段淘汰老旧加密。", hot: false },
+      { time: "2026-06", text: "特朗普签署第 **14412 号行政命令**，要求联邦机构加速推进国家后量子密码准备态势。", hot: false },
+      { time: "2026-11-30", text: "Anthropic 公布四篇借助 AI 推进抗量子格密码理论分析的论文，CIRG 与 Cloudflare 同日确认现行网站证书与 NIST 标准**无近期破解风险**。", hot: false },
+      { time: "2026-12-02", text: "NSA 发布新闻稿披露前沿超级智能公司已向美政府负责任地披露影响部分现用密码安全性的发现，要求国家安全系统立即实施 **CNSA 2.0** 并盘点固件与硬件信任根。", hot: true },
+      { time: "2026-12-02", text: "ONCD、NSA 与 CISA 发表联合声明评估当前发现**不构成立即而广泛的威胁**，但敦促政企迅速升级。Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI 与 Oracle **九大巨头同日联署**支持加速全网迁移。", hot: true }
     ],
     factSources: [
-      { label: "CIRG 初步评估声明", url: "https://cirg.org/" },
-      { label: "Cloudflare 后量子安全博客", url: "https://blog.cloudflare.com/" },
-      { label: "NIST 后量子密码项目", url: "https://csrc.nist.gov/projects/post-quantum-cryptography" }
+      { label: "NSA 加速转向 PQC 官方新闻稿", url: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" },
+      { label: "ONCD / NSA / CISA 联合声明", url: "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" },
+      { label: "九大科技巨头 PQC 行业联署", url: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" },
+      { label: "CIRG 初步评估声明", url: "https://cirg.org/" }
     ],
     debateChain: {
-      title: "这场研究真正改变的三个产业预期",
+      title: "政企声明落地后改变的三个产业预期",
       dimensions: [
         {
-          label: "AI 正在压缩密码标准的安全生命周期",
+          label: "AI 数学解题能力正压缩加密标准的有效寿命",
           points: [
-            "过去一套主流加密算法可以安稳运行二三十年，AI 辅助理论分析让潜在弱点的暴露周期显著提前。",
-            "企业不能再等标准出问题才临时花十年做底层硬改造。"
+            "美三机构联合声明首次以官方口径确认前沿超级智能模型在复杂数学上的突破对现用密码具备切实影响。",
+            "加密算法几十年的静态安全期正在缩短，企业必须从现在起为后续换代预留架构弹性。"
           ]
         },
         {
-          label: "高毛利软件重心转向自动化盘点与热切换",
+          label: "硬件信任根与自动化盘点成为未来五年采购主线",
           points: [
-            "绝大多数大型银行和企业连自身用了哪些加密协议都未完全摸清，**自动化盘点与证书轮换软件**成为未来五年刚性采购项。",
-            "构建像升级插件一样随时切换算法的编排层，比押注某一套单一算法更具长期价值。"
+            "NSA 重点点名**固件签名与硬件信任根**，因为设备采购入网后难以远程更换，采购规范直接前置倒逼芯片与整机厂升级。",
+            "面对遍布内网的存量加密依赖，**自动化盘点与热切换编排软件**比单一算法具备更高毛利与复购。"
           ]
         },
         {
           label: "国内商密信创与物理专网形成双轨支撑",
           points: [
-            "国盾量子、三未信安与电科网安分别卡位量子专网、抗量子商密芯片与关基替代。",
+            "国盾量子、三未信安与电科网安分别布局量子专网、抗量子商密芯片与关基信创替代。",
             "相比欧美纯软件升级路线，中国在金融与政务核心专网具备软硬融合与双轨防护优势。"
           ]
         }
@@ -287,12 +290,12 @@ window.MONTHLY_DATA.news = [
         type: "report",
         author: "密码学事件审查小组（CIRG）",
         date: "2026-11-30",
-        title: "现行加密标准安全无虞，但须摆脱对单一算法的静态依赖",
+        title: "现行加密标准安全无虞，须摆脱对单一算法的静态依赖",
         url: "https://cirg.org/",
         stance: "neutral",
         points: [
           "CIRG 明确指出 Anthropic 的成果**不波及现行网站加密与数字签名**，理论量子开销仍远超现实工程上限。",
-          "行业真正需要警惕的是静态硬编码思维，应尽早为加密基础设施预留平滑升级接口。"
+          "行业需要警惕静态硬编码思维，尽早为加密基础设施预留平滑升级接口。"
         ]
       },
       {
@@ -303,8 +306,32 @@ window.MONTHLY_DATA.news = [
         url: "https://blog.cloudflare.com/",
         stance: "bull",
         points: [
-          "Cloudflare 全球边缘节点早已规模启用混合抗量子连接，证明只要架构具备**密码敏捷性**，升级可在用户无感知下完成。",
+          "Cloudflare 全球边缘节点早已规模启用混合抗量子连接，证明具备**密码敏捷性**即可实现无感知升级。",
           "传统大企业推进全网加密盘点与自动化轮换，将成为下一阶段安全基建升级主线。"
+        ]
+      },
+      {
+        type: "report",
+        author: "ONCD / NSA / CISA 联合声明",
+        date: "2026-12-02",
+        title: "无即时广泛威胁，但须以全政府与全产业协同加速升级",
+        url: "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+        stance: "neutral",
+        points: [
+          "声明确认与前沿超级智能公司磋商后，近期发现**对现行密码不构成立即而广泛的威胁**，并维持既定标准集合与迁移路线。",
+          "要求通信、金融、能源与医疗等关键部门立刻启动密码盘点、采购符合 **CNSA 2.0** 的硬件并防范对手提前囤积密文。"
+        ]
+      },
+      {
+        type: "blog",
+        author: "九大科技巨头行业联署",
+        date: "2026-12-02",
+        title: "Amazon、Anthropic、Apple、Google 与 OpenAI 等九巨头联手加速全网迁移",
+        url: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+        stance: "bull",
+        points: [
+          "九家涵盖云、模型、终端与边缘网络的头部企业联合表态支持 NIST PQC 标准并加快全互联网部署。",
+          "巨头在浏览器、云网关与芯片层的同步落地，将大幅缩短全产业链抗量子升级的商业兑现周期。"
         ]
       }
     ]
@@ -429,6 +456,109 @@ window.MONTHLY_DATA.news = [
         points: [
           "借 **Amazon Bedrock** 现有合规与计费通道，大企业无需另建推理基础设施即可直接调用 Daybreak 双线能力。",
           "双审工作坊加每家 5 万美元额度与联合 FDE 驻场，大幅降低了传统关键行业采用前沿 AI 防御的工程摩擦。"
+        ]
+      }
+    ]
+  },
+  {
+    id: "a5",
+    code: "A5",
+    firstDate: "2026-12-02",
+    tags: ["前沿新实验室", "AI4S", "大额融资"],
+    title: "Jeff Dean 等创立 Discovery Loop 完成 12 亿美元种子轮",
+    why: "谷歌底层系统与深度学习的核心缔造者集体出走并拿下超十亿美元种子轮，标志着前沿 AI 创业重心正从通用对话模型转向面向科学、工程与机器学习自身的自动化改进闭环。一级市场对顶级科研领军者与自建工程栈的小团队依然给出极高资本耐心。",
+    visualSummary: {
+      title: "核心要素速览：团队构成、资本结构与技术路径",
+      cols: 3,
+      cards: [
+        {
+          kicker: "01 · 创始团队",
+          badge: "43 人公益公司",
+          title: "谷歌系统与 ML 四大核心集结",
+          accent: true,
+          rows: [
+            { label: "联合创始人", text: "**Jeff Dean、Sanjay Ghemawat、Oriol Vinyals 与 Quoc Le** 四人于 8 月联合创立" },
+            { label: "组织形态", text: "注册为**公益公司（PBC）**，截至官宣创始团队规模仅 43 人" }
+          ]
+        },
+        {
+          kicker: "02 · 资本背书",
+          badge: "$1.2B 种子轮",
+          title: "顶级基金与图灵奖级学界联投",
+          rows: [
+            { label: "领投机构", text: "超额认购 12 亿美元种子轮，**Radical Ventures 与 Khosla Ventures** 领投" },
+            { label: "参投阵容", text: "Lightspeed、KP、Doerr Capital 与 **Alphabet** 参投，另有 Hinton、LeCun、李飞飞等 200 余位个人投资者" }
+          ]
+        },
+        {
+          kicker: "03 · 工程路线",
+          badge: "5,000+ 自动循环",
+          title: "自研全套底座跑通自动改进闭环",
+          rows: [
+            { label: "自建基建", text: "从零构建版本控制、分布式文件系统、集群调度与协作式编码工具" },
+            { label: "早期进展", text: "公司披露已运行超 **5,000 次自动改进循环**，并开始向小范围合作企业分享早期成果" }
+          ]
+        }
+      ]
+    },
+    background: "12 月 2 日 Jeff Dean 正式宣布由其担任 CEO 的 Discovery Loop 完成 12 亿美元种子轮融资，瞄准机器学习、科学与工程领域的自动发现闭环。",
+    timeline: [
+      { time: "2026-08", text: "Jeff Dean、Sanjay Ghemawat、Oriol Vinyals 与 Quoc Le 联合创立 **Discovery Loop**，采用公益公司架构并从零搭建内部工程栈。", hot: false },
+      { time: "2026-12-02", text: "公司官宣完成超额认购的 **12 亿美元种子轮**，Alphabet 参与跟投，披露已运行超 **5,000 次自动改进循环**并向首批合作方开放早期结果。", hot: true }
+    ],
+    factSources: [
+      { label: "Discovery Loop 官方博客：Our Seed Round", url: "https://www.discoveryloop.com/blog/our-seed-round/" },
+      { label: "Jeff Dean 官方发布帖", url: "https://x.com/JeffDean/status/2128148742809497633" }
+    ],
+    debateChain: {
+      title: "三个值得关注的产业信号",
+      dimensions: [
+        {
+          label: "顶级科学家联合系统架构师成为新实验室标配",
+          points: [
+            "Jeff Dean 与 Sanjay Ghemawat 联手 Oriol Vinyals 和 Quoc Le，把**超大规模分布式系统工程与前沿机器学习研究**合二为一。",
+            "四个月内自建版本控制、分布式文件系统与集群调度，说明下一代自动研发实验室的胜负手高度依赖底层工程基础设施。"
+          ]
+        },
+        {
+          label: "AI 竞争焦点加速向科学发现与自动改进闭环迁移",
+          points: [
+            "Discovery Loop 将核心命题锚定在机器学习、科学与工程难题的**自动化迭代循环**，与通用聊天助手错位竞争。",
+            "Alphabet 在创始人离职创业后仍选择参投，体现大厂正以财务加生态绑定方式对冲核心人才外流。"
+          ]
+        },
+        {
+          label: "高密度小团队加超大规模种子轮重塑科研融资门槛",
+          points: [
+            "43 人团队直接撬动 12 亿美元种子轮，海外一级市场对具备清晰系统壁垒的顶尖 AI 科研团队继续给予充足算力弹药。",
+            "对国内 AI4S 与前沿基础研究团队而言，集中算力与工程资源打通自动化实验循环，比分散铺摊子更易形成代差。"
+          ]
+        }
+      ]
+    },
+    commentaries: [
+      {
+        type: "blog",
+        author: "Jeff Dean（Discovery Loop 联合创始人兼 CEO）",
+        date: "2026-12-02",
+        title: "建造解决机器学习、科学与工程关键难题的自动发现系统",
+        url: "https://www.discoveryloop.com/blog/our-seed-round/",
+        stance: "bull",
+        points: [
+          "强调团队在短时间内自建核心研发工具链，已跑通超过 **5,000 次自动改进循环**并向少量合作企业输出早期结果。",
+          "选择公益公司架构以兼顾长期科研使命与算力资本投入。"
+        ]
+      },
+      {
+        type: "report",
+        author: "产业观察（口径提示）",
+        date: "2026-12-04",
+        title: "豪华背书背后，自动改进循环的真实产出仍待外部独立验证",
+        url: "https://www.discoveryloop.com/blog/our-seed-round/",
+        stance: "neutral",
+        points: [
+          "目前关于 5,000 次自动改进循环与早期客户结果的表述均来自公司官方公告，**尚未经过第三方公开基准或同行评审检验**。",
+          "后续关键观察指标在于其能否在芯片设计、算法架构或科学计算场景交出可公开复现的突破性成果。"
         ]
       }
     ]

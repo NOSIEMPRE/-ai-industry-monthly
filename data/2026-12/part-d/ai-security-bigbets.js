@@ -32,7 +32,8 @@ window.MONTHLY_DATA.maps.aiSecurityBigBets = {
             text: "红杉与 NEA 重仓从零训练防御基模与全自主 AI 红队，替代人工运维与渗透。",
             companies: [
               { name: "Corma", hot: true },
-              { name: "XBOW", hot: true }
+              { name: "XBOW", hot: true },
+              { name: "Method Security", hot: true }
             ]
           },
           {
@@ -190,8 +191,34 @@ window.MONTHLY_DATA.maps.aiSecurityBigBets = {
       ]
     }
   ],
+  founderInsight: {
+    title: "创始人背景迁移：从以色列情报技术小世界到多元化能力入口",
+    cols: 2,
+    cards: [
+      {
+        kicker: "上一波 · 云与企业网安",
+        badge: "以色列 8200 / Team8 高密度",
+        title: "情报技术部队与二次创业网络主导",
+        rows: [
+          { label: "核心管线", text: "**Wiz、Cyera、Armis、Claroty、CyberArk 与 Palo Alto Networks** 均有 Unit 8200、Talpiot 或 IDF 情报技术背景，辅以 Cyberstarts、Team8 与 Adallom 校友网络" },
+          { label: "客观边界", text: "投资圈存在明显偏好与互助网络（SentinelOne 创始人公开提及），但 **CrowdStrike** 证明美国企业安全与威胁情报背景同样能跑出头部平台" }
+        ]
+      },
+      {
+        kicker: "这一波 · AI 与机密计算安全",
+        badge: "入口显著拓宽",
+        title: "美政府网战、学术密码、大厂 ML 与欧洲齐发",
+        accent: true,
+        rows: [
+          { label: "多元新入口", text: "问题转向模型与智能体后，涌现美政府网战与 Palantir 系（**Method Security 14 亿美元 B 轮**）、高校密码与机密计算（**Opaque Systems** 授权加收购式招聘入 Anthropic）、大厂 ML 红队（Promptfoo、Abnormal、Fiddler、Dreadnode）及欧洲工程团队（Lakera、Aikido）" },
+          { label: "延续趋势", text: "以色列 8200 管线仍在 AI 代理与 GenAI 安全活跃（**Zenity、Aim**），但已不再是唯一入场券，为国内顶级 AI 科研与系统工程团队跨界网安提供信心参照" }
+        ]
+      }
+    ]
+  },
   sources: [
     { label: "Sequoia / a16z / Cyberstarts 2025–2026 Security Deals", url: "https://www.crunchbase.com/" },
+    { label: "Method Security Series B ($1.4B Valuation, 2026-12-03)", url: "https://www.method.security/blog/series-b" },
     { label: "SemiAnalysis: Cybersecurity Monday", url: "https://semianalysis.com/p/cybersecurity-monday-the-covid-moment" },
     { label: "NIST PQC & China Quantum Security Roadmap", url: "https://csrc.nist.gov/projects/post-quantum-cryptography" }
   ]

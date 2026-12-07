@@ -903,7 +903,8 @@
         "</div>";
     }
 
-    var ribbonSvg = charts.c1SummaryRibbon ? charts.c1SummaryRibbon() : "";
+    var ribbonFn = (ov.ribbonChartType && charts[ov.ribbonChartType]) || charts.c1SummaryRibbon;
+    var ribbonSvg = ribbonFn ? ribbonFn() : "";
     var usMax = Math.max.apply(null, ov.sectorChart.map(function (it) { return it.value || 1; }));
     var cnMax = Math.max.apply(null, ov.cnMixChart.map(function (it) { return it.amount || 1; }));
     var usChart = charts.fundingBars ? charts.fundingBars(ov.sectorChart, usMax, true) : "";

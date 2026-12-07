@@ -1,10 +1,289 @@
 window.MONTHLY_DATA = window.MONTHLY_DATA || {};
 window.MONTHLY_DATA.funding = window.MONTHLY_DATA.funding || {};
+
 window.MONTHLY_DATA.funding.us = {
   id: "c3",
   code: "C3",
-  period: "2026-12",
-  title: "美国 / 海外 12 月重点交易明细",
-  verdict: "",
-  deals: []
+  title: "海外 12 月上旬重点交易明细",
+  verdict: "12 月首周海外市场由两笔 30 亿美元超级轮（Cognition、Baseten）与密集爆发的 AI 网络安全交易主导：纯网安一周落地 4 笔核心融资与并购，编程龙头 Cognition 亦把 20% 会话切入软件安全，安全已成应用与基建之外最强的吸金主线。",
+  period: "2026-11-30 至 12-07 · 海外重点股权融资与并购（12 笔 · 含 5 笔网安/代码安全相关）",
+  deals: [
+    {
+      date: "11-30",
+      company: "NUVACORE",
+      sector: "推理与芯片",
+      round: "A 轮",
+      amount: ">$200M",
+      valuation: ">$2.2B",
+      investors: "Coatue 领投，Arm 计划战略投资（AI 数据中心 CPU）",
+      tier: "公司公告",
+      tierCode: "t1",
+      sourceLabel: "NUVACORE 公告",
+      sourceUrl: "https://nuvacore.ai/news/nuvacore-to-raise-over-200-million-to-redefine-cpu-performance-for-the-ai-era",
+      profile: {
+        stageType: "early",
+        summary: "成立仅八个月的新锐芯片公司，研发面向 AI 数据中心的高性能通用处理器架构 **WarpCore**。",
+        priorMetrics: "由前苹果芯片架构核心 Gerard Williams III、John Bruno 与 Ram Srinivasan 联合创立，三人此前创办的 Nuvia 于 2021 年以 14 亿美元出售给高通。",
+        latestProgress: "宣布敲定逾 **2 亿美元 A 轮融资**，交割后估值超 **22 亿美元**，Arm 计划战略入股并洽谈技术合作，目标两年内流片量产。",
+        useOfFunds: "扩充至约 200 人芯片研发团队，推进首款 Arm 架构 AI 数据中心处理器流片。",
+        competition: "瞄准智能体爆发带动通用 CPU 与内存调度需求回升的趋势，与传统 x86 及云厂自研 Arm CPU 竞争。",
+        investorFocus: "Coatue 领投，种子轮领投方红杉资本及 Arm 深度参与。",
+        commentary: "连续创业顶级芯片架构师在流片前即获超 22 亿美元估值，呼应 AWS Graviton5 扩张背后数据中心 CPU 价值重估的大趋势。"
+      }
+    },
+    {
+      date: "12-01",
+      company: "Eon",
+      sector: "数据与云安全",
+      round: "成长轮",
+      amount: "$250M",
+      valuation: "$7B",
+      investors: "Georgian 领投，红杉、Lightspeed、Greenoaks、Elad Gil 跟投",
+      tier: "主流媒体",
+      tierCode: "t2",
+      sourceLabel: "TechCrunch",
+      sourceUrl: "https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/",
+      profile: {
+        stageType: "growth",
+        summary: "云原生数据备份、灾难恢复与 **AI 数据上下文治理平台**，把沉睡在冷备份中的企业数据转化为可检索、可审计的 AI 可用资产。",
+        priorMetrics: "约一年前以 40 亿美元估值完成 3 亿美元 D 轮，三位创始人此前创办的 CloudEndure 于 2019 年被亚马逊收购。",
+        latestProgress: "以 **70 亿美元估值**完成 **2.5 亿美元**新融资，CEO 披露过去一年年化营收增长 **10 倍**，已服务 **500 家**企业客户。",
+        useOfFunds: "扩展多云备份恢复自动化能力与面向企业 AI 智能体的安全上下文检索层。",
+        competition: "以云原生颗粒度检索与 AI 数据复用切入传统冷备份巨头（Rubrik、Cohesity、Veeam）腹地。",
+        investorFocus: "Georgian 领投，红杉、Lightspeed、Greenoaks 与 Elad Gil 全线加注。",
+        commentary: "在勒索软件与 AI 攻防频发背景下，兼具灾难韧性与 AI 数据治理能力的备份基础设施正享有极高估值倍数。"
+      }
+    },
+    {
+      date: "12-01",
+      company: "TerraFirma",
+      sector: "具身与自主系统",
+      round: "B 轮",
+      amount: "$290M",
+      valuation: "$2.9B",
+      investors: "Felicis 领投（前 SpaceX 团队打造远程施工机械）",
+      tier: "投资方披露",
+      tierCode: "t1",
+      sourceLabel: "Felicis 博客",
+      sourceUrl: "https://www.felicis.com/blog/breaking-ground-terrafirma-series-b-investment",
+      profile: {
+        stageType: "growth",
+        summary: "由前 SpaceX 工程师创立的自主施工机械公司，亲自承包土方工程并由控制中心一名操作员同时监管 3 至 4 台改装机械。",
+        priorMetrics: "自 2026 年 7 月以来运营机队翻倍至 **80 台**，已交付变电站、学校与赛道等真实基建土方项目。",
+        latestProgress: "完成 **2.9 亿美元 B 轮融资**，投后估值 **29 亿美元**，验证远程监管加重复作业自动化在重工业场景的商业闭环。",
+        useOfFunds: "扩充改装工程机械机队规模，承接更多数据中心与电力配套土方建设订单。",
+        competition: "避开通用人形机器人的长周期爬坡，选择人机协同比例清晰、单车产值可核算的重型土方垂直场景率先规模化。",
+        investorFocus: "Felicis 领投。",
+        commentary: "北美数据中心与电力基建施工人力严重短缺，为垂直自主工程机械提供了极佳的真实付费土壤。"
+      }
+    },
+    {
+      date: "12-01",
+      company: "TacitAI",
+      sector: "人机交互",
+      round: "早期轮",
+      amount: "$93.5M",
+      valuation: "未披露",
+      investors: "未公开全部领投细节（无声语音射频耳机）",
+      tier: "主流媒体",
+      tierCode: "t2",
+      sourceLabel: "AI 前沿动态追踪",
+      sourceUrl: "https://ai-daily.ihainan.me/2026-12-02.html#s41",
+      profile: {
+        stageType: "early",
+        summary: "开发搭载微型射频传感器的可穿戴耳机，无需发声即可读取细微口型动作，将无声语音实时转为文字或 AI 智能体指令。",
+        priorMetrics: "瞄准办公与公共环境下语音交互的隐私痛点。",
+        latestProgress: "完成 **9,350 万美元**融资，探索下一代全天候隐蔽式 AI 个人入口硬件。",
+        useOfFunds: "推进微型射频传感芯片量产、低功耗端侧解码算法与消费级硬件研发。",
+        competition: "在语音交互硬件赛道另辟蹊径，解决传统 AI 耳机在会议与公共场所不便开口的核心阻碍。",
+        investorFocus: "押注 AI 时代新硬件入口的早期风险资本。",
+        commentary: "代表资本在手机与眼镜之外，继续寻找能够高频触发个人智能体的低摩擦传感交互形态。"
+      }
+    },
+    {
+      date: "12-02",
+      company: "Discovery Loop",
+      sector: "自主科研",
+      round: "种子轮",
+      amount: "$1.2B",
+      valuation: "未披露",
+      investors: "Radical Ventures、Khosla 领投，Lightspeed、KP、Alphabet 等参投",
+      tier: "公司公告",
+      tierCode: "t1",
+      sourceLabel: "Discovery Loop 博客",
+      sourceUrl: "https://www.discoveryloop.com/blog/our-seed-round/",
+      profile: {
+        stageType: "early",
+        summary: "由前谷歌首席科学家 Jeff Dean 联合 Sanjay Ghemawat、Oriol Vinyals 与 Quoc Le 创立的公益公司，打造面向机器学习、科学与工程的自动发现系统。",
+        priorMetrics: "2026 年 8 月成立，43 人核心团队已自建版本控制、分布式文件系统、集群调度与协作编码工具。",
+        latestProgress: "完成超额认购 **12 亿美元种子轮**，自述已运行超 **5,000 次自动改进循环**并向少量合作企业分享早期成果（尚待第三方公开核验）。",
+        useOfFunds: "扩充大规模算力基础设施，持续推进自动化科研与工程迭代闭环。",
+        competition: "集结超大规模系统架构与前沿深度学习顶级人物，避开消费级聊天竞争，直攻高壁垒科学与工程发现。",
+        investorFocus: "Radical Ventures、Khosla 领投，Alphabet 跟投，Hinton、LeCun、李飞飞等 200 余位个人投资者参投。",
+        commentary: "创下年度标志性种子轮纪录，印证海外资本愿意为顶级系统与科研领军者的小密度团队前置十亿美元级算力弹药。"
+      }
+    },
+    {
+      date: "12-02",
+      company: "Coefficient Bio（Anthropic 收购）",
+      sector: "AI 制药",
+      round: "并购",
+      amount: "~$400M",
+      valuation: "媒体报道收购价",
+      investors: "Anthropic（推动 Claude 生物医药干湿闭环）",
+      tier: "主流媒体",
+      tierCode: "t2",
+      sourceLabel: "The Information",
+      sourceUrl: "https://www.theinformation.com/articles/anthropic-wants-drug-data-biotechs-want-give-them",
+      profile: {
+        stageType: "growth",
+        summary: "专注药物研发的生物 AI 初创公司，被 Anthropic 纳入以补齐生命科学专有数据与实验验证能力。",
+        priorMetrics: "Anthropic 已于 2026 年春在旧金山自建实体湿实验室，但面临传统药企普遍不愿对外出售专有实验数据的瓶颈。",
+        latestProgress: "据 The Information 报道 Anthropic 以约 **4 亿美元**收购 Coefficient Bio，加速 Claude 在生物医药研发上的能力跃升。",
+        useOfFunds: "与 Anthropic 旧金山湿实验室整合，构建高质量药物发现闭环数据与评测体系。",
+        competition: "呼应 11 月 Isomorphic Labs 与 Mirendil 的大额融资，前沿模型实验室正直接下场掌握湿实验与专有数据资产。",
+        investorFocus: "收购方为 Anthropic（2026 年 11 月已完成上市）。",
+        commentary: "单纯靠公开论文已无法拉开科学大模型代差，自建湿实验室加并购专有数据团队成为巨头标配动作。"
+      }
+    },
+    {
+      date: "12-03",
+      company: "Method Security",
+      sector: "AI 网络安全",
+      round: "B 轮",
+      amount: "$140M",
+      valuation: "$1.4B",
+      investors: "Elad Gil、Thrive Capital 领投，a16z、General Catalyst、黑石参投",
+      tier: "公司公告",
+      tierCode: "t1",
+      sourceLabel: "Method 官方博客",
+      sourceUrl: "https://www.method.security/blog/series-b",
+      profile: {
+        stageType: "growth",
+        summary: "面向国防与大型企业的 **AI 自主网络防御与攻击面治理平台**，协助安全团队开展受控压力测试、自动漏洞修复与持续威胁狩猎。",
+        priorMetrics: "2023 年创立，三位联创具备美国政府网络作战、Palantir 与 Shield AI 自主系统背景，打破传统以色列 8200 单一人才管线。",
+        latestProgress: "完成 **1.4 亿美元 B 轮融资**，投后估值 **14 亿美元**（累融 1.66 亿美元），平台已部署于财富 100 强、美国政府与国防部。",
+        useOfFunds: "扩充前线驻场工程团队（FDE）与自主网络任务系统平台研发。",
+        competition: "与 XBOW、Corma 同属新一代 AI 原生自主攻防阵营，但凭借政府与国防高安全等级客户切入构筑差异化信任壁垒。",
+        investorFocus: "Elad Gil 与 Thrive Capital 领投，a16z、General Catalyst 与黑石参投。",
+        commentary: "印证 AI 时代网安资本正从传统以色列情报小圈子向美国政府网战与 Palantir 系工程团队快速扩散。"
+      }
+    },
+    {
+      date: "12-03",
+      company: "Aikido Security",
+      sector: "AI 网络安全",
+      round: "C 轮",
+      amount: "$370M",
+      valuation: "$4B",
+      investors: "PSG Equity 领投（10 个月估值翻 4 倍成欧洲最贵网安独角兽）",
+      tier: "主流媒体",
+      tierCode: "t2",
+      sourceLabel: "TechCrunch",
+      sourceUrl: "https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/",
+      profile: {
+        stageType: "growth",
+        summary: "总部位于比利时根特的**开发者优先 AI 应用与云安全自动修补平台**，一站式整合代码扫描、开源依赖排查与自动补丁生成。",
+        priorMetrics: "2026 年初刚完成 6,000 万美元 B 轮晋级独角兽，团队出身欧洲工程与 SaaS 运营背景。",
+        latestProgress: "获 PSG Equity 领投 **3.7 亿美元 C 轮**，短短 **10 个月内估值翻 4 倍至 40 亿美元**，据 TechCrunch 报道其收入 10 个月暴增 **400% 至约 1 亿美元**。",
+        useOfFunds: "深化 AI 自主漏洞修补与变更验证能力，加快全球大型企业开发者生态扩张。",
+        competition: "传统应用安全工具（Snyk 等）常因告警噪音遭开发者排斥，Aikido 靠极简体验与直接生成可用修复补丁实现爆发式扩张。",
+        investorFocus: "PSG Equity 领投，累计融资突破 4.55 亿美元。",
+        commentary: "近一年连续融资提速最猛的网安样本之一，直接印证「能替开发者自动修好漏洞而不只是报错」的高毛利软件最受资本追捧。"
+      }
+    },
+    {
+      date: "12-03",
+      company: "Mint Security",
+      sector: "AI 网络安全",
+      round: "种子 + A 轮",
+      amount: "$35M",
+      valuation: "未披露",
+      investors: "Accel、Dell Technologies Capital 投资（实时 AI 智能体安全）",
+      tier: "主流媒体",
+      tierCode: "t2",
+      sourceLabel: "SecurityWeek",
+      sourceUrl: "https://www.securityweek.com/",
+      profile: {
+        stageType: "early",
+        summary: "以色列新锐安全初创，构建面向企业自主 AI 智能体的实时发现、行为监控与权限防护统一平台。",
+        priorMetrics: "瞄准企业内部大量无登记自主智能体（Shadow AI Agents）引发的越权调用与敏感数据外泄风险。",
+        latestProgress: "12 月初走出隐身并宣布合计 **3,500 万美元种子加 A 轮融资**。",
+        useOfFunds: "完善多框架智能体运行时观测探针与企业级策略拦截引擎。",
+        competition: "与 Zenity（刚被 F5 7 亿美元收购）、Cymphony 等同处企业智能体运行时治理新蓝海。",
+        investorFocus: "Accel 与 Dell Technologies Capital 联合支持。",
+        commentary: "F5 高价买走 Zenity 同周即有早期新秀连拿两轮，说明企业级智能体运行时防护正成为早期 VC 密集落子的新赛道。"
+      }
+    },
+    {
+      date: "12-04",
+      company: "Cognition",
+      sector: "智能体与代码安全",
+      round: "成长轮",
+      amount: ">$3B",
+      valuation: "$78B",
+      investors: "Founders Fund、General Catalyst、Lightspeed、Khosla、Avenir 领投",
+      tier: "公司公告",
+      tierCode: "t1",
+      sourceLabel: "Cognition 博客",
+      sourceUrl: "https://cognition.com/blog/cognition-at-78b",
+      profile: {
+        stageType: "growth",
+        summary: "自主编程智能体 **Devin** 的开发商，正从单点编码助手全面演进为接管整个软件模块开发与**自动化软件安全修补（Devin Security 2.0）**的 AI 工程师团队。",
+        priorMetrics: "2026 年内第三次大型融资，7 个月估值翻三倍。客户涵盖英伟达、高盛、花旗（已向 1.4 万名工程师部署，节省 30% 供应商支出）、NASA 与美国海军。",
+        latestProgress: "以 **780 亿美元估值**完成超 **30 亿美元**融资，年化收入自 9 月以来从近 9 亿美元飙升至 **超 14 亿美元**。披露约 **20% 的 Devin 会话已涉及安全工作**，Devin Security 扫描量两月暴增 **5 倍**。",
+        useOfFunds: "全面加码多智能体协同（Devin Bots）与企业级软件漏洞检测及自动修复业务。",
+        competition: "横跨 AI 编程与 AI 应用安全两大万亿市场，以写代码加修漏洞的原生闭环直接挤压传统独立代码安全扫描商。",
+        investorFocus: "Founders Fund、General Catalyst、Lightspeed、Khosla 与 Avenir 联合领投。",
+        commentary: "编程智能体龙头直接把 20% 流量转化为安全修补业务，证明软件生产与软件安全正在 AI 时代彻底合流。"
+      }
+    },
+    {
+      date: "12-04",
+      company: "Baseten",
+      sector: "推理与芯片",
+      round: "G 轮",
+      amount: "$3B",
+      valuation: "$30B",
+      investors: "Sands Capital、Altimeter 领投，Battery、BOND、CapitalG 参投",
+      tier: "公司公告",
+      tierCode: "t1",
+      sourceLabel: "Baseten 博客",
+      sourceUrl: "https://www.baseten.co/blog/announcing-our-series-g/",
+      profile: {
+        stageType: "growth",
+        summary: "企业级高性能 **AI 模型推理运营平台**，帮助软件公司低延迟、低成本地托管和调度开源与定制生产级模型。",
+        priorMetrics: "客户覆盖 Canva、Cognition、Coinbase、Datadog 与 HubSpot 等头部科技企业。",
+        latestProgress: "完成 **30 亿美元 G 轮融资**，投后估值 **300 亿美元**。披露自今年早些时候 F 轮以来 **ARR 翻 3 倍**，过去 12 个月净收入留存率（NDR）超过 **400%**，企业业务环比暴增 6 倍。",
+        useOfFunds: "扩建全球多芯片推理调度与低延迟优化底座，承接企业级开放模型爆发流量。",
+        competition: "与 fal（聚焦生成式媒体推理）形成互补，稳坐企业生产级多模型推理运营层头把交椅。",
+        investorFocus: "Sands Capital 与 Altimeter Capital 领投，CapitalG 等老股东跟投。",
+        commentary: "超 400% 的净收入留存率证明，随着开源模型在生产任务中快速追平闭源，推理调度正取代训练成为软件公司最刚性的长期成本项。"
+      }
+    },
+    {
+      date: "12-04",
+      company: "Zenity（F5 收购）",
+      sector: "AI 网络安全",
+      round: "并购",
+      amount: "$700M",
+      valuation: "并购退出",
+      investors: "F5（补齐企业影子 AI 智能体治理与护栏）",
+      tier: "主流媒体",
+      tierCode: "t2",
+      sourceLabel: "SC World",
+      sourceUrl: "https://www.scworld.com/",
+      profile: {
+        stageType: "growth",
+        summary: "以色列背景的**企业 AI 智能体与低代码平台安全龙头**（联创具 Unit 8200 与微软云安全背景），专注发现并管控企业内网中的影子智能体权限与越权操作。",
+        priorMetrics: "此前在 Copilot Studio、Salesforce Agentforce 等企业低代码与智能体治理细分赛道处于领先位置。",
+        latestProgress: "传统应用交付与安全巨头 **F5** 宣布以 **7 亿美元**收购 Zenity，将其智能体发现与实时护栏能力融入自身多云应用安全体系。",
+        useOfFunds: "并购整合，借助 F5 全球大型政企客户网络加速商业化铺开。",
+        competition: "继 Palo Alto 洽购 Clutch、Check Point 收购 Lakera、OpenAI 收购 Promptfoo 之后，又一笔标志性的智能体安全单品高价退出。",
+        investorFocus: "收购方为老牌应用安全上市厂商 F5。",
+        commentary: "再次印证传统安全与网络巨头不惜重金扫货 AI 智能体安全新锐，纯中间层单品正加速进入并购整合高潮。"
+      }
+    }
+  ],
+  footnote: "同期海外尚有数笔未交割洽谈与早期线索：Databricks 据报洽谈 $232B 投前估值融资，Decagon 据报以 $6B 估值试探融资并评估并购意向，SpaceX 与 Tesla 据报洽谈全股票合并，韩国 AI 安全初创 AIM Intelligence 获三星风投领投 115 亿韩元 A 轮。"
 };

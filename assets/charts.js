@@ -849,5 +849,160 @@ window.MONTHLY_CHARTS = {
         <text x="656" y="79" font-size="10" fill="#64748B">国资 + 产业巨头 + 中东主权基金联动</text>
       </svg>
     `;
+  },
+
+  c1SummaryRibbon202612: function () {
+    return `
+      <svg viewBox="0 0 960 94" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="12月上旬投融资核心结构可视化">
+        <rect x="1" y="1" width="958" height="92" rx="2" fill="#FFFFFF" stroke="#0A0F1C" stroke-width="1.5"/>
+        <!-- Donut: 74% AI share (Crunchbase Nov) -->
+        <g transform="translate(52, 47)">
+          <circle r="26" fill="none" stroke="#DBEAFE" stroke-width="8"/>
+          <circle r="26" fill="none" stroke="#0044FF" stroke-width="8" stroke-dasharray="121 164" transform="rotate(-90)"/>
+          <text y="4" text-anchor="middle" font-size="11.5" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#0044FF">74%</text>
+        </g>
+        <text x="92" y="38" font-size="12" font-weight="800" fill="#0A0F1C">全球创投 AI 占比</text>
+        <text x="92" y="57" font-size="10.5" fill="#475569">Crunchbase 11 月 $37B / $50B</text>
+
+        <line x1="262" y1="16" x2="262" y2="78" stroke="#CBD5E1"/>
+
+        <!-- Middle: Early Dec Overseas $9.6B+ Composition Bar -->
+        <text x="282" y="31" font-size="11.5" font-weight="800" fill="#0A0F1C">海外 12 月上旬重点股权与并购 $9.6B+（12 笔）</text>
+        <rect x="282" y="42" width="330" height="14" rx="2" fill="#EFF6FF"/>
+        <rect class="svg-bar-grow" x="282" y="42" width="104" height="14" rx="1" fill="#0A0F1C"/>
+        <rect class="svg-bar-grow" style="transition-delay:0.08s" x="388" y="42" width="104" height="14" rx="1" fill="#0044FF"/>
+        <rect class="svg-bar-grow" style="transition-delay:0.14s" x="494" y="42" width="44" height="14" rx="1" fill="#3B82F6"/>
+        <rect class="svg-bar-grow" style="transition-delay:0.2s" x="540" y="42" width="72" height="14" rx="1" fill="#93C5FD"/>
+        <text x="282" y="75" font-size="9.6" fill="#475569"><tspan font-weight="700" fill="#0A0F1C">■ 编程/推理 $6B+</tspan> · <tspan font-weight="700" fill="#0044FF">■ 网安 $1.25B+</tspan> · <tspan font-weight="700" fill="#2563EB">■ 科研 $1.2B</tspan> · <tspan font-weight="700" fill="#475569">■ 其余 $1.2B+</tspan></text>
+
+        <line x1="636" y1="16" x2="636" y2="78" stroke="#CBD5E1"/>
+
+        <!-- Right: China Focus -->
+        <text x="656" y="31" font-size="11.5" font-weight="800" fill="#0A0F1C">中国 11 月底至 12 月上旬主线</text>
+        <rect x="656" y="42" width="88" height="22" rx="2" fill="#EFF6FF" stroke="#0044FF"/>
+        <text x="700" y="57" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0044FF">具身与感知</text>
+        <rect x="752" y="42" width="90" height="22" rx="2" fill="#EFF6FF" stroke="#1D4ED8"/>
+        <text x="797" y="57" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8">端侧/具身芯</text>
+        <rect x="850" y="42" width="92" height="22" rx="2" fill="#F8FAFC" stroke="#0A0F1C"/>
+        <text x="896" y="57" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0A0F1C">开源底座</text>
+        <text x="656" y="79" font-size="10" fill="#475569">国资基金与产业链资本主导亿元至数十亿元轮</text>
+      </svg>
+    `;
+  },
+
+  c2CyberFundingCycles: function () {
+    return `
+      <svg viewBox="0 0 960 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="过去一年全球 AI 网络安全多周期融资与连续加注图景">
+        <rect x="1" y="1" width="958" height="276" rx="2" fill="#FFFFFF" stroke="#0A0F1C" stroke-width="1.5"/>
+
+        <!-- Header bar -->
+        <rect x="1" y="1" width="958" height="34" fill="#0A0F1C"/>
+        <text x="18" y="22" font-size="11.5" font-family="IBM Plex Mono,monospace" font-weight="700" fill="#FFFFFF">CYBER FUNDING VELOCITY · 2025.12 — 2026.12</text>
+        <text x="942" y="22" text-anchor="end" font-size="10.5" font-weight="600" fill="#93C5FD">蓝色高亮 = 12 个月内获连续多轮融资（Back-to-Back）</text>
+
+        <!-- Four Period Columns -->
+        <!-- Col 1: 12M - 6M (2025.12 - 2026.05) -->
+        <g transform="translate(16, 48)">
+          <rect width="222" height="214" rx="2" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <rect width="222" height="26" fill="#E2E8F0"/>
+          <text x="10" y="17" font-size="10.5" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#0A0F1C">过去 1 年前段 · 25.12–26.05</text>
+
+          <rect x="8" y="34" width="206" height="32" rx="2" fill="#EFF6FF" stroke="#0044FF" stroke-width="1.2"/>
+          <text x="15" y="48" font-size="10.5" font-weight="800" fill="#0A0F1C">XBOW · 连融 2 轮</text>
+          <text x="15" y="61" font-size="9.5" fill="#1D4ED8">3 月 $120M C 轮 + 5 月 $35M · 自主渗透</text>
+
+          <rect x="8" y="72" width="206" height="30" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="15" y="86" font-size="10.5" font-weight="700" fill="#0A0F1C">7AI / Torq / Claroty</text>
+          <text x="15" y="98" font-size="9.5" fill="#475569">$130M A / $140M D / $150M F · SOC 与 OT</text>
+
+          <rect x="8" y="108" width="206" height="30" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="15" y="122" font-size="10.5" font-weight="700" fill="#0A0F1C">Adaptive $81M / Oasis $120M</text>
+          <text x="15" y="134" font-size="9.5" fill="#475569">25.12 反社工 B 轮 · 26.03 非人身份 B 轮</text>
+
+          <rect x="8" y="144" width="206" height="30" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="15" y="158" font-size="10.5" font-weight="700" fill="#0A0F1C">长亭科技 5 亿元（国内）</text>
+          <text x="15" y="170" font-size="9.5" fill="#475569">国家 AI 基金参投 · 26 年初</text>
+
+          <rect x="8" y="180" width="206" height="26" rx="2" fill="#0A0F1C"/>
+          <text x="111" y="197" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">并购：Google×Wiz · PANW×CyberArk</text>
+        </g>
+
+        <!-- Col 2: 6M - 3M (2026.06 - 2026.08) -->
+        <g transform="translate(251, 48)">
+          <rect width="222" height="214" rx="2" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <rect width="222" height="26" fill="#DBEAFE"/>
+          <text x="10" y="17" font-size="10.5" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#1E3A8A">近半年中段 · 26.06–26.08</text>
+
+          <rect x="8" y="34" width="206" height="34" rx="2" fill="#EFF6FF" stroke="#0044FF" stroke-width="1.2"/>
+          <text x="15" y="48" font-size="10.5" font-weight="800" fill="#0A0F1C">Cyera · 6 月 $600M G 轮</text>
+          <text x="15" y="61" font-size="9.5" fill="#1D4ED8">估值 $12B · 7 月 $1B 收购 Oasis</text>
+
+          <rect x="8" y="74" width="206" height="34" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="15" y="88" font-size="10.5" font-weight="700" fill="#0A0F1C">Horizon3.ai · 8 月 $250M E 轮</text>
+          <text x="15" y="101" font-size="9.5" fill="#475569">估值翻 3 倍破 $2B · 自主渗透 NodeZero</text>
+
+          <rect x="8" y="114" width="206" height="34" rx="2" fill="#EFF6FF" stroke="#0044FF" stroke-width="1.2"/>
+          <text x="15" y="128" font-size="10.5" font-weight="800" fill="#0A0F1C">瑞莱智慧 RealAI · B1+B2 连融</text>
+          <text x="15" y="141" font-size="9.5" fill="#1D4ED8">7 月合计数亿元 · 安全可信大模型系统</text>
+
+          <rect x="8" y="154" width="206" height="24" rx="2" fill="#EFF6FF" stroke="#93C5FD"/>
+          <text x="15" y="170" font-size="9.5" font-weight="700" fill="#1E3A8A">Corma 8 月携 $60M 走出隐身</text>
+
+          <rect x="8" y="184" width="206" height="22" rx="2" fill="#1E293B"/>
+          <text x="111" y="199" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">资本聚焦：DSPM + 自主渗透爆发</text>
+        </g>
+
+        <!-- Col 3: 3M - 1M (2026.09 - 2026.10) -->
+        <g transform="translate(486, 48)">
+          <rect width="222" height="214" rx="2" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <rect width="222" height="26" fill="#BFDBFE"/>
+          <text x="10" y="17" font-size="10.5" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#1E3A8A">近 3 个月 · 26.09–26.10</text>
+
+          <rect x="8" y="34" width="206" height="34" rx="2" fill="#EFF6FF" stroke="#0044FF" stroke-width="1.2"/>
+          <text x="15" y="48" font-size="10.5" font-weight="800" fill="#0A0F1C">Upwind · 10 月 $400M C 轮</text>
+          <text x="15" y="61" font-size="9.5" fill="#1D4ED8">年内连融（前轮 $250M）· 估值 $3.8B</text>
+
+          <rect x="8" y="74" width="206" height="34" rx="2" fill="#EFF6FF" stroke="#0044FF" stroke-width="1.2"/>
+          <text x="15" y="88" font-size="10.5" font-weight="800" fill="#0A0F1C">Cyera · 9 月追加 $400M</text>
+          <text x="15" y="101" font-size="9.5" fill="#1D4ED8">高盛领投 G 轮延展 · 数据信任层</text>
+
+          <rect x="8" y="114" width="206" height="32" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="15" y="128" font-size="10.5" font-weight="700" fill="#0A0F1C">Island $400M / Blackwall $100M</text>
+          <text x="15" y="140" font-size="9.5" fill="#475569">9 月企业浏览器 $6.4B · 10 月 AI 流量过滤</text>
+
+          <rect x="8" y="152" width="206" height="24" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="15" y="168" font-size="9.5" font-weight="700" fill="#334155">墨云科技 B+ 轮亿元级 · 自动化攻防</text>
+
+          <rect x="8" y="182" width="206" height="24" rx="2" fill="#1D4ED8"/>
+          <text x="111" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">10 月：Opaque 团队并入 Anthropic</text>
+        </g>
+
+        <!-- Col 4: Last 1 Month (2026.11 - 2026.12.07) -->
+        <g transform="translate(721, 48)">
+          <rect width="223" height="214" rx="2" fill="#EFF6FF" stroke="#0044FF" stroke-width="1.6"/>
+          <rect width="223" height="26" fill="#0044FF"/>
+          <text x="10" y="17" font-size="10.5" font-family="IBM Plex Mono,monospace" font-weight="800" fill="#FFFFFF">近 1 个月 · 26.11–12.07</text>
+
+          <rect x="8" y="34" width="207" height="32" rx="2" fill="#FFFFFF" stroke="#0044FF" stroke-width="1.2"/>
+          <text x="14" y="48" font-size="10.5" font-weight="800" fill="#0A0F1C">Aikido $370M · 10 个月估值 4x</text>
+          <text x="14" y="60" font-size="9.3" fill="#0044FF">12 月 $4B · AI 自动修补（ARR 约 $100M）</text>
+
+          <rect x="8" y="71" width="207" height="32" rx="2" fill="#FFFFFF" stroke="#0044FF" stroke-width="1.2"/>
+          <text x="14" y="85" font-size="10.5" font-weight="800" fill="#0A0F1C">Cyera $800M / Corma $125M</text>
+          <text x="14" y="97" font-size="9.3" fill="#0044FF">11 月再传 $20B 估值 · Corma 3 个月连融</text>
+
+          <rect x="8" y="108" width="207" height="32" rx="2" fill="#FFFFFF" stroke="#0044FF" stroke-width="1.2"/>
+          <text x="14" y="122" font-size="10.5" font-weight="800" fill="#0A0F1C">Method $140M / Daylight $80M</text>
+          <text x="14" y="134" font-size="9.3" fill="#1D4ED8">12 月 $1.4B 自主防御 · 11 月 AI MDR 连融</text>
+
+          <rect x="8" y="145" width="207" height="28" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="14" y="158" font-size="9.8" font-weight="700" fill="#0A0F1C">Mint $35M · F5 $700M 收购 Zenity</text>
+          <text x="14" y="169" font-size="9" fill="#475569">12 月初智能体安全并购与早期齐发</text>
+
+          <rect x="8" y="179" width="207" height="27" rx="2" fill="#0A0F1C"/>
+          <text x="111" y="196" text-anchor="middle" font-size="9.3" font-weight="700" fill="#FFFFFF">巨额并购：CRWD×ZS $43.9B · PANW×AC $4.5B</text>
+        </g>
+      </svg>
+    `;
   }
 };

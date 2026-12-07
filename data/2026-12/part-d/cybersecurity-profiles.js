@@ -186,7 +186,7 @@ window.MONTHLY_DATA.companyProfiles = {
     "tier": "ainative",
     "region": "海外",
     "headline": "估值 $1.4B · B 轮 $140M · 累计融资 $166M",
-    "basics": "由具备美国政府网络作战、Palantir 与 Shield AI 背景的 Sam Jones、Sean Hacker 与 Daniel Kelly 联合创立，代表脱离传统以色列 8200 管线的新一代自主网络防御团队。",
+    "basics": "由具备美国政府网络作战、Palantir 与 Shield AI 背景的 Sam Jones、Sean Hacker 与 Daniel Kelly 联合创立，代表脱离传统 Unit 8200 管线的新一代自主网络防御团队。",
     "product": "面向国防、关键基础设施与大型企业构建 AI 自主安全运营与实时攻击面治理平台，以自主智能体持续映射内网资产并自动阻断异常入侵路径。",
     "commercial": "尚未公开披露具体 ARR。累计融资 **1.66 亿美元**，2026 年 12 月 3 日宣布由 Elad Gil 与 Thrive Capital 领投 **1.4 亿美元 B 轮**，估值达 **14 亿美元**，a16z、General Catalyst 与黑石等机构参投。",
     "aiAngle": "印证 AI 时代网安创业人才入口正由传统以色列情报小圈子向美国政府网战运营与 Palantir 系工程背景拓宽。"

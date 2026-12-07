@@ -692,5 +692,12 @@ window.MONTHLY_GLOSSARY = [
     category: "AI 战略安全",
     aliases: ["RSI", "递归自我改进"],
     def: "Recursive Self-Improvement，指用当前一代 AI 模型去设计算法、优化算子乃至自主研发下一代更强 AI 模型的迭代循环。前沿安全治理关注如何通过等待期与人为审查防止失控加速。"
+  },
+  {
+    id: "israel-cyber-clique",
+    term: "Israel Cyber Clique（以色列网安小圈子）",
+    category: "行业生态",
+    aliases: ["Israel Cyber Clique", "以色列网安小圈子", "以色列情报技术小世界", "Unit 8200", "Talpiot", "Team8", "Cyberstarts"],
+    def: "硅谷网安圈对以色列军事情报技术创业网络的通称。核心由以色列国防军信号情报部队 Unit 8200、精英科技培养项目 Talpiot，以及围绕其退役军官运转的孵化器与早期基金（如 Team8、Cyberstarts）和连续创业校友网（如 Adallom 系）构成，催生了 Wiz、Cyera、Armis、Claroty、Palo Alto Networks 等大批上一代云安全龙头。SentinelOne 创始人曾公开提及投资圈对此类背景存在明显筛选偏好，不过它属于高密度互助网络，进入 AI 与智能体安全时代后人才入口已显著拓宽。"
   }
 ];

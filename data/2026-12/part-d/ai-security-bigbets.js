@@ -197,11 +197,11 @@ window.MONTHLY_DATA.maps.aiSecurityBigBets = {
     cards: [
       {
         kicker: "上一波 · 云与企业网安",
-        badge: "以色列 8200 / Team8 高密度",
-        title: "情报技术部队与二次创业网络主导",
+        badge: "Israel Cyber Clique 高密度",
+        title: "以色列情报技术部队与二次创业网络主导",
         rows: [
           { label: "核心管线", text: "**Wiz、Cyera、Armis、Claroty、CyberArk 与 Palo Alto Networks** 均有 Unit 8200、Talpiot 或 IDF 情报技术背景，辅以 Cyberstarts、Team8 与 Adallom 校友网络" },
-          { label: "客观边界", text: "投资圈存在明显偏好与互助网络（SentinelOne 创始人公开提及），但 **CrowdStrike** 证明美国企业安全与威胁情报背景同样能跑出头部平台" }
+          { label: "客观边界", text: "投资圈对 **Israel Cyber Clique**（以色列网安小圈子）存在明显筛选偏好（SentinelOne 创始人公开提及），但 **CrowdStrike** 证明美国企业安全与威胁情报背景同样能跑出头部平台" }
         ]
       },
       {
@@ -211,7 +211,7 @@ window.MONTHLY_DATA.maps.aiSecurityBigBets = {
         accent: true,
         rows: [
           { label: "多元新入口", text: "问题转向模型与智能体后，涌现美政府网战与 Palantir 系（**Method Security 14 亿美元 B 轮**）、高校密码与机密计算（**Opaque Systems** 授权加收购式招聘入 Anthropic）、大厂 ML 红队（Promptfoo、Abnormal、Fiddler、Dreadnode）及欧洲工程团队（Lakera、Aikido）" },
-          { label: "延续趋势", text: "以色列 8200 管线仍在 AI 代理与 GenAI 安全活跃（**Zenity、Aim**），但已不再是唯一入场券，为国内顶级 AI 科研与系统工程团队跨界网安提供信心参照" }
+          { label: "延续趋势", text: "Unit 8200 管线仍在 AI 代理与 GenAI 安全活跃（**Zenity、Aim**），但已不再是唯一入场券，为国内顶级 AI 科研与系统工程团队跨界网安提供信心参照" }
         ]
       }
     ]

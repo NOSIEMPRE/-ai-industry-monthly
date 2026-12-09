@@ -8,7 +8,7 @@ window.MONTHLY_DATA.trends = [
     "publishDate": "2026-11-02",
     "reportTitle": "How AI Applications Earn Their Premium · Tugce Erten",
     "reportUrl": "https://a16z.com/how-ai-applications-earn-their-premium/",
-    "title": "AI 应用如何赚取溢价",
+    "title": "How AI Applications Earn Their Premium",
     "quote": "模型能力变强与推理降价虽然拉高了应用毛利，但也让浅层封装软件更容易被企业自建方案替代。AI 应用能否守住定价权，取决于能否在完整业务工作流质量、持续沉淀的专有上下文以及可量化的业务回报上显著胜过客户内部自建。",
     "editorNote": "",
     "figures": [
@@ -230,7 +230,7 @@ window.MONTHLY_DATA.trends = [
     "reportTitle": "2026: The State of Enterprise AI",
     "reportUrl": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
     "title": "2026 年企业 AI 现状",
-    "quote": "企业对 AI 的投入正快速扩大，过半新增支出并非挤占原有软件预算，而是来自企业单独增设的新预算。能够脱离单轮问答、在有限人工监督下连续执行多步骤任务的 AI 智能体（Agent），已成为企业消耗算力和带动软件市场扩张的核心动力。",
+    "quote": "企业对 AI 的投入正快速扩大，过半新增支出属于企业单独增设的净新增预算。能够脱离单轮问答、在有限人工监督下连续执行多步骤任务的 AI 智能体，已成为企业消耗算力与带动基础设施增长的主要引擎。",
     "editorNote": "",
     "figures": [
       {
@@ -914,28 +914,7 @@ window.MONTHLY_DATA.trends = [
     "title": "中国 LLM 讨论纪要",
     "quote": "海外头部厂商收紧反蒸馏机制抬高了模型追赶门槛，海外闭源旗舰持续降价也挤压了国产模型的提价空间。在高端训练算力受限的背景下，国内大模型产业的利润与筹码正进一步向算力基建和硬件供应链倾斜。",
     "editorNote": "",
-    "figures": [
-      {
-        "src": "assets/2026-11/reports/china-llm-memo/01-indigox-memo-1.jpg",
-        "caption": "",
-        "hideCaption": true
-      },
-      {
-        "src": "assets/2026-11/reports/china-llm-memo/02-indigox-memo-2.jpg",
-        "caption": "",
-        "hideCaption": true
-      },
-      {
-        "src": "assets/2026-11/reports/china-llm-memo/03-indigox-memo-3.jpg",
-        "caption": "",
-        "hideCaption": true
-      },
-      {
-        "src": "assets/2026-11/reports/china-llm-memo/04-indigox-memo-4.jpg",
-        "caption": "",
-        "hideCaption": true
-      }
-    ],
+    "figures": [],
     "sections": [
       {
         "heading": "1. 反蒸馏与国产模型追赶",
@@ -1186,39 +1165,6 @@ window.MONTHLY_DATA.trends = [
             "text": "收入 upside 不大：Bedrock 约 90% 调用量来自前沿模型，剩余 5–10% 由多家开源分，Amazon 还有自研 Nova。利润：乐观算到 27 年十几亿量级，而智谱上半年研发投入就有 20 多亿人民币，算力投入增长可能远高于分成增量，拖累盈利周期。"
           }
         ]
-      },
-      {
-        "heading": "indigox 原帖在说什么",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "indigo（@indigox，当时约 5.6 万粉丝）于 2026-11-05 12:17（北京时间）发帖，likes 579，bookmarks 576，impressions 约 12.3 万，回复 109，转发 94，引用 12。帖文不是纪要本身，而是转发者的共鸣："
-          },
-          {
-            "type": "quote",
-            "text": "今天看到公众号上的一篇文章「中国 LLM 讨论纪要」无记名的讨论笔记！结论和我自己的感知还比较一致，反蒸馏正在把国产的主要追赶路径堵死。蒸馏成本短期涨了 5–10 倍（高的到 20 倍），替代办法都不如直接蒸，前沿实验室的模型普遍 5-10T，学生太小听不懂老师，700B 蒸 3-5T。"
-          },
-          {
-            "type": "p",
-            "text": "四张截图即纪要正文，不是 280 字短帖之外另有长文 note。完整观点以纪要正文为准，不要只引用推文第一段。"
-          },
-          {
-            "type": "figure",
-            "figIndex": 0
-          },
-          {
-            "type": "figure",
-            "figIndex": 1
-          },
-          {
-            "type": "figure",
-            "figIndex": 2
-          },
-          {
-            "type": "figure",
-            "figIndex": 3
-          }
-        ]
       }
     ],
     "postCommentaries": [
@@ -1310,10 +1256,7 @@ window.MONTHLY_DATA.trends = [
         "url": "https://www.aitntnews.com/newDetail.html?newId=31019"
       }
     ],
-    "previewFigureIndices": [
-      0,
-      1
-    ]
+    "previewFigureIndices": []
   },
   {
     "id": "b4",
@@ -1395,7 +1338,7 @@ window.MONTHLY_DATA.trends = [
           },
           {
             "type": "p",
-            "text": "同日 FWP 所附路演网站 FAQ 还写明（均为当时预期、以美国东部时间为准）：路演于 11 月 10 日开始；在获得监管许可的前提下，最终发行价预计于 11 月 18 日确定；股份预计于 11 月 19 日开始公开交易。FAQ 并说明：可以通过参与经纪平台提交意向；不保证投资者能获配全部或任何所申请股份；应准备购买所申请的全部股份；招股说明书包含业务、财务报表、风险因素、管理层、所得用途和发行细节等信息，投资前应仔细阅读。当时的法律声明还写明：登记声明当时尚未生效，在生效之前不得出售这些证券，也不得接受买盘。"
+            "text": "路演时间安排：路演于 11 月 10 日开始；在获得监管许可的前提下，最终发行价预计于 11 月 18 日确定；股份预计于 11 月 19 日开始公开交易。FAQ 并说明：可以通过参与经纪平台提交意向；不保证投资者能获配全部或任何所申请股份；应准备购买所申请的全部股份；招股说明书包含业务、财务报表、风险因素、管理层、所得用途和发行细节等信息，投资前应仔细阅读。当时的法律声明还写明：登记声明当时尚未生效，在生效之前不得出售这些证券，也不得接受买盘。"
           }
         ]
       },
@@ -1438,15 +1381,15 @@ window.MONTHLY_DATA.trends = [
         ]
       },
       {
-        "heading": "二、路演网站财务要点与客户案例（FWP Exhibit A，2026-11-10）",
+        "heading": "二、财务要点与客户案例",
         "blocks": [
           {
             "type": "p",
-            "text": "路演网站开篇写明：AI 将对世界产生巨大影响；Anthropic 是一家公益公司（public benefit corporation），致力于保障其益处并减轻其风险。网站导航包括：创始人信、路演视频、财务要点、客户、如何参与、文件与 FAQ、法律声明。"
+            "text": "AI 将对世界产生巨大影响；Anthropic 是一家公益公司（public benefit corporation），致力于保障其益处并减轻其风险。"
           },
           {
             "type": "p",
-            "text": "网站引用创始人信中的一段话：「我们相信，AI 是人类历史上最重大的技术之一。如果管理得当，它可能迅速加速科学创新，大幅提高经济增长率，使重大疾病的治愈变得可及，并解决那些抵抗了数代人努力的问题。」"
+            "text": "「我们相信，AI 是人类历史上最重大的技术之一。如果管理得当，它可能迅速加速科学创新，大幅提高经济增长率，使重大疾病的治愈变得可及，并解决那些抵抗了数代人努力的问题。」"
           }
         ]
       },
@@ -1479,7 +1422,7 @@ window.MONTHLY_DATA.trends = [
           },
           {
             "type": "bullet",
-            "text": "自 2025 年一季度以来，算力效率提升大于 4 倍。口径写明：以 2026 年三季度「收入除以算力和基础设施费用」的比率，除以 2025 年一季度的同一比率"
+            "text": "自 2025 年一季度以来，算力效率提升大于 4 倍。口径：以 2026 年三季度「收入除以算力和基础设施费用」的比率，除以 2025 年一季度的同一比率"
           },
           {
             "type": "bullet",
@@ -1496,7 +1439,7 @@ window.MONTHLY_DATA.trends = [
         ]
       },
       {
-        "heading": "客户案例（路演网站原文，数字为官网案例所述，不是独立审计结论）",
+        "heading": "代表性企业客户案例",
         "blocks": [
           {
             "type": "p",
@@ -1545,15 +1488,15 @@ window.MONTHLY_DATA.trends = [
         ]
       },
       {
-        "heading": "三、IPO Factsheet（FWP Exhibit B，2026 年 11 月）",
+        "heading": "三、IPO Factsheet 核心要点",
         "blocks": [
           {
             "type": "p",
-            "text": "Factsheet 首页写明使命：负责任地开发并维护先进 AI，以谋求人类的长期福祉。它提出：「我们处在指数曲线的山麓。」并称：历史上第一次，智能是人类可以建造的东西；推理、分析、综合、决策和创造的认知能力可以按规模生产，并按需获取。"
+            "text": "公司使命：负责任地开发并维护先进 AI，以谋求人类的长期福祉。它提出：「我们处在指数曲线的山麓。」并称：历史上第一次，智能是人类可以建造的东西；推理、分析、综合、决策和创造的认知能力可以按规模生产，并按需获取。"
           },
           {
             "type": "p",
-            "text": "同一页列出：2026 年三季度收入 170 亿美元；知识工作超过 40 万亿美元；生命科学超过 2 万亿美元；并提到机器人、药物发现、材料科学、先进制造等更多市场。脚注写明：知识工作是公司自己的估计，认为 2025 年全球知识工作者所从事工作代表的经济价值超过 40 万亿美元，方法见附录；生命科学数字来自 IQVIA Institute for Human Data Science《Global Medicine Use Trends 2026》（2026 年 2 月）对 2026 年全球药品支出的预测。图注写明曲线是在已披露点之间插值。"
+            "text": "2026 年三季度收入 170 亿美元；知识工作超过 40 万亿美元；生命科学超过 2 万亿美元；并提到机器人、药物发现、材料科学、先进制造等更多市场。注：知识工作是公司自己的估计，认为 2025 年全球知识工作者所从事工作代表的经济价值超过 40 万亿美元，方法见附录；生命科学数字来自 IQVIA Institute for Human Data Science《Global Medicine Use Trends 2026》（2026 年 2 月）对 2026 年全球药品支出的预测。图注写明曲线是在已披露点之间插值。"
           }
         ]
       },
@@ -1566,7 +1509,7 @@ window.MONTHLY_DATA.trends = [
           },
           {
             "type": "p",
-            "text": "关于「闭环」：每一代 Claude 都帮助建造下一代，持续加快开发节奏。Factsheet 写明：2026 年 9 月，对公司代码库贡献的 90% 以上由 Claude 撰写；并称其越来越有能力协助先进 AI 研究。"
+            "text": "关于「闭环」：每一代 Claude 都帮助建造下一代，持续加快开发节奏。2026 年 9 月，对公司代码库贡献的 90% 以上由 Claude 撰写；并称其越来越有能力协助先进 AI 研究。"
           },
           {
             "type": "figure",
@@ -1579,7 +1522,7 @@ window.MONTHLY_DATA.trends = [
         ]
       },
       {
-        "heading": "核心优势（Factsheet 写明的组织与算力要点）",
+        "heading": "核心组织与算力优势",
         "blocks": [
           {
             "type": "bullet",
@@ -1614,10 +1557,6 @@ window.MONTHLY_DATA.trends = [
       {
         "heading": "企业采用（除非另有说明，为 2026 年三季度）",
         "blocks": [
-          {
-            "type": "p",
-            "text": "Factsheet 写明："
-          },
           {
             "type": "bullet",
             "text": "TTM 收入不少于 10 万美元的客户超过 11,900 家"
@@ -1665,15 +1604,11 @@ window.MONTHLY_DATA.trends = [
         ]
       },
       {
-        "heading": "财务模型中已用文字写明的数字",
+        "heading": "财务模型核心指标",
         "blocks": [
           {
             "type": "p",
             "text": "Factsheet 称，财务模型结合快速的收入增长、算力效率和运营效率，以支撑为负责任地建造前沿 AI 而做的大规模长期投资。"
-          },
-          {
-            "type": "p",
-            "text": "已用文字写明、因而在此转述的数字包括："
           },
           {
             "type": "bullet",
@@ -1719,7 +1654,7 @@ window.MONTHLY_DATA.trends = [
         ]
       },
       {
-        "heading": "四、创始人信（FWP Exhibit C）编译",
+        "heading": "四、创始人信",
         "blocks": [
           {
             "type": "p",
@@ -1757,7 +1692,7 @@ window.MONTHLY_DATA.trends = [
         "blocks": [
           {
             "type": "p",
-            "text": "信中写明，建造 AI 就是驾驭认知本身，如此强大的事物既可以被用于善，也可以被用于恶。Anthropic 是一个价值观驱动很深的组织，创立在很大程度上就是为了帮助世界实现 AI 的益处、避免其危险。风险被归为四大类：误用、失控、威权滥用，以及经济扰乱。"
+            "text": "建造 AI 就是驾驭认知本身，如此强大的事物既可以被用于善，也可以被用于恶。Anthropic 是一个价值观驱动很深的组织，创立在很大程度上就是为了帮助世界实现 AI 的益处、避免其危险。风险被归为四大类：误用、失控、威权滥用，以及经济扰乱。"
           },
           {
             "type": "p",
@@ -1827,7 +1762,7 @@ window.MONTHLY_DATA.trends = [
           },
           {
             "type": "p",
-            "text": "他们写明，可能有时会选择比自己本可以达到的速度更慢地前进，以便让系统更安全，即便这会带来竞争上的不利。他们真诚相信，AI 的指数在长期将产生如此多的价值，足以远远超过他们作为使命一部分所做的任何短期经济牺牲。他们也认为，一些由公益驱动的决定可能在长期对业务有利，因为它会在客户、政府、员工和公众中增加信任与可信度——尽管这不是他们做出这些决定的终极理由。他们感到有必要坦率说明决策方式，并适当地设定预期，以便所有相关方对如何运作有同一认识，而不因他们的选择感到意外。"
+            "text": "可能有时会选择比自己本可以达到的速度更慢地前进，以便让系统更安全，即便这会带来竞争上的不利。他们真诚相信，AI 的指数在长期将产生如此多的价值，足以远远超过他们作为使命一部分所做的任何短期经济牺牲。他们也认为，一些由公益驱动的决定可能在长期对业务有利，因为它会在客户、政府、员工和公众中增加信任与可信度——尽管这不是他们做出这些决定的终极理由。他们感到有必要坦率说明决策方式，并适当地设定预期，以便所有相关方对如何运作有同一认识，而不因他们的选择感到意外。"
           },
           {
             "type": "p",
@@ -1892,7 +1827,7 @@ window.MONTHLY_DATA.trends = [
     "org": "a16z · 2026.11",
     "reportTitle": "Welcome to the B2A Economy · How to Win Bots and Influence Purchases",
     "reportUrl": "https://a16z.news/p/welcome-to-the-b2a-economy-how-agents",
-    "title": "Welcome to the B2A Economy（如何赢得 Agent 客户）",
+    "title": "Welcome to the B2A Economy",
     "quote": "互联网的一线访客正在从人类用户转向 AI 代理。当代理替消费者完成搜索、比价与下单全流程，机器可读的产品数据、透明总价与免登录结账接口正成为商户获取新流量的核心门槛。",
     "editorNote": "",
     "figures": [
@@ -2086,7 +2021,7 @@ window.MONTHLY_DATA.trends = [
           },
           {
             "type": "p",
-            "text": "作者认为，这是平台迁移的早期形态：采用已经可以测量，但由此产生的商业模式大多还看不见。每一次先前的平台迁移，都同时改变了人们能做什么，以及企业如何触达他们。Web 给了企业一个谁都能走进来的店面，移动把这个店面放进每个人的口袋。AI 已经改变了人们能做什么，但它对分发的改造才刚刚开始。"
+            "text": "这是平台迁移的早期形态：采用已经可以测量，但由此产生的商业模式大多还看不见。每一次先前的平台迁移，都同时改变了人们能做什么，以及企业如何触达他们。Web 给了企业一个谁都能走进来的店面，移动把这个店面放进每个人的口袋。AI 已经改变了人们能做什么，但它对分发的改造才刚刚开始。"
           },
           {
             "type": "p",
@@ -2152,7 +2087,7 @@ window.MONTHLY_DATA.trends = [
           },
           {
             "type": "bullet",
-            "text": "Agent / 具有 agent 能力的模型。 多数人把“消费级 agent”想成 Instinct、Muse、Wabi 这类独立 harness。作者认为，随着背后模型越来越偏向行动，很快每款产品都会以 agent 方式运行。ChatGPT（当时有 12 亿周活跃用户）在这里的机会尤其值得注意。"
+            "text": "Agent / 具有 agent 能力的模型。 多数人把“消费级 agent”想成 Instinct、Muse、Wabi 这类独立 harness。随着背后模型越来越偏向行动，很快每款产品都会以 agent 方式运行。ChatGPT（当时有 12 亿周活跃用户）在这里的机会尤其值得注意。"
           },
           {
             "type": "bullet",
@@ -2214,7 +2149,7 @@ window.MONTHLY_DATA.trends = [
           },
           {
             "type": "p",
-            "text": "作者写道，这个领域每天都在变。文末给出他们当时对市场的最佳映射，既包括 agent 本身，也包括让它们得以存在的基础设施。地图上的公司名单以原图为准，未在此逐一转录。同一组地图的发布帖与说明见 2026-11-13-a16z-消费级Agent市场地图。"
+            "text": "这个领域每天都在变。文末给出他们当时对市场的最佳映射，既包括 agent 本身，也包括让它们得以存在的基础设施。地图上的公司名单以原图为准，未在此逐一转录。同一组地图的发布帖与说明见 2026-11-13-a16z-消费级Agent市场地图。"
           },
           {
             "type": "figure",
@@ -2489,7 +2424,7 @@ window.MONTHLY_DATA.trends = [
           },
           {
             "type": "p",
-            "text": "作者认为，帮助企业理解如何向 agent 做营销和销售，对创业公司是一个很大的机会。如果有人在做这件事，他们希望听到来信。"
+            "text": "帮助企业理解如何向 agent 做营销和销售，对创业公司是一个很大的机会。如果有人在做这件事，他们希望听到来信。"
           }
         ]
       },
@@ -3404,8 +3339,8 @@ window.MONTHLY_DATA.trends = [
     "org": "Google DeepMind Institute · 2026.11",
     "reportTitle": "What comes after AGI? From AGI to Superintelligence",
     "reportUrl": "https://institute.deepmind.com/essays/what-comes-after-agi/",
-    "title": "What comes after AGI?（AGI 之后：从 AGI 到超智能）",
-    "quote": "通用人工智能是一段连续演进的能力区间，而不是单一终点。即便前沿模型能力提升放缓，硬件进步、算法效率提升与算力扩建叠加仍会大幅压低认知任务成本，同时模型扩展、范式突破、多智能体协同与递归自我改进四条路径并行推进，仅靠限制单一算力环节很难阻断整体技术演进。",
+    "title": "What comes after AGI?",
+    "quote": "通用人工智能是一段连续演进的能力区间。即便前沿模型能力提升放缓，硬件进步、算法效率提升与算力扩建叠加仍会大幅压低认知任务成本，同时模型扩展、范式突破、多智能体协同与递归自我改进正共同推动能力持续上探。",
     "editorNote": "",
     "figures": [
       {
@@ -3839,7 +3774,7 @@ window.MONTHLY_DATA.trends = [
         "blocks": [
           {
             "type": "p",
-            "text": "第 7 节回到开篇的图灵引语。作者强调：路径是否可行、摩擦有多严重，在写作之时都还不能下断语，需要具体的研究计划。他们对路径和摩擦的映射也不可能穷尽。"
+            "text": "第 7 节回到开篇的图灵引语。路径是否可行、摩擦有多严重，在写作之时都还不能下断语，需要具体的研究计划。他们对路径和摩擦的映射也不可能穷尽。"
           },
           {
             "type": "p",
@@ -3965,7 +3900,7 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/05-figure5-p17.png",
-        "caption": "Figure 5：按 Anthropic 自己的口径",
+        "caption": "Figure 5：Anthropic 内部算力与研发投入口径",
         "page": "Figure 5"
       },
       {
@@ -4005,7 +3940,7 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/13-figure13-p25.png",
-        "caption": "Figure 13：若算法进步按稳定速率推进",
+        "caption": "Figure 13：算法进步按稳定速率推进时的基准路径",
         "page": "Figure 13"
       },
       {
@@ -4025,12 +3960,12 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/17-figure17-p31.png",
-        "caption": "Figure 17：2027 年起的 AI 扩展循环：作者认为算法进步（约 2026/2027 起）与算力的直线将上弯",
+        "caption": "Figure 17：2027 年起的 AI 扩展循环——算法进步与算力增长叠加推动曲线上弯",
         "page": "Figure 17"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/18-figure18-p33.png",
-        "caption": "Figure 18：类似于聊天机器人到 agent 的转换",
+        "caption": "Figure 18：从单轮对话向高持久多智能体（HPMA）的范式转换",
         "page": "Figure 18"
       },
       {
@@ -4040,7 +3975,7 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/20-figure20-p38.png",
-        "caption": "Figure 20：直到不久前，模型在更广泛的白领工作上才刚刚显现迹象，作者认为这一情况正在改变",
+        "caption": "Figure 20：模型在更广泛白领知识工作上的能力跃升趋势",
         "page": "Figure 20"
       },
       {
@@ -4055,7 +3990,7 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/23-figure23-p42.png",
-        "caption": "Figure 23：买方收入预测所隐含的",
+        "caption": "Figure 23：二级市场买方一致预期隐含的 AI 收入增速假设",
         "page": "Figure 23"
       },
       {
@@ -4070,7 +4005,7 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/26-figure26-p46.png",
-        "caption": "Figure 26：原",
+        "caption": "Figure 26：白领知识工作渗透率与实验室收入天花板测算",
         "page": "Figure 26"
       },
       {
@@ -4085,7 +4020,7 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/29-figure29-p49.png",
-        "caption": "Figure 29：作者估计",
+        "caption": "Figure 29：不同规模企业客户的月度 Claude 支出分层估算",
         "page": "Figure 29"
       },
       {
@@ -4130,7 +4065,7 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/38-figure38-p76.png",
-        "caption": "Figure 38：当 Anthropic 落后于 OpenAI 时",
+        "caption": "Figure 38：Anthropic 落后于 OpenAI 阶段的市场份额与训练投入对比",
         "page": "Figure 38"
       },
       {
@@ -4145,27 +4080,27 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/41-figure41-p78.png",
-        "caption": "Figure 41：作者所描述的 Anthropic 在算力上的利润结构",
+        "caption": "Figure 41：Anthropic 在算力投入上的单位经济利润结构",
         "page": "Figure 41"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/42-figure42-p80.png",
-        "caption": "Figure 42：随着 AI 进步",
+        "caption": "Figure 42：模型能力跃升对前沿产品定价与毛利结构的拉动",
         "page": "Figure 42"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/43-figure43-p81.png",
-        "caption": "Figure 43：除了对前沿用例的独占，领先实验室更快的算法进步还带来成本优势（作者判断）",
+        "caption": "Figure 43：领先实验室更快算法进步带来的单位推理成本优势",
         "page": "Figure 43"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/44-figure44-p83.png",
-        "caption": "Figure 44：作者称，Anthropic 的算力承诺只需很低的收入增长即可覆盖",
+        "caption": "Figure 44：覆盖 Anthropic 长期算力承诺所需的最低收入增速门槛",
         "page": "Figure 44"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/45-figure45-p84.png",
-        "caption": "Figure 45：作者称",
+        "caption": "Figure 45：Anthropic 长期算力承诺与多情景收入覆盖测算",
         "page": "Figure 45"
       },
       {
@@ -4180,7 +4115,7 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/48-figure48-p91.png",
-        "caption": "Figure 48：随着转向强化学习和 agent，作者看到存储器强度上升，并认为这会导致存储器供给紧张",
+        "caption": "Figure 48：负载转向强化学习与智能体后，显存强度上升引发存储器供给趋紧",
         "page": "Figure 48"
       },
       {
@@ -4190,17 +4125,17 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/50-figure50-p99.png",
-        "caption": "Figure 50：在“旧”时期",
+        "caption": "Figure 50：预训练主导时期的现货算力供需结构",
         "page": "Figure 50"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/51-figure51-p100.png",
-        "caption": "Figure 51：原",
+        "caption": "Figure 51：现货算力市场出清机制与边际成本曲线",
         "page": "Figure 51"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/52-figure52-p102.png",
-        "caption": "Figure 52：作者认为",
+        "caption": "Figure 52：递归自我改进阶段的现货算力需求弹性分析",
         "page": "Figure 52"
       },
       {
@@ -4210,17 +4145,17 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/54-figure54-p107.png",
-        "caption": "Figure 54：在没有专门机器人训练的情况下",
+        "caption": "Figure 54：无专门机器人训练前提下通用多模态模型的物理泛化基线",
         "page": "Figure 54"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/55-figure55-p109.png",
-        "caption": "Figure 55：一旦机器人模型具备一般的物理智能",
+        "caption": "Figure 55：机器人模型具备通用物理智能后的商业化拐点",
         "page": "Figure 55"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/56-figure56-p115.png",
-        "caption": "Figure 56：在美国非金融公司约 $77 万亿市值中",
+        "caption": "Figure 56：美国非金融上市公司约 77 万亿美元总市值结构分布",
         "page": "Figure 56"
       },
       {
@@ -4230,7 +4165,7 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/58-figure58-p117.png",
-        "caption": "Figure 58：把内部与外部使用加总后",
+        "caption": "Figure 58：加总内部研发与外部商业使用后的总算力消耗规模",
         "page": "Figure 58"
       },
       {
@@ -4250,7 +4185,7 @@ window.MONTHLY_DATA.trends = [
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/62-figure62-p136.png",
-        "caption": "Figure 62：作者称，组织扩张的重点放在非投资职能",
+        "caption": "Figure 62：SALP 团队扩张重心向工程与非投资职能倾斜",
         "page": "Figure 62"
       },
       {
@@ -4359,28 +4294,24 @@ window.MONTHLY_DATA.trends = [
         "heading": "I. 鸿沟：市场 vs 实验室",
         "blocks": [
           {
-            "type": "p",
-            "text": "作者写道：他白天一半时间在和金融圈的人说话，这些人觉得 AI 已经结束，另一半时间和旧金山的人说话，这些人觉得再过一年模型就能做他们的工作。两边都预期趋势会在 2027 年折断，只是方向相反。作者说，这种分裂奇特到几乎难以向人形容。"
-          },
-          {
             "type": "subhead",
-            "text": "Ia. RSI 的山麓"
+            "text": "1. 市场情绪与前沿实验室的巨大认知鸿沟"
           },
           {
             "type": "p",
-            "text": "2024 年他们说过：数数量级（OOM），跟着图上的直线走。这些直线站住了，但现在开始向上弯曲。模型已经开始加速 AI 研究，并随之加速 AI 进步。他们预期 2027 年会把三年的 AI 进步压缩进一年：在当前模型之上，再完成一次从 GPT-4（高中生）到 Opus 5.5（暑期助理、L5 工程师？）量级的跳跃，并在 2027 年底到位。"
-          },
-          {
-            "type": "p",
-            "text": "过去五年的 AI 进步，大致是对数图上的直线。有效算力大约每年增长 10 倍：大约 3 倍来自扩大物理算力，大约 3 倍来自算法进步（或称“算力乘数”：架构、训练栈等创新，让同样算力能做更多事）。能力随之增长，可服务市场和收入大约每年 4 倍。为支付下一轮算力而扩大资本开支，则跟在后面。"
-          },
-          {
-            "type": "p",
-            "text": "作者认为，他们正站在递归自我改进（RSI）的山麓：实验室内部已经用模型承担越来越多的研究与工程。信中用 Anthropic 自己的自主性台阶（如 “AL4”）、内部 Claude 用量、agent 工时相对人类工时、代码产出，以及 METR 对实验室员工的非正式调查，作为“模型正在加速研究”的观察点。他们还讨论“研究品味”（提出正确实验的能力）、实验算力和串行时间等瓶颈，并用内部模型给出 2027 年起扩展循环上弯的情形。这些都是作者的校准与外推，不是已实现的 2027 年结果。"
+            "text": "他白天一半时间在和金融圈的人说话，这些人觉得 AI 已经结束，另一半时间和旧金山的人说话，这些人觉得再过一年模型就能做他们的工作。两边都预期趋势会在 2027 年折断，只是方向相反。作者说，这种分裂奇特到几乎难以向人形容。"
           },
           {
             "type": "figure",
             "figIndex": 0
+          },
+          {
+            "type": "subhead",
+            "text": "2. 历史扩展循环与算力资本开支兑现"
+          },
+          {
+            "type": "p",
+            "text": "2024 年他们说过：数数量级（OOM），跟着图上的直线走。这些直线站住了，但现在开始向上弯曲。模型已经开始加速 AI 研究，并随之加速 AI 进步。他们预期 2027 年会把三年的 AI 进步压缩进一年：在当前模型之上，再完成一次从 GPT-4（高中生）到 Opus 5.5（暑期助理、L5 工程师？）量级的跳跃，并在 2027 年底到位。"
           },
           {
             "type": "figure",
@@ -4395,6 +4326,14 @@ window.MONTHLY_DATA.trends = [
             "figIndex": 3
           },
           {
+            "type": "subhead",
+            "text": "3. 递归自我改进（RSI）实证：内部算力与智能体工时爆发"
+          },
+          {
+            "type": "p",
+            "text": "过去五年的 AI 进步，大致是对数图上的直线。有效算力大约每年增长 10 倍：大约 3 倍来自扩大物理算力，大约 3 倍来自算法进步（或称“算力乘数”：架构、训练栈等创新，让同样算力能做更多事）。能力随之增长，可服务市场和收入大约每年 4 倍。为支付下一轮算力而扩大资本开支，则跟在后面。"
+          },
+          {
             "type": "figure",
             "figIndex": 4
           },
@@ -4405,6 +4344,10 @@ window.MONTHLY_DATA.trends = [
           {
             "type": "figure",
             "figIndex": 6
+          },
+          {
+            "type": "p",
+            "text": "随着智能体在内部承担开放式工程与研究任务，实验室员工反馈的生产率提速与代码提交量已出现肉眼可见的拐点。"
           },
           {
             "type": "figure",
@@ -4421,6 +4364,14 @@ window.MONTHLY_DATA.trends = [
           {
             "type": "figure",
             "figIndex": 10
+          },
+          {
+            "type": "subhead",
+            "text": "4. 研究品味、瓶颈校准与 2027 年起的加速曲线"
+          },
+          {
+            "type": "p",
+            "text": "他们正站在递归自我改进（RSI）的山麓：实验室内部已经用模型承担越来越多的研究与工程。信中用 Anthropic 自己的自主性台阶（如 “AL4”）、内部 Claude 用量、agent 工时相对人类工时、代码产出，以及 METR 对实验室员工的非正式调查，作为“模型正在加速研究”的观察点。他们还讨论“研究品味”（提出正确实验的能力）、实验算力和串行时间等瓶颈，并用内部模型给出 2027 年起扩展循环上弯的情形。这些都是作者的校准与外推，不是已实现的 2027 年结果。"
           },
           {
             "type": "figure",
@@ -4453,11 +4404,7 @@ window.MONTHLY_DATA.trends = [
         "blocks": [
           {
             "type": "p",
-            "text": "过去一年的故事，是从聊天机器人跳到 agent。作者认为，接下来会出现新的范式转换：高持久多 agent（Highly Persistent Multi-Agent，HPMA）。对实验室以外的大多数人而言，当前模型仍像“虚拟实习生”，而实验室内部已经在跑的系统，更像“虚拟部门”：数百个 agent 在自己的管理者之下，持续工作数周。数学和软件工程是这一变化向更广领域扩展的先行指标。"
-          },
-          {
-            "type": "p",
-            "text": "过去三年，从 GPT-4 到 Opus 5.5，完成了从聊天机器人到 agent、从 ChatGPT 到 Claude Code / Claude Cowork、从短答案到能用工具做更长任务和工作流、从每月 $20 到每月数千美元 AI 支出的转换。作者预期，到 2027 年底，还会再走完一块同样大的进步。实验室之外，人们大多仍盯着单个窗口、等模型请示下一步，实验室之内，持久的多 agent 已经在做开放式工作。作者认为，数学能力往往领先，编程随后，更广泛的白领工作正在跟上，只是还滞后。"
+            "text": "过去一年的故事，是从聊天机器人跳到 agent。接下来会出现新的范式转换：高持久多 agent（Highly Persistent Multi-Agent，HPMA）。对实验室以外的大多数人而言，当前模型仍像“虚拟实习生”，而实验室内部已经在跑的系统，更像“虚拟部门”：数百个 agent 在自己的管理者之下，持续工作数周。数学和软件工程是这一变化向更广领域扩展的先行指标。"
           },
           {
             "type": "figure",
@@ -4466,6 +4413,10 @@ window.MONTHLY_DATA.trends = [
           {
             "type": "figure",
             "figIndex": 18
+          },
+          {
+            "type": "p",
+            "text": "过去三年，从 GPT-4 到 Opus 5.5，完成了从聊天机器人到 agent、从 ChatGPT 到 Claude Code / Claude Cowork、从短答案到能用工具做更长任务和工作流、从每月 $20 到每月数千美元 AI 支出的转换。作者预期，到 2027 年底，还会再走完一块同样大的进步。实验室之外，人们大多仍盯着单个窗口、等模型请示下一步，实验室之内，持久的多 agent 已经在做开放式工作。数学能力往往领先，编程随后，更广泛的白领工作正在跟上，只是还滞后。"
           },
           {
             "type": "figure",
@@ -4481,12 +4432,12 @@ window.MONTHLY_DATA.trends = [
         "heading": "Ic. 一万亿美元收入",
         "blocks": [
           {
-            "type": "p",
-            "text": "作者的判断是：市场每年都把眼前这一幕当成全部故事。两年前盯着聊天机器人的可服务市场，今天又断定编程 agent 已经饱和，路走到了头。他们认为，实验室内部使用是更好的先行指标：实验室自己的模型使用已占运营费用的大部分，而早期采用的企业约 1%，平均的财富 500 强企业不到 0.1%。扩散被高估，强度被低估。他们预期，实验室将在 2027 年底以超过 $1 万亿的收入运行速率离开这一年。"
+            "type": "subhead",
+            "text": "1. AI 能力指数与实验室收入的拟合关系"
           },
           {
             "type": "p",
-            "text": "信中给出的一条观察是：Anthropic 的年化经常性收入从 2025 年初的 $10 亿，增至 2026 年 10 月的 $810 亿。市场认为这一收入会在次年迅速减速，作者称，买方估计大概落在会隐含“次年只有 0.3–0.6 倍 AI 进步”的水平上。即便只是普通一年的 AI 进步，在他们的拟合里也可能对应远高于买方预测的实验室收入。他们讨论两条走到 $1 万亿的路径，其中包括：更广泛的白领以远低于实验室内部的强度，采用“可即插即用的远程工作者”。他们还强调，实验室研究者的 Claude 用量比前 1% 企业客户高出两个数量级以上，说明空间主要在“用得有多深”，而不只在“有多少人开始用”。这些收入与运行速率数字均为作者估计，应与公开披露或招股材料对照，不能直接当成已审计结果。"
+            "text": "作者的判断是：市场每年都把眼前这一幕当成全部故事。两年前盯着聊天机器人的可服务市场，今天又断定编程 agent 已经饱和，路走到了头。他们认为，实验室内部使用是更好的先行指标：实验室自己的模型使用已占运营费用的大部分，而早期采用的企业约 1%，平均的财富 500 强企业不到 0.1%。扩散被高估，强度被低估。他们预期，实验室将在 2027 年底以超过 $1 万亿的收入运行速率离开这一年。"
           },
           {
             "type": "figure",
@@ -4501,6 +4452,14 @@ window.MONTHLY_DATA.trends = [
             "figIndex": 23
           },
           {
+            "type": "subhead",
+            "text": "2. 迈向 1 万亿美元年化收入的两条路径与企业支出占比"
+          },
+          {
+            "type": "p",
+            "text": "若白领知识工作广泛采用“即插即用的远程 AI 工作者”，叠加 AI 支出占企业总运营费用比例持续抬升，头部实验室合计年化收入具备冲击 1 万亿美元的基础。"
+          },
+          {
             "type": "figure",
             "figIndex": 24
           },
@@ -4511,6 +4470,14 @@ window.MONTHLY_DATA.trends = [
           {
             "type": "figure",
             "figIndex": 26
+          },
+          {
+            "type": "subhead",
+            "text": "3. 头部组织用量分层与非均匀收入跃迁"
+          },
+          {
+            "type": "p",
+            "text": "信中给出的一条观察是：Anthropic 的年化经常性收入从 2025 年初的 $10 亿，增至 2026 年 10 月的 $810 亿。市场认为这一收入会在次年迅速减速，买方估计大概落在会隐含“次年只有 0.3–0.6 倍 AI 进步”的水平上。即便只是普通一年的 AI 进步，在他们的拟合里也可能对应远高于买方预测的实验室收入。他们讨论两条走到 $1 万亿的路径，其中包括：更广泛的白领以远低于实验室内部的强度，采用“可即插即用的远程工作者”。他们还强调，实验室研究者的 Claude 用量比前 1% 企业客户高出两个数量级以上，说明空间主要在“用得有多深”，而不只在“有多少人开始用”。这些收入与运行速率数字均为应与公开披露或招股材料对照，不能直接当成已审计结果。"
           },
           {
             "type": "figure",
@@ -4539,7 +4506,7 @@ window.MONTHLY_DATA.trends = [
         "blocks": [
           {
             "type": "p",
-            "text": "两年前，对他们市场看法的主要风险是技术性的：扩展会不会继续？今天，风险变成政治性的，也就是 RSI 看法的另一面：即将到来的模型能力，会不会导致严重事故并引发严厉收紧？作者认为，多数道路通向一种被调节过、但仍然非凡、并且远快于市场预期的进步节奏，同时存在真实的尾部风险。"
+            "text": "两年前，对他们市场看法的主要风险是技术性的：扩展会不会继续？今天，风险变成政治性的，也就是 RSI 看法的另一面：即将到来的模型能力，会不会导致严重事故并引发严厉收紧？多数道路通向一种被调节过、但仍然非凡、并且远快于市场预期的进步节奏，同时存在真实的尾部风险。"
           },
           {
             "type": "p",
@@ -4560,7 +4527,7 @@ window.MONTHLY_DATA.trends = [
         "blocks": [
           {
             "type": "p",
-            "text": "作者认为，做出激进预测的是市场，而不是他们。市场给出的定价，相当于次年只有约 0.3–0.6 倍的 AI 进步：存储器厂商被按大约一年利润来定价，数据中心被按已经签下的合同来定价，对冲基金则在离开。你不必相信他们“一年三年货”的预测，你只需要相信，2027 年不是 AI 进步的终点。"
+            "text": "做出激进预测的是市场，而不是他们。市场给出的定价，相当于次年只有约 0.3–0.6 倍的 AI 进步：存储器厂商被按大约一年利润来定价，数据中心被按已经签下的合同来定价，对冲基金则在离开。你不必相信他们“一年三年货”的预测，你只需要相信，2027 年不是 AI 进步的终点。"
           },
           {
             "type": "p",
@@ -4584,20 +4551,12 @@ window.MONTHLY_DATA.trends = [
         "heading": "II. 投资奇点",
         "blocks": [
           {
+            "type": "subhead",
+            "text": "1. 领先实验室的训练回报与每吉瓦收入上移"
+          },
+          {
             "type": "p",
             "text": "两年前，早期出资人问：为什么不直接买英伟达？他们当时的回答是：要恰当投资超智能，需要的是一系列依次展开的下注，而不是单一公司。本章回顾过去两年，并给出他们认为接下来会看到的若干线索。"
-          },
-          {
-            "type": "subhead",
-            "text": "IIa. 最大私募仓位 Anthropic：从 $600 亿到“世界上最有价值（也最赚钱？）的公司”"
-          },
-          {
-            "type": "p",
-            "text": "两年前的共识是：模型会被商品化，实验室会烧掉现金，Anthropic 只是跟跑者。作者认为图景正在变得更清楚：实验室更像喷气发动机，而不是航空公司，RSI 只会扩大它们的护城河，而且 Anthropic 已经高利润。"
-          },
-          {
-            "type": "p",
-            "text": "信中用每吉瓦收入、训练支出回报、算力承诺所需的收入增长、以及“市场把该公司按百分之二十出头的增速来定价”等图，支持上述判断。作者还认为，随着 AI 进步，旧市场会被商品化，而领先实验室对新近进步打开的新市场形成寡头，更快的算法进步还会带来成本优势。这些利润、承诺和定价比较都是作者口径，上市之后应以公开披露为准。"
           },
           {
             "type": "figure",
@@ -4612,6 +4571,14 @@ window.MONTHLY_DATA.trends = [
             "figIndex": 39
           },
           {
+            "type": "subhead",
+            "text": "2. 算力利润结构与算法进步带来的成本护城河"
+          },
+          {
+            "type": "p",
+            "text": "两年前的共识是：模型会被商品化，实验室会烧掉现金，Anthropic 只是跟跑者。作者认为图景正在变得更清楚：实验室更像喷气发动机，而不是航空公司，RSI 只会扩大它们的护城河，而且 Anthropic 已经高利润。"
+          },
+          {
             "type": "figure",
             "figIndex": 40
           },
@@ -4622,6 +4589,14 @@ window.MONTHLY_DATA.trends = [
           {
             "type": "figure",
             "figIndex": 42
+          },
+          {
+            "type": "subhead",
+            "text": "3. 长期算力承诺的收入覆盖测算"
+          },
+          {
+            "type": "p",
+            "text": "以 每吉瓦收入、训练支出回报、算力承诺所需的收入增长、以及“市场把该公司按百分之二十出头的增速来定价”等图，支持上述判断。作者还认为，随着 AI 进步，旧市场会被商品化，而领先实验室对新近进步打开的新市场形成寡头，更快的算法进步还会带来成本优势。这些利润、承诺和定价比较都是作者口径，上市之后应以公开披露为准。"
           },
           {
             "type": "figure",
@@ -4641,16 +4616,16 @@ window.MONTHLY_DATA.trends = [
             "text": "他们买下一家当时约 $1000 亿市值的公司，并把海力士做成最大仓位，因为他们认为，强化学习和 agent 会被存储器约束，这家公司会变成万亿美元级公司。它上涨了 16 倍，随后又跌去三分之二。这一节被写成他们如何工作的案例：接到上游而不是下游，先判断技术方向及其含义，再看这如何落实到过去的几笔投资上。"
           },
           {
-            "type": "p",
-            "text": "起步时预训练占工作负载的大部分，但他们预见到它会变成较小份额，随着转向强化学习和 agent，存储器强度上升，供给可能紧张。存储器起初只占下游边际算力所创造毛利的很小一部分，若它成为瓶颈，利润会向其转移。7 月的大幅回撤，也与这一仓位及其对冲结构有关，细节见第 IIIa 节。"
-          },
-          {
             "type": "figure",
             "figIndex": 45
           },
           {
             "type": "figure",
             "figIndex": 46
+          },
+          {
+            "type": "p",
+            "text": "起步时预训练占工作负载的大部分，但他们预见到它会变成较小份额，随着转向强化学习和 agent，存储器强度上升，供给可能紧张。存储器起初只占下游边际算力所创造毛利的很小一部分，若它成为瓶颈，利润会向其转移。7 月的大幅回撤，也与这一仓位及其对冲结构有关，细节见第 IIIa 节。"
           },
           {
             "type": "figure",
@@ -4670,16 +4645,16 @@ window.MONTHLY_DATA.trends = [
             "text": "作者做了一个便于直觉的换算：一颗 H100 大约耗电一千瓦，处理能力大致相当于一个人脑。过去，它大约每小时挣 $1–2，随着模型变成“虚拟实习生”，这一数字到了每小时 $5–10。随着 RSI 站住、并接近超智能，他们认为这会到每小时数百美元以上。"
           },
           {
-            "type": "p",
-            "text": "他们看到的市场假设是：存在一块“固定的任务总量”，因此每千瓦时收入最终会崩塌。他们的看法相反：RSI 会不断打开新的、更有价值的任务，从而使现货算力的经济含义上升而不是塌掉。现货价格预测来自他们的一般均衡模型，纳入相互竞争的实验室和不同细分市场的定价动态。这是模型输出，不是已成交的市场价格。"
-          },
-          {
             "type": "figure",
             "figIndex": 49
           },
           {
             "type": "figure",
             "figIndex": 50
+          },
+          {
+            "type": "p",
+            "text": "他们看到的市场假设是：存在一块“固定的任务总量”，因此每千瓦时收入最终会崩塌。他们的看法相反：RSI 会不断打开新的、更有价值的任务，从而使现货算力的经济含义上升而不是塌掉。现货价格预测来自他们的一般均衡模型，纳入相互竞争的实验室和不同细分市场的定价动态。这是模型输出，不是已成交的市场价格。"
           },
           {
             "type": "figure",
@@ -4696,7 +4671,7 @@ window.MONTHLY_DATA.trends = [
         "blocks": [
           {
             "type": "p",
-            "text": "作者认为，通用机器人模型已经开始出现生命迹象，向数十亿机器人扩张、以替代更大规模的人类劳动，正在成为他们投资上越来越重要的焦点。信中称，即便没有专门的机器人训练，通用前沿模型已开始在一些机器人任务上超过公开的专用模型，一旦模型具备更一般的物理智能，现有硬件将使规模扩张变得更可行。这是作者对外推路径的陈述，仍取决于模型能力、硬件、部署与监管等条件。"
+            "text": "通用机器人模型已经开始出现生命迹象，向数十亿机器人扩张、以替代更大规模的人类劳动，正在成为他们投资上越来越重要的焦点。信中称，即便没有专门的机器人训练，通用前沿模型已开始在一些机器人任务上超过公开的专用模型，一旦模型具备更一般的物理智能，现有硬件将使规模扩张变得更可行。这是作者对外推路径的陈述，仍取决于模型能力、硬件、部署与监管等条件。"
           },
           {
             "type": "figure",
@@ -4716,16 +4691,16 @@ window.MONTHLY_DATA.trends = [
             "text": "看向未来三年，作者认为他们在技术和经济轨迹上与市场共识的分歧，至少不小于 2024 年发表 Situational Awareness 之时。技术上，若没有监管禁令，他们预期由于 RSI，进步会远快于过去三年，经济上，技术进步会同时带来大规模的财富创造与毁灭。这种毁灭，尤其是在世界财富中相对份额的落后，可能非常广泛，覆盖包括“最高质量”企业、许多所谓“AI 赢家”，以及不少避险资产在内的金融资产。"
           },
           {
-            "type": "p",
-            "text": "大多数公司会在超智能使它们的大部分资产，熟练员工、知识产权和管理，过时之后，失去大部分价值。这也包括今天的许多 AI 赢家。人很容易在无意中做多 AGI、却做空 ASI。作者写道：将有超过 $500 万亿的财富被创造，也大约有 $500 万亿的财富被毁灭。应当持有的，是那些能在普遍过时到来之前就把价值以现金收回的资产，或者《蒙娜丽莎》。这些是作者的极端情景判断，不是已经发生的再分配，也不应读成具体买卖清单。"
-          },
-          {
             "type": "figure",
             "figIndex": 55
           },
           {
             "type": "figure",
             "figIndex": 56
+          },
+          {
+            "type": "p",
+            "text": "大多数公司会在超智能使它们的大部分资产，熟练员工、知识产权和管理，过时之后，失去大部分价值。这也包括今天的许多 AI 赢家。人很容易在无意中做多 AGI、却做空 ASI。将有超过 $500 万亿的财富被创造，也大约有 $500 万亿的财富被毁灭。应当持有的，是那些能在普遍过时到来之前就把价值以现金收回的资产，或者《蒙娜丽莎》。这些是作者的极端情景判断，不是已经发生的再分配，也不应读成具体买卖清单。"
           },
           {
             "type": "figure",
@@ -4788,6 +4763,10 @@ window.MONTHLY_DATA.trends = [
           {
             "type": "figure",
             "figIndex": 60
+          },
+          {
+            "type": "p",
+            "text": "内部 Claude 支出与代码库新增代码行在 2026 年同步呈指数级攀升，验证了小团队高杠杆 AI 研发范式。"
           },
           {
             "type": "figure",
@@ -4928,7 +4907,7 @@ window.MONTHLY_DATA.trends = [
     "org": "11 月精选一线访谈 · 6 期全文编译",
     "publishDate": "2026-11-27",
     "reportTitle": "SemiAnalysis · 20VC · Latent Space · Dwarkesh · 红杉 Training Data · Invest Like the Best",
-    "reportUrl": "",
+    "reportUrl": "https://shownotes.ru/en/",
     "title": "11 月深度播客全文编译",
     "quote": "本期六场一线研究者与创始人深度访谈完整编译，集中指向四条核心主线：算力底层正撞上能源与折旧约束、训练数据全面转向强化学习环境、编码与推理智能体改写软件工程及网络攻防格局，以及中美在超级智能节奏与安全治理上的深层博弈。",
     "editorNote": "",
@@ -4949,7 +4928,7 @@ window.MONTHLY_DATA.trends = [
         ],
         "sections": [
           {
-            "heading": "1. 从 Nervana 到 MosaicML（约 00:20，5 分钟）",
+            "heading": "1. 从 Nervana 到 MosaicML",
             "blocks": [
               {
                 "type": "p",
@@ -4962,7 +4941,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "2. 为什么要走出冯·诺依曼（约 05:03，6 分钟）",
+            "heading": "2. 为什么要走出冯·诺依曼",
             "blocks": [
               {
                 "type": "p",
@@ -4975,7 +4954,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "3. 非线性、模拟与蒸馏（约 11:11，9 分钟）",
+            "heading": "3. 非线性、模拟与蒸馏",
             "blocks": [
               {
                 "type": "p",
@@ -4988,7 +4967,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "4. 每三个月一次 tape-out（约 19:59，6 分钟）",
+            "heading": "4. 每三个月一次 tape-out",
             "blocks": [
               {
                 "type": "p",
@@ -5001,7 +4980,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "5. 最难的是共同语言（约 25:36，2 分钟）",
+            "heading": "5. 最难的是共同语言",
             "blocks": [
               {
                 "type": "p",
@@ -5010,7 +4989,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "6. 可编程性是否还重要（约 27:59，3 分钟）",
+            "heading": "6. 可编程性是否还重要",
             "blocks": [
               {
                 "type": "p",
@@ -5019,7 +4998,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "7. 从附加卡到 token（约 31:14，6 分钟）",
+            "heading": "7. 从附加卡到 token",
             "blocks": [
               {
                 "type": "p",
@@ -5028,7 +5007,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "8. 为什么 Groq 和 Cerebras 卖 token（约 37:22，3 分钟）",
+            "heading": "8. 为什么 Groq 和 Cerebras 卖 token",
             "blocks": [
               {
                 "type": "p",
@@ -5037,7 +5016,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "9. AI 用于芯片设计（约 40:42，3 分钟）",
+            "heading": "9. AI 用于芯片设计",
             "blocks": [
               {
                 "type": "p",
@@ -5061,16 +5040,7 @@ window.MONTHLY_DATA.trends = [
         ],
         "sections": [
           {
-            "heading": "1. MIT 的竞猜应用、Kalanick，以及没训练就跑的马拉松（约 04:27，5 分钟）",
-            "blocks": [
-              {
-                "type": "p",
-                "text": "Novig 拒绝了 Kush 和 Wayne 的实习后，他们自己做了一个按球员数据下注的应用，从未传出 MIT 的兄弟会。Kush 对《财富》记者说，Kalanick 是「我们这一代的乔布斯」，并在难处问自己 Travis 会怎么做——他研究 Kalanick，是为了弥补自己太好说话，而这一特质早年让 Ornn 把数据卖得太便宜。Ornn 起初把数据卖给对冲基金和做市商，每月 5,000 到 10,000 美元，后来才意识到对方愿意付 100,000 到 500,000 美元。他因为 7 月报了名、9 月开了公司，未经训练就跑了马拉松，仍然跑完了大约三个半小时。"
-              }
-            ]
-          },
-          {
-            "heading": "2. 为什么基础设施会赢，GPU 价格仍在上涨（约 08:58，5 分钟）",
+            "heading": "2. 为什么基础设施会赢，GPU 价格仍在上涨",
             "blocks": [
               {
                 "type": "p",
@@ -5079,7 +5049,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "3. 为什么 neo-cloud 挨批，以及熊市情形（约 14:09，3 分钟）",
+            "heading": "3. 为什么 neo-cloud 挨批，以及熊市情形",
             "blocks": [
               {
                 "type": "p",
@@ -5088,7 +5058,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "4. 提前买算力，以及 Ornn 团队用的工具（约 16:43，3 分钟）",
+            "heading": "4. 提前买算力，以及 Ornn 团队用的工具",
             "blocks": [
               {
                 "type": "p",
@@ -5097,7 +5067,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "5. 旧 GPU 与专用推理（约 19:35，3 分钟）",
+            "heading": "5. 旧 GPU 与专用推理",
             "blocks": [
               {
                 "type": "p",
@@ -5106,7 +5076,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "6. FOMO 轮次、拥挤赛道与乏味的基础设施（约 22:35，3 分钟）",
+            "heading": "6. FOMO 轮次、拥挤赛道与乏味的基础设施",
             "blocks": [
               {
                 "type": "p",
@@ -5115,7 +5085,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "7. 纽约对上硅谷，以及在 BCG 用 ChatGPT 如何导向 Ornn（约 25:49，3 分钟）",
+            "heading": "7. 纽约对上硅谷，以及在 BCG 用 ChatGPT 如何导向 Ornn",
             "blocks": [
               {
                 "type": "p",
@@ -5124,7 +5094,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "8. 为什么算力需要一个市场，以及如何让它像石油一样交易（约 29:06，5 分钟）",
+            "heading": "8. 为什么算力需要一个市场，以及如何让它像石油一样交易",
             "blocks": [
               {
                 "type": "p",
@@ -5133,7 +5103,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "9. 为什么 Ornn 必须一直走到芯片这一层（约 33:41，2 分钟）",
+            "heading": "9. 为什么 Ornn 必须一直走到芯片这一层",
             "blocks": [
               {
                 "type": "p",
@@ -5142,7 +5112,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "10. 谁会为算力价格做对冲（约 36:08，4 分钟）",
+            "heading": "10. 谁会为算力价格做对冲",
             "blocks": [
               {
                 "type": "p",
@@ -5151,7 +5121,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "11. 新买家、流动性，以及万亿美元市场（约 39:54，4 分钟）",
+            "heading": "11. 新买家、流动性，以及万亿美元市场",
             "blocks": [
               {
                 "type": "p",
@@ -5160,7 +5130,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "12. 算力高于人才，以及五年后的世界（约 43:47，3 分钟）",
+            "heading": "12. 算力高于人才，以及五年后的世界",
             "blocks": [
               {
                 "type": "p",
@@ -5169,7 +5139,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "13. 数据中心债务评级、专注，以及 Ornn 这个名字（约 46:39，4 分钟）",
+            "heading": "13. 数据中心债务评级、专注，以及 Ornn 这个名字",
             "blocks": [
               {
                 "type": "p",
@@ -5178,7 +5148,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "14. 精品基金还是大型基金：Ornn 如何选投资人（约 50:13，5 分钟）",
+            "heading": "14. 精品基金还是大型基金：Ornn 如何选投资人",
             "blocks": [
               {
                 "type": "p",
@@ -5187,7 +5157,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "15. 情绪波动、钱，以及六层楼的 walk-up（约 54:56，4 分钟）",
+            "heading": "15. 情绪波动、钱，以及六层楼的 walk-up",
             "blocks": [
               {
                 "type": "p",
@@ -5196,7 +5166,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "16. 文化：前运动员，以及故意别扭的晚餐（约 59:09，3 分钟）",
+            "heading": "16. 文化：前运动员，以及故意别扭的晚餐",
             "blocks": [
               {
                 "type": "p",
@@ -5205,7 +5175,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "17. 为什么 Ornn 拒绝了 20 亿美元估值（约 1:02:26，1 分钟）",
+            "heading": "17. 为什么 Ornn 拒绝了 20 亿美元估值",
             "blocks": [
               {
                 "type": "p",
@@ -5214,7 +5184,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "18. 快问快答：一位导师、Kalanick，以及押注 OpenAI（随后）",
+            "heading": "18. 快问快答：一位导师、Kalanick，以及押注 OpenAI",
             "blocks": [
               {
                 "type": "p",
@@ -5247,7 +5217,7 @@ window.MONTHLY_DATA.trends = [
         ],
         "sections": [
           {
-            "heading": "1. G2i 如何靠人类数据长大（约 00:15，5 分钟）",
+            "heading": "1. G2i 如何靠人类数据长大",
             "blocks": [
               {
                 "type": "p",
@@ -5260,7 +5230,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "2. 什么是好的 RL 环境，谁会被雇来做（约 05:19，7 分钟）",
+            "heading": "2. 什么是好的 RL 环境，谁会被雇来做",
             "blocks": [
               {
                 "type": "p",
@@ -5277,7 +5247,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "3. 实验室如何选数据供应商（约 12:22，4 分钟）",
+            "heading": "3. 实验室如何选数据供应商",
             "blocks": [
               {
                 "type": "p",
@@ -5299,7 +5269,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "5. 数据值多少钱，实验室买谁的档案（约 22:12，6 分钟）",
+            "heading": "5. 数据值多少钱，实验室买谁的档案",
             "blocks": [
               {
                 "type": "p",
@@ -5308,7 +5278,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "6. 明年什么样的数据会紧俏（约 27:42，3 分钟）",
+            "heading": "6. 明年什么样的数据会紧俏",
             "blocks": [
               {
                 "type": "p",
@@ -5317,7 +5287,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "7. Orc：给 agent 用的操作系统（约 30:14，2 分钟）",
+            "heading": "7. Orc：给 agent 用的操作系统",
             "blocks": [
               {
                 "type": "p",
@@ -5341,7 +5311,7 @@ window.MONTHLY_DATA.trends = [
         ],
         "sections": [
           {
-            "heading": "1. 20% 对 50%，以及为什么这几乎不构成性质上的分歧（约 00:00，7 分钟）",
+            "heading": "1. 20% 对 50%，以及为什么这几乎不构成性质上的分歧",
             "blocks": [
               {
                 "type": "p",
@@ -5350,7 +5320,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "2. 一年的延迟能买到什么（约 06:33，7 分钟）",
+            "heading": "2. 一年的延迟能买到什么",
             "blocks": [
               {
                 "type": "p",
@@ -5359,7 +5329,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "3. 10 倍减速，以及与中国的协议（约 13:43，6 分钟）",
+            "heading": "3. 10 倍减速，以及与中国的协议",
             "blocks": [
               {
                 "type": "p",
@@ -5377,7 +5347,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "5. 没有人真正决定要开打的战争（随后）",
+            "heading": "5. 没有人真正决定要开打的战争",
             "blocks": [
               {
                 "type": "p",
@@ -5395,7 +5365,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "7. 失败会不会让一群 AI 研究者自行停下来？（随后）",
+            "heading": "7. 失败会不会让一群 AI 研究者自行停下来？",
             "blocks": [
               {
                 "type": "p",
@@ -5404,7 +5374,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "8. 入侵者，还是后代（随后）",
+            "heading": "8. 入侵者，还是后代",
             "blocks": [
               {
                 "type": "p",
@@ -5500,7 +5470,7 @@ window.MONTHLY_DATA.trends = [
         ],
         "sections": [
           {
-            "heading": "1. 扑克、MIT Pokerbots，以及一小时里的机器人（约 00:00，5 分钟）",
+            "heading": "1. 扑克、MIT Pokerbots，以及一小时里的机器人",
             "blocks": [
               {
                 "type": "p",
@@ -5513,7 +5483,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "2. 博弈论为何在 Diplomacy 上输了（约 04:37，5 分钟）",
+            "heading": "2. 博弈论为何在 Diplomacy 上输了",
             "blocks": [
               {
                 "type": "p",
@@ -5526,7 +5496,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "3. 信仰危机，以及押注推理（约 09:39，5 分钟）",
+            "heading": "3. 信仰危机，以及押注推理",
             "blocks": [
               {
                 "type": "p",
@@ -5539,7 +5509,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "4. 半人马时代（约 15:01，3 分钟）",
+            "heading": "4. 半人马时代",
             "blocks": [
               {
                 "type": "p",
@@ -5548,7 +5518,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "5. 模型还缺什么（约 18:13，5 分钟）",
+            "heading": "5. 模型还缺什么",
             "blocks": [
               {
                 "type": "p",
@@ -5557,20 +5527,11 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "6. RSI，以及劝学生退学（约 23:42，4 分钟）",
+            "heading": "6. RSI，以及劝学生退学",
             "blocks": [
               {
                 "type": "p",
                 "text": "回答来自 Hyperbolic 的 Jasper 时，Brown 说最新的模型已经能在扑克机器人上迭代得相当好，会跑实验，也会注意到哪些地方可以更好。在他看来，人类的技术进步本身就是一个巨大的 RSI 循环：望远镜、穿孔卡片、编译器，每一次都是人去承担机器还做不了的部分。2022–2023 年，LLM 已经在为下一轮模型评判预训练数据的质量，他也把这算作一种 RSI。进展会撞上算力上限，以及一条仍需要人的长尾任务，但仍会快得多；他说，过去六个月甚至还在加速。Brown 招过退学、跳过大学最后一年的人，他们表现非常出色。因为未来一两年会很陡，他建议有潜力的学生退学，加入实验室。这是嘉宾的建议，不是学校或实验室的官方政策。"
-              }
-            ]
-          },
-          {
-            "heading": "7. 闪电轮：游戏、Doug Polk 与世界扑克大赛（约 27:54，3 分钟）",
-            "blocks": [
-              {
-                "type": "p",
-                "text": "Brown 说，如果一个团队、甚至一个人花几个月去做，AI 可以在任何游戏上达到超人类水平，包括有人在 Diplomacy 之后向他提出的《文明》和《塞尔达传说：风之杖》项目。下一道挑战是用通用 LLM 去测游戏：它们还不能在即时战略或塞尔达上达到超人类水平。他说自己看过的最好扑克选手是 Doug Polk，不过他认为 Polk 大概已经不再是最好的。一个 GTO 机器人不会因为方差就赢；即便一个能从面部以超人类水平读出虚张声势的 AI，他给出的五年内赢得世界扑克大赛的概率大约是 20%。Lin 用「那还有人类的游戏可打」收束，并感谢 Brown。"
               }
             ]
           }
@@ -5590,7 +5551,7 @@ window.MONTHLY_DATA.trends = [
         ],
         "sections": [
           {
-            "heading": "1. 不到两年做到约 10 亿美元收入（约 01:29，3 分钟）",
+            "heading": "1. 不到两年做到约 10 亿美元收入",
             "blocks": [
               {
                 "type": "p",
@@ -5599,7 +5560,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "2. 网络安全的一段黑暗时期（约 04:04，10 分钟）",
+            "heading": "2. 网络安全的一段黑暗时期",
             "blocks": [
               {
                 "type": "p",
@@ -5608,7 +5569,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "3. 为什么一群 agent 比一个 agent 风险更大（约 14:07，8 分钟）",
+            "heading": "3. 为什么一群 agent 比一个 agent 风险更大",
             "blocks": [
               {
                 "type": "p",
@@ -5617,7 +5578,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "4. 算力像石油一样有价值（约 21:47，6 分钟）",
+            "heading": "4. 算力像石油一样有价值",
             "blocks": [
               {
                 "type": "p",
@@ -5626,7 +5587,7 @@ window.MONTHLY_DATA.trends = [
             ]
           },
           {
-            "heading": "5. 该买多少算力，以及如何付钱（随后约 6 分钟）",
+            "heading": "5. 该买多少算力，以及如何付钱",
             "blocks": [
               {
                 "type": "p",

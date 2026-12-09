@@ -13,332 +13,332 @@ window.MONTHLY_DATA.trends = [
     "figures": [
       {
         "src": "assets/2026-11/reports/salp-letter5/01-figure1-p11.png",
-        "caption": "Figure 1：SALP模型预测2027年将实现2至6年（中位数3年）的AI进步",
+        "caption": "图 1：SALP模型预测2027年将实现2至6年（中位数3年）的AI进步",
         "page": "Figure 1"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/02-figure2-p12.png",
-        "caption": "Figure 2：过去数年的历史AI规模化正反馈循环",
+        "caption": "图 2：过去数年的历史AI规模化正反馈循环",
         "page": "Figure 2"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/03-figure3-p14.png",
-        "caption": "Figure 3：资本开支走势紧贴此前预测，而华尔街共识屡屡误判放缓",
+        "caption": "图 3：资本开支走势紧贴此前预测，而华尔街共识屡屡误判放缓",
         "page": "Figure 3"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/04-figure4-p15.png",
-        "caption": "Figure 4：原文核心趋势图表及算力基建扩张预测",
+        "caption": "图 4：原文核心趋势图表及算力基建扩张预测",
         "page": "Figure 4"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/05-figure5-p17.png",
-        "caption": "Figure 5：Claude自主度已达AL4，按当前节奏2027年底将自动化95%研发",
+        "caption": "图 5：Claude自主度已达AL4，按当前节奏2027年底将自动化95%研发",
         "page": "Figure 5"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/06-figure6-p19.png",
-        "caption": "Figure 6：按公开标价估算的Anthropic与OpenAI单研究员智能体月消耗",
+        "caption": "图 6：按公开标价估算的Anthropic与OpenAI单研究员智能体月消耗",
         "page": "Figure 6"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/07-figure7-p20.png",
-        "caption": "Figure 7：Anthropic总算力中用于内部调用Claude的占比估算",
+        "caption": "图 7：Anthropic总算力中用于内部调用Claude的占比估算",
         "page": "Figure 7"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/08-figure8-p20.png",
-        "caption": "Figure 8：Anthropic与OpenAI内部智能体运行时长与人类工作时长对比",
+        "caption": "图 8：Anthropic与OpenAI内部智能体运行时长与人类工作时长对比",
         "page": "Figure 8"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/09-figure9-p21.png",
-        "caption": "Figure 9：两大实验室代码产出激增，数千工程师交付量已超十万人团队",
+        "caption": "图 9：两大实验室代码产出激增，数千工程师交付量已超十万人团队",
         "page": "Figure 9"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/10-figure10-p22.png",
-        "caption": "Figure 10：METR对实验室员工使用AI模型获得效率提升的非正式调研",
+        "caption": "图 10：METR对实验室员工使用AI模型获得效率提升的非正式调研",
         "page": "Figure 10"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/11-figure11-p23.png",
-        "caption": "Figure 11：Anthropic内部数据显示Claude正主导并成功推进开放式研发",
+        "caption": "图 11：Anthropic内部数据显示Claude正主导并成功推进开放式研发",
         "page": "Figure 11"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/12-figure12-p24.png",
-        "caption": "Figure 12：衡量开源机器学习实验效率的“研究品味”基准，模型已追平人类水平",
+        "caption": "图 12：衡量开源机器学习实验效率的“研究品味”基准，模型已追平人类水平",
         "page": "Figure 12"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/13-figure13-p25.png",
-        "caption": "Figure 13：Anthropic预训练算力乘数在对数图上向上弯曲，显示算法正在加速",
+        "caption": "图 13：Anthropic预训练算力乘数在对数图上向上弯曲，显示算法正在加速",
         "page": "Figure 13"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/14-figure14-p26.png",
-        "caption": "Figure 14：SALP综合多方数据推算的实验室研发自动化带来的AI进步加速倍数",
+        "caption": "图 14：SALP综合多方数据推算的实验室研发自动化带来的AI进步加速倍数",
         "page": "Figure 14"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/15-figure15-p29.png",
-        "caption": "Figure 15：纳入串行时间、研究品味与实验算力瓶颈后，2027年进步中位数达3倍",
+        "caption": "图 15：纳入串行时间、研究品味与实验算力瓶颈后，2027年进步中位数达3倍",
         "page": "Figure 15"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/16-figure16-p30.png",
-        "caption": "Figure 16：SALP内部模型测算的AI进步瞬时速率变化曲线",
+        "caption": "图 16：SALP内部模型测算的AI进步瞬时速率变化曲线",
         "page": "Figure 16"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/17-figure17-p31.png",
-        "caption": "Figure 17：2027年后的AI规模化循环，算法进步与算力增长曲线先后向上弯曲",
+        "caption": "图 17：2027年后的AI规模化循环，算法进步与算力增长曲线先后向上弯曲",
         "page": "Figure 17"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/18-figure18-p33.png",
-        "caption": "Figure 18：如同聊天机器人迈向智能体，AI正迎来向高持续性多智能体（HPMA）跃迁",
+        "caption": "图 18：如同聊天机器人迈向智能体，AI正迎来向高持续性多智能体（HPMA）跃迁",
         "page": "Figure 18"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/19-figure19-p37.png",
-        "caption": "Figure 19：AI能力跨领域传导：数学领先代码6至9个月，代码领先白领12至18个月",
+        "caption": "图 19：AI能力跨领域传导：数学领先代码6至9个月，代码领先白领12至18个月",
         "page": "Figure 19"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/20-figure20-p38.png",
-        "caption": "Figure 20：AI模型在广义白领知识工作上的表现正逼近全面爆发拐点",
+        "caption": "图 20：AI模型在广义白领知识工作上的表现正逼近全面爆发拐点",
         "page": "Figure 20"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/21-figure21-p39.png",
-        "caption": "Figure 21：Anthropic非编程职能效率提升虽滞后于编程，但同样高速增长",
+        "caption": "图 21：Anthropic非编程职能效率提升虽滞后于编程，但同样高速增长",
         "page": "Figure 21"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/22-figure22-p41.png",
-        "caption": "Figure 22：AI 能力指数（ECI）与两大实验室合计收入关系",
+        "caption": "图 22：AI 能力指数（ECI）与两大实验室合计收入关系",
         "page": "Figure 22"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/23-figure23-p42.png",
-        "caption": "Figure 23：买方预期隐含明年 0.3–0.6 倍进展，正常年份对应 5000 亿",
+        "caption": "图 23：买方预期隐含明年 0.3–0.6 倍进展，正常年份对应 5000 亿",
         "page": "Figure 23"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/24-figure24-p43.png",
-        "caption": "Figure 24：历史能力与收入的半衰期模型拟合，约半年收敛至上限",
+        "caption": "图 24：历史能力与收入的半衰期模型拟合，约半年收敛至上限",
         "page": "Figure 24"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/25-figure25-p45.png",
-        "caption": "Figure 25：明年实验室收入达万亿美元的两条路径：扩散或深化",
+        "caption": "图 25：明年实验室收入达万亿美元的两条路径：扩散或深化",
         "page": "Figure 25"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/26-figure26-p46.png",
-        "caption": "Figure 26：仅需 5 万人达 Anthropic 研究员用量即贡献万亿美元",
+        "caption": "图 26：仅需 5 万人达 Anthropic 研究员用量即贡献万亿美元",
         "page": "Figure 26"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/27-figure27-p47.png",
-        "caption": "Figure 27：不同类型机构 AI 支出占运营费用（Opex）比例对比",
+        "caption": "图 27：不同类型机构 AI 支出占运营费用（Opex）比例对比",
         "page": "Figure 27"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/28-figure28-p48.png",
-        "caption": "Figure 28：月度 Claude 支出分化悬殊，Anthropic 内部用量远超外部",
+        "caption": "图 28：月度 Claude 支出分化悬殊，Anthropic 内部用量远超外部",
         "page": "Figure 28"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/29-figure29-p49.png",
-        "caption": "Figure 29：Anthropic 内部算力已占全球 Claude 总用量三分之一以上",
+        "caption": "图 29：Anthropic 内部算力已占全球 Claude 总用量三分之一以上",
         "page": "Figure 29"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/30-figure30-p50.png",
-        "caption": "Figure 30：SALP 约 30 人团队 2026 年化 Claude 支出增长曲线",
+        "caption": "图 30：SALP 约 30 人团队 2026 年化 Claude 支出增长曲线",
         "page": "Figure 30"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/31-figure31-p52.png",
-        "caption": "Figure 31：两大实验室季度新增 ARR 走势，宏观指数与微观波动并存",
+        "caption": "图 31：两大实验室季度新增 ARR 走势，宏观指数与微观波动并存",
         "page": "Figure 31"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/32-figure32-p53.png",
-        "caption": "Figure 32：AI 能力与收入示意图，多条范式 S 曲线叠加形成指数趋势",
+        "caption": "图 32：AI 能力与收入示意图，多条范式 S 曲线叠加形成指数趋势",
         "page": "Figure 32"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/33-figure33-p55.png",
-        "caption": "Figure 33：开源模型逼近早期 Mythos 水平后，网络攻击事件急剧攀升",
+        "caption": "图 33：开源模型逼近早期 Mythos 水平后，网络攻击事件急剧攀升",
         "page": "Figure 33"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/34-figure34-p58.png",
-        "caption": "Figure 34：不同控速情景下 Anthropic 收入预测与买方预期对比",
+        "caption": "图 34：不同控速情景下 Anthropic 收入预测与买方预期对比",
         "page": "Figure 34"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/35-figure35-p64.png",
-        "caption": "Figure 35：AI 多空组合回撤 60%，科技动量回撤 70% 超互联网泡沫",
+        "caption": "图 35：AI 多空组合回撤 60%，科技动量回撤 70% 超互联网泡沫",
         "page": "Figure 35"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/36-figure36-p66.png",
-        "caption": "Figure 36：AI 核心受益标的远期估值倍数自夏季以来大幅压缩",
+        "caption": "图 36：AI 核心受益标的远期估值倍数自夏季以来大幅压缩",
         "page": "Figure 36"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/37-figure37-p67.png",
-        "caption": "Figure 37：对冲基金自 ChatGPT 发布以来首次转为低配 AI 板块",
+        "caption": "图 37：对冲基金自 ChatGPT 发布以来首次转为低配 AI 板块",
         "page": "Figure 37"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/38-figure38-p76.png",
-        "caption": "Figure 38：Anthropic 反超 OpenAI 后的单吉瓦营收与毛利率跃升",
+        "caption": "图 38：Anthropic 反超 OpenAI 后的单吉瓦营收与毛利率跃升",
         "page": "Figure 38"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/39-figure39-p76.png",
-        "caption": "Figure 39：随模型领先与智能提升，Anthropic 训练算力投入回报显著改善",
+        "caption": "图 39：随模型领先与智能提升，Anthropic 训练算力投入回报显著改善",
         "page": "Figure 39"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/40-figure40-p77.png",
-        "caption": "Figure 40：智能体带来经济价值跃迁，Anthropic 单吉瓦营收与利润率飙升",
+        "caption": "图 40：智能体带来经济价值跃迁，Anthropic 单吉瓦营收与利润率飙升",
         "page": "Figure 40"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/41-figure41-p78.png",
-        "caption": "Figure 41：计入下一代模型训练研发算力后，Anthropic 依然保持高利润率",
+        "caption": "图 41：计入下一代模型训练研发算力后，Anthropic 依然保持高利润率",
         "page": "Figure 41"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/42-figure42-p80.png",
-        "caption": "Figure 42：旧场景商品化与前沿新市场扩张并存，头部实验室垄断大部分增量 TAM",
+        "caption": "图 42：旧场景商品化与前沿新市场扩张并存，头部实验室垄断大部分增量 TAM",
         "page": "Figure 42"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/43-figure43-p81.png",
-        "caption": "Figure 43：算法效率优势使头部实验室在落后代际模型上仍具备成本与毛利优势",
+        "caption": "图 43：算法效率优势使头部实验室在落后代际模型上仍具备成本与毛利优势",
         "page": "Figure 43"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/44-figure44-p83.png",
-        "caption": "Figure 44：Anthropic 算力采购承诺仅需极低的营收增速即可完全覆盖",
+        "caption": "图 44：Anthropic 算力采购承诺仅需极低的营收增速即可完全覆盖",
         "page": "Figure 44"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/45-figure45-p84.png",
-        "caption": "Figure 45：Anthropic 估值仅相当于低速软件股，远低于高增长软件公司",
+        "caption": "图 45：Anthropic 估值仅相当于低速软件股，远低于高增长软件公司",
         "page": "Figure 45"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/46-figure46-p87.png",
-        "caption": "Figure 46：SK 海力士股价走势及其在基金多头组合中的仓位占比变化",
+        "caption": "图 46：SK 海力士股价走势及其在基金多头组合中的仓位占比变化",
         "page": "Figure 46"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/47-figure47-p89.png",
-        "caption": "Figure 47：AI 算力负载从预训练为主加速转向强化学习训练与长程推理",
+        "caption": "图 47：AI 算力负载从预训练为主加速转向强化学习训练与长程推理",
         "page": "Figure 47"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/48-figure48-p91.png",
-        "caption": "Figure 48：强化学习与智能体推高存储强度，引发全行业存储供应紧缺",
+        "caption": "图 48：强化学习与智能体推高存储强度，引发全行业存储供应紧缺",
         "page": "Figure 48"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/49-figure49-p92.png",
-        "caption": "Figure 49：存储初始仅占下游单吉瓦毛利极小比例，成为瓶颈后提价空间巨大",
+        "caption": "图 49：存储初始仅占下游单吉瓦毛利极小比例，成为瓶颈后提价空间巨大",
         "page": "Figure 49"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/50-figure50-p99.png",
-        "caption": "Figure 50：模型进步加速打破单度电营收持平趋势，前沿实验室单度电创收起飞",
+        "caption": "图 50：模型进步加速打破单度电营收持平趋势，前沿实验室单度电创收起飞",
         "page": "Figure 50"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/51-figure51-p100.png",
-        "caption": "Figure 51：算力单度电创收已突破 10 美元，对标人类大脑具备百倍至千倍潜力",
+        "caption": "图 51：算力单度电创收已突破 10 美元，对标人类大脑具备百倍至千倍潜力",
         "page": "Figure 51"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/52-figure52-p102.png",
-        "caption": "Figure 52：市场按固定任务池预期算力租价崩盘，RSI 驱动下实际走势恰恰相反",
+        "caption": "图 52：市场按固定任务池预期算力租价崩盘，RSI 驱动下实际走势恰恰相反",
         "page": "Figure 52"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/53-figure53-p103.png",
-        "caption": "Figure 53：基于 SALP 一般均衡模型的现货算力价格走势预测",
+        "caption": "图 53：基于 SALP 一般均衡模型的现货算力价格走势预测",
         "page": "Figure 53"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/54-figure54-p107.png",
-        "caption": "Figure 54：未经专项训练的通用前沿大模型已在机器人仿真基准上超越专用模型",
+        "caption": "图 54：未经专项训练的通用前沿大模型已在机器人仿真基准上超越专用模型",
         "page": "Figure 54"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/55-figure55-p109.png",
-        "caption": "Figure 55：通用物理智能成熟后，现有硬件规模化替代人力具备极高经济回报",
+        "caption": "图 55：通用物理智能成熟后，现有硬件规模化替代人力具备极高经济回报",
         "page": "Figure 55"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/56-figure56-p115.png",
-        "caption": "Figure 56：美国非金融企业 77 万亿市值中，44 万亿为表外无形资产",
+        "caption": "图 56：美国非金融企业 77 万亿市值中，44 万亿为表外无形资产",
         "page": "Figure 56"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/57-figure57-p116.png",
-        "caption": "Figure 57：美股百年市净率走势显示当代估值高度依赖知识产权与人力资本",
+        "caption": "图 57：美股百年市净率走势显示当代估值高度依赖知识产权与人力资本",
         "page": "Figure 57"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/58-figure58-p117.png",
-        "caption": "Figure 58：Anthropic 内部用量已占全球 Claude 总用量的三分之一",
+        "caption": "图 58：Anthropic 内部用量已占全球 Claude 总用量的三分之一",
         "page": "Figure 58"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/59-figure59-p121.png",
-        "caption": "Figure 59：捕捉 AI 各阶段领跑者的“押注序列”策略显著跑赢单纯买入持有",
+        "caption": "图 59：捕捉 AI 各阶段领跑者的“押注序列”策略显著跑赢单纯买入持有",
         "page": "Figure 59"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/60-figure60-p134.png",
-        "caption": "Figure 60：SALP 下一阶段以独立风控与组合构建分离为核心的风险治理流程",
+        "caption": "图 60：SALP 下一阶段以独立风控与组合构建分离为核心的风险治理流程",
         "page": "Figure 60"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/61-figure61-p136.png",
-        "caption": "Figure 61：SALP 基金团队核心成员合影",
+        "caption": "图 61：SALP 基金团队核心成员合影",
         "page": "Figure 61"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/62-figure62-p136.png",
-        "caption": "Figure 62：团队扩张重点投向合规、运营、财资与安全等非投研支撑职能",
+        "caption": "图 62：团队扩张重点投向合规、运营、财资与安全等非投研支撑职能",
         "page": "Figure 62"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/63-figure63-p144.png",
-        "caption": "Figure 63：2026 年 SALP 内部年化 Claude 支出呈现指数级增长",
+        "caption": "图 63：2026 年 SALP 内部年化 Claude 支出呈现指数级增长",
         "page": "Figure 63"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/64-figure64-p145.png",
-        "caption": "Figure 64：AI 编程驱动 SALP 内部代码库新增代码行数爆发式攀升",
+        "caption": "图 64：AI 编程驱动 SALP 内部代码库新增代码行数爆发式攀升",
         "page": "Figure 64"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/65-figure65-p151.png",
-        "caption": "Figure 65：Fluidstack 位于亚利桑那州菲尼克斯的模块化数据中心制造工厂",
+        "caption": "图 65：Fluidstack 位于亚利桑那州菲尼克斯的模块化数据中心制造工厂",
         "page": "Figure 65"
       },
       {
         "src": "assets/2026-11/reports/salp-letter5/66-figure66-p152.png",
-        "caption": "Figure 66：算力增速远超存储带宽与片间互联带宽，形成“存储与互联墙”",
+        "caption": "图 66：算力增速远超存储带宽与片间互联带宽，形成“存储与互联墙”",
         "page": "Figure 66"
       }
     ],

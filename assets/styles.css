@@ -3404,13 +3404,14 @@ body.deck-ready .cover .agenda-card:hover {
   font-size: 13.5px;
   line-height: 1.58;
 }
-/* Editorial restrained keyword highlight for bullet notes */
+/* Editorial keyword highlight: clear cobalt-blue highlighter band + subtle underline */
 .kw-hl {
-  background: linear-gradient(180deg, transparent 56%, rgba(37, 99, 235, 0.16) 56%, rgba(37, 99, 235, 0.16) 94%, transparent 94%);
-  color: var(--ink);
+  background: linear-gradient(180deg, transparent 44%, rgba(37, 99, 235, 0.22) 44%, rgba(37, 99, 235, 0.22) 94%, transparent 94%);
+  border-bottom: 1.5px solid rgba(37, 99, 235, 0.42);
+  color: #0B1B3A;
   font-weight: 700;
-  padding: 0 2px;
-  border-radius: 1px;
+  padding: 0 3px;
+  border-radius: 2px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }

@@ -3404,11 +3404,10 @@ body.deck-ready .cover .agenda-card:hover {
   font-size: 13.5px;
   line-height: 1.58;
 }
-/* Editorial keyword highlight: clear cobalt-blue highlighter band + subtle underline */
+/* Editorial keyword highlight: warm editorial yellow highlighter */
 .kw-hl {
-  background: linear-gradient(180deg, transparent 44%, rgba(37, 99, 235, 0.22) 44%, rgba(37, 99, 235, 0.22) 94%, transparent 94%);
-  border-bottom: 1.5px solid rgba(37, 99, 235, 0.42);
-  color: #0B1B3A;
+  background: linear-gradient(180deg, transparent 46%, rgba(250, 204, 21, 0.38) 46%, rgba(250, 204, 21, 0.38) 94%, transparent 94%);
+  color: #14161B;
   font-weight: 700;
   padding: 0 3px;
   border-radius: 2px;

@@ -1,0 +1,45 @@
+{
+  "_comment": "标准机构报告示例（播客合集请改用 episodes 数组，见下方说明）",
+  "id": "B10",
+  "group": "b-模型前沿与长期演进",
+  "tag": "前沿技术路径",
+  "org": "Example Research",
+  "date": "2026-12-09",
+  "dateLabel": "2026.12",
+  "title": "Example Institutional Report Title",
+  "sourceUrl": "https://example.com/report",
+  "core": "核心判断一句话概括，用 **双星号标注关键数据、核心结论或未来预测**，严禁使用破折号与过程文字。",
+  "previewHighlight": "卡片预览区展示的核心观点，<mark>关键结论可加高亮</mark>。",
+  "previewFigure": {
+    "src": "../assets/2026-11/reports/salp-letter5/01-figure1-p11.png",
+    "caption": "图 1：卡片右侧与抽屉顶部展示的代表性原图"
+  },
+  "summaryBullets": [
+    "**关键发现一**：用定量数据支撑的结论（如 2027 年算力需求预计增长 **3 倍**）。",
+    "**关键发现二**：面向未来的趋势判断。"
+  ],
+  "sections": [
+    {
+      "heading": "一、章节标题",
+      "paragraphs": [
+        "第一段忠实还原原文核心论点。只对关键数据、核心结论与未来预测使用 **暖黄高亮**，不加第三人称转述套壳。",
+        "第二段承接分析，每段控制在 2–3 句，保持版面疏朗。"
+      ],
+      "figures": [
+        {
+          "afterParagraph": 0,
+          "src": "../assets/2026-11/reports/salp-letter5/01-figure1-p11.png",
+          "caption": "图 1：紧跟在第 1 段之后穿插展示的对应原图"
+        }
+      ]
+    }
+  ],
+  "chinaContext": {
+    "title": "对国内相关领域的启示",
+    "points": [
+      "**启示一**：始终渲染在完整编译之后，结合国内产业格局给出克制、具体的参考视角。",
+      "**启示二**：聚焦可落地的技术路径或商业模式对照。"
+    ]
+  },
+  "_podcast_example_note": "若为播客合集，可省略 sections/previewFigure，改用 episodes 数组：每项包含 { \"title\": \"01 · 主题（嘉宾 · 播客名）\", \"intro\": \"一句话交代嘉宾身份、现职与本期主线。\", \"core\": \"核心判断\", \"bullets\": [\"**要点**：说明\"], \"sections\": [ { \"heading\": \"1. 连续编号小标题\", \"paragraphs\": [\"分段正文...\"] } ] }"
+}

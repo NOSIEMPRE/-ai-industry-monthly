@@ -1,18 +1,16 @@
 # AI 与前沿科技月报 · 对外融合版 & 机构观点 Skill
 
-本仓库包含：
+本目录包含：
 1. **在线静态网站**（GitHub Pages 直接托管）：
    - 完整月报入口：`index.html`（涵盖 01 本月要点 ～ 07 资本格局、08 机构深度观点、09 产业图谱与专题对照）
-   - **机构深度观点直达入口**：`reports.html`（或 `index.html#reports`、`index.html?section=reports`），适配钉钉/微信直接点击跳转至「08 机构深度观点」。
-2. **团队可复用 Skill**：[`skills/ai-report-digest/`](skills/ai-report-digest/SKILL.md)
-   - 将任意新 AI 机构报告（PDF 或网页）按统一规范提取「原图 + 忠实还原核心观点 + 折叠完整编译」，通过 `scripts/append_report.py` 一键写入网站。
+   - **机构深度观点直达入口**：`reports.html`（或 `index.html#reports`），适配钉钉/微信直接点击跳转至「08 机构深度观点」。
+2. **团队可复用 Skill**：[`../skills/ai-report-digest/`](../skills/ai-report-digest/SKILL.md)
+   - 将任意新 AI 机构报告（PDF / 网页）或一线播客，按统一编辑规范与瑞士编辑风版式快速生成可分享的独立网页，或一键写入月报「08 机构深度观点」。
 
-## 如何复用 Skill
-
-将 `skills/ai-report-digest/` 复制到你本地工作区的 `.agents/skills/` 目录即可自动加载：
+## 一键安装 Skill
 
 ```bash
-cp -r skills/ai-report-digest /path/to/your-workspace/.agents/skills/
+npx skills add NOSIEMPRE/-ai-industry-monthly
 ```
 
-随后直接把新报告链接或 PDF 发给 Agent，说明「用 `ai-report-digest` 收录这篇报告」即可自动产出原图、忠实编译并写入 `index.html`。
+安装后，把任意新报告的 PDF 或网页链接发给 Agent，直接说「用 `ai-report-digest` 把这篇报告做成网页精编版」即可自动完成原图提取、忠实编译、暖黄重点高亮与网页生成。

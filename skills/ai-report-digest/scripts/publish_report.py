@@ -541,9 +541,110 @@ def publish_to_index(data: dict, index_path: Path) -> None:
     print(f"[OK] 已同步索引 ({rid}) -> {index_path}")
 
 
+def write_markdown(data: dict, out_path: Path) -> None:
+    lines = []
+    title = data.get("title", "AI 机构观点精编")
+    org = data.get("org", "")
+    date_label = data.get("dateLabel") or data.get("date", "")
+    tag = data.get("tag", "")
+    src_url = data.get("sourceUrl", "")
+
+    lines.append(f"# {title}\n")
+    meta = " · ".join(x for x in [tag, org, date_label] if x)
+    if src_url:
+        meta = f"{meta} | [原文链接]({src_url})" if meta else f"[原文链接]({src_url})"
+    if meta:
+        lines.append(f"> {meta}\n")
+
+    if data.get("core"):
+        lines.append("## 核心判断\n")
+        lines.append(f"{data['core']}\n")
+
+    pf = data.get("previewFigure")
+    if pf and pf.get("src"):
+        cap = pf.get("caption", "")
+        lines.append(f"![{cap}]({pf['src']})")
+        if cap:
+            lines.append(f"*{cap}*\n")
+
+    bullets = data.get("summaryBullets") or []
+    if bullets:
+        lines.append("## 核心要点\n")
+        for b in bullets:
+            lines.append(f"- {b}")
+        lines.append("")
+
+    episodes = data.get("episodes") or []
+    sections = data.get("sections") or []
+    if episodes:
+        lines.append("## 完整编译\n")
+        for ep in episodes:
+            if ep.get("title"):
+                lines.append(f"### {ep['title']}\n")
+            if ep.get("intro"):
+                lines.append(f"*{ep['intro']}*\n")
+            if ep.get("core"):
+                lines.append(f"> {ep['core']}\n")
+            for b in ep.get("bullets") or []:
+                lines.append(f"- {b}")
+            if ep.get("bullets"):
+                lines.append("")
+            for sec in ep.get("sections") or []:
+                if sec.get("heading"):
+                    lines.append(f"#### {sec['heading']}\n")
+                for p in sec.get("paragraphs") or []:
+                    lines.append(f"{p}\n")
+    elif sections:
+        lines.append("## 完整编译\n")
+        for sec in sections:
+            if sec.get("heading"):
+                lines.append(f"### {sec['heading']}\n")
+            figs_by_idx = {}
+            tail_figs = []
+            for fig in sec.get("figures") or []:
+                ap = fig.get("afterParagraph")
+                if isinstance(ap, int) and ap >= 0:
+                    figs_by_idx.setdefault(ap, []).append(fig)
+                else:
+                    tail_figs.append(fig)
+            paras = sec.get("paragraphs") or []
+            for idx, p in enumerate(paras):
+                lines.append(f"{p}\n")
+                for fig in figs_by_idx.get(idx, []):
+                    cap = fig.get("caption", "")
+                    lines.append(f"![{cap}]({fig.get('src', '')})")
+                    if cap:
+                        lines.append(f"*{cap}*\n")
+            for idx, flist in sorted(figs_by_idx.items()):
+                if idx >= len(paras):
+                    for fig in flist:
+                        cap = fig.get("caption", "")
+                        lines.append(f"![{cap}]({fig.get('src', '')})")
+                        if cap:
+                            lines.append(f"*{cap}*\n")
+            for fig in tail_figs:
+                cap = fig.get("caption", "")
+                lines.append(f"![{cap}]({fig.get('src', '')})")
+                if cap:
+                    lines.append(f"*{cap}*\n")
+
+    cc = data.get("chinaContext") or {}
+    cc_pts = cc.get("points") or []
+    if cc_pts:
+        lines.append(f"## {cc.get('title') or '对国内相关领域的启示'}\n")
+        for pt in cc_pts:
+            lines.append(f"- {pt}")
+        lines.append("")
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text("\n".join(lines).strip() + "\n", encoding="utf-8")
+    print(f"[OK] 已生成 Markdown 精编文档: {out_path}")
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="将结构化 AI 机构报告 JSON 发布为瑞士编辑风网页或写入月报站点")
+    ap = argparse.ArgumentParser(description="将结构化 AI 机构报告 JSON 质检并导出为 Markdown、独立网页或写入月报站点")
     ap.add_argument("input_json", help="报告 JSON 文件路径（参考 references/report-schema.json）")
+    ap.add_argument("--markdown", help="输出标准 Markdown 精编文档路径（适配钉钉/飞书/Notion/公众号）")
     ap.add_argument("--standalone", help="输出单篇自包含 HTML 路径")
     ap.add_argument("--embed-images", action="store_true", help="将本地图片转 base64 内嵌进独立 HTML")
     ap.add_argument("--html", help="写入对外融合版月报 HTML（如 external-2026-11/index.html）")
@@ -565,10 +666,12 @@ def main() -> None:
     else:
         print("[LINT] 编辑红线质检通过（0 警告）")
 
-    if not any([args.standalone, args.html, args.index]):
+    if not any([args.markdown, args.standalone, args.html, args.index]):
         ap.print_help()
         sys.exit(1)
 
+    if args.markdown:
+        write_markdown(data, Path(args.markdown))
     if args.standalone:
         write_standalone(data, Path(args.standalone), in_path.parent, embed=args.embed_images)
     if args.html:

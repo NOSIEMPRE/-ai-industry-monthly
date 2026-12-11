@@ -1,0 +1,77 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["youtube-transcript-api>=1.2,<2"]
+# ///
+import argparse
+import os
+import re
+import sys
+import tempfile
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+from youtube_transcript_api import YouTubeTranscriptApi
+from youtube_transcript_api.formatters import WebVTTFormatter
+
+
+def video_id(value):
+    url = urlsplit(value)
+    if url.hostname == "youtu.be":
+        value = url.path.strip("/")
+    elif url.hostname in {"youtube.com", "www.youtube.com", "m.youtube.com"}:
+        value = parse_qs(url.query).get("v", [url.path.rsplit("/", 1)[-1]])[0]
+    if not re.fullmatch(r"[a-zA-Z0-9_-]{11}", value):
+        raise ValueError("请输入 YouTube 视频链接或 11 位视频 ID")
+    return value
+
+
+def stamp(seconds):
+    minutes, seconds = divmod(int(seconds), 60)
+    return f"{minutes}:{seconds:02}"
+
+
+def export(api, value):
+    vid = video_id(value)
+    tracks = [t for t in api.list(vid) if t.language_code.split("-")[0] == "en"]
+    if not tracks:
+        raise ValueError("没有公开英文字幕")
+    track = min(tracks, key=lambda t: t.is_generated)
+    rows = track.fetch()
+    times = sorted((r.start, r.start + r.duration) for r in rows if r.text.strip())
+    if not times:
+        raise ValueError("字幕没有有效文本")
+    first, end = times[0]
+    gaps = []
+    for start, stop in times[1:]:
+        if start - end >= 30:
+            gaps.append(f"{stamp(end)} 至 {stamp(start)}")
+        end = max(end, stop)
+
+    path = Path.cwd() / f"{vid}.en.vtt"
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, encoding="utf-8", delete=False) as f:
+        tmp = Path(f.name)
+    try:
+        tmp.write_text(WebVTTFormatter().format_transcript(rows), encoding="utf-8")
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+    kind = "自动字幕" if track.is_generated else "作者字幕"
+    print(f"{path}　{kind}　{len(rows)} 条　首条开始 {stamp(first)}　末条结束 {stamp(end)}")
+    if gaps:
+        print("待核对的空档（至少 30 秒）：" + "、".join(gaps))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="批量导出带时间戳的 YouTube 英文字幕")
+    parser.add_argument("videos", nargs="+", help="视频链接或视频 ID")
+    args = parser.parse_args()
+    api = YouTubeTranscriptApi()
+    failed = False
+    for video in args.videos:
+        try:
+            export(api, video)
+        except Exception as error:
+            failed = True
+            print(f"{video} 导出失败：{error}", file=sys.stderr)
+    sys.exit(int(failed))
